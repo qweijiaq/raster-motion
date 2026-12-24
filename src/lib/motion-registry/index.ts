@@ -239,6 +239,16 @@ import {
   weekRecapCardCase,
   wordWrapBreatheCase,
   yearBridgeSpanCase,
+  spiralNotebookFlipCase,
+  waxSealPressCase,
+  polaroidDevelopCase,
+  stickyNoteCurlCase,
+  folderTabDrawerCase,
+  clipBinderClampCase,
+  rubberStampInkCase,
+  origamiCardUnfoldCase,
+  paperShredderConfirmCase,
+  bookmarkRibbonPullCase,
 } from "./studies";
 import type { MotionCase } from "./types";
 
@@ -482,6 +492,16 @@ export const MOTION_CASES: MotionCase[] = [
   weekRecapCardCase,
   wordWrapBreatheCase,
   yearBridgeSpanCase,
+  spiralNotebookFlipCase,
+  waxSealPressCase,
+  polaroidDevelopCase,
+  stickyNoteCurlCase,
+  folderTabDrawerCase,
+  clipBinderClampCase,
+  rubberStampInkCase,
+  origamiCardUnfoldCase,
+  paperShredderConfirmCase,
+  bookmarkRibbonPullCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {

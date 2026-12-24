@@ -239,6 +239,16 @@ import { VersionRestoreScrubDemo } from "./VersionRestoreScrubDemo";
 import { WeekRecapCardDemo } from "./WeekRecapCardDemo";
 import { WordWrapBreatheDemo } from "./WordWrapBreatheDemo";
 import { YearBridgeSpanDemo } from "./YearBridgeSpanDemo";
+import { SpiralNotebookFlipDemo } from "./SpiralNotebookFlipDemo";
+import { WaxSealPressDemo } from "./WaxSealPressDemo";
+import { PolaroidDevelopDemo } from "./PolaroidDevelopDemo";
+import { StickyNoteCurlDemo } from "./StickyNoteCurlDemo";
+import { FolderTabDrawerDemo } from "./FolderTabDrawerDemo";
+import { ClipBinderClampDemo } from "./ClipBinderClampDemo";
+import { RubberStampInkDemo } from "./RubberStampInkDemo";
+import { OrigamiCardUnfoldDemo } from "./OrigamiCardUnfoldDemo";
+import { PaperShredderConfirmDemo } from "./PaperShredderConfirmDemo";
+import { BookmarkRibbonPullDemo } from "./BookmarkRibbonPullDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -993,6 +1003,26 @@ export function DemoRenderer({
       return <WordWrapBreatheDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
     case "year-bridge-span":
       return <YearBridgeSpanDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "spiral-notebook-flip":
+      return <SpiralNotebookFlipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} depth={params.depth} />;
+    case "wax-seal-press":
+      return <WaxSealPressDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+    case "polaroid-develop":
+      return <PolaroidDevelopDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "sticky-note-curl":
+      return <StickyNoteCurlDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "folder-tab-drawer":
+      return <FolderTabDrawerDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
+    case "clip-binder-clamp":
+      return <ClipBinderClampDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "rubber-stamp-ink":
+      return <RubberStampInkDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "origami-card-unfold":
+      return <OrigamiCardUnfoldDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} fold={params.fold} />;
+    case "paper-shredder-confirm":
+      return <PaperShredderConfirmDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "bookmark-ribbon-pull":
+      return <BookmarkRibbonPullDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
     default:
       return null;
   }

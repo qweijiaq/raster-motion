@@ -396,6 +396,16 @@ export const tours: Record<string, Stop[]> = {
   "week-recap-card": [{ selector: "button", index: 0, action: "click", hold: 700 }],
   "word-wrap-breathe": [{ selector: "button", index: 0, action: "click", hold: 700 }],
   "year-bridge-span": [{ selector: "button", index: 0, action: "click", hold: 700 }],
+  "spiral-notebook-flip": [{"selector":".snf-next","action":"click","hold":720},{"selector":".snf-prev","action":"click","hold":680}],
+  "wax-seal-press": [{"selector":".wsp-btn","action":"click","hold":860},{"selector":".wsp-btn","action":"click","hold":640}],
+  "polaroid-develop": [{"selector":".pld-btn","action":"click","hold":980}],
+  "sticky-note-curl": [{"selector":".snc-hint","action":"click","hold":740}],
+  "folder-tab-drawer": [{"selector":".ftd-tab","index":0,"action":"click","hold":660},{"selector":".ftd-front","action":"click","hold":680}],
+  "clip-binder-clamp": [{"selector":".cbc-btn","action":"click","hold":680},{"selector":".cbc-btn","action":"click","hold":640}],
+  "rubber-stamp-ink": [{"selector":".rsi-wheel","index":0,"action":"click","hold":480},{"selector":".rsi-btn","action":"click","hold":760}],
+  "origami-card-unfold": [{"selector":".ocu-btn","index":2,"action":"click","hold":740},{"selector":".ocu-btn","index":0,"action":"click","hold":640}],
+  "paper-shredder-confirm": [{"selector":".psc-btn","action":"click","hold":900},{"selector":".psc-btn","action":"click","hold":680}],
+  "bookmark-ribbon-pull": [{"selector":".brp-ribbon","action":"click","hold":720},{"selector":".brp-ribbon","action":"click","hold":620}],
 };
 
 export function runTour(

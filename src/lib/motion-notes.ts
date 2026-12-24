@@ -491,6 +491,16 @@ const notes: Record<string, string[]> = {
   "week-recap-card": ["留意「周度回顾」状态切换时的连贯节奏。", "Notice the calm continuous transition for Week Recap.", "transform", "translateY(8px)", "none"],
   "word-wrap-breathe": ["留意「换行呼吸」状态切换时的连贯节奏。", "Notice the calm continuous transition for Word Wrap.", "transform", "translateY(8px)", "none"],
   "year-bridge-span": ["留意「跨年桥接」状态切换时的连贯节奏。", "Notice the calm continuous transition for Year Bridge.", "transform", "translateY(8px)", "none"],
+  "spiral-notebook-flip": ["以左侧装订环为支点执行 3D 翻页，配合叠页阴影。","Turn pages around the wire-o spine with subtle cast shadow.","transform","rotateY(0deg)","rotateY(-24deg)","4% 50%"],
+  "wax-seal-press": ["火漆印章按弹性缩放绽开，印柄同步下落抬起。","Crimson wax blooms radially with overshoot as the stamp lifts.","transform","scale(.15)","scale(1.12)"],
+  "polaroid-develop": ["先机械出片，再平滑消除模糊与暗度完成显影。","Eject smoothly then clear blur and contrast like instant film.","transform","translateY(-86%)","translateY(4cqw)"],
+  "sticky-note-curl": ["以左上角为支点掀飞当前便签并露出下层纸片。","Peel from the top-left corner to expose the next note.","transform","none","translate(18cqw,-14cqw) rotate(26deg) scale(.92)","0% 0%"],
+  "folder-tab-drawer": ["拉开抽屉前板的同时展开叠放文件夹。","Drawer face slides forward as folders fan up.","transform","translateY(4cqw)","translateY(-8.8cqw)"],
+  "clip-binder-clamp": ["双侧金属臂对称张开，松开时弹性夹紧纸叠。","Wire arms pivot symmetrically as the jaw clamps down.","transform","scaleY(1)","scaleY(1.18) translateY(-1cqw)"],
+  "rubber-stamp-ink": ["纸面微沉模拟压印反力，印记弹出落定。","Paper dips slightly on impact before the ink mark settles.","transform","scale(1.18)","scale(1)"],
+  "origami-card-unfold": ["两段折痕依次绕左缘与上缘旋转展开。","Two staged creases unfold right then down.","transform","rotateX(76deg)","none","50% 0%"],
+  "paper-shredder-confirm": ["文档向碎纸口压缩进入，纸条错峰滑出。","Document feeds into the slot as strips drop with stagger.","transform","translateY(-110%)","translateY(0)"],
+  "bookmark-ribbon-pull": ["丝带从顶部锚点弹性拉长下落。","Ribbon stretches downward from its top anchor with overshoot.","transform","none","translateY(9.9cqw) scaleY(1.12)","50% 0%"],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

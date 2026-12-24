@@ -20,6 +20,16 @@ export const identity = (d: (typeof entries)[number]) =>
   d.slug + "/" + d.legacy;
 
 const terms: Record<string, string> = {
+  "spiral-notebook-flip": "笔记本 线圈 翻页 notebook spiral flip",
+  "wax-seal-press": "火漆 印章 封缄 确认 wax seal stamp",
+  "polaroid-develop": "拍立得 相片 显影 出片 polaroid instant photo",
+  "sticky-note-curl": "便签 撕纸 折角 sticky note peel",
+  "folder-tab-drawer": "档案 抽屉 文件夹 folder drawer",
+  "clip-binder-clamp": "长尾夹 夹子 固定 binder clip clamp",
+  "rubber-stamp-ink": "日期章 印章 滚轮 rubber stamp date",
+  "origami-card-unfold": "折纸 展开 卡片 origami unfold",
+  "paper-shredder-confirm": "碎纸机 删除 销毁 确认 shredder delete",
+  "bookmark-ribbon-pull": "丝带 书签 收藏 ribbon bookmark",
   "tactile-select":
     "select dropdown combobox 选择器 下拉选择 下拉菜单 下拉框 表单 下拉选择框",
   "option-filter-box":

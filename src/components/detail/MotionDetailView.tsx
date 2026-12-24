@@ -375,6 +375,16 @@ function MotionDetailContent({
         "week-recap-card": "WeekRecapCardDemo",
         "word-wrap-breathe": "WordWrapBreatheDemo",
         "year-bridge-span": "YearBridgeSpanDemo",
+        "spiral-notebook-flip": "SpiralNotebookFlipDemo",
+        "wax-seal-press": "WaxSealPressDemo",
+        "polaroid-develop": "PolaroidDevelopDemo",
+        "sticky-note-curl": "StickyNoteCurlDemo",
+        "folder-tab-drawer": "FolderTabDrawerDemo",
+        "clip-binder-clamp": "ClipBinderClampDemo",
+        "rubber-stamp-ink": "RubberStampInkDemo",
+        "origami-card-unfold": "OrigamiCardUnfoldDemo",
+        "paper-shredder-confirm": "PaperShredderConfirmDemo",
+        "bookmark-ribbon-pull": "BookmarkRibbonPullDemo",
       } as Record<string, string>
     )[slug] ?? "Field";
   async function link() {

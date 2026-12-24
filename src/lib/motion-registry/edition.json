@@ -1,5 +1,15 @@
 {
   "selection": {
+    "spiral-notebook-flip": "experiments",
+    "wax-seal-press": "experiments",
+    "polaroid-develop": "experiments",
+    "sticky-note-curl": "experiments",
+    "folder-tab-drawer": "patterns",
+    "clip-binder-clamp": "experiments",
+    "rubber-stamp-ink": "components",
+    "origami-card-unfold": "patterns",
+    "paper-shredder-confirm": "patterns",
+    "bookmark-ribbon-pull": "patterns",
     "yearbook-calendar": "experiments",
     "ticket-tear": "experiments",
     "index-cards": "experiments",
@@ -277,6 +287,16 @@
     "margin-link-beam": "批注 页边 markdown",
     "reference-copy-chip": "引用 复制 markdown",
     "asset-drop-landing": "拖拽上传 drop upload",
-    "split-pane-drag": "分栏 拖拽 split"
+    "split-pane-drag": "分栏 拖拽 split",
+    "spiral-notebook-flip": "笔记本 线圈 翻页 notebook spiral flip",
+    "wax-seal-press": "火漆 印章 封缄 确认 wax seal stamp",
+    "polaroid-develop": "拍立得 相片 显影 出片 polaroid instant photo",
+    "sticky-note-curl": "便签 撕纸 折角 sticky note peel",
+    "folder-tab-drawer": "档案 抽屉 文件夹 folder drawer",
+    "clip-binder-clamp": "长尾夹 夹子 固定 binder clip clamp",
+    "rubber-stamp-ink": "日期章 印章 滚轮 rubber stamp date",
+    "origami-card-unfold": "折纸 展开 卡片 origami unfold",
+    "paper-shredder-confirm": "碎纸机 删除 销毁 确认 shredder delete",
+    "bookmark-ribbon-pull": "丝带 书签 收藏 ribbon bookmark"
   }
 }
