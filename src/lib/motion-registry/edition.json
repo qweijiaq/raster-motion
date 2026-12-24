@@ -1,5 +1,15 @@
 {
   "selection": {
+    "cassette-tape-deck": "experiments",
+    "mixer-fader-bank": "components",
+    "synth-patch-cables": "experiments",
+    "film-strip-advance": "experiments",
+    "eq-curve-sculpt": "components",
+    "projector-slide-carousel": "experiments",
+    "turntable-tonearm": "experiments",
+    "dimmer-lamp-pull": "experiments",
+    "loupe-rgb-subpixel": "experiments",
+    "cinema-clapboard-snap": "experiments",
     "vernier-caliper-measure": "components",
     "metronome-pendulum": "experiments",
     "combination-lock-dial": "components",
@@ -317,6 +327,16 @@
     "compass-needle-orient": "罗盘 指南针 磁针 compass",
     "spring-scale-weigh": "弹簧秤 砝码 重量 spring scale weight",
     "slide-rule-calc": "滑尺 计算尺 倍率 slide rule calculator",
-    "barometer-needle-tap": "气压表 轻敲 校准 barometer"
+    "barometer-needle-tap": "气压表 轻敲 校准 barometer",
+    "cassette-tape-deck": "磁带 录音机 播放 cassette tape",
+    "mixer-fader-bank": "调音台 推子 音量 mixer fader",
+    "synth-patch-cables": "合成器 跳线 连线 patch cable",
+    "film-strip-advance": "胶片 过片 相机 film strip",
+    "eq-curve-sculpt": "均衡器 曲线 EQ audio curve",
+    "projector-slide-carousel": "幻灯机 投影 轮播 projector slide",
+    "turntable-tonearm": "唱机 黑胶 唱臂 turntable tonearm",
+    "dimmer-lamp-pull": "台灯 拉绳 关灯 色温 lamp pull theme",
+    "loupe-rgb-subpixel": "放大镜 棱镜 色散 子像素 loupe rgb",
+    "cinema-clapboard-snap": "场记板 打板 电影 clapboard take"
   }
 }

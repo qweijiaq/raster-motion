@@ -259,6 +259,16 @@ import {
   springScaleWeighCase,
   slideRuleCalcCase,
   barometerNeedleTapCase,
+  cassetteTapeDeckCase,
+  mixerFaderBankCase,
+  synthPatchCablesCase,
+  filmStripAdvanceCase,
+  eqCurveSculptCase,
+  projectorSlideCarouselCase,
+  turntableTonearmCase,
+  dimmerLampPullCase,
+  loupeRgbSubpixelCase,
+  cinemaClapboardSnapCase,
 } from "./studies";
 import type { MotionCase } from "./types";
 
@@ -522,6 +532,16 @@ export const MOTION_CASES: MotionCase[] = [
   springScaleWeighCase,
   slideRuleCalcCase,
   barometerNeedleTapCase,
+  cassetteTapeDeckCase,
+  mixerFaderBankCase,
+  synthPatchCablesCase,
+  filmStripAdvanceCase,
+  eqCurveSculptCase,
+  projectorSlideCarouselCase,
+  turntableTonearmCase,
+  dimmerLampPullCase,
+  loupeRgbSubpixelCase,
+  cinemaClapboardSnapCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {

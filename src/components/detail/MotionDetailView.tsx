@@ -395,6 +395,16 @@ function MotionDetailContent({
         "spring-scale-weigh": "SpringScaleWeighDemo",
         "slide-rule-calc": "SlideRuleCalcDemo",
         "barometer-needle-tap": "BarometerNeedleTapDemo",
+        "cassette-tape-deck": "CassetteTapeDeckDemo",
+        "mixer-fader-bank": "MixerFaderBankDemo",
+        "synth-patch-cables": "SynthPatchCablesDemo",
+        "film-strip-advance": "FilmStripAdvanceDemo",
+        "eq-curve-sculpt": "EqCurveSculptDemo",
+        "projector-slide-carousel": "ProjectorSlideCarouselDemo",
+        "turntable-tonearm": "TurntableTonearmDemo",
+        "dimmer-lamp-pull": "DimmerLampPullDemo",
+        "loupe-rgb-subpixel": "LoupeRgbSubpixelDemo",
+        "cinema-clapboard-snap": "CinemaClapboardSnapDemo",
       } as Record<string, string>
     )[slug] ?? "Field";
   async function link() {

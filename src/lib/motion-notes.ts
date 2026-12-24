@@ -511,6 +511,16 @@ const notes: Record<string, string[]> = {
   "spring-scale-weigh": ["弹簧高度按砝码克重比例伸长并弹性定格。","Coil stretches proportionally to mass with bounce.","height","11cqw","25cqw"],
   "slide-rule-calc": ["中尺沿固定红线游标平滑平移对照。","Middle bar glides beneath the fixed vermilion cursor.","transform","translateX(8cqw)","translateX(-8cqw)"],
   "barometer-needle-tap": ["轻敲表镜后红针带过冲弹性追平参考针。","Main needle springs forward to match the reference hand.","transform","rotate(-12deg)","rotate(0deg)","60px 62px"],
+  "cassette-tape-deck": ["双卷带盘随播放/快进档位同步切换转速。","Dual reels shift spin speed across Play, FF, and Stop.","transform","rotate(0deg)","rotate(360deg)","50% 50%"],
+  "mixer-fader-bank": ["四个通道推子在调用预设时同步滑移到位。","All four faders glide smoothly into place on preset recall.","bottom","50%","90%"],
+  "synth-patch-cables": ["贝塞尔跳线随目标插孔平滑改变垂坠弧线。","Bezier cable smoothly arcs to the chosen destination jack.","d","M24 18 ... 50 46","M24 18 ... 76 46"],
+  "film-strip-advance": ["胶片按单格宽度与间距精确平移对齐。","Strip advances smoothly by exact frame stride.","transform","translateX(0)","translateX(-41cqw)"],
+  "eq-curve-sculpt": ["三频段节点与贝塞尔响应曲线同步过渡。","Curve path and band nodes interpolate smoothly between presets.","d","warm curve","bright curve"],
+  "projector-slide-carousel": ["换片时结合上移、降暗与轻微失焦对焦。","Slides lift, dim, and rack focus during swap.","filter","blur(8px)","blur(0px)"],
+  "turntable-tonearm": ["唱臂绕顶部支点旋入旋出，联动唱片启停。","Tonearm pivots onto the spinning disc from its top bearing.","transform","rotate(0deg)","rotate(26deg)","50% 0%"],
+  "dimmer-lamp-pull": ["拉绳弹性回缩，同时过渡光锥与环境底色。","Cord rebounds while light cone and room tone cross-fade.","transform","translateY(0)","translateY(4.5cqw)"],
+  "loupe-rgb-subpixel": ["光学透镜随指针平滑跟随并带红青边缘色散。","Lens glides with pointer showing subtle chromatic fringe.","left","40%","60%"],
+  "cinema-clapboard-snap": ["打板绕左铰链快速抬起并弹性合拢递增计数。","Clapper lifts and snaps back around its left hinge.","transform","rotate(-26deg)","rotate(0deg)","0% 100%"],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

@@ -416,6 +416,16 @@ export const tours: Record<string, Stop[]> = {
   "spring-scale-weigh": [{"selector":".ssw-btn","index":3,"action":"click","hold":760},{"selector":".ssw-btn","index":0,"action":"click","hold":640}],
   "slide-rule-calc": [{"selector":".src-range","action":"click","x":0.8,"hold":680}],
   "barometer-needle-tap": [{"selector":".bnt-btn","index":2,"action":"click","hold":620},{"selector":".bnt-tap","action":"click","hold":740}],
+  "cassette-tape-deck": [{"selector":".ctd-key","index":1,"action":"click","hold":820},{"selector":".ctd-key","index":0,"action":"click","hold":620}],
+  "mixer-fader-bank": [{"selector":".mfb-btn","index":2,"action":"click","hold":700},{"selector":".mfb-btn","index":0,"action":"click","hold":680}],
+  "synth-patch-cables": [{"selector":".spc-btn","index":2,"action":"click","hold":720},{"selector":".spc-btn","index":0,"action":"click","hold":660}],
+  "film-strip-advance": [{"selector":".fsa-btn","action":"click","hold":680},{"selector":".fsa-btn","action":"click","hold":680}],
+  "eq-curve-sculpt": [{"selector":".eqc-btn","index":2,"action":"click","hold":700},{"selector":".eqc-btn","index":0,"action":"click","hold":680}],
+  "projector-slide-carousel": [{"selector":".psc2-btn","action":"click","hold":760}],
+  "turntable-tonearm": [{"selector":".tta-btn","action":"click","hold":720},{"selector":".tta-btn","action":"click","hold":660}],
+  "dimmer-lamp-pull": [{"selector":".dlp-pull","action":"click","hold":680},{"selector":".dlp-pull","action":"click","hold":680}],
+  "loupe-rgb-subpixel": [{"selector":".lrs-poster","action":"hover","x":0.35,"y":0.5,"hold":620},{"selector":".lrs-poster","action":"hover","x":0.68,"y":0.45,"hold":620}],
+  "cinema-clapboard-snap": [{"selector":".ccs-btn","action":"click","hold":740}],
 };
 
 export function runTour(

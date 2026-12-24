@@ -259,6 +259,16 @@ import { CompassNeedleOrientDemo } from "./CompassNeedleOrientDemo";
 import { SpringScaleWeighDemo } from "./SpringScaleWeighDemo";
 import { SlideRuleCalcDemo } from "./SlideRuleCalcDemo";
 import { BarometerNeedleTapDemo } from "./BarometerNeedleTapDemo";
+import { CassetteTapeDeckDemo } from "./CassetteTapeDeckDemo";
+import { MixerFaderBankDemo } from "./MixerFaderBankDemo";
+import { SynthPatchCablesDemo } from "./SynthPatchCablesDemo";
+import { FilmStripAdvanceDemo } from "./FilmStripAdvanceDemo";
+import { EqCurveSculptDemo } from "./EqCurveSculptDemo";
+import { ProjectorSlideCarouselDemo } from "./ProjectorSlideCarouselDemo";
+import { TurntableTonearmDemo } from "./TurntableTonearmDemo";
+import { DimmerLampPullDemo } from "./DimmerLampPullDemo";
+import { LoupeRgbSubpixelDemo } from "./LoupeRgbSubpixelDemo";
+import { CinemaClapboardSnapDemo } from "./CinemaClapboardSnapDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -1053,6 +1063,26 @@ export function DemoRenderer({
       return <SlideRuleCalcDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
     case "barometer-needle-tap":
       return <BarometerNeedleTapDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+    case "cassette-tape-deck":
+      return <CassetteTapeDeckDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "mixer-fader-bank":
+      return <MixerFaderBankDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "synth-patch-cables":
+      return <SynthPatchCablesDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
+    case "film-strip-advance":
+      return <FilmStripAdvanceDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "eq-curve-sculpt":
+      return <EqCurveSculptDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} amp={params.amp} />;
+    case "projector-slide-carousel":
+      return <ProjectorSlideCarouselDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+    case "turntable-tonearm":
+      return <TurntableTonearmDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "dimmer-lamp-pull":
+      return <DimmerLampPullDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
+    case "loupe-rgb-subpixel":
+      return <LoupeRgbSubpixelDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} zoom={params.zoom} />;
+    case "cinema-clapboard-snap":
+      return <CinemaClapboardSnapDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
     default:
       return null;
   }

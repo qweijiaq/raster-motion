@@ -20,6 +20,16 @@ export const identity = (d: (typeof entries)[number]) =>
   d.slug + "/" + d.legacy;
 
 const terms: Record<string, string> = {
+  "cassette-tape-deck": "磁带 录音机 播放 cassette tape",
+  "mixer-fader-bank": "调音台 推子 音量 mixer fader",
+  "synth-patch-cables": "合成器 跳线 连线 patch cable",
+  "film-strip-advance": "胶片 过片 相机 film strip",
+  "eq-curve-sculpt": "均衡器 曲线 EQ audio curve",
+  "projector-slide-carousel": "幻灯机 投影 轮播 projector slide",
+  "turntable-tonearm": "唱机 黑胶 唱臂 turntable tonearm",
+  "dimmer-lamp-pull": "台灯 拉绳 关灯 色温 lamp pull theme",
+  "loupe-rgb-subpixel": "放大镜 棱镜 色散 子像素 loupe rgb",
+  "cinema-clapboard-snap": "场记板 打板 电影 clapboard take",
   "vernier-caliper-measure": "游标卡尺 测量 标尺 caliper measure",
   "metronome-pendulum": "节拍器 摆锤 节奏 metronome bpm",
   "combination-lock-dial": "密码锁 拨轮 解锁 combination lock dial",
