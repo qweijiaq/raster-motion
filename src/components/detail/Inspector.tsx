@@ -156,31 +156,52 @@ function Sheet({ entry, dismiss }: { entry: Entry; dismiss: () => void }) {
       .querySelector<HTMLElement>(".sheet-close")
       ?.focus({ preventScroll: true });
     if (reducedMotion) return;
-    const stage = box.querySelector<HTMLElement>(".stage")!;
-    const origin = entry.trigger
-      .closest("article")
-      ?.querySelector(".stage")
-      ?.getBoundingClientRect();
-    const target = stage.getBoundingClientRect();
-    const expand =
-      slug === entry.slug &&
-      origin &&
-      origin.bottom > 0 &&
-      origin.top < innerHeight;
-    const shared = expand && origin.width && target.width && target.height;
-    const animation = stage.animate(
-      [
-        {
-          transform: shared ? placement(origin, target) : "translateY(8px)",
-          opacity: shared ? 1 : 0,
-        },
-        { transform: "none", opacity: 1 },
-      ],
-      { duration: shared ? timing.enter : 190, easing: timing.settle },
-    );
-    opening.current = animation;
+    const runOpenAnim = (stage: HTMLElement) => {
+      const origin = entry.trigger
+        .closest("article")
+        ?.querySelector(".stage")
+        ?.getBoundingClientRect();
+      const target = stage.getBoundingClientRect();
+      const expand =
+        slug === entry.slug &&
+        origin &&
+        origin.bottom > 0 &&
+        origin.top < innerHeight;
+      const shared = expand && origin.width && target.width && target.height;
+      const animation = stage.animate(
+        [
+          {
+            transform: shared ? placement(origin, target) : "translateY(8px)",
+            opacity: shared ? 1 : 0,
+          },
+          { transform: "none", opacity: 1 },
+        ],
+        { duration: shared ? timing.enter : 190, easing: timing.settle },
+      );
+      opening.current = animation;
+    };
+
+    const immediateStage = box.querySelector<HTMLElement>(".stage");
+    if (immediateStage) {
+      runOpenAnim(immediateStage);
+      return () => {
+        opening.current?.cancel();
+        opening.current = null;
+      };
+    }
+
+    // MotionDetailView is lazy-loaded via next/dynamic on first open.
+    const mo = new MutationObserver(() => {
+      const stage = box.querySelector<HTMLElement>(".stage");
+      if (stage) {
+        mo.disconnect();
+        runOpenAnim(stage);
+      }
+    });
+    mo.observe(box, { childList: true, subtree: true });
     return () => {
-      animation.cancel();
+      mo.disconnect();
+      opening.current?.cancel();
       opening.current = null;
     };
   }, [slug, entry, reducedMotion]);
