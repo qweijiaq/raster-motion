@@ -9,7 +9,14 @@ const files: Record<string, string> = {
   anatomy: "Anatomy",
   data: "Report",
   forms: "Booking",
+  grid: "GridLab",
+  color: "ColorLab",
+  time: "TimeLab",
+  depth: "DepthLab",
+  gesture: "GestureLab",
+  feedback: "FeedbackLab",
 };
+const withScore = new Set(["photography", "music", "data", "forms"]);
 export const dynamicParams = false;
 export function generateStaticParams() {
   return Object.keys(files).map((issue) => ({ issue }));
@@ -28,7 +35,7 @@ export default async function Issue({ params }: Props) {
     files[issue] + ".tsx",
     "Art.tsx",
     "Controls.tsx",
-    ...(issue === "anatomy" ? [] : ["Score.tsx"]),
+    ...(withScore.has(issue) ? ["Score.tsx"] : []),
     "series.css",
     files[issue] + ".css",
     ...(issue === "photography" ? ["markdown/Lightbox.tsx"] : []),

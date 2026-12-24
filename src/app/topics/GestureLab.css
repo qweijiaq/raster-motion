@@ -1,0 +1,99 @@
+.gesture-lab {
+  display: grid;
+  gap: 20px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.gesture-stage {
+  position: relative;
+  height: 300px;
+  border-radius: 12px;
+  background: var(--mist);
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 7%, transparent);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: none;
+}
+.detent-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.detent-marks span {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 64px;
+  margin-left: -1px;
+  margin-top: -32px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ink-primary) 18%, transparent);
+}
+.mag-anchor {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px dashed color-mix(in srgb, var(--hot) 45%, transparent);
+  display: grid;
+  place-items: center;
+  font: 600 12px var(--font-mono);
+  color: var(--hot);
+  pointer-events: none;
+}
+.gesture-puck {
+  appearance: none;
+  position: relative;
+  z-index: 2;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--hot);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 680;
+  cursor: grab;
+  box-shadow: 0 16px 32px -12px rgba(224, 49, 31, 0.5);
+  transition: transform 0.42s cubic-bezier(0.34, 1.45, 0.64, 1), box-shadow 0.2s ease;
+}
+.gesture-puck.is-drag {
+  cursor: grabbing;
+  transition: none;
+  box-shadow: 0 24px 44px -12px rgba(224, 49, 31, 0.62);
+}
+.gesture-controls {
+  display: grid;
+  gap: 14px;
+}
+.gesture-reset {
+  padding: 7px 16px;
+  border-radius: 99px;
+  background: var(--mist);
+  font-size: 13px;
+}
+.telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.telemetry > div {
+  background: var(--mist);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.telemetry small {
+  font-size: 12px;
+  color: var(--quiet);
+}
+.telemetry b {
+  font: 600 14px var(--font-mono);
+}
+@media (max-width: 720px) {
+  .telemetry { grid-template-columns: 1fr; }
+}

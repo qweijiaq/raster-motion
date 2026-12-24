@@ -1,0 +1,111 @@
+.color-lab {
+  display: grid;
+  gap: 20px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.color-stage {
+  position: relative;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 9%, transparent);
+  padding: 44px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 36px;
+  align-items: center;
+  min-height: 340px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow: hidden;
+}
+.swatch-art {
+  position: relative;
+  height: 210px;
+  display: grid;
+  place-items: center;
+}
+.ink-circle {
+  position: absolute;
+  width: 158px;
+  height: 158px;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+  transition: transform 0.24s var(--glide), background-color 0.3s ease;
+}
+.color-specimen small {
+  font: 600 12px var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.color-specimen h2 {
+  font-size: clamp(30px, 3.6vw, 56px);
+  font-weight: 680;
+  letter-spacing: -0.04em;
+  margin: 10px 0 14px;
+  transition: color 0.25s ease;
+}
+.color-specimen p {
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.wcag-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wcag-row strong {
+  font: 700 22px var(--font-mono);
+  margin-right: 8px;
+}
+.wcag-row span {
+  font: 600 12px var(--font-mono);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+.wcag-row span.pass {
+  background: rgba(22, 163, 74, 0.16);
+  color: #15803d;
+}
+.wcag-row span.warn {
+  background: rgba(220, 38, 38, 0.14);
+  color: #b91c1c;
+}
+.color-controls {
+  display: grid;
+  gap: 16px;
+}
+.invert-btn {
+  padding: 7px 16px;
+  border-radius: 99px;
+  background: var(--mist);
+  font-size: 13px;
+}
+.invert-btn[aria-pressed="true"] {
+  background: var(--ink-primary);
+  color: var(--bg-canvas);
+}
+.color-sliders {
+  display: grid;
+  gap: 12px;
+}
+.color-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+.color-slider-row .issue-track {
+  flex: 1;
+  color: var(--hot);
+}
+.color-slider-row output {
+  font: 500 13px var(--font-mono);
+  width: 7ch;
+  text-align: right;
+}
+@media (max-width: 780px) {
+  .color-stage {
+    grid-template-columns: 1fr;
+    padding: 26px;
+  }
+}

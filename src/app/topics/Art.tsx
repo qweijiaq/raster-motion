@@ -88,11 +88,45 @@ export function Print({ slug }: { slug: string }) {
             />
           ))}
         </div>
-      ) : (
+      ) : slug === "forms" ? (
         <div className="stub">
           <strong>入场券</strong>
           <TicketArt />
           <span>Raster Gallery　06</span>
+        </div>
+      ) : slug === "grid" ? (
+        <div className="cover-grid" aria-hidden>
+          <span /><span /><span /><span /><i /><b />
+        </div>
+      ) : slug === "color" ? (
+        <div className="cover-color" aria-hidden>
+          <i /><b />
+        </div>
+      ) : slug === "time" ? (
+        <div className="cover-time" aria-hidden>
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="46" fill="#fff" stroke="#18181b" strokeWidth="4" />
+            <line x1="60" y1="66" x2="60" y2="26" stroke="#18181b" strokeWidth="4.5" />
+            <line x1="60" y1="60" x2="88" y2="60" stroke="#18181b" strokeWidth="3.5" />
+            <line x1="60" y1="70" x2="40" y2="30" stroke="#e0311f" strokeWidth="2.2" />
+            <circle cx="40" cy="30" r="4.5" fill="#e0311f" />
+          </svg>
+        </div>
+      ) : slug === "depth" ? (
+        <div className="cover-depth" aria-hidden>
+          <i /><b /><em />
+        </div>
+      ) : slug === "gesture" ? (
+        <div className="cover-gesture" aria-hidden>
+          <span /><i />
+        </div>
+      ) : (
+        <div className="cover-feedback" aria-hidden>
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="38" fill="none" stroke="rgba(255,255,255,.2)" strokeWidth="8" />
+            <circle cx="60" cy="60" r="38" fill="none" stroke="#e0311f" strokeWidth="8" strokeLinecap="round" strokeDasharray="175 240" transform="rotate(-90 60 60)" />
+            <path d="M44 61 L55 72 L77 49" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </div>
       )}
     </div>

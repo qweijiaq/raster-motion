@@ -1,0 +1,123 @@
+.time-lab {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.time-clock-panel,
+.time-cal-panel {
+  background: var(--mist);
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 7%, transparent);
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+.swiss-clock {
+  display: grid;
+  place-items: center;
+}
+.swiss-clock svg {
+  width: min(260px, 72%);
+  aspect-ratio: 1;
+}
+.clock-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.clock-btns {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.clock-btns button {
+  padding: 7px 16px;
+  border-radius: 99px;
+  background: var(--ink-primary);
+  color: var(--bg-canvas);
+  font-size: 13px;
+}
+.clock-btns output {
+  font: 600 16px var(--font-mono);
+}
+.cal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.cal-head small {
+  font: 600 11px var(--font-mono);
+  color: var(--hot);
+  letter-spacing: 0.08em;
+}
+.cal-head h3 {
+  margin: 4px 0 0;
+  font-size: 28px;
+  font-weight: 660;
+  letter-spacing: -0.04em;
+}
+.cal-months {
+  display: flex;
+  gap: 6px;
+}
+.cal-months button {
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  background: var(--bg-canvas);
+}
+.cal-months button[aria-pressed="true"] {
+  background: var(--ink-primary);
+  color: var(--bg-canvas);
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  transform-origin: 50% 0%;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+.cal-grid.is-flip {
+  transform: rotateX(-24deg);
+  opacity: 0.35;
+}
+.cal-grid button {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto;
+  border-radius: 50%;
+  font: 500 13px var(--font-mono);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.cal-grid button:hover {
+  background: color-mix(in srgb, var(--ink-primary) 9%, transparent);
+}
+.cal-grid button[aria-pressed="true"] {
+  background: var(--hot);
+  color: #fff;
+  transform: scale(1.06);
+}
+.cal-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid color-mix(in srgb, var(--ink-primary) 12%, transparent);
+  padding-top: 14px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.cal-summary strong {
+  font: 700 20px var(--font-mono);
+  color: var(--ink-primary);
+}
+@media (max-width: 820px) {
+  .time-lab { grid-template-columns: 1fr; }
+}

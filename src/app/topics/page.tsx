@@ -10,7 +10,7 @@ export default function Topics() {
     <main className="frame series issue-index">
       <h1>
         {cn ? "专题" : "Topics"}
-        <sup>06</sup>
+        <sup>{String(issues.length).padStart(2, "0")}</sup>
       </h1>
       <div className="issue-grid">
         {issues.map((item) => (

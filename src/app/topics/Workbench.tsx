@@ -13,12 +13,25 @@ import Anatomy from "./Anatomy";
 import Report from "./Report";
 import { Score } from "./Score";
 import Booking from "./Booking";
+import GridLab from "./GridLab";
+import ColorLab from "./ColorLab";
+import TimeLab from "./TimeLab";
+import DepthLab from "./DepthLab";
+import GestureLab from "./GestureLab";
+import FeedbackLab from "./FeedbackLab";
+const hasKit = new Set(["photography", "music", "anatomy", "data", "forms"]);
 const views: Record<string, React.ComponentType<ExampleProps>> = {
   photography: Photography,
   music: Music,
   anatomy: Anatomy,
   data: Report,
   forms: Booking,
+  grid: GridLab,
+  color: ColorLab,
+  time: TimeLab,
+  depth: DepthLab,
+  gesture: GestureLab,
+  feedback: FeedbackLab,
 };
 export default function Workbench({
   slug,
@@ -195,9 +208,13 @@ export default function Workbench({
             </button>
           </div>
         ) : mode === "source" ? (
-          <a className="kit-download" href={"/kits/" + slug + ".zip"} download>
-            {cn ? "下载完整项目" : "Download project"} ↓
-          </a>
+          hasKit.has(slug) ? (
+            <a className="kit-download" href={"/kits/" + slug + ".zip"} download>
+              {cn ? "下载完整项目" : "Download project"} ↓
+            </a>
+          ) : (
+            <p>{cn ? "可直接复制完整组件源码" : "Copy full component source"}</p>
+          )
         ) : (
           <p>{cn ? item.intro : "Interactive example in Chinese"}</p>
         )}
