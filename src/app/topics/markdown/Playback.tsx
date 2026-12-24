@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { usePreferences } from "@/lib/preferences";
 
 type Transport = {
   seek: (fraction: number) => void;
@@ -20,6 +21,8 @@ export function Playback({
   sample: string;
   index: number;
 }) {
+  const { lang } = usePreferences();
+  const zh = lang === "zh";
   const ref = useRef<HTMLDivElement>(null),
     rail = useRef<HTMLDivElement>(null),
     time = useRef<HTMLOutputElement>(null);
@@ -196,10 +199,10 @@ export function Playback({
             if (state === "finished") clock.current?.play(true);
           }}
         >
-          慢放
+          {zh ? "慢放" : "Slow"}
         </button>
         <button disabled={disabled} onClick={() => clock.current?.play(true)}>
-          重播{" "}
+          {zh ? "重播" : "Replay"}{" "}
           <svg
             aria-hidden
             viewBox="0 0 18 18"
@@ -216,8 +219,12 @@ export function Playback({
       {disabled && (
         <div className="transport-note">
           {state === "reduced"
-            ? "已跟随系统减少动态效果"
-            : "样张中没有这种格式，恢复原样后可重播。"}
+            ? zh
+              ? "已跟随系统减少动态效果"
+              : "Following system reduced-motion setting"
+            : zh
+              ? "样张中没有这种格式，恢复原样后可重播。"
+              : "This format is absent in the sample. Reset to replay."}
         </div>
       )}
     </section>

@@ -88,7 +88,13 @@ export function PhotoFanDemo({
                 transform: `translate(${x - (i - 1) * 29}cqw,${lifted ? -1 : i === 1 ? -1 : 3}cqw) rotate(${lifted ? 0 : i === 1 ? -3 : (i - 1) * spread}deg) scale(${lifted ? 1.13 : active === null ? 1 : 0.9})`,
               }}
             >
-              <img src={"/plates/" + photo + ".jpg"} alt="" draggable={false} />
+              <img
+                src={"/plates/" + photo + ".jpg"}
+                alt=""
+                draggable={false}
+                loading="lazy"
+                decoding="async"
+              />
               <small>
                 {urban
                   ? ["Tower", "Pavilion", "Interior"][i]

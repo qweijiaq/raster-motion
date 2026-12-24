@@ -21,7 +21,9 @@ const { chromium } = require("playwright-core"),
     }
     let p = await b.newPage({ viewport: { width: 1440, height: 4350 } });
     p.setDefaultTimeout(4500);
-    const base = "http://127.0.0.1:4527";
+    const base =
+      process.env.RASTER_URL ||
+      "http://127.0.0.1:" + (process.env.PORT || 4527);
     let err = [];
     p.on("pageerror", (e) => err.push(e.message));
     let q = (s) => p.locator(s),
@@ -59,6 +61,7 @@ const { chromium } = require("playwright-core"),
       await wait(550);
     }
     await click(book + ".caption");
+    await q(".sheet .stage").waitFor();
     await jump(".sheet .stage", ".sheet-close");
     await click('[aria-label="4 列"]');
     await jump(book.trim(), '[aria-label="3 列"]');
@@ -86,7 +89,9 @@ const { chromium } = require("playwright-core"),
       before,
     );
     for (const name of ["precision-dial", "resizable-rail"]) {
+      await q("#show-" + name).scrollIntoViewIfNeeded();
       const slider = q("#show-" + name + " [role=slider]").first();
+      await slider.waitFor();
       await slider.scrollIntoViewIfNeeded();
       const r = await slider.boundingBox(),
         prior = await slider.getAttribute("aria-valuenow");

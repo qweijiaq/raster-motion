@@ -237,7 +237,13 @@ export default function Field({
             >
               {still ? (
                 <>
-                  <img style={{ width: "17cqw" }} src={still.src} alt="" />
+                  <img
+                    style={{ width: "17cqw" }}
+                    src={still.src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
                   {String(still.index).padStart(2, "0")}
                 </>
               ) : (

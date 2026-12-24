@@ -14,6 +14,8 @@ import {
   type DeliveryScope,
 } from "@/lib/motion-registry";
 import { getDefaultParams } from "@/lib/url-state";
+import type { MotionParams } from "@/lib/motion-registry/types";
+import { Slider } from "@/components/ui/Slider";
 import { usePreferences } from "@/lib/preferences";
 
 import { TabLine } from "@/components/ui/TabLine";
@@ -79,7 +81,21 @@ function MotionDetailContent({
         panel.order[(current + step + panel.order.length) % panel.order.length],
       );
   };
-  const params = useMemo(() => getDefaultParams(motionCase), [motionCase]);
+  const defaultParams = useMemo(
+    () => getDefaultParams(motionCase),
+    [motionCase],
+  );
+  const [params, setParams] = useState<MotionParams>(defaultParams);
+  React.useEffect(() => {
+    setParams(defaultParams);
+  }, [defaultParams]);
+  const primaryParam =
+    motionCase.params.find((p) => p.key === "duration") ?? motionCase.params[0];
+  const primaryValue = primaryParam
+    ? Number(params[primaryParam.key] ?? primaryParam.defaultValue)
+    : 0;
+  const primaryModified =
+    !!primaryParam && primaryValue !== primaryParam.defaultValue;
 
   const [sceneId, setSceneId] = useState(motionCase.scenes[0].id);
 
@@ -450,6 +466,40 @@ function MotionDetailContent({
                   ? "切换后重演同一操作"
                   : "Replay the same action"}
               </span>
+            </div>
+          )}
+          {primaryParam && !reducedMotion && (
+            <div className="flex items-end gap-4 pt-3 border-t border-[var(--line-subtle)]">
+              <div className="flex-1 min-w-0">
+                <Slider
+                  label={primaryParam.label[lang]}
+                  value={primaryValue}
+                  min={primaryParam.min}
+                  max={primaryParam.max}
+                  step={primaryParam.step}
+                  unit={primaryParam.unit ?? ""}
+                  onChange={(value) =>
+                    setParams((prev) => ({
+                      ...prev,
+                      [primaryParam.key]: value,
+                    }))
+                  }
+                />
+              </div>
+              {primaryModified && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setParams((prev) => ({
+                      ...prev,
+                      [primaryParam.key]: primaryParam.defaultValue,
+                    }))
+                  }
+                  className="bg-transparent border-0 p-0 pb-1.5 text-[12px] text-[var(--ink-secondary)] hover:text-[var(--accent-swiss)] transition-colors whitespace-nowrap"
+                >
+                  {lang === "zh" ? "重置" : "Reset"}
+                </button>
+              )}
             </div>
           )}
           {note && (

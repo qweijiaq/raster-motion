@@ -75,10 +75,23 @@ export function PreferencesProvider({
   useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     if (document.title.includes("Raster Motion")) {
-      document.title =
-        lang === "zh"
-          ? "Raster Motion — 交互动效组件库"
-          : "Raster Motion — Interactive Motion Library";
+      const path = window.location.pathname;
+      if (path.startsWith("/topics/markdown")) {
+        document.title =
+          lang === "zh"
+            ? "字与留白 · Markdown — Raster Motion"
+            : "Type & Space · Markdown — Raster Motion";
+      } else if (path.startsWith("/topics")) {
+        document.title =
+          lang === "zh"
+            ? "专题合集 — Raster Motion"
+            : "Deep-Dive Issues — Raster Motion";
+      } else {
+        document.title =
+          lang === "zh"
+            ? "Raster Motion — 交互动效组件库"
+            : "Raster Motion — Interactive Motion Library";
+      }
     }
     try {
       window.localStorage.setItem(LANG_STORAGE_KEY, lang);

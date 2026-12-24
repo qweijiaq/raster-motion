@@ -1,6 +1,5 @@
 // Each stop names a target in the isolated preview. Fractions are relative to
 // that target, so the script follows both localized labels and responsive sizes.
-import routes from "./fields/routes.json";
 interface Stop {
   selector?: string;
   index?: number;
@@ -32,7 +31,6 @@ const drag = (x: number, progress: number): Stop => ({
 });
 const leave: Stop = { x: 0.86, y: 0.28, action: "leave", hold: 540 };
 export const tours: Record<string, Stop[]> = {
-  ...(routes as Record<string, Stop[]>),
   "wave-scrub": [drag(38 / 184, 0.77), drag(0.77, 0.34)],
   "precision-dial": [drag(8 / 36, 0.84), drag(0.84, 0.25)],
   "resizable-rail": [drag(0.5, 0.47), tap(0), tap(0)],
@@ -75,6 +73,16 @@ export const tours: Record<string, Stop[]> = {
   "list-to-detail": [{ ...tap(1, 1220), y: 0.4 }, tap(0)],
   "typographic-inversion": [hover(1), hover(2), hover(0)],
 };
+
+let fieldRoutesPromise: Promise<Record<string, Stop[]>> | undefined;
+function loadRoutes() {
+  if (!fieldRoutesPromise) {
+    fieldRoutesPromise = import("./fields/routes.json").then(
+      (mod) => mod.default as Record<string, Stop[]>,
+    );
+  }
+  return fieldRoutesPromise;
+}
 
 export function runTour(
   root: HTMLElement,
@@ -123,8 +131,8 @@ export function runTour(
     previous = undefined;
   }
   async function play() {
-    const guide = tours[slug];
-    if (!guide) return;
+    const guide = tours[slug] ?? (await loadRoutes())[slug];
+    if (!guide || stopped) return;
     cursor.style.opacity = "1";
     const ring = root
       .closest(".collection article")

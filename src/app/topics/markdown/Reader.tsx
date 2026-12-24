@@ -110,6 +110,8 @@ function Study({
   index: number;
   open: (photos: Photo[], i: number, trigger: HTMLElement) => void;
 }) {
+  const { lang } = usePreferences();
+  const zh = lang === "zh";
   const [, title, idea, source, slug] = recipes[index];
   const [sample, setSample] = useState<string>(source);
   const inspect = useInspector();
@@ -171,7 +173,7 @@ function Study({
               Markdown
             </button>
             <button aria-pressed={css} onClick={() => setCSS(true)}>
-              动效 CSS
+              {zh ? "动效 CSS" : "Motion CSS"}
             </button>
             <Copy value={css ? motionCSS(index) : sample} />
           </div>
@@ -209,7 +211,13 @@ function Study({
                   editing(!edit);
                 }}
               >
-                {edit ? "完成编辑" : "改写样张"}
+                {edit
+                  ? zh
+                    ? "完成编辑"
+                    : "Done editing"
+                  : zh
+                    ? "改写样张"
+                    : "Edit sample"}
               </button>
               {sample !== source && (
                 <button onClick={() => setSample(source)}>恢复原样</button>
@@ -249,7 +257,7 @@ function Study({
           aria-haspopup="dialog"
           onClick={(e) => inspect(slug, e.currentTarget)}
         >
-          相关案例与代码 ↗
+          {zh ? "相关案例与代码 ↗" : "Related pattern & code ↗"}
         </button>
       )}
     </div>
@@ -963,7 +971,13 @@ export default function Reader({
                 show("");
               }}
             >
-              {compare ? "放大样张" : "对照正文"}
+              {compare
+                ? zh
+                  ? "放大样张"
+                  : "Enlarge sample"
+                : zh
+                  ? "对照正文"
+                  : "Compare with text"}
             </button>
           )}
           <span className="reading-buttons">
@@ -1121,8 +1135,10 @@ export default function Reader({
         {mode === "source" ? (
           <aside className="md-editor">
             <div>
-              <Copy value={text} label="复制全文" />
-              <button onClick={download}>下载 .md</button>
+              <Copy value={text} label={zh ? "复制全文" : "Copy all"} />
+              <button onClick={download}>
+                {zh ? "下载 .md" : "Download .md"}
+              </button>
               <a href="/kits/markdown.zip" download>
                 {zh ? "完整项目 ↓" : "Project ↓"}
               </a>
@@ -1220,7 +1236,7 @@ export default function Reader({
                 className="back-to-pass"
                 onClick={() => changeMode("read")}
               >
-                回到正文 ↗
+                {zh ? "回到正文 ↗" : "Back to article ↗"}
               </button>
               <button
                 aria-label="上一个样张"

@@ -24,7 +24,9 @@ const { chromium } = require("playwright-core"),
     }
     let p = await b.newPage({ viewport: { width: 1366, height: 768 } });
     p.setDefaultTimeout(10000);
-    const base = "http://127.0.0.1:4527";
+    const base =
+      process.env.RASTER_URL ||
+      "http://127.0.0.1:" + (process.env.PORT || 4527);
     let err = [];
     p.on("pageerror", (e) => err.push(e.message));
     let q = (s) => p.locator(s),
