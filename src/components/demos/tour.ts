@@ -506,6 +506,16 @@ export const tours: Record<string, Stop[]> = {
   "loupe-zoom-slide": [{"selector":".lzs-row button","index":2,"action":"click","hold":650},{"selector":".lzs-row button","index":0,"action":"click","hold":650}],
   "binder-clip-clamp": [{"selector":".bcc-btn","index":0,"action":"click","hold":680},{"selector":".bcc-btn","index":0,"action":"click","hold":680}],
   "color-chip-fan": [{"selector":".ccf-card","index":1,"action":"click","hold":600},{"selector":".ccf-btn","index":0,"action":"click","hold":680}],
+  "vernier-zero-slide": [{"selector":".vzs-row button","index":3,"action":"click","hold":650},{"selector":".vzs-row button","index":1,"action":"click","hold":650}],
+  "metronome-arm-tick": [{"selector":".mat-btn","index":0,"action":"click","hold":680},{"selector":".mat-btn","index":0,"action":"click","hold":680}],
+  "type-kerning-pair": [{"selector":".tkp-row button","index":0,"action":"click","hold":650},{"selector":".tkp-row button","index":2,"action":"click","hold":650}],
+  "ledger-tab-flip": [{"selector":".ltf-tabs button","index":1,"action":"click","hold":650},{"selector":".ltf-tabs button","index":2,"action":"click","hold":650}],
+  "gauge-pressure-bar": [{"selector":".gpb-row button","index":2,"action":"click","hold":650},{"selector":".gpb-row button","index":0,"action":"click","hold":650}],
+  "slide-projector-tray": [{"selector":".spt-btn","index":0,"action":"click","hold":680},{"selector":".spt-btn","index":0,"action":"click","hold":680}],
+  "ink-roller-coat": [{"selector":".irc-btn","index":0,"action":"click","hold":750},{"selector":".irc-btn","index":0,"action":"click","hold":700}],
+  "dial-safe-tumbler": [{"selector":".dst-dial","index":0,"action":"click","hold":600},{"selector":".dst-dial","index":0,"action":"click","hold":600}],
+  "ruler-cm-inch-flip": [{"selector":".rcf-btn","index":0,"action":"click","hold":650},{"selector":".rcf-btn","index":0,"action":"click","hold":650}],
+  "film-frame-counter": [{"selector":".ffc-btn","index":0,"action":"click","hold":550},{"selector":".ffc-btn","index":0,"action":"click","hold":550}],
 };
 
 export function runTour(

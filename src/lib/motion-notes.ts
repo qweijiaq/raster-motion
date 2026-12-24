@@ -601,6 +601,16 @@ const notes: Record<string, string[]> = {
   "loupe-zoom-slide": ["视口尺寸锁死零布局抖动","三档倍率对应明确按键状态","网格辅助感知真实放大比例"],
   "binder-clip-clamp": ["金属双翼对称旋转受力直观","红纸底色强化开关状态辨识","零多余装饰纯几何构成"],
   "color-chip-fan": ["五张真实瑞士印刷色票","展开后支持单独点选色号","底部铆钉作为统一旋转轴心"],
+  "vernier-zero-slide": ["红线对齐中心刻度零误差","底部等宽数值同步更新","暗色/浅色均保持清晰对比"],
+  "metronome-arm-tick": ["底部轴心保持绝对静止","红块配重明确节拍位置","对称角度零偏移"],
+  "type-kerning-pair": ["经典 AV 负字偶案例","红色参照线标注理论边界","三档切换直观感受松紧"],
+  "ledger-tab-flip": ["阶梯页签模拟真实纸质索引","选中页签与正文无缝融合","点击热区清晰易辨"],
+  "gauge-pressure-bar": ["红线位置以竖线清晰标识","超过阈值色彩立即转红","右侧数值等宽对齐"],
+  "slide-projector-tray": ["三张片轨保持恒定宽度","底部圆点同步拉伸指示","点击按钮即刻推进循环"],
+  "ink-roller-coat": ["双层同位排版零抖动","clip-path 纯合成层流畅","点击可反复滚涂复位"],
+  "dial-safe-tumbler": ["累加角度顺滑跨圈","顶部红线作为唯一参照","点击拨盘即可连续步进"],
+  "ruler-cm-inch-flip": ["双单位切换清晰直观","红色单位标识一眼识别","刻度对齐底部基线"],
+  "film-frame-counter": ["圆形开窗聚焦唯一帧号","过片动作短促利落","满卷自动归零重置"],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

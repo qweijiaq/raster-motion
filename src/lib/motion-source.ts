@@ -352,6 +352,16 @@ export async function motionSource(item: MotionCase) {
     "loupe-zoom-slide": "LoupeZoomSlideDemo",
     "binder-clip-clamp": "BinderClipClampDemo",
     "color-chip-fan": "ColorChipFanDemo",
+    "vernier-zero-slide": "VernierZeroSlideDemo",
+    "metronome-arm-tick": "MetronomeArmTickDemo",
+    "type-kerning-pair": "TypeKerningPairDemo",
+    "ledger-tab-flip": "LedgerTabFlipDemo",
+    "gauge-pressure-bar": "GaugePressureBarDemo",
+    "slide-projector-tray": "SlideProjectorTrayDemo",
+    "ink-roller-coat": "InkRollerCoatDemo",
+    "dial-safe-tumbler": "DialSafeTumblerDemo",
+    "ruler-cm-inch-flip": "RulerCmInchFlipDemo",
+    "film-frame-counter": "FilmFrameCounterDemo",
   };
   const file = components[item.slug];
   if (!file) return undefined;

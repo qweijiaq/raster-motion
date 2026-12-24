@@ -349,6 +349,16 @@ import {
   loupeZoomSlideCase,
   binderClipClampCase,
   colorChipFanCase,
+  vernierZeroSlideCase,
+  metronomeArmTickCase,
+  typeKerningPairCase,
+  ledgerTabFlipCase,
+  gaugePressureBarCase,
+  slideProjectorTrayCase,
+  inkRollerCoatCase,
+  dialSafeTumblerCase,
+  rulerCmInchFlipCase,
+  filmFrameCounterCase,
 } from "./studies";
 import type { MotionCase } from "./types";
 
@@ -702,6 +712,16 @@ export const MOTION_CASES: MotionCase[] = [
   loupeZoomSlideCase,
   binderClipClampCase,
   colorChipFanCase,
+  vernierZeroSlideCase,
+  metronomeArmTickCase,
+  typeKerningPairCase,
+  ledgerTabFlipCase,
+  gaugePressureBarCase,
+  slideProjectorTrayCase,
+  inkRollerCoatCase,
+  dialSafeTumblerCase,
+  rulerCmInchFlipCase,
+  filmFrameCounterCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {

@@ -349,6 +349,16 @@ import { ReceiptPrintTearDemo } from "./ReceiptPrintTearDemo";
 import { LoupeZoomSlideDemo } from "./LoupeZoomSlideDemo";
 import { BinderClipClampDemo } from "./BinderClipClampDemo";
 import { ColorChipFanDemo } from "./ColorChipFanDemo";
+import { VernierZeroSlideDemo } from "./VernierZeroSlideDemo";
+import { MetronomeArmTickDemo } from "./MetronomeArmTickDemo";
+import { TypeKerningPairDemo } from "./TypeKerningPairDemo";
+import { LedgerTabFlipDemo } from "./LedgerTabFlipDemo";
+import { GaugePressureBarDemo } from "./GaugePressureBarDemo";
+import { SlideProjectorTrayDemo } from "./SlideProjectorTrayDemo";
+import { InkRollerCoatDemo } from "./InkRollerCoatDemo";
+import { DialSafeTumblerDemo } from "./DialSafeTumblerDemo";
+import { RulerCmInchFlipDemo } from "./RulerCmInchFlipDemo";
+import { FilmFrameCounterDemo } from "./FilmFrameCounterDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -1323,6 +1333,26 @@ export function DemoRenderer({
       return <BinderClipClampDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
     case "color-chip-fan":
       return <ColorChipFanDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "vernier-zero-slide":
+      return <VernierZeroSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} step={params.step} />;
+    case "metronome-arm-tick":
+      return <MetronomeArmTickDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "type-kerning-pair":
+      return <TypeKerningPairDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} shift={params.shift} />;
+    case "ledger-tab-flip":
+      return <LedgerTabFlipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "gauge-pressure-bar":
+      return <GaugePressureBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} limit={params.limit} />;
+    case "slide-projector-tray":
+      return <SlideProjectorTrayDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "ink-roller-coat":
+      return <InkRollerCoatDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} sweep={params.sweep} />;
+    case "dial-safe-tumbler":
+      return <DialSafeTumblerDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} deg={params.deg} />;
+    case "ruler-cm-inch-flip":
+      return <RulerCmInchFlipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} ticks={params.ticks} />;
+    case "film-frame-counter":
+      return <FilmFrameCounterDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} max={params.max} />;
     default:
       return null;
   }

@@ -20,6 +20,16 @@ export const identity = (d: (typeof entries)[number]) =>
   d.slug + "/" + d.legacy;
 
 const terms: Record<string, string> = {
+  "vernier-zero-slide": "游标 零点 刻度 对齐 vernier zero slide caliper scale",
+  "metronome-arm-tick": "节拍器 摆臂 节奏 机械 metronome arm tick tempo bpm",
+  "type-kerning-pair": "字偶距 微调 排版 字母 kerning pair tracking typography",
+  "ledger-tab-flip": "账本 索引签 翻页 档案 ledger tab index flip",
+  "gauge-pressure-bar": "气压 表盘 预警 仪表 gauge pressure bar meter warning",
+  "slide-projector-tray": "幻灯片 卡槽 推进 放映 slide projector tray carousel",
+  "ink-roller-coat": "油墨 滚筒 平涂 显字 ink roller coat wipe reveal",
+  "dial-safe-tumbler": "保险箱 密码 拨盘 旋转 dial safe tumbler knob",
+  "ruler-cm-inch-flip": "直尺 厘米 英寸 换算 ruler cm inch flip unit",
+  "film-frame-counter": "胶卷 过片 计数器 窗口 film frame counter camera roll",
   "metro-map-pin": "地铁 换乘 站点 路线 metro transit station map pin",
   "aperture-stop-ring": "光圈 刻度 摄影 焦距 aperture f-stop iris camera",
   "type-specimen-pair": "字号 试纸 排版 基线 type specimen font scale tracking",
