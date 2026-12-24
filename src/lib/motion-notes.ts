@@ -581,6 +581,16 @@ const notes: Record<string, string[]> = {
   "masonry-filter-reflow": ["切换类别平滑弱化非匹配块。","Filter colored tiles cleanly.","transform","none","scale(1.06)"],
   "carousel-dot-morph": ["当前指示点弹性拉长为胶囊。","Stretch active dot into pill.","transform","none","scale(1.06)"],
   "tooltip-arrow-slide": ["单个气泡在按钮间平滑滑移。","Glide single tooltip across items.","transform","none","scale(1.06)"],
+  "pendulum-cradle-balls": ["点击摆动端球传递动量。","Swing end sphere to transfer.","transform","none","scale(1.1)"],
+  "water-ripple-ring": ["点击水面扩散同心涟漪波。","Tap surface for expanding rings.","transform","none","scale(1.1)"],
+  "elevator-floor-roll": ["点击楼层号平滑滚动切层。","Roll smoothly to chosen floor.","transform","none","scale(1.1)"],
+  "traffic-signal-cycle": ["切换红黄绿状态灯与柔和光晕。","Cycle Stop / Ready / Go glow.","transform","none","scale(1.1)"],
+  "compass-rose-tilt": ["移动指针倾斜立体罗盘盘面。","Tilt dial in 3D with pointer.","transform","none","scale(1.1)"],
+  "magnet-paperclips-pull": ["开启磁力吸附周围回形针。","Pull clips toward red magnet.","transform","none","scale(1.1)"],
+  "domino-chain-fall": ["错峰推倒六块多米诺骨牌。","Topple 6 dominoes in sequence.","transform","none","scale(1.1)"],
+  "abacus-bead-slide": ["点击算珠沿横梁清脆拨动。","Slide beads along brass rod.","transform","none","scale(1.1)"],
+  "prism-beam-split": ["点击展开三棱镜红黄蓝光谱。","Toggle white beam into spectrum.","transform","none","scale(1.1)"],
+  "paper-plane-launch": ["点击发送纸飞机沿弧线飞出。","Launch paper plane on send.","transform","none","scale(1.1)"],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

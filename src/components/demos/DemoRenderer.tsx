@@ -329,6 +329,16 @@ import { SplitCompareBarsDemo } from "./SplitCompareBarsDemo";
 import { MasonryFilterReflowDemo } from "./MasonryFilterReflowDemo";
 import { CarouselDotMorphDemo } from "./CarouselDotMorphDemo";
 import { TooltipArrowSlideDemo } from "./TooltipArrowSlideDemo";
+import { PendulumCradleBallsDemo } from "./PendulumCradleBallsDemo";
+import { WaterRippleRingDemo } from "./WaterRippleRingDemo";
+import { ElevatorFloorRollDemo } from "./ElevatorFloorRollDemo";
+import { TrafficSignalCycleDemo } from "./TrafficSignalCycleDemo";
+import { CompassRoseTiltDemo } from "./CompassRoseTiltDemo";
+import { MagnetPaperclipsPullDemo } from "./MagnetPaperclipsPullDemo";
+import { DominoChainFallDemo } from "./DominoChainFallDemo";
+import { AbacusBeadSlideDemo } from "./AbacusBeadSlideDemo";
+import { PrismBeamSplitDemo } from "./PrismBeamSplitDemo";
+import { PaperPlaneLaunchDemo } from "./PaperPlaneLaunchDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -1263,6 +1273,26 @@ export function DemoRenderer({
       return <CarouselDotMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
     case "tooltip-arrow-slide":
       return <TooltipArrowSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "pendulum-cradle-balls":
+      return <PendulumCradleBallsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "water-ripple-ring":
+      return <WaterRippleRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+    case "elevator-floor-roll":
+      return <ElevatorFloorRollDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "traffic-signal-cycle":
+      return <TrafficSignalCycleDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+    case "compass-rose-tilt":
+      return <CompassRoseTiltDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} tilt={params.tilt} />;
+    case "magnet-paperclips-pull":
+      return <MagnetPaperclipsPullDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
+    case "domino-chain-fall":
+      return <DominoChainFallDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "abacus-bead-slide":
+      return <AbacusBeadSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "prism-beam-split":
+      return <PrismBeamSplitDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "paper-plane-launch":
+      return <PaperPlaneLaunchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
     default:
       return null;
   }

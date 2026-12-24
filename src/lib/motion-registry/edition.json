@@ -1,5 +1,15 @@
 {
   "selection": {
+    "pendulum-cradle-balls": "experiments",
+    "water-ripple-ring": "experiments",
+    "elevator-floor-roll": "patterns",
+    "traffic-signal-cycle": "patterns",
+    "compass-rose-tilt": "experiments",
+    "magnet-paperclips-pull": "experiments",
+    "domino-chain-fall": "experiments",
+    "abacus-bead-slide": "experiments",
+    "prism-beam-split": "experiments",
+    "paper-plane-launch": "patterns",
     "card-peek-fan": "patterns",
     "drawer-sheet-detent": "patterns",
     "sparkline-hover-dot": "patterns",
@@ -457,6 +467,16 @@
     "split-compare-bars": "对比 条形图 占比 split bar",
     "masonry-filter-reflow": "瀑布 筛选 重排 bento filter",
     "carousel-dot-morph": "轮播 指示点 胶囊 carousel dots",
-    "tooltip-arrow-slide": "提示 气泡 滑移 tooltip slide"
+    "tooltip-arrow-slide": "提示 气泡 滑移 tooltip slide",
+    "pendulum-cradle-balls": "牛顿摆 动量 物理 pendulum cradle",
+    "water-ripple-ring": "水波 涟漪 扩散 water ripple",
+    "elevator-floor-roll": "电梯 楼层 滚数字 elevator floor",
+    "traffic-signal-cycle": "信号灯 红绿灯 状态 traffic signal",
+    "compass-rose-tilt": "罗盘 倾斜 3d compass rose",
+    "magnet-paperclips-pull": "磁铁 吸附 物理 magnet pull",
+    "domino-chain-fall": "多米诺 骨牌 连锁 domino chain",
+    "abacus-bead-slide": "算盘 算珠 计数 abacus beads",
+    "prism-beam-split": "棱镜 光谱 折射 prism beam",
+    "paper-plane-launch": "纸飞机 发送 提交 paper plane send"
   }
 }
