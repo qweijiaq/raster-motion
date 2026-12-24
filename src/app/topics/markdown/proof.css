@@ -1,0 +1,121 @@
+.typeset {
+  container-type: inline-size;
+  margin: 1.9em 0;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  letter-spacing: 0;
+  line-height: 1;
+  text-align: left;
+}
+.proof {
+  --proof-red: #ed4d2b;
+  background: #20201e;
+  color: #f7f4e9;
+  padding: 5cqw 7cqw 4.5cqw;
+  border-radius: 4px;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.proof-label,
+.proof-metric {
+  display: flex;
+  align-items: baseline;
+  line-height: 1.2;
+  font-size: clamp(12px, 2.25cqw, 16px);
+}
+.proof-label {
+  justify-content: space-between;
+}
+.proof-label span:last-child {
+  color: #c8c7bf;
+}
+.proof-metric {
+  margin: 2cqw 0 3.2cqw;
+  gap: 1.8cqw;
+}
+.proof-metric strong {
+  font-size: 10cqw;
+  font-weight: 500;
+  letter-spacing: -0.07em;
+}
+.proof-text {
+  font:
+    500 4.75cqw/1.62 "Songti SC",
+    serif;
+  position: relative;
+}
+.proof-text span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  text-align: center;
+  width: 1em;
+  height: 1.62em;
+  transition:
+    transform 0.4s cubic-bezier(0.18, 0.75, 0.19, 1),
+    color 0.2s;
+}
+.proof-ruler {
+  height: clamp(44px, 9cqw, 68px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  position: relative;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  margin: 2cqw 1.5cqw 0;
+}
+.proof-ruler span {
+  display: grid;
+  justify-items: center;
+  width: 0;
+  justify-content: center;
+  line-height: 1;
+  font-size: clamp(10px, 2.15cqw, 14px);
+  gap: 1.65cqw;
+  color: #c6c6be;
+}
+.proof-ruler span:before {
+  content: "";
+  height: 2cqw;
+  width: 1px;
+  background: #969690;
+}
+.proof-ruler span[data-picked="true"] {
+  color: #ff866c;
+}
+.proof-ruler span[data-picked="true"]:before {
+  visibility: hidden;
+}
+.proof-ruler i {
+  position: absolute;
+  bottom: calc(clamp(10px, 2.15cqw, 14px) + 1.65cqw);
+  width: clamp(8px, 1.6cqw, 12px);
+  height: clamp(15px, 4cqw, 28px);
+  transform: translateX(-50%);
+  background: var(--proof-red);
+  transition: left 0.27s cubic-bezier(0.19, 0.75, 0.24, 1);
+}
+.proof-ruler:active i {
+  transition: none;
+}
+.proof-ruler:focus-visible {
+  outline: none;
+  background: #ffffff12;
+}
+.proof-ruler span {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.proof-text {
+  height: calc(var(--rows) * 1.62em);
+  transition: height 0.34s cubic-bezier(0.18, 0.75, 0.19, 1);
+}
+.proof-text span {
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .typeset * {
+    transition: none !important;
+  }
+}

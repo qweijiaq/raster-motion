@@ -1,0 +1,271 @@
+.photo-lab {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.photo-lab [aria-pressed="true"] {
+  color: var(--hot);
+}
+.print-view {
+  position: relative;
+  overflow: hidden;
+  height: clamp(340px, 50vh, 780px);
+  isolation: isolate;
+  background: #20211f;
+  color: #fff;
+}
+.print-view > div,
+.print-view img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.print-view img {
+  transition: transform 0.5s var(--glide);
+}
+.print-view .west {
+  --enter: -3%;
+}
+.print-view > div {
+  animation: print-fade 0.52s var(--glide);
+}
+@keyframes print-fade {
+  from {
+    opacity: 0.4;
+    transform: translateX(var(--enter, 3%)) scale(1.06);
+  }
+}
+.print-view.t0:after {
+  content: "";
+  position: absolute;
+  inset: 52% 0 0;
+  background: linear-gradient(transparent, #0008);
+  z-index: 0;
+}
+.print-view h2,
+.print-view small {
+  position: absolute;
+  bottom: 7%;
+  left: 4%;
+  z-index: 1;
+}
+.print-view h2 {
+  font:
+    500 clamp(28px, 4vw, 72px) "Songti SC",
+    serif;
+  max-width: 70%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.print-view small {
+  left: auto;
+  right: 4%;
+  font: 14px var(--font-mono);
+}
+.print-view.t1 {
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.print-view.t1 img + img {
+  filter: grayscale(1) contrast(1.2);
+}
+.print-view i {
+  height: 100%;
+  width: 1px;
+  background: white;
+  font-size: 0;
+  position: absolute;
+  top: 0;
+}
+.print-view i:after {
+  content: "↔";
+  font: 20px Arial;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  color: #171717;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+.print-view.t2 {
+  touch-action: none;
+  cursor: move;
+}
+.print-view.t2 img {
+  transform: scale(2.2);
+  transform-origin: var(--focus, 50% 50%);
+}
+.film {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  overflow: auto;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+.film button {
+  flex: 1 0 75px;
+  opacity: 0.52;
+}
+.film button[aria-pressed="true"],
+.film button:hover {
+  opacity: 1;
+}
+.film img {
+  width: 100%;
+  height: clamp(56px, 6vw, 96px);
+  object-fit: cover;
+}
+.contact {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 16px;
+  animation: issue-in 0.4s ease;
+}
+.contact button:first-child {
+  width: 100%;
+  overflow: hidden;
+}
+.contact img {
+  width: 100%;
+  aspect-ratio: 1.45;
+  object-fit: cover;
+  transition: transform 0.65s var(--glide);
+}
+.contact button:hover img {
+  transform: scale(1.04);
+}
+.empty-frame {
+  display: grid;
+  place-content: center;
+  height: 40vh;
+}
+@media (max-width: 680px) {
+  .contact {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .print-view {
+    height: 44vh;
+  }
+  .photo-lab {
+    font-size: 13px;
+  }
+}
+
+.print-view.t0 {
+  touch-action: pan-y;
+  user-select: none;
+}
+@media (max-width: 420px) {
+  .photo-lab > .issue-row:first-of-type {
+    gap: 6px;
+  }
+  .photo-lab > .issue-row:first-of-type > .issue-row {
+    gap: 10px;
+  }
+  .photo-lab .edition-options {
+    gap: 0;
+  }
+}
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  background: #101010fa;
+  color: white;
+  gap: 14px;
+}
+.viewer > button {
+  position: absolute;
+  right: 4vw;
+  top: 3vh;
+  font-size: 30px;
+  line-height: 1;
+  padding: 4px;
+}
+.viewer img {
+  max-width: 92vw;
+  max-height: 75dvh;
+  touch-action: none;
+  cursor: zoom-out;
+  user-select: none;
+}
+.viewer > div {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+}
+.viewer > div button {
+  font-size: 23px;
+}
+.navigator {
+  position: absolute;
+  bottom: 5%;
+  right: 3%;
+  width: 21%;
+  height: 21%;
+  pointer-events: none;
+  box-shadow: 0 3px 14px #0004;
+  overflow: hidden;
+}
+.print-view.t2 .navigator img {
+  transform: none;
+}
+.navigator span {
+  position: absolute;
+  width: 45.455%;
+  height: 45.455%;
+  box-shadow: 0 0 0 500px #0007;
+  outline: 1px solid white;
+}
+.exposure {
+  position: absolute;
+  bottom: 5%;
+  left: 4%;
+  background: #111b;
+  color: white;
+  padding: 5px 10px;
+  font: 12px var(--font-mono);
+  pointer-events: none;
+}
+
+.print-view h2 {
+  display: flex;
+  max-width: calc(92% - 108px);
+  align-items: baseline;
+}
+.print-view h2:has(span) {
+  font: 500 clamp(15px, 2.15vw, 32px) / 1.5 var(--font-sans);
+  max-width: 92%;
+  bottom: calc(7% + 28px);
+}
+.print-view h2 span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.print-view h2 span:last-child {
+  flex: none;
+}
+.film button {
+  min-width: 0;
+}
+.contact > div,
+.photo-lab .issue-row > * {
+  min-width: 0;
+}
+.photo-lab [role="status"] {
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+}

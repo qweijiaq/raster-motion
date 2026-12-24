@@ -1,0 +1,4004 @@
+{
+  "book-hinge": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "wave-scrub": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "calendar-shift": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "trend-lens": [
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 6,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 4,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "jacket-hover": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "portrait-stack": [
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "poster-reel": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "daily-arc": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "precision-dial": [
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "week-bars": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "bookmark-ribbon": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "resizable-rail": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "paper-tones": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "split-spine": [
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "tab-contour": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "print-picker": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "poster-format": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "step-bound": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "node-zoom": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 5,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 5,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "density-lock": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "undo-stack": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "budget-fill": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "recall-card": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "query-range": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "reading-desk": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "merge-nodes": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "paragraph-rewrite": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "page-window": [
+    {
+      "selector": "button",
+      "index": 4,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 4,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 4,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "tag-fold": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "eye-shutter": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "revision-track": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "media-split": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "quiz-reveal": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "accordion-rise": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "diff-context": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "task-dock": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "orbit-neighbors": [
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 4,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 4,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "date-preview": [
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 7,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 5,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 8,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "reading-veil": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "margin-link": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "backlink-peek": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "attachment-route": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "mark-matches": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "clear-field": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "countdown-lock": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 4300
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "popup-origin": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "impact-check": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1600
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "draft-toast": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 2300
+    }
+  ],
+  "reply-inline": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "thread-switch": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "result-swap": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 160
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "draft-delay": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1600
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 1200
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "chapter-retry": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1900
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "bookmark-fold": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "batch-pick": [
+    {
+      "selector": "button",
+      "action": "click",
+      "index": 0,
+      "hold": 880
+    },
+    {
+      "selector": "button",
+      "action": "click",
+      "index": 3,
+      "hold": 880
+    },
+    {
+      "selector": "button",
+      "action": "click",
+      "index": 0,
+      "hold": 880
+    }
+  ],
+  "margin-map": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "page-overlay": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "sentence-pair": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "parallel-draft": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "resolve-diff": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "page-seek": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "year-bridge": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "prompt-join": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "evidence-fold": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "type-reset": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "parallel-claims": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "add-sources": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "report-rows": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "paired-papers": [
+    {
+      "selector": "button",
+      "action": "click",
+      "index": 0,
+      "hold": 880
+    },
+    {
+      "selector": "button",
+      "action": "click",
+      "index": 1,
+      "hold": 880
+    },
+    {
+      "selector": "button",
+      "action": "click",
+      "index": 2,
+      "hold": 880
+    },
+    {
+      "selector": "button",
+      "action": "click",
+      "index": 2,
+      "hold": 880
+    }
+  ],
+  "next-pick": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "week-recap": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "connection-toggle": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1300
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1200
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1300
+    }
+  ],
+  "progress-anchor": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "code-fold": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "anchor-copy": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "post-in-place": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1200
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1300
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "return-mark": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "cover-reserve": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1300
+    }
+  ],
+  "article-skeleton": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1900
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1900
+    }
+  ],
+  "list-fill": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1400
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1400
+    }
+  ],
+  "refresh-proof": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1200
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1200
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1200
+    }
+  ],
+  "align-option": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "option-search": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 4,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "model-scope": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 4,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "answer-follow": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "chat-dock": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "type-history": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "lead-story": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "project-actions": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "filter-slide": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "serial-read": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "path-drill": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "access-request": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1000
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1200
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    }
+  ],
+  "image-insert": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1200
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "category-create": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "history-scope": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "confirm-upload": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 2800
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "bind-volumes": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 2800
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "backup-stages": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 800
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 2600
+    }
+  ],
+  "poster-status": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 2800
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "intake-line": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 2100
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1800
+    }
+  ],
+  "snapshot-roll": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 2600
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "image-batch": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1900
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1400
+    }
+  ],
+  "dual-run": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1800
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1600
+    }
+  ],
+  "parse-pages": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 2200
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "outline-fill": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 2300
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "pause-batch": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 740
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1300
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 2200
+    }
+  ],
+  "image-usage": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "approval-flow": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1400
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1400
+    }
+  ],
+  "sort-on-exit": [
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "name-conflict": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "restore-lock": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1400
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1300
+    }
+  ],
+  "margin-shelf": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "orphan-note": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "note-compose": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1600
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "summary-cancel": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 450
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 2700
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "tool-cluster": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "cross-library": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "draft-links": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "reference-copy": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "detail-orbit": [
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "character-chain": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "concept-merge": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "duplicate-choice": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "toc-dedupe": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "estimate-wait": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "guide-pause": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "tag-remainder": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "reading-depth": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "report-refresh": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1500
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1500
+    }
+  ],
+  "quote-question": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "preview-expand": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "graph-islands": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "topic-landing": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "thought-card": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "archive-pocket": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "restore-caret": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "version-restore": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "result-return": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "continue-thread": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "first-line": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "note-import": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "feed-check": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 2100
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "toc-anchor": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "shelf-flow": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "inline-evidence": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 860
+    }
+  ],
+  "trace-path": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 4,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 6,
+      "action": "click",
+      "hold": 1100
+    }
+  ],
+  "line-player": [
+    {
+      "selector": "button",
+      "index": 8,
+      "action": "click",
+      "hold": 3300
+    },
+    {
+      "selector": "button",
+      "index": 8,
+      "action": "click",
+      "hold": 1100
+    }
+  ],
+  "branch-index": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    }
+  ],
+  "ink-selection": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    }
+  ],
+  "search-glide": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    }
+  ],
+  "note-return": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    }
+  ],
+  "quiet-page": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    }
+  ],
+  "then-now": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1100
+    }
+  ],
+  "line-measure": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1100
+    }
+  ],
+  "source-stitch": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    }
+  ],
+  "quote-book": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    }
+  ],
+  "proof-focus": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1100
+    }
+  ],
+  "inline-inspector": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 1050
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 1050
+    }
+  ],
+  "photo-curtain": [
+    {
+      "action": "drag",
+      "selector": "[role=\"slider\"]",
+      "x": 0.48,
+      "progress": 0.83,
+      "hold": 550
+    },
+    {
+      "action": "drag",
+      "selector": "[role=\"slider\"]",
+      "x": 0.83,
+      "progress": 0.22,
+      "hold": 550
+    },
+    {
+      "action": "drag",
+      "selector": "[role=\"slider\"]",
+      "x": 0.22,
+      "progress": 0.5,
+      "hold": 550
+    }
+  ],
+  "margin-flow": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    }
+  ],
+  "path-reverse": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    }
+  ],
+  "bridge-line": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 1,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    }
+  ],
+  "frame-step": [
+    {
+      "action": "drag",
+      "selector": "[role=\"slider\"]",
+      "x": 0.14,
+      "progress": 0.69,
+      "hold": 550
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 1,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 2,
+      "hold": 850
+    },
+    {
+      "action": "drag",
+      "selector": "[role=\"slider\"]",
+      "x": 0.71,
+      "progress": 0.33,
+      "hold": 550
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 3,
+      "hold": 850
+    }
+  ],
+  "evidence-sides": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 2,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 2,
+      "hold": 850
+    }
+  ],
+  "chapter-days": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 4,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 2,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 1,
+      "hold": 850
+    }
+  ],
+  "ink-sample": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 1,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 2,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    }
+  ],
+  "canvas-sort": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 5,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 6,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 4,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 2,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 5,
+      "hold": 850
+    }
+  ],
+  "photo-lens": [
+    {
+      "action": "drag",
+      "selector": "[data-lens]",
+      "x": 0.28,
+      "progress": 0.84,
+      "hold": 550,
+      "y": 0.48,
+      "endY": 0.21
+    },
+    {
+      "action": "drag",
+      "selector": "[data-lens]",
+      "x": 0.84,
+      "progress": 0.38,
+      "hold": 550,
+      "y": 0.21,
+      "endY": 0.73
+    }
+  ],
+  "pair-glyph": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 1,
+      "hold": 655
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 2,
+      "hold": 655
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 655
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 3,
+      "hold": 655
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 655
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 1,
+      "hold": 655
+    }
+  ],
+  "mini-listen": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 1,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 1,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    }
+  ],
+  "region-zoom": [
+    {
+      "action": "drag",
+      "selector": "[data-region]",
+      "x": 0.8,
+      "y": 0.87,
+      "progress": 0.43,
+      "endY": 0.22,
+      "hold": 620
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    }
+  ],
+  "shelf-year": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 2,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 2,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    }
+  ],
+  "wrap-word": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 3,
+      "hold": 655
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 1,
+      "hold": 655
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 4,
+      "hold": 655
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 5,
+      "hold": 655
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 5,
+      "hold": 655
+    }
+  ],
+  "topic-shift": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 2,
+      "hold": 655
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 3,
+      "hold": 655
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 1,
+      "hold": 655
+    }
+  ],
+  "brief-sort": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 1,
+      "hold": 655
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 2,
+      "hold": 655
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 3,
+      "hold": 655
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 655
+    }
+  ],
+  "recall-gaps": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 1,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 2,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    }
+  ],
+  "review-return": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 1,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    }
+  ],
+  "suggest-join": [
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 0,
+      "hold": 850
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "index": 1,
+      "hold": 850
+    }
+  ],
+  "loop-gallery": [
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 730
+    },
+    {
+      "selector": "button",
+      "index": 4,
+      "action": "click",
+      "hold": 730
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 730
+    },
+    {
+      "selector": "button",
+      "index": 5,
+      "action": "click",
+      "hold": 730
+    }
+  ],
+  "port-match": [
+    {
+      "selector": "[data-region]",
+      "action": "drag",
+      "x": 0.15,
+      "y": 0.32,
+      "progress": 0.88,
+      "endY": 0.76,
+      "hold": 500
+    },
+    {
+      "selector": "[data-region]",
+      "action": "drag",
+      "x": 0.15,
+      "y": 0.32,
+      "progress": 0.87,
+      "endY": 0.25,
+      "hold": 500
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 730
+    }
+  ],
+  "path-history": [
+    {
+      "selector": "[data-region]",
+      "action": "drag",
+      "x": 0.47,
+      "y": 0.26,
+      "progress": 0.72,
+      "endY": 0.78,
+      "hold": 500
+    },
+    {
+      "selector": "[data-region]",
+      "action": "drag",
+      "x": 0.72,
+      "y": 0.78,
+      "progress": 0.3,
+      "endY": 0.42,
+      "hold": 500
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 730
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 730
+    }
+  ],
+  "asset-landing": [
+    {
+      "selector": "[data-region]",
+      "action": "drag",
+      "x": 0.35,
+      "y": 0.63,
+      "progress": 0.7,
+      "endY": 0.23,
+      "hold": 500
+    },
+    {
+      "selector": "[data-region]",
+      "action": "drag",
+      "x": 0.7,
+      "y": 0.23,
+      "progress": 0.33,
+      "endY": 0.61,
+      "hold": 500
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 730
+    }
+  ],
+  "clone-graph": [
+    {
+      "selector": "[data-region]",
+      "action": "drag",
+      "x": 0.43,
+      "y": 0.78,
+      "progress": 0.025,
+      "endY": 0.03,
+      "hold": 500
+    },
+    {
+      "selector": "[data-region]",
+      "action": "drag",
+      "x": 0.12,
+      "y": 0.28,
+      "progress": 0.66,
+      "endY": 0.28,
+      "hold": 500
+    },
+    {
+      "selector": "button",
+      "index": 5,
+      "action": "click",
+      "hold": 730
+    }
+  ],
+  "priority-exit": [
+    {
+      "selector": "button",
+      "index": 6,
+      "action": "click",
+      "hold": 730
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 950
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 950
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 730
+    }
+  ],
+  "breadcrumb": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    }
+  ],
+  "confirm-dialog": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    }
+  ],
+  "side-drawer": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 820
+    }
+  ],
+  "simple-select": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 820
+    }
+  ],
+  "radio-group": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    }
+  ],
+  "check-group": [
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 3,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    }
+  ],
+  "binary-switch": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    }
+  ],
+  "faq-panel": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 820
+    }
+  ],
+  "page-nav": [
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 5,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 4,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 820
+    }
+  ],
+  "standard-tabs": [
+    {
+      "selector": "button",
+      "index": 2,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    }
+  ],
+  "help-tip": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    }
+  ],
+  "undo-toast": [
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 0,
+      "action": "click",
+      "hold": 820
+    },
+    {
+      "selector": "button",
+      "index": 1,
+      "action": "click",
+      "hold": 820
+    }
+  ]
+}

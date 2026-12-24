@@ -1,0 +1,182 @@
+.inventory {
+  padding: clamp(28px, 5vw, 84px) 0 90px;
+  font-variant-numeric: tabular-nums;
+}
+.inventory h1 {
+  font-size: clamp(36px, 5.5vw, 92px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+}
+.inventory sup {
+  font-size: 0.34em;
+  letter-spacing: 0;
+  vertical-align: top;
+  top: 0.3em;
+  color: var(--accent-swiss);
+}
+.inventory > p {
+  color: var(--ink-secondary);
+  margin-top: 16px;
+  line-height: 1.7;
+}
+.chooser {
+  margin: 38px 0 22px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px 24px;
+  align-items: center;
+}
+.chooser [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(14px, 1.7vw, 32px);
+  color: var(--ink-secondary);
+  font-size: 15px;
+}
+.chooser [role="group"]:first-child {
+  font-size: clamp(15px, 1.45vw, 23px);
+}
+.chooser button,
+.tally button {
+  min-height: 38px;
+}
+.chooser button[aria-pressed="true"] {
+  color: var(--ink-primary);
+  font-weight: 600;
+  box-shadow: inset 0 -2px;
+}
+.chooser label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-stage);
+  padding: 0 14px;
+  border-radius: 5px;
+  justify-self: end;
+  width: 100%;
+  max-width: 310px;
+}
+.chooser input {
+  appearance: none;
+  outline: none;
+  background: none;
+  min-width: 0;
+  height: 44px;
+  flex: 1;
+  font-size: 16px;
+}
+.chooser input::placeholder {
+  color: var(--ink-secondary);
+}
+.inventory :is(button, a):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.inventory small,
+.tally {
+  font-size: 14px;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+.tally,
+.decision {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+}
+.inventory li {
+  padding: 21px 0;
+  display: grid;
+  grid-template-columns: 16% 24% 1fr 134px;
+  align-items: center;
+  column-gap: 2%;
+
+}
+.inventory li p {
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.inventory h2 {
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.decision a {
+  font-weight: 600;
+}
+.decision button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--ink-secondary);
+}
+.decision button[aria-pressed="true"] {
+  color: var(--accent-swiss);
+}
+@media (hover: hover) {
+  .inventory li:hover {
+    background: var(--bg-stage);
+  }
+  .inventory button:hover,
+  .decision a:hover {
+    color: var(--accent-swiss);
+  }
+}
+@media (max-width: 980px) {
+  .chooser {
+    grid-template-columns: 1fr;
+  }
+  .chooser label {
+    justify-self: start;
+    max-width: 100%;
+  }
+  .inventory li {
+    grid-template-columns: 1fr 128px;
+    gap: 6px 12px;
+  }
+  .decision {
+    grid-area: 1/2;
+  }
+  .inventory li div:nth-child(2),
+  .inventory li p {
+    grid-column: 1/-1;
+  }
+  .inventory li div:nth-child(2) {
+    display: flex;
+    align-items: baseline;
+    gap: 5px 14px;
+    flex-wrap: wrap;
+  }
+  .inventory li {
+    padding: 12px 0 22px;
+  }
+}
+@media (max-width: 460px) {
+  .chooser [role="group"] {
+    gap: 0 12px;
+    font-size: 14px;
+  }
+  .inventory li {
+    grid-template-columns: 1fr 114px;
+  }
+  .inventory h2 {
+    font-size: 18px;
+  }
+}
+.inventory .decision {
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.inventory .decision button {
+  flex: none;
+  width: 30px;
+}
+@media (max-width: 980px) {
+  .inventory li {
+    grid-template-columns: 1fr 136px;
+  }
+}

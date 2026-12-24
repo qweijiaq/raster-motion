@@ -1,0 +1,459 @@
+.rm-field {
+  --rm-paper: var(--bg-stage, #fff);
+  --rm-ink: var(--ink-primary, #171717);
+  --rm-accent: var(--accent-swiss, #bc3217);
+  --rm-panel: color-mix(in srgb, var(--rm-ink) 6%, var(--rm-paper));
+}
+.rm-field[data-mono="true"] {
+  filter: grayscale(1);
+}
+[data-theme="dark"] .rm-field {
+  --rm-paper: var(--bg-stage, #090909);
+  --rm-ink: var(--ink-primary, #f4f4f4);
+  --rm-accent: var(--accent-swiss, #ff785d);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .rm-field {
+    --rm-paper: var(--bg-stage, #090909);
+    --rm-ink: var(--ink-primary, #f4f4f4);
+    --rm-accent: var(--accent-swiss, #ff785d);
+  }
+}
+.rm-field {
+  height: 75cqw;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    3.25cqw/1.5 "Helvetica Neue",
+    Arial,
+    "PingFang SC",
+    sans-serif;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+}
+.rm-field * {
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+.rm-field :is(button, input, textarea) {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-align: inherit;
+}
+.rm-field button {
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    color calc(var(--dur) * 0.48) ease-out,
+    background-color calc(var(--dur) * 0.48) ease-out;
+}
+.rm-field button:enabled:not([role="slider"]):not([data-region]):active {
+  filter: brightness(0.86);
+}
+/* Editing focus is signalled by the caret and a flat tonal shift. */
+.rm-field :is(input, textarea, [contenteditable="true"]):focus {
+  outline: none;
+  caret-color: var(--ac);
+  background-image: linear-gradient(
+    var(--rm-focus),
+    var(--rm-focus)
+  ) !important;
+  --rm-focus: color-mix(in srgb, var(--rm-ink) 7%, transparent);
+}
+.rm-field :is(input, textarea):focus::placeholder {
+  color: currentColor;
+  opacity: 0.75;
+}
+@media (forced-colors: active) {
+  .rm-field :is(input, textarea, [contenteditable="true"]):focus {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}
+.rm-field button:disabled {
+  cursor: default;
+  background: var(--rm-panel) !important;
+  color: color-mix(in srgb, var(--rm-ink) 55%, var(--rm-panel)) !important;
+  box-shadow: none !important;
+}
+.rm-field button:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+.rm-field button:focus-visible {
+  outline: 2px solid var(--rm-ink);
+  outline-offset: 1px;
+}
+.rm-field .rf-title {
+  font-size: 9cqw;
+  letter-spacing: -0.06em;
+  font-weight: 600;
+  line-height: 1.06;
+}
+.rm-field .rf-page {
+  width: 79%;
+}
+.rm-field .rf-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2cqw;
+  margin-bottom: 5cqw;
+}
+.rm-field .rf-square {
+  width: 9cqw;
+  height: 9cqw;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  border-radius: 50%;
+  font-size: 5cqw;
+}
+.rm-field .rf-action {
+  font-weight: 600;
+  min-height: 8cqw;
+  color: var(--ac);
+}
+.rm-field .rm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+.rm-field .rm-k {
+  font-size: 2.9cqw;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.rm-field .rm-h {
+  font-size: 6.7cqw;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.rm-field .rm-body {
+  font:
+    4cqw/1.65 Georgia,
+    "Songti SC",
+    serif;
+  letter-spacing: 0;
+}
+.rm-field .rm-act {
+  background: var(--ac);
+  color: var(--rm-paper);
+  padding: 1.35cqw 3.5cqw;
+  border-radius: 1cqw;
+  font-weight: 500;
+}
+.rm-field .rm-on {
+  color: var(--ac);
+  font-weight: 600;
+}
+.rm-field .rm-reveal {
+  animation: rm-arrive var(--dur) var(--flow) both;
+}
+.rm-field .rm-lit {
+  animation: rm-light calc(var(--dur) * 3) ease-out;
+}
+@keyframes rm-arrive {
+  from {
+    opacity: 0;
+    translate: 0 min(1.6cqw, var(--gap));
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes rm-light {
+  0%,
+  18% {
+    background: color-mix(in srgb, var(--ac) 15%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm-field * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.rm-field textarea {
+  resize: none;
+}
+
+/* Gallery art direction. The field stays the hit surface, with no overlay controls. */
+.rm-field[data-study] {
+  --stock: #fff;
+  --elevation: 0 1.4cqw 3.2cqw -0.9cqw #1717171f;
+  --edge: 0 0.5cqw 0.8cqw #211c1612;
+  --rm-accent: #be3214;
+  --rm-panel: color-mix(in srgb, var(--rm-ink) 6%, var(--stock));
+  --soft: color-mix(in srgb, var(--rm-ink) 8%, transparent) !important;
+}
+[data-theme="dark"] .rm-field[data-study] {
+  --stock: #30302f;
+  --rm-accent: #ff8669;
+  --elevation: 0 2cqw 4cqw -1cqw #0006;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .rm-field[data-study] {
+    --stock: #30302f;
+    --rm-accent: #ff8669;
+  }
+}
+.rm-field[data-folio~="night"] {
+  --rm-paper: #1a1b1b;
+  --stock: #282929;
+  --rm-ink: #f6f4ef;
+  --rm-accent: #ff734b;
+  background-image: linear-gradient(
+    125deg,
+    #ffffff06,
+    transparent 54%,
+    #0002
+  ) !important;
+}
+.rm-field[data-folio~="desk"] {
+  background-image: linear-gradient(
+    153deg,
+    #ffffff0d,
+    transparent 42%,
+    #17120e0d
+  ) !important;
+}
+.rm-field[data-folio~="board"] > div:first-of-type,
+.rm-field[data-folio~="leaf"] > div:first-of-type,
+.rm-field[data-folio~="sky"] > div:first-of-type {
+  position: relative;
+}
+.rm-field[data-folio~="leaf"] .rm-body,
+.rm-field[data-folio~="type"] .rm-h {
+  font-family: Georgia, "Songti SC", serif;
+}
+.rm-field[data-folio~="leaf"] .rf-bar b {
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 4.3cqw;
+}
+.rm-field[data-folio~="sky"] > .rf-page {
+  width: 71%;
+}
+.rm-field[data-folio~="photohead"] {
+  background-image:
+    linear-gradient(0deg, #121313de 0%, #1515158f 100%), var(--land) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  --rm-paper: #181818;
+  --rm-ink: #fff;
+  --rm-accent: #ffb89c;
+}
+.rm-field[data-folio~="photohead"] > div:first-of-type:before {
+  display: none;
+}
+.rm-field[data-folio~="photohead"] .rf-action {
+  color: inherit;
+}
+.rm-field[data-folio~="photohead"] button:disabled {
+  background: #242424 !important;
+  color: #ccc !important;
+}
+.rm-field[data-folio~="stock"] svg[viewBox="0 0 100 132"] {
+  box-shadow: var(--elevation);
+  border-radius: 0.35cqw;
+}
+.rm-field[data-study="inline-inspector"] button[aria-expanded],
+.rm-field[data-study="canvas-sort"] button[aria-pressed] {
+  box-shadow:
+    0 1.8cqw 2.4cqw -0.85cqw #100e0c44,
+    0 0.15cqw 0.4cqw #100e0c20;
+}
+.rm-field[data-study="calendar-shift"] > div:first-of-type:before {
+  inset: 0;
+}
+.rm-field[data-study="calendar-shift"] > div:first-of-type {
+  background: var(--stock) !important;
+  box-shadow: var(--elevation);
+}
+.rm-field[data-study="calendar-shift"] > div:first-of-type:before {
+  display: none;
+}
+.rm-field[data-folio~="dials"]
+  button[role="switch"]:not(:disabled)
+  > span:last-child {
+  box-shadow:
+    inset 0 0.55cqw 1cqw #0004,
+    0 0.2cqw 0.15cqw #ffffff48;
+}
+.rm-field[data-folio~="dials"] button[role="switch"] > span:last-child {
+  box-shadow: 0 1cqw 1.3cqw #0003;
+}
+.rm-field[data-folio~="graph"] svg[data-region] {
+  overflow: visible;
+}
+.rm-field[data-folio~="graph"] circle,
+.rm-field[data-study="port-match"] rect {
+  filter: drop-shadow(0 0.4px 0.6px #0003);
+}
+.rm-field[data-folio~="night"] .rf-bar b,
+.rm-field[data-folio~="board"] .rf-bar b {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.rm-field[data-folio~="night"] .rf-bar {
+  color: var(--rm-ink);
+}
+.rm-field[data-folio~="wax"] .rf-bar > .rf-action:only-of-type,
+.rm-field[data-folio~="wax"] .rm-row > .rf-action:last-child:only-of-type {
+  background: var(--rm-ink);
+  color: var(--rm-paper);
+  font-size: 3cqw;
+  padding: 1cqw 2.6cqw;
+  border-radius: 1cqw;
+  text-align: center;
+}
+.rm-field[data-folio~="exhibit"] .rf-print {
+  float: left;
+  position: relative;
+  display: block;
+  width: 15cqw;
+  height: 19.8cqw;
+  transform: rotate(-6deg);
+  margin: 0 5cqw 2cqw 0;
+  box-shadow:
+    0 1cqw 2cqw -0.3cqw #19141044,
+    0.35cqw 0.25cqw #9f9480;
+}
+.rm-field[data-folio~="exhibit"] .rf-print ~ .rf-bar {
+  min-height: 12cqw;
+}
+.rm-field[data-folio~="exhibit"] .rf-print ~ div:nth-child(3) {
+  clear: both;
+}
+.rm-field[data-folio~="pick"] > div:first-of-type {
+  position: relative;
+  transition: transform var(--dur) var(--flow);
+}
+.rm-field[data-folio~="pick"] > div:has(> [aria-expanded="false"]) {
+  transform: translateY(32cqw);
+}
+.rm-field[data-folio~="pick"] > div > button:first-child {
+  background: var(--stock) !important;
+  box-shadow: var(--elevation);
+  border-radius: 1.3cqw;
+  font-size: 3.8cqw;
+}
+.rm-field[data-folio~="pick"] [role="listbox"] {
+  background: var(--stock);
+  box-shadow: var(--edge);
+  border-radius: 0 0 1cqw 1cqw;
+}
+.rm-field[data-folio~="files"] .rf-bar {
+  font-weight: 580;
+}
+.rm-field[data-study="approval-flow"] .rm-row,
+.rm-field[data-study="sort-on-exit"] .rm-row {
+  font-weight: 500;
+}
+.rm-field[data-study="code-fold"] .rf-bar,
+.rm-field[data-study="diff-context"] .rf-bar {
+  font-family: ui-monospace, monospace;
+}
+.rm-field[data-study="code-fold"] .rf-bar b {
+  color: var(--ac);
+}
+.rm-field[data-study="brief-sort"] button:not(:disabled),
+.rm-field[data-study="refresh-proof"] button:not(:disabled) {
+  border-radius: 1cqw;
+  box-shadow: var(--edge);
+}
+.rm-field[data-study="brief-sort"] button:not(:disabled) {
+  background: var(--stock);
+}
+.rm-field[data-study="page-nav"] button {
+  border-radius: 50%;
+}
+.rm-field[data-study="standard-tabs"] [role="tablist"] {
+  background: var(--stock) !important;
+  box-shadow: var(--edge);
+  border-radius: 1.3cqw;
+}
+.rm-field[data-study="standard-tabs"] [role="tablist"] > span {
+  border-radius: 1.3cqw;
+}
+.rm-field[data-study="pair-glyph"] svg text {
+  font-family: Georgia, serif;
+}
+.rm-field[data-folio~="pick"] .rf-sample {
+  position: absolute;
+  top: 13cqw;
+  width: 58cqw;
+  pointer-events: none;
+  transition:
+    opacity 0.15s,
+    transform var(--dur) var(--flow);
+}
+.rm-field[data-study="binary-switch"] button > span:first-child span {
+  color: #c8c8c8 !important;
+}
+.rm-field[data-study="binary-switch"] button > span:last-child {
+  transition: background var(--dur);
+}
+.rm-field[data-study="binary-switch"] button > span:last-child > span {
+  box-shadow: 0 0.4cqw 1cqw #0004;
+}
+
+.rm-field[data-nav] .rm-reveal {
+  animation-name: rm-navigate;
+}
+.rm-field[data-nav="out"] {
+  --rm-origin: -1;
+}
+.rm-field[data-nav] [aria-current="page"]:is(strong) {
+  animation: rm-navigate var(--dur) var(--flow);
+}
+@keyframes rm-navigate {
+  from {
+    opacity: 0;
+    translate: calc(var(--rm-origin, 1) * 4cqw) 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Scrollable regions remain keyboard-readable inside the fixed demo frame. */
+.rm-field
+  :is(
+    .more-tags,
+    .question-list p,
+    [role="dialog"] p
+  )[tabindex="0"]:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.rm-field
+  :is(
+    .more-tags,
+    .question-list,
+    .ancestor-list,
+    [role="dialog"] p,
+    [role="listbox"]
+  ) {
+  scrollbar-width: thin;
+}
+.rm-field .ancestor-list button:hover {
+  background: var(--rm-panel);
+}
+.rm-field .more-tags span {
+  overflow-wrap: anywhere;
+}

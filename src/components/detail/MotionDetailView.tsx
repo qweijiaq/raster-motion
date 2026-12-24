@@ -1,0 +1,673 @@
+"use client";
+import { isPublished, inSection } from "@/lib/motion-registry/edition";
+import { motionNote } from "@/lib/motion-notes";
+import { timing } from "@/lib/motion-timing";
+
+import React, { useMemo, useState } from "react";
+import { editorialOrder } from "@/lib/motion-registry/featured";
+import { categories } from "@/lib/motion-registry";
+import { Bookmark, useLibrary } from "@/components/home/Library";
+import Link from "next/link";
+import {
+  getAdjacentCases,
+  getMotionBySlug,
+  type DeliveryScope,
+} from "@/lib/motion-registry";
+import { getDefaultParams } from "@/lib/url-state";
+import { usePreferences } from "@/lib/preferences";
+
+import { TabLine } from "@/components/ui/TabLine";
+
+import {
+  GuideButton,
+  GuidedStage,
+  useGuides,
+} from "@/components/demos/GuidedStage";
+
+export function MotionDetailView({
+  slug,
+  source,
+  panel,
+}: {
+  slug: string;
+  source?: string;
+  panel?: {
+    order: string[];
+    format: "code" | "prompt" | "css";
+    setFormat: (val: "code" | "prompt" | "css") => void;
+    expand: boolean;
+    onExpand: (open: boolean) => void;
+    close: () => void;
+    select: (slug: string) => void;
+  };
+}) {
+  const lib = useLibrary();
+  const motionCase = getMotionBySlug(slug)!;
+  const { lang, reducedMotion } = usePreferences();
+
+  const guides = useGuides(reducedMotion, slug + "-" + lang, true);
+  const { prev, next, index, total } = getAdjacentCases(slug);
+  const current = panel?.order.indexOf(slug) ?? index;
+  const choose = (step: number) => {
+    if (panel)
+      panel.select(
+        panel.order[(current + step + panel.order.length) % panel.order.length],
+      );
+  };
+  const params = useMemo(() => getDefaultParams(motionCase), [motionCase]);
+
+  const [sceneId, setSceneId] = useState(motionCase.scenes[0].id);
+
+  const [compare, setCompare] = useState(false);
+  const [variant, setVariant] = useState<"instant" | "linear" | "design">(
+    "design",
+  );
+  const duration = Number(params.duration) || 360;
+  const note = motionNote(slug, lang, duration);
+  const canCompare =
+    (!!note || editorialOrder.includes(slug)) && !reducedMotion;
+  const zh = lang === "zh";
+  const [shared, share] = useState("");
+  const [subset, extract] = useState(false);
+  const isSelect = slug === "simple-select";
+  const isPhoto = slug === "photo-fan";
+  const label =
+    slug === "vinyl-sleeve"
+      ? "VinylDemo"
+      : isPhoto
+        ? "PhotoFanDemo"
+        : slug === "swiss-red-rail"
+          ? "SwissRedRailDemo"
+          : "Field";
+  async function link() {
+    const url = new URL("/motion/" + slug, location.origin).href;
+    try {
+      await navigator.clipboard.writeText(url);
+      share(zh ? "已复制链接" : "Link copied");
+      setTimeout(() => share(""), 1600);
+    } catch {
+      share(url);
+    }
+  }
+
+  const [slowMo, setSlowMo] = useState(false);
+  const [replayKey, setReplayKey] = useState(0);
+  const [scrollResetSignal, setScrollResetSignal] = useState(0);
+
+  const [local, localSet] = useState<"prompt" | "code" | "css">("code");
+  const savedMode = panel?.format ?? local;
+  const deliveryMode = savedMode === "css" && !note ? "code" : savedMode;
+  const setDeliveryMode = panel?.setFormat ?? localSet;
+
+  const [scope, setScope] = useState<DeliveryScope>("motion-only");
+  const [copied, setCopied] = useState(false);
+
+  const [expanded, expand] = useState(false);
+  const showOutput = panel?.expand ?? expanded;
+  const setShowOutput = panel?.onExpand ?? expand;
+  const [remote, setRemote] = useState(source);
+  const media = isPhoto
+    ? "photos"
+    : remote?.includes("/plates/")
+      ? "assets-" + slug
+      : "";
+  const [failed, fail] = useState(false);
+  const [attempt, retry] = useState(0);
+  React.useEffect(() => {
+    if (!panel) return;
+    const abort = new AbortController();
+    fetch("/source/" + slug, { signal: abort.signal })
+      .then((r) => {
+        if (!r.ok) throw Error();
+        return r.json();
+      })
+      .then((data) => setRemote(data.source))
+      .catch(() => {
+        if (!abort.signal.aborted) fail(true);
+      });
+    return () => abort.abort();
+  }, [slug, attempt, !!panel]);
+  const loading = !!panel && deliveryMode === "code" && remote === undefined;
+  const [copyError, setCopyError] = useState(false);
+  const speedScale = slowMo ? 0.4 : 1;
+  const needsReplay =
+    motionCase.slug === "baseline-reveal" ||
+    motionCase.slug === "asymmetric-split-wipe";
+
+  const output = useMemo(() => {
+    if (deliveryMode === "prompt")
+      return motionCase.buildPrompt({ lang, scope, params, sceneId });
+    if (deliveryMode === "css") return note?.css ?? "";
+    if (loading) return "";
+    const code = motionCase.buildCode({
+      lang,
+      scope: "swiss-style",
+      params,
+      source: remote,
+      sceneId,
+    });
+    if (isSelect && subset)
+      return code.split("// Example")[0].trim() + "\nexport default Select;\n";
+    return code;
+  }, [
+    deliveryMode,
+    lang,
+    scope,
+    remote,
+    params,
+    motionCase,
+    sceneId,
+    loading,
+    subset,
+    isSelect,
+    note?.css,
+  ]);
+  const confirmation = React.useRef<number | undefined>(undefined);
+  const copyAttempt = React.useRef(0);
+  const codeBlock = React.useRef<HTMLPreElement>(null);
+  React.useEffect(() => {
+    if (copyError && showOutput && codeBlock.current) {
+      codeBlock.current.focus({ preventScroll: true });
+      window.getSelection()?.selectAllChildren(codeBlock.current);
+    }
+  }, [copyError, showOutput]);
+  React.useEffect(() => {
+    setCopied(false);
+    setCopyError(false);
+    return () => {
+      copyAttempt.current++;
+      window.clearTimeout(confirmation.current);
+    };
+  }, [output]);
+  const handleCopy = async () => {
+    if (loading) return;
+    const request = ++copyAttempt.current;
+    window.clearTimeout(confirmation.current);
+    try {
+      setCopyError(false);
+      await navigator.clipboard.writeText(output);
+      if (request !== copyAttempt.current) return;
+      setCopied(true);
+      confirmation.current = window.setTimeout(
+        () => setCopied(false),
+        timing.confirmation,
+      );
+    } catch {
+      if (request !== copyAttempt.current) return;
+      setShowOutput(true);
+      setCopyError(true);
+      setCopied(false);
+    }
+  };
+
+  return (
+    <main
+      ref={guides.root}
+      className="frame detail pt-4 pb-16"
+      onPointerDownCapture={(e) => {
+        if (!(e.target as HTMLElement).closest(".guide-button,.stage"))
+          guides.take(slug, true);
+      }}
+      onKeyDownCapture={(e) => {
+        if (!(e.target as HTMLElement).closest(".guide-button,.stage"))
+          guides.take(slug, true);
+      }}
+    >
+      {panel ? (
+        <nav className="sheet-nav">
+          <button
+            className="sheet-close"
+            aria-label={lang === "zh" ? "关闭详情" : "Close details"}
+            onClick={panel.close}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              aria-hidden
+            >
+              <path d="M4 4l12 12M4 16L16 4" />
+            </svg>
+          </button>
+          <div>
+            <button
+              disabled={panel.order.length < 2}
+              onClick={() => choose(-1)}
+            >
+              ← {lang === "zh" ? "上一个" : "Previous"}
+            </button>
+            <span>
+              {current + 1} / {panel.order.length}
+            </span>
+            <button disabled={panel.order.length < 2} onClick={() => choose(1)}>
+              {lang === "zh" ? "下一个" : "Next"} →
+            </button>
+          </div>
+        </nav>
+      ) : (
+        <nav
+          aria-label="Case navigation"
+          className="flex items-center justify-between gap-4 pb-6 text-[13px]"
+        >
+          <Link
+            href={(isPublished(slug) ? "/" : "/collection") + "#show-" + slug}
+            onClick={() => {
+              if (lib.only && !lib.saved.includes(slug)) lib.setOnly(false);
+              if (lib.filter !== "all" && !inSection(slug, lib.filter))
+                lib.setFilter("all");
+
+              if (lib.query && lib.origin !== slug) lib.setQuery("");
+            }}
+            className="inline-flex items-center gap-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] no-underline transition-colors"
+          >
+            <span aria-hidden="true">←</span>
+            {lang === "zh" ? "返回组件库" : "Back to library"}
+          </Link>
+
+          <div className="flex items-center gap-5 font-mono-tabular text-[12px] text-[var(--ink-secondary)]">
+            <Link
+              href={`/motion/${prev.slug}`}
+              className="text-[var(--ink-primary)] no-underline hover:text-[var(--accent-swiss)] transition-colors"
+            >
+              ← {lang === "zh" ? "上一个" : "Prev"}
+            </Link>
+            <span>
+              {String(index + 1).padStart(2, "0")} /{" "}
+              {String(total).padStart(2, "0")}
+            </span>
+            <Link
+              href={`/motion/${next.slug}`}
+              className="text-[var(--ink-primary)] no-underline hover:text-[var(--accent-swiss)] transition-colors"
+            >
+              {lang === "zh" ? "下一个" : "Next"} →
+            </Link>
+          </div>
+        </nav>
+      )}
+
+      {/* Clean Golden Split: Left 7 cols big stage, Right 5 cols concise take-away */}
+      <div className="detail-grid grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        {/* Left: Dominant Pure Stage */}
+        <section
+          className="lg:col-span-7 space-y-4"
+          data-variant={canCompare && compare ? variant : "design"}
+        >
+          <GuidedStage
+            control={guides}
+            key={slug}
+            slug={motionCase.slug}
+            lang={lang}
+            sceneId={sceneId}
+            params={params}
+            speedScale={speedScale}
+            replayKey={replayKey}
+            reducedMotion={reducedMotion}
+            variant={canCompare && compare ? variant : "design"}
+            resetSignal={scrollResetSignal}
+          />
+
+          {/* Minimal single-line control bar underneath stage */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+            <TabLine
+              ariaLabel={lang === "zh" ? "切换场景" : "Scene"}
+              value={sceneId}
+              onChange={(id) => {
+                guides.stop(slug);
+                setSceneId(id);
+              }}
+              options={motionCase.scenes.map((s) => ({
+                value: s.id,
+                label: s.label[lang],
+              }))}
+            />
+
+            <div className="flex items-center gap-4 text-[12.5px]">
+              {canCompare && (
+                <button
+                  type="button"
+                  aria-pressed={compare}
+                  className="compare-trigger"
+                  onClick={() => {
+                    setCompare(!compare);
+                    setVariant("design");
+                    guides.stop(slug);
+                  }}
+                >
+                  {lang === "zh"
+                    ? compare
+                      ? "结束对比"
+                      : "动效对比"
+                    : compare
+                      ? "Done"
+                      : "Compare"}
+                </button>
+              )}
+              <GuideButton
+                disabled={reducedMotion}
+                zh={lang === "zh"}
+                running={guides.active.has(slug)}
+                onClick={() => guides.play(slug)}
+              />
+              {motionCase.driver === "scroll" ? (
+                <button
+                  type="button"
+                  onClick={() => setScrollResetSignal((c) => c + 1)}
+                  className="bg-transparent border-0 p-0 cursor-pointer text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors"
+                >
+                  ↻ {lang === "zh" ? "回到顶部" : "Top"}
+                </button>
+              ) : (
+                <>
+                  {needsReplay && (
+                    <button
+                      type="button"
+                      onClick={() => setReplayKey((c) => c + 1)}
+                      className="bg-transparent border-0 p-0 cursor-pointer text-[var(--ink-primary)] font-medium"
+                    >
+                      ↻{" "}
+                      {slug === "asymmetric-split-wipe"
+                        ? lang === "zh"
+                          ? "下一张"
+                          : "Next print"
+                        : lang === "zh"
+                          ? "重播"
+                          : "Replay"}
+                    </button>
+                  )}
+                  {slug !== "crosshair-grid" && (
+                    <button
+                      type="button"
+                      disabled={reducedMotion}
+                      aria-pressed={slowMo}
+                      onClick={() => {
+                        setSlowMo((v) => !v);
+                        setReplayKey((c) => c + 1);
+                      }}
+                      className={`bg-transparent border-0 p-0 cursor-pointer font-mono-tabular transition-colors ${
+                        slowMo
+                          ? "text-[var(--accent-swiss)] font-semibold"
+                          : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      }`}
+                    >
+                      {slowMo ? "0.4×" : "1×"} {lang === "zh" ? "慢看" : "Slow"}
+                    </button>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+          {compare && canCompare && (
+            <div className="comparison">
+              <TabLine<"instant" | "linear" | "design">
+                ariaLabel={lang === "zh" ? "动效对比" : "Compare motion"}
+                value={variant}
+                options={[
+                  {
+                    value: "instant",
+                    label: lang === "zh" ? "无动效" : "Instant",
+                  },
+                  { value: "linear", label: lang === "zh" ? "匀速" : "Linear" },
+                  {
+                    value: "design",
+                    label: lang === "zh" ? "设计版" : "Designed",
+                  },
+                ]}
+                onChange={(v) => {
+                  setVariant(v);
+                  guides.preview(slug);
+                }}
+              />
+              <span>
+                {lang === "zh"
+                  ? "切换后重演同一操作"
+                  : "Replay the same action"}
+              </span>
+            </div>
+          )}
+          {note && (
+            <p className="watch-note">
+              <span>{duration} ms</span>
+              {note.why}
+            </p>
+          )}
+        </section>
+
+        <aside className="lg:col-span-5 space-y-7">
+          <header className="space-y-1.5">
+            <div className="share-row">
+              <span className="detail-kind">
+                {categories[motionCase.category][lang]}
+              </span>
+              {shared.startsWith("http") ? (
+                <a href={shared}>{shared}</a>
+              ) : (
+                <button onClick={link} aria-live="polite">
+                  {shared || (zh ? "复制链接 ↗" : "Copy link ↗")}
+                </button>
+              )}
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <h1
+                id="motion-title"
+                className="m-0 text-[28px] sm:text-[36px] font-semibold tracking-[-0.035em] leading-[1.08]"
+              >
+                {motionCase.title[lang]}
+              </h1>
+              <Bookmark id={slug} title={motionCase.title[lang]} />
+            </div>
+            <p className="m-0 text-[14.5px] leading-[1.55] text-[var(--ink-secondary)]">
+              {motionCase.taskPrompt[lang]}
+            </p>
+          </header>
+
+          <div className="delivery">
+            <div className="delivery-nav">
+              <TabLine<"code" | "css" | "prompt">
+                ariaLabel={zh ? "复制内容" : "Output mode"}
+                value={deliveryMode}
+                onChange={(v) => {
+                  setDeliveryMode(v);
+                  if (!panel) setShowOutput(true);
+                  setCopied(false);
+                }}
+                options={[
+                  { value: "code", label: zh ? "代码" : "Code" },
+                  ...(note
+                    ? [
+                        {
+                          value: "css" as const,
+                          label: zh ? "动效 CSS" : "Motion CSS",
+                        },
+                      ]
+                    : []),
+                  { value: "prompt", label: zh ? "AI 提示词" : "Prompt" },
+                ]}
+              />
+              <button
+                className="take-code"
+                disabled={loading}
+                onClick={handleCopy}
+                aria-live="polite"
+              >
+                {copied
+                  ? zh
+                    ? "已复制 ✓"
+                    : "Copied ✓"
+                  : deliveryMode === "prompt"
+                    ? zh
+                      ? "复制提示词"
+                      : "Copy prompt"
+                    : zh
+                      ? "复制代码"
+                      : "Copy code"}
+              </button>
+            </div>
+            {deliveryMode === "code" && (
+              <div className="delivery-meta">
+                {isSelect ? (
+                  <>
+                    <button
+                      aria-pressed={!subset}
+                      onClick={() => extract(false)}
+                    >
+                      {zh ? "完整示例" : "Example"}
+                    </button>
+                    <button aria-pressed={subset} onClick={() => extract(true)}>
+                      {zh ? "可复用组件" : "Component"}
+                    </button>
+                  </>
+                ) : (
+                  <span>
+                    {remote
+                      ? (zh ? "完整示例 · React · " : "Example · React · ") +
+                        label +
+                        ".tsx"
+                      : loading
+                        ? "…"
+                        : zh
+                          ? "实现代码"
+                          : "Implementation"}
+                  </span>
+                )}
+                {media && (
+                  <a download href={"/kits/" + media + ".zip"}>
+                    {zh ? "示例素材 ↓" : "Assets ↓"}
+                  </a>
+                )}
+              </div>
+            )}
+            {isSelect && deliveryMode === "code" && (
+              <div className="inline-usage">
+                <span>React 19 · Select.tsx</span>
+                <code>
+                  {(subset
+                    ? 'import Select from "./Select";'
+                    : 'import { Select } from "./Select";') +
+                    '\n<Select label="Format" options={options} value={value} onChange={setValue} disabled={busy} />'}
+                </code>
+                <small>
+                  {zh ? "选项格式" : "Option"}　{"{ value, label, disabled? }"}
+                </small>
+              </div>
+            )}
+            {deliveryMode === "css" && (
+              <p className="delivery-help">
+                {zh
+                  ? "仅含核心过渡。给目标添加 motion 类，用 data-active 控制两态。"
+                  : "Core transition only. Apply .motion and toggle data-active."}
+              </p>
+            )}
+            {deliveryMode === "prompt" && (
+              <button
+                className="delivery-help"
+                aria-pressed={scope === "swiss-style"}
+                onClick={() =>
+                  setScope(
+                    scope === "motion-only" ? "swiss-style" : "motion-only",
+                  )
+                }
+              >
+                {scope === "motion-only"
+                  ? zh
+                    ? "保留项目样式"
+                    : "Keep project style"
+                  : zh
+                    ? "含瑞士样式"
+                    : "Include Swiss style"}{" "}
+                ⇄
+              </button>
+            )}
+            <button
+              className="preview-toggle"
+              aria-expanded={showOutput}
+              aria-controls="output"
+              onClick={() => setShowOutput(!showOutput)}
+            >
+              {zh
+                ? showOutput
+                  ? "收起预览"
+                  : "预览内容"
+                : showOutput
+                  ? "Hide preview"
+                  : "Show preview"}
+              <span>{showOutput ? "−" : "+"}</span>
+            </button>
+            {media && deliveryMode === "code" && (
+              <p className="delivery-help">
+                {zh
+                  ? "将下载的 plates 文件夹放进 public，或替换示例素材路径。"
+                  : "Move plates into public or replace the sample paths."}
+              </p>
+            )}
+            <pre
+              ref={codeBlock}
+              tabIndex={0}
+              key={deliveryMode}
+              hidden={!showOutput}
+              id="output"
+              className="rm-scroll"
+            >
+              {loading
+                ? failed
+                  ? lang === "zh"
+                    ? "代码加载失败"
+                    : "Code unavailable"
+                  : lang === "zh"
+                    ? "正在加载代码…"
+                    : "Loading…"
+                : output}
+            </pre>
+            {loading && failed && (
+              <button
+                onClick={() => {
+                  fail(false);
+                  retry((c) => c + 1);
+                }}
+              >
+                {lang === "zh" ? "重试" : "Retry"}
+              </button>
+            )}
+            {copyError && (
+              <p role="alert">
+                {lang === "zh"
+                  ? "无法写入剪贴板，请选中上方内容复制。"
+                  : "Select the preview above to copy manually."}
+              </p>
+            )}
+          </div>
+          {/* Concise When / Avoid */}
+          <div className="usage grid grid-cols-2 gap-5 pt-3 text-[12.5px] leading-[1.55]">
+            <div className="space-y-2">
+              <div className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                {lang === "zh" ? "适合用" : "When to use"}
+              </div>
+              <ul className="m-0 p-0 list-none space-y-1.5 text-[var(--ink-secondary)]">
+                {motionCase.behavior.whenToUse[lang]
+                  .slice(0, 2)
+                  .map((line, i) => (
+                    <li key={i}>{line}</li>
+                  ))}
+              </ul>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-[14px] font-semibold text-[var(--ink-muted)]">
+                {lang === "zh" ? "避免用" : "When to avoid"}
+              </div>
+              <ul className="m-0 p-0 list-none space-y-1.5 text-[var(--ink-secondary)]">
+                {motionCase.behavior.whenToAvoid[lang]
+                  .slice(0, 2)
+                  .map((line, i) => (
+                    <li key={i}>{line}</li>
+                  ))}
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  );
+}

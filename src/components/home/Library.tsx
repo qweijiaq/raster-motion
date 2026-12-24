@@ -1,0 +1,113 @@
+"use client";
+import { createContext, useContext, useEffect, useState } from "react";
+import type { Section } from "@/lib/motion-registry/edition";
+import { usePreferences } from "@/lib/preferences";
+import { entries, identity } from "@/lib/discover";
+const key = "raster-bookmarks-v1";
+function useLibraryState() {
+  const [origin, setOrigin] = useState("");
+
+  const [query, setQuery] = useState(""),
+    [only, setOnly] = useState(false),
+    [columns, setColumns] = useState(3);
+  const [filter, setFilter] = useState<Section | "all">("all");
+  const [saved, set] = useState<string[]>([]),
+    [error, fail] = useState(false);
+  useEffect(() => {
+    function read() {
+      try {
+        const list = JSON.parse(localStorage.getItem(key) || "[]");
+        if (!Array.isArray(list)) return;
+        const legacyKey = "raster-lab-picks-v1";
+        const prev = localStorage.getItem(legacyKey);
+        const all = new Set<string>(list.filter((v) => typeof v === "string"));
+        if (prev) {
+          const picks = JSON.parse(prev);
+          if (Array.isArray(picks)) {
+            entries.forEach((d) => {
+              if (picks.includes(identity(d))) all.add(d.route);
+            });
+            localStorage.setItem(key, JSON.stringify([...all]));
+            localStorage.removeItem(legacyKey);
+          }
+        }
+        set([...all]);
+      } catch {
+        fail(true);
+      }
+    }
+    read();
+    window.addEventListener("storage", read);
+    return () => window.removeEventListener("storage", read);
+  }, []);
+  function toggle(id: string) {
+    const list = saved.includes(id)
+      ? saved.filter((x) => x !== id)
+      : [...saved, id];
+    set(list);
+    try {
+      localStorage.setItem(key, JSON.stringify(list));
+      fail(false);
+    } catch {
+      fail(true);
+    }
+  }
+  return {
+    origin,
+    setOrigin,
+
+    query,
+    setQuery,
+    only,
+    setOnly,
+    columns,
+    setColumns,
+    filter,
+    setFilter,
+    saved,
+    toggle,
+    error,
+  };
+}
+const Context = createContext<ReturnType<typeof useLibraryState> | null>(null);
+export const useLibrary = () => useContext(Context)!;
+export function LibraryProvider({ children }: { children: React.ReactNode }) {
+  const state = useLibraryState();
+  const zh = usePreferences().lang === "zh";
+  return (
+    <Context.Provider value={state}>
+      {state.error && (
+        <p className="frame" role="alert">
+          {zh ? "收藏仅在当前页面有效" : "Bookmarks are temporary"}
+        </p>
+      )}
+      {children}
+    </Context.Provider>
+  );
+}
+export function Bookmark({ id, title }: { id: string; title: string }) {
+  const { saved, toggle } = useLibrary(),
+    on = saved.includes(id),
+    zh = usePreferences().lang === "zh";
+  return (
+    <button
+      type="button"
+      className="keep-pattern"
+      aria-pressed={on}
+      onClick={() => toggle(id)}
+      aria-label={(zh ? "收藏" : "Save ") + title}
+    >
+      <svg
+        width="16"
+        height="18"
+        viewBox="0 0 18 22"
+        fill={on ? "currentColor" : "none"}
+        stroke="currentColor"
+        strokeWidth="1.7"
+        aria-hidden
+      >
+        <path d="M3 2H15V19L9 15L3 19Z" />
+      </svg>
+    </button>
+  );
+}

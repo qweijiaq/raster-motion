@@ -1,0 +1,204 @@
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0 18px;
+}
+.lanes button {
+  background: var(--mist);
+  color: var(--ink-primary);
+  padding: 8%;
+  container-type: inline-size;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.lanes button[aria-pressed="true"] {
+  background: #222320;
+  color: #ff7954;
+}
+.lanes .issue-row {
+  font-size: clamp(14px, 5cqw, 24px);
+  gap: 4px;
+}
+.lanes .issue-row span {
+  font: 13px var(--font-mono);
+}
+.lanes svg {
+  width: 100%;
+  max-height: 145px;
+  overflow: visible;
+}
+.kinetic {
+  height: clamp(145px, 16vw, 290px);
+  display: grid;
+  place-items: center;
+  animation: issue-in 0.3s var(--glide);
+}
+.rail-run {
+  position: relative;
+  width: 70%;
+  margin-right: 12%;
+  height: 1px;
+  background: color-mix(in srgb, currentColor 30%, transparent);
+}
+.rail-run:after,
+.rail-run i {
+  content: "";
+  position: absolute;
+  display: block;
+  width: 17cqw;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  left: 100%;
+  background: currentColor;
+}
+.rail-run:after {
+  opacity: 0.15;
+}
+.toggle-run {
+  display: flex;
+  align-items: center;
+  width: 52cqw;
+  height: 28cqw;
+  padding: 2cqw;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 30cqw;
+}
+.toggle-run i {
+  width: 50%;
+  aspect-ratio: 1;
+  background: currentColor;
+  border-radius: 50%;
+}
+.demo-dialog {
+  background: var(--bg-canvas);
+  box-shadow: 0 8px 24px #0001;
+  color: var(--ink-primary);
+  padding: 6cqw;
+  font-weight: 600;
+  font-size: 5.5cqw;
+  width: 76%;
+  text-align: left;
+  border-radius: 2cqw;
+}
+.demo-dialog span {
+  display: block;
+  margin: 6cqw 0 0 auto;
+  width: max-content;
+  padding: 1cqw 3cqw;
+  background: var(--ink-primary);
+  color: var(--bg-canvas);
+  font-size: 4.5cqw;
+}
+.timeline,
+.analysis-note {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.timeline button:not(.solid) {
+  font-size: 22px;
+  width: 30px;
+}
+.timeline .issue-track {
+  flex: 1;
+  color: var(--hot);
+}
+.timeline output {
+  font: 14px var(--font-mono);
+  width: 7ch;
+  text-align: right;
+}
+.analysis-note {
+  margin: 34px 0;
+  animation: issue-in 0.3s ease;
+}
+.analysis-note h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+.analysis-note p {
+  color: var(--quiet);
+}
+@media (max-width: 680px) {
+  .lanes {
+    gap: 6px;
+  }
+  .lanes button {
+    padding: 12px 7px;
+  }
+  .lanes .issue-row {
+    display: grid;
+    justify-content: center;
+  }
+  .lanes .issue-row span {
+    font-size: 11px;
+  }
+  .kinetic {
+    height: 145px;
+  }
+  .lanes svg {
+    height: 64px;
+  }
+  .demo-dialog {
+    width: 98%;
+    font-size: 11px;
+  }
+  .demo-dialog span {
+    font-size: 10px;
+  }
+  .timeline,
+  .analysis-note {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .timeline button:not(.solid) {
+    width: 22px;
+  }
+  .timeline .solid {
+    padding: 9px 12px;
+  }
+  .timeline .issue-track {
+    min-width: 60px;
+  }
+  .timeline output {
+    font-size: 12px;
+  }
+  .analysis-note p {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+.ghost {
+  position: absolute;
+  width: 5cqw;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: currentColor;
+}
+.analysis-note button[aria-pressed] {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.analysis-note button[aria-pressed="true"] {
+  color: var(--hot);
+}
+.cascade {
+  width: 76%;
+  display: grid;
+  gap: 4cqw;
+}
+.cascade i {
+  display: block;
+  height: 4cqw;
+  background: currentColor;
+  border-radius: 2px;
+}
+.cascade i:nth-child(2) {
+  width: 75%;
+}
+.cascade i:nth-child(4) {
+  width: 55%;
+}

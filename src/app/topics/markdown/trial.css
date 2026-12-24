@@ -1,0 +1,124 @@
+.reading-trial {
+  --signal: var(--accent-swiss, #c43419);
+  min-width: 0;
+  width: 100%;
+  font: 16px/1.85 var(--font-sans, system-ui);
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.reading-trial :is(button, input) {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  min-height: 36px;
+  padding: 0;
+}
+.reading-trial button {
+  cursor: pointer;
+  transition: color 0.22s;
+}
+.reading-trial .trial-tools {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 4cqw, 25px);
+  font-size: clamp(14px, 3.6cqw, 17px);
+  margin-bottom: 1.35em;
+}
+.reading-trial .trial-tools span {
+  font: 0.9em var(--font-mono, monospace);
+  margin-left: auto;
+  white-space: nowrap;
+}
+.reading-trial .trial-tools input {
+  box-sizing: border-box;
+  width: min(13em, 50%);
+  font-size: 16px;
+  min-width: 0;
+  flex: auto;
+  background: var(--bg-canvas, white);
+  padding: 5px 10px;
+}
+.reading-trial button:disabled {
+  opacity: 0.58;
+  cursor: default;
+  box-shadow: none;
+}
+.reading-trial button:is([aria-current], :hover):not(:disabled) {
+  color: var(--signal);
+}
+.reading-trial :is(button, input, [tabindex]):focus-visible {
+  outline: none;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.reading-trial .trial-stack,
+.reading-trial .trial-line {
+  position: relative;
+  font-size: clamp(16px, 4.3cqw, 22px);
+  height: clamp(186px, 52cqw, 34dvh);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  margin: 0;
+  letter-spacing: 0.015em;
+  line-height: 1.9;
+}
+.reading-trial .trial-line {
+  user-select: text;
+}
+.reading-trial .trial-stack > section {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding-bottom: 1.8em;
+}
+.reading-trial .trial-stack h4 {
+  font:
+    700 1.65em/1.35 "Songti SC",
+    serif;
+  margin: 0;
+}
+.reading-trial .trial-stack p {
+  margin: 0.6em 0;
+}
+.reading-trial .trial-stack button {
+  font-size: 14px;
+}
+.reading-trial mark {
+  color: inherit;
+  background: linear-gradient(#f3b54855 0 0) left center / 100% 86% no-repeat;
+}
+.reading-trial mark[data-current="true"] {
+  background-image: linear-gradient(#f6a87a 0 0);
+  color: #161614;
+}
+.reading-trial .trial-progress {
+  height: 2px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  margin: -0.45em 0 1.25em;
+}
+.reading-trial .trial-progress i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reading-trial mark {
+    animation: trial-mark 0.42s ease-out both;
+  }
+  @keyframes trial-mark {
+    from {
+      background-size: 0 86%;
+    }
+    to {
+      background-size: 100% 86%;
+    }
+  }
+}
+
+.reading-trial .trial-tools input:focus-visible {
+  color: inherit;
+  background: var(--bg-canvas, white);
+}

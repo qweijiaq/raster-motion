@@ -1,0 +1,212 @@
+.annual-print {
+  background: var(--mist);
+  color: var(--ink-primary);
+  padding: 2.5% 4% 5%;
+  margin-bottom: 18px;
+  position: relative;
+}
+.annual-print strong {
+  font-size: 18px;
+}
+.annual-total {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  margin: 1.5% 0 0;
+  font-size: 18px;
+}
+.annual-total b {
+  font-size: clamp(74px, 9vw, 178px);
+  line-height: 1;
+  letter-spacing: -0.085em;
+  font-weight: 550;
+  animation: issue-in 0.48s ease;
+}
+.year {
+  height: clamp(200px, min(20vw, 27vh), 350px);
+  display: flex;
+  position: relative;
+}
+.year button {
+  flex: 1;
+  position: relative;
+  font-size: 13px;
+}
+.year span {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 16%;
+  width: 68%;
+  background: var(--ink-primary);
+  transition: background 0.3s;
+}
+.year button[aria-pressed="true"] span,
+.year button:hover span,
+.year.line button[aria-pressed="true"] span:after {
+  background: var(--hot);
+}
+.year em {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-weight: 550;
+  opacity: 0;
+}
+.year button:hover em,
+.year button[aria-pressed="true"] em {
+  opacity: 1;
+}
+.year small {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  font: 13px var(--font-mono);
+}
+.year.line span,
+.year.line button:is([aria-pressed="true"], :hover) span {
+  background: transparent;
+  transition: none;
+}
+.year svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.year.line span:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.month-reading {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10vw;
+  margin: 36px 0;
+  align-items: center;
+}
+.month-reading h2 {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  animation: issue-in 0.32s ease;
+}
+.month-reading p {
+  color: var(--quiet);
+}
+.month-reading button.issue-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 26px 1fr 80px 68px;
+  padding: 9px 0;
+  text-align: left;
+}
+.month-reading b {
+  font-weight: 500;
+}
+.month-reading span {
+  text-align: right;
+}
+.month-reading [aria-pressed="true"] {
+  color: var(--hot);
+}
+.proportions {
+  display: flex;
+  gap: 3px;
+  margin-top: 17px;
+}
+.proportions button {
+  background: var(--ink-secondary);
+  height: 17px;
+  transition:
+    width 0.45s var(--glide),
+    background 0.26s;
+}
+.proportions button:last-child {
+  opacity: 0.55;
+}
+.proportions [aria-pressed="true"] {
+  background: var(--hot);
+  opacity: 1 !important;
+}
+@media (max-width: 900px) {
+  .annual-print {
+    padding: 22px 4% 47px;
+  }
+  .year small {
+    font-size: 11px;
+  }
+  .month-reading {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .month-reading button.issue-row {
+    gap: 7px;
+    grid-template-columns: 20px 1fr 72px 58px;
+  }
+  .annual-total {
+    margin-top: 24px;
+  }
+}
+.year-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.reading-delta {
+  display: grid;
+  text-align: right;
+  animation: issue-in 0.34s var(--glide);
+}
+.reading-delta b {
+  font-size: clamp(17px, 2vw, 30px);
+  letter-spacing: -0.045em;
+}
+.reading-delta span,
+.month-reading output {
+  color: var(--quiet);
+  font-size: 14px;
+}
+.month-reading output {
+  display: block;
+  margin-top: 10px;
+  animation: issue-in 0.32s var(--glide);
+}
+@media (max-width: 650px) {
+  .reading-delta {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .year-head {
+    display: grid;
+    margin-bottom: 10px;
+  }
+  .year em {
+    font-size: 11px;
+  }
+}
+.year.line polyline {
+  stroke-dasharray: 1;
+  animation: trace-year 0.82s var(--glide);
+}
+@keyframes trace-year {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.year.line button span:after {
+  animation: issue-in 0.45s var(--glide);
+}

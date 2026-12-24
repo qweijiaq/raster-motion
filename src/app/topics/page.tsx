@@ -1,0 +1,36 @@
+"use client";
+import Link from "next/link";
+import { issues } from "./issues";
+import { Print } from "./Art";
+import { usePreferences } from "@/lib/preferences";
+import "./series.css";
+export default function Topics() {
+  const cn = usePreferences().lang === "zh";
+  return (
+    <main className="frame series issue-index">
+      <h1>
+        {cn ? "专题" : "Topics"}
+        <sup>06</sup>
+      </h1>
+      <div className="issue-grid">
+        {issues.map((item) => (
+          <Link key={item.no} href={"/topics/" + item.slug} prefetch={false}>
+            <Print slug={item.slug} />
+            <div>
+              <small>{item.no}</small>
+              <h2>{cn ? item.name : item.en}</h2>
+              <span>
+                {cn
+                  ? item.kind
+                  : item.slug === "markdown"
+                    ? "Markdown"
+                    : "Chinese demo"}{" "}
+                ↗
+              </span>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </main>
+  );
+}

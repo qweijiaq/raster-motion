@@ -1,0 +1,279 @@
+// Each stop names a target in the isolated preview. Fractions are relative to
+// that target, so the script follows both localized labels and responsive sizes.
+import routes from "./fields/routes.json";
+interface Stop {
+  selector?: string;
+  index?: number;
+  x?: number;
+  y?: number;
+  action?: "click" | "hover" | "scroll" | "leave" | "drag";
+  progress?: number;
+  endY?: number;
+  hold?: number;
+}
+const tap = (index: number, hold = 730): Stop => ({
+  selector: "button",
+  index,
+  action: "click",
+  hold,
+});
+const hover = (index: number, hold = 680): Stop => ({
+  selector: "button",
+  index,
+  action: "hover",
+  hold,
+});
+const drag = (x: number, progress: number): Stop => ({
+  selector: '[role="slider"]',
+  action: "drag",
+  x,
+  progress,
+  hold: 640,
+});
+const leave: Stop = { x: 0.86, y: 0.28, action: "leave", hold: 540 };
+export const tours: Record<string, Stop[]> = {
+  ...(routes as Record<string, Stop[]>),
+  "wave-scrub": [drag(38 / 184, 0.77), drag(0.77, 0.34)],
+  "precision-dial": [drag(8 / 36, 0.84), drag(0.84, 0.25)],
+  "resizable-rail": [drag(0.5, 0.47), tap(0), tap(0)],
+  "vinyl-sleeve": [
+    { ...hover(0, 530), x: 0.59, y: 0.61 },
+    { ...tap(0, 980), x: 0.72, y: 0.48 },
+    { ...tap(0, 790), x: 0.79, y: 0.58 },
+  ],
+  "swiss-red-rail": [hover(1), hover(2), tap(3, 880), hover(0), leave, tap(0)],
+  "photo-fan": [
+    hover(0),
+    hover(1),
+    hover(2),
+    tap(2),
+    { ...leave, x: 0.88, y: 0.12 },
+    tap(2),
+  ],
+  "baseline-reveal": [{ ...tap(0, 1120), x: 0.92, y: 0.89 }],
+  "mondaine-rhythm": [
+    { ...tap(0, 1100), x: 0.93, y: 0.91 },
+    { ...tap(0, 1080), x: 0.93, y: 0.91 },
+  ],
+  "asymmetric-split-wipe": [
+    { ...tap(0), x: 0.68, y: 0.51 },
+    { ...tap(0), x: 0.58, y: 0.43 },
+    { ...tap(0), x: 0.63, y: 0.63 },
+  ],
+  "tabular-counter": [tap(1), tap(2), tap(0)],
+  "modular-expansion": [tap(1), tap(2), tap(0)],
+  "sticky-masthead": [
+    { x: 0.72, y: 0.72, action: "scroll", progress: 1, hold: 700 },
+    { x: 0.7, y: 0.43, action: "scroll", progress: 0 },
+  ],
+  "crosshair-grid": [
+    { x: 0.33, y: 0.26 },
+    { x: 0.68, y: 0.49 },
+    { x: 0.82, y: 0.76 },
+    { x: 0.5, y: 0.5 },
+  ],
+  "list-to-detail": [{ ...tap(1, 1220), y: 0.4 }, tap(0)],
+  "typographic-inversion": [hover(1), hover(2), hover(0)],
+};
+
+export function runTour(
+  root: HTMLElement,
+  cursor: HTMLElement,
+  slug: string,
+  speed: number,
+  scrollDistance: number,
+  finish: () => void,
+) {
+  let frame = 0,
+    stopped = false;
+  let fade: Animation | undefined;
+  let x = 0.85,
+    y = 0.85;
+  function tween(time: number, update: (t: number) => void) {
+    return new Promise<void>((resolve) => {
+      let start = performance.now(),
+        last = start;
+      const step = (now: number) => {
+        if (stopped) return;
+        if (!root.inert) {
+          start += now - last;
+          last = now;
+          frame = requestAnimationFrame(step);
+          return;
+        }
+        last = now;
+        const t = Math.max(0, Math.min(1, (now - start) / time));
+        update(t);
+        if (t < 1) frame = requestAnimationFrame(step);
+        else resolve();
+      };
+      frame = requestAnimationFrame(step);
+    });
+  }
+  const wait = (ms: number) => tween(ms, () => {});
+  // Minimum jerk for direct manipulation, with a longer braking phase in transit.
+  const ease = (t: number) => t * t * t * (10 + t * (6 * t - 15));
+  const glide = (t: number) => ease(t + 0.38 * t * (1 - t));
+  let previous: HTMLElement | undefined;
+  function clearHover() {
+    if (!previous) return;
+    previous.dispatchEvent(
+      new PointerEvent("pointerout", { pointerType: "mouse", bubbles: true }),
+    );
+    previous = undefined;
+  }
+  async function play() {
+    const guide = tours[slug];
+    if (!guide) return;
+    cursor.style.opacity = "1";
+    const ring = root
+      .closest(".collection article")
+      ?.querySelector<SVGCircleElement>(".guide-progress");
+    for (const [step, stop] of guide.entries()) {
+      const progress = (fraction: number) =>
+        ring?.style.setProperty(
+          "stroke-dashoffset",
+          String(1 - (step + fraction) / guide.length),
+        );
+      if (stopped) return;
+      const bounds = root.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const target = stop.selector
+        ? root.querySelectorAll<HTMLElement>(stop.selector)[stop.index ?? 0]
+        : root;
+      if (!target) return;
+      if (previous && previous !== target) clearHover();
+      const box = target.getBoundingClientRect();
+      const tx =
+        (box.left - bounds.left + box.width * (stop.x ?? 0.5)) / bounds.width;
+      const ty =
+        (box.top - bounds.top + box.height * (stop.y ?? 0.5)) / bounds.height;
+      const dx = tx - x,
+        dy = ty - y;
+      const tracking = slug === "crosshair-grid";
+      const duration =
+        (tracking ? 740 : 165 + Math.sqrt(Math.hypot(dx, dy)) * 480) /
+        Math.sqrt(speed);
+      await tween(duration, (t) => {
+        progress(t * 0.5);
+        const u = glide(t),
+          arc = Math.sin(Math.PI * u) * 0.075;
+        const px = x + dx * u + dy * arc,
+          py = y + dy * u - dx * arc;
+        cursor.style.transform = `translate3d(${px * bounds.width}px,${py * bounds.height}px,0)`;
+        if (tracking)
+          root.firstElementChild?.dispatchEvent(
+            new PointerEvent("pointermove", {
+              bubbles: true,
+              pointerType: "mouse",
+              clientX: bounds.left + px * bounds.width,
+              clientY: bounds.top + py * bounds.height,
+            }),
+          );
+      });
+      x = tx;
+      y = ty;
+      if (stop.action === "leave") clearHover();
+      if (stop.action === "hover" || stop.action === "click") {
+        if (previous !== target) {
+          clearHover();
+          target.dispatchEvent(
+            new PointerEvent("pointerover", {
+              bubbles: true,
+              pointerType: "mouse",
+            }),
+          );
+          target.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+          previous = target;
+        }
+      }
+      if (stop.action === "click") {
+        await wait(126 / Math.sqrt(speed));
+        if (stopped || !root.contains(target)) return;
+        cursor.dataset.pressed = "true";
+        await wait(96 / Math.sqrt(speed));
+        if (stopped || !root.contains(target)) return;
+        cursor.dataset.pressed = "false";
+        // No hit testing, real input, document-level target, or focus change.
+        if (target instanceof HTMLButtonElement) target.click();
+      }
+      if (stop.action === "drag") {
+        const track =
+          slug === "resizable-rail"
+            ? target.parentElement!.getBoundingClientRect()
+            : box;
+        const end =
+          (track.left - bounds.left + track.width * (stop.progress ?? 0.5)) /
+          bounds.width;
+        const endY =
+          stop.endY === undefined
+            ? y
+            : (track.top - bounds.top + track.height * stop.endY) /
+              bounds.height;
+        const pointer = (event: string, px: number, py: number) => {
+          target.dispatchEvent(
+            new PointerEvent(event, {
+              bubbles: true,
+              pointerType: "mouse",
+              buttons: event === "pointerup" ? 0 : 1,
+              clientX: bounds.left + px * bounds.width,
+              clientY: bounds.top + py * bounds.height,
+            }),
+          );
+        };
+        if (target.hasAttribute("data-region")) {
+          target.setAttribute("data-tour-drag", "");
+          pointer("pointerdown", x, y);
+        }
+        cursor.dataset.pressed = "true";
+        await wait(85 / speed);
+        await tween(
+          (610 + Math.min(560, Math.hypot(end - x, endY - y) * 820)) / speed,
+          (t) => {
+            const px = x + (end - x) * ease(t),
+              py = y + (endY - y) * ease(t);
+            cursor.style.transform = `translate3d(${px * bounds.width}px,${py * bounds.height}px,0)`;
+            pointer("pointermove", px, py);
+          },
+        );
+        x = end;
+        y = endY;
+        await wait(90);
+        if (stopped) return;
+        target.removeAttribute("data-tour-drag");
+        pointer("pointerup", x, y);
+        cursor.dataset.pressed = "false";
+      }
+      if (stop.action === "scroll") {
+        const page = root.querySelector<HTMLElement>(".magazine");
+        if (!page) return;
+        const initial = page.scrollTop;
+        cursor.dataset.scroll = "true";
+        await tween(920 / speed, (t) => {
+          page.scrollTop =
+            initial +
+            (scrollDistance * (stop.progress ?? 0) - initial) * ease(t);
+        });
+        cursor.dataset.scroll = "false";
+      }
+      await tween((stop.hold ?? 440) / speed, (t) => progress(0.5 + 0.5 * t));
+    }
+    clearHover();
+    cursor.style.opacity = "0";
+    // Fade only the disposable layer. A real takeover keeps the visible state.
+    fade = root.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 210,
+      easing: "ease-in-out",
+      fill: "forwards",
+    });
+    await fade.finished.catch(() => {});
+  }
+  void play().finally(() => {
+    if (!stopped) finish();
+  });
+  return () => {
+    stopped = true;
+    fade?.cancel();
+    cancelAnimationFrame(frame);
+  };
+}

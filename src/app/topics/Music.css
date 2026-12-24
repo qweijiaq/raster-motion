@@ -1,0 +1,331 @@
+.listening {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 0;
+}
+.turntable {
+  background: #b3bcb7;
+  position: relative;
+  min-height: 470px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+.turntable .record {
+  width: min(72%, 490px);
+  margin: 7% 9% 7% 0;
+}
+.arm {
+  position: absolute;
+  right: 9%;
+  top: 14%;
+  height: 61%;
+  width: 9px;
+  background: linear-gradient(90deg, #555, #fff, #777);
+  transform-origin: 50% 0;
+  transition: transform 0.88s var(--glide);
+  filter: drop-shadow(3px 9px 5px #0005);
+}
+.arm:before,
+.arm:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #222;
+}
+.arm:before {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(#444 28%, #121212 30% 48%, #888 50%, #272727 55%);
+}
+.arm:after {
+  width: 18px;
+  height: 14%;
+  bottom: -13%;
+  border-radius: 2px;
+}
+.deck {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 7% 10%;
+  background: #1c1d1c;
+  color: #f6f5ee;
+  min-width: 0;
+}
+.deck h2 {
+  font-size: clamp(30px, 3.7vw, 68px);
+  letter-spacing: -0.045em;
+  font-weight: 550;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deck p,
+.deck .issue-row,
+.gain {
+  color: #c2c3bf;
+  font-size: 13px;
+}
+.deck .issue-track:has(.audio-bars) {
+  height: 70px;
+}
+.audio-bars {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: #ff7850;
+}
+.audio-bars i {
+  flex: 1;
+  background: currentColor;
+  min-width: 0;
+}
+.stamps {
+  font: 12px var(--font-mono);
+  margin-top: 10px;
+}
+.transport,
+.gain {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.transport button {
+  padding: 5px;
+}
+.transport button:last-child {
+  margin-left: auto;
+  font-size: 13px;
+}
+.deck [aria-pressed="true"] {
+  color: #ff8863;
+}
+.transport svg {
+  fill: currentColor;
+  width: 20px;
+}
+.transport .play-record {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  aspect-ratio: 1;
+  background: #f3f1eb;
+  color: #161616;
+  border-radius: 50%;
+}
+.gain .issue-track {
+  flex: 1;
+}
+.gain small {
+  width: 3ch;
+}
+.queue,
+.spoken {
+  min-width: 0;
+}
+.queue {
+  padding-right: 10%;
+}
+.queue h3 {
+  font-size: 19px;
+  font-weight: 560;
+}
+.queue .track-row > button:first-child,
+.spoken button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 0;
+  color: var(--quiet);
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.queue small {
+  margin-right: 18px;
+  font-family: var(--font-mono);
+}
+.queue [aria-pressed="true"],
+.spoken [aria-current="true"] {
+  color: var(--hot);
+}
+.spoken button {
+  font-size: 17px;
+  padding: 5px 0;
+  white-space: normal;
+}
+.listening.miniature .turntable {
+  min-height: 0;
+}
+.miniature .record {
+  width: 38%;
+  max-width: 140px;
+}
+.miniature .arm,
+.miniature .gain,
+.miniature .deck p {
+  display: none;
+}
+.miniature .deck {
+  padding: 18px 7%;
+  gap: 4px;
+}
+.miniature .deck .issue-track {
+  height: 18px;
+}
+.miniature .deck h2 {
+  font-size: 20px;
+}
+.miniature .play-record {
+  width: 32px;
+}
+@media (max-width: 760px) {
+  .listening {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .turntable {
+    min-height: 0;
+    height: 66vw;
+  }
+  .turntable .record {
+    width: 59%;
+    margin: 0 6% 0 0;
+  }
+  .deck {
+    gap: 18px;
+    padding: 25px;
+  }
+  .deck .issue-track:has(.audio-bars) {
+    height: 46px;
+  }
+  .queue,
+  .spoken {
+    margin: 22px 0;
+    padding: 0;
+  }
+  .miniature .turntable {
+    display: none;
+  }
+  .audio-bars {
+    gap: 1px;
+  }
+  .transport {
+    gap: 12px;
+  }
+}
+
+.track-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px 34px;
+  align-items: center;
+}
+.track-row button:not(:first-child) {
+  height: 29px;
+}
+.track-row button:not(:disabled):hover {
+  color: var(--hot);
+}
+@media (max-width: 380px) {
+  .transport {
+    gap: 8px;
+  }
+  .deck {
+    padding: 18px;
+  }
+  .transport .play-record {
+    width: 44px;
+  }
+}
+.sound-strip {
+  position: relative;
+}
+.sound-strip output {
+  position: absolute;
+  top: 0;
+  bottom: 25px;
+  background: #fff9;
+  width: 1px;
+  pointer-events: none;
+  z-index: 1;
+}
+.sound-strip output span {
+  position: absolute;
+  bottom: 100%;
+  white-space: nowrap;
+  font: 12px var(--font-mono);
+  padding: 4px;
+  background: #1c1d1c;
+  color: white;
+}
+
+.listening > * {
+  min-width: 0;
+}
+.listening .queue {
+  position: relative;
+  align-self: start;
+  max-height: clamp(230px, 53dvh, 520px);
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+}
+.listening .queue > .issue-row {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg-canvas, #fff);
+  padding: 8px 0 14px;
+  gap: 8px;
+}
+.queue h3 small {
+  margin: 0 0 0 10px;
+  font-size: 0.74em;
+  color: var(--quiet);
+  font-weight: 400;
+}
+.queue .track-row > button:first-child:has(span),
+.deck h2:has(span) {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  letter-spacing: normal;
+}
+.deck h2:has(span) {
+  font-size: clamp(17px, 1.8vw, 28px);
+}
+.queue .track-row > button:first-child span:first-of-type,
+.deck h2 span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.queue .track-row > button:first-child :is(span:last-child, small),
+.deck h2 span:last-child {
+  flex: none;
+}
+.queue .track-row button {
+  scroll-margin-block: 55px 10px;
+}
+.queue .track-row > button:first-child:has(span):focus-visible {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.queue .track-row > button:first-child:focus-visible span:first-of-type {
+  white-space: normal;
+}
+@media (max-width: 430px) {
+  .queue .track-row > button:first-child span:last-child {
+    max-width: 50%;
+    overflow: hidden;
+  }
+}

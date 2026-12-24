@@ -1,0 +1,4336 @@
+[
+  {
+    "id": "159",
+    "slug": "inline-inspector",
+    "zh": "展开查看详情",
+    "en": "In-place inspector",
+    "category": "grid",
+    "hint": {
+      "zh": "点击海报查看规格，再点一次收起",
+      "en": "Open a print, then close it"
+    },
+    "task": {
+      "zh": "海报放大时让出一侧空间展示规格，收起后回到原位。",
+      "en": "Expand a print beside its specifications, then return it to its slot."
+    },
+    "avoid": {
+      "zh": "需要跨多步填写的长表单",
+      "en": "Long multi-step forms"
+    },
+    "use": "浏览作品目录时快速查看规格、复制信息",
+    "ms": 400,
+    "useEn": "Checking print sizes in a catalog"
+  },
+  {
+    "id": "056",
+    "slug": "book-hinge",
+    "en": "Book hinge",
+    "zh": "翻书",
+    "hint": {
+      "zh": "点封面翻开书，点书页合上",
+      "en": "Open the cover, then close the page"
+    },
+    "category": "media",
+    "task": {
+      "zh": "从选中的书封过渡到章节标题，返回书架保留滚动位置",
+      "en": "Opening a book from a shelf. Open the cover, then close the page"
+    },
+    "avoid": {
+      "zh": "固定版式扫描件",
+      "en": "Fixed scans"
+    },
+    "use": "从书架进入阅读后还要回到原位",
+    "ms": 520,
+    "useEn": "Opening a book from a shelf"
+  },
+  {
+    "id": "071",
+    "slug": "wave-scrub",
+    "en": "Wave scrub",
+    "zh": "音频进度条",
+    "hint": {
+      "zh": "拖动波形，跳到想听的位置",
+      "en": "Drag the waveform and release to seek"
+    },
+    "category": "media",
+    "task": {
+      "zh": "拖动时同时保留播放位置和试听时间，松手后合并",
+      "en": "Seeking within a recording. Drag the waveform and release to seek"
+    },
+    "avoid": {
+      "zh": "实时直播",
+      "en": "Live streams"
+    },
+    "use": "播客中反复试听短片段",
+    "ms": 160,
+    "useEn": "Seeking within a recording"
+  },
+  {
+    "id": "026",
+    "slug": "calendar-shift",
+    "en": "Calendar shift",
+    "zh": "日期选择器",
+    "hint": {
+      "zh": "翻到下个月，选择日期",
+      "en": "Flip months and choose a day"
+    },
+    "category": "control",
+    "task": {
+      "zh": "向前和向后换月方向相反，日期行数改变时固定时间区",
+      "en": "Cross-month bookings. Flip months and choose a day"
+    },
+    "avoid": {
+      "zh": "单次输入年份",
+      "en": "Entering a year once"
+    },
+    "use": "预约时跨月核对日期",
+    "ms": 220,
+    "useEn": "Cross-month bookings"
+  },
+  {
+    "id": "034",
+    "slug": "trend-lens",
+    "en": "Trend lens",
+    "zh": "折线图读数",
+    "hint": {
+      "zh": "沿曲线移动，查看每个时间点的数值",
+      "en": "Move along the curve and pin a reading"
+    },
+    "category": "data",
+    "task": {
+      "zh": "横移时只吸附最近一个时间点，数值避开曲线与边缘",
+      "en": "Comparing adjacent dates. Move along the curve and pin a reading"
+    },
+    "avoid": {
+      "zh": "无序类别",
+      "en": "Unordered categories"
+    },
+    "use": "沿时间轴比较相邻数据",
+    "ms": 340,
+    "useEn": "Comparing adjacent dates"
+  },
+  {
+    "id": "015",
+    "slug": "jacket-hover",
+    "en": "Jacket index",
+    "zh": "悬停预览封面",
+    "hint": {
+      "zh": "移到不同标题上，封面跟着切换",
+      "en": "Hover or focus a title to browse covers"
+    },
+    "category": "media",
+    "task": {
+      "zh": "从标题移向封面仍视为一次悬停，只有封面裁切微调",
+      "en": "Browsing a cover index. Hover or focus a title to browse covers"
+    },
+    "avoid": {
+      "zh": "没有封面的列表",
+      "en": "Text-only indexes"
+    },
+    "use": "作品目录里快速浏览封面",
+    "ms": 340,
+    "useEn": "Browsing a cover index"
+  },
+  {
+    "id": "017",
+    "slug": "portrait-stack",
+    "en": "Portrait stack",
+    "zh": "头像组",
+    "hint": {
+      "zh": "悬停或点头像查看姓名",
+      "en": "Focus a portrait to reveal the name"
+    },
+    "category": "control",
+    "task": {
+      "zh": "只让当前头像与相邻头像拉开间距，焦点姓名不被遮住",
+      "en": "Identifying collaborators. Focus a portrait to reveal the name"
+    },
+    "avoid": {
+      "zh": "需要同时展示所有名字",
+      "en": "Showing every name at once"
+    },
+    "use": "多人协作时辨认重叠头像",
+    "ms": 340,
+    "useEn": "Identifying collaborators"
+  },
+  {
+    "id": "088",
+    "slug": "poster-reel",
+    "en": "Poster reel",
+    "zh": "卡片轮播",
+    "hint": {
+      "zh": "左右翻页，预览相邻封面",
+      "en": "Step through a poster series"
+    },
+    "category": "media",
+    "task": {
+      "zh": "切换长图页时固定页边，突出上一页与下一页的内容接点",
+      "en": "Reviewing page breaks. Step through a poster series"
+    },
+    "avoid": {
+      "zh": "表格对照",
+      "en": "Comparing tables"
+    },
+    "use": "导出前检查长图分页",
+    "ms": 460,
+    "useEn": "Reviewing page breaks"
+  },
+  {
+    "id": "072",
+    "slug": "daily-arc",
+    "en": "Reading goal",
+    "zh": "环形进度条",
+    "hint": {
+      "zh": "更改目标时长，查看完成比例",
+      "en": "Change the daily goal while keeping elapsed time"
+    },
+    "category": "data",
+    "task": {
+      "zh": "修改目标分钟数时保持已读时长，重新计算剩余比例",
+      "en": "A daily time target. Change the daily goal while keeping elapsed time"
+    },
+    "avoid": {
+      "zh": "没有目标的计时器",
+      "en": "Unbounded timers"
+    },
+    "use": "查看每日目标还差多少",
+    "ms": 460,
+    "useEn": "A daily time target"
+  },
+  {
+    "id": "105",
+    "slug": "precision-dial",
+    "en": "Precision dial",
+    "zh": "刻度滑块",
+    "hint": {
+      "zh": "拖动刻度，用方向键微调",
+      "en": "Drag the ruler or fine tune with arrow keys"
+    },
+    "category": "control",
+    "task": {
+      "zh": "拖动时读数贴近手柄，键盘微调逐格更新，边缘避免遮挡",
+      "en": "Fine adjustment after dragging. Drag the ruler or fine tune with arrow keys"
+    },
+    "avoid": {
+      "zh": "只有两个取值",
+      "en": "Two choices"
+    },
+    "use": "拖动后还需要微调数值",
+    "ms": 160,
+    "useEn": "Fine adjustment after dragging"
+  },
+  {
+    "id": "101",
+    "slug": "week-bars",
+    "en": "Reading weeks",
+    "zh": "柱状图切换",
+    "hint": {
+      "zh": "切换周次，对比每天的阅读时长",
+      "en": "Compare three weeks on a fixed scale"
+    },
+    "category": "data",
+    "task": {
+      "zh": "切换周期时在相同刻度下更新读数，缺数据的日期留空",
+      "en": "Comparing daily reading time. Compare three weeks on a fixed scale"
+    },
+    "avoid": {
+      "zh": "单位不同的数据",
+      "en": "Different measurement units"
+    },
+    "use": "比较一周内每天的阅读量",
+    "ms": 480,
+    "useEn": "Comparing daily reading time"
+  },
+  {
+    "id": "009",
+    "slug": "bookmark-ribbon",
+    "en": "Ribbon mark",
+    "zh": "收藏按钮",
+    "hint": {
+      "zh": "点击收藏，再点一次取消",
+      "en": "Toggle the bookmark ribbon"
+    },
+    "category": "control",
+    "task": {
+      "zh": "书签由空变实，保存失败原位退回，连点只认最终意图",
+      "en": "Bookmark feedback. Toggle the bookmark ribbon"
+    },
+    "avoid": {
+      "zh": "需要远程确认的收藏",
+      "en": "Unconfirmed remote saves"
+    },
+    "use": "收藏后需要确认保存位置",
+    "ms": 340,
+    "useEn": "Bookmark feedback"
+  },
+  {
+    "id": "147",
+    "slug": "resizable-rail",
+    "en": "Folding rail",
+    "zh": "拖动调整侧栏",
+    "hint": {
+      "zh": "拖动分隔条，调整侧栏宽度",
+      "en": "Drag the divider and restore the rail"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "拖动时内容即时重排，松手后记住宽度，重新展开恢复",
+      "en": "Balancing sidebar and text. Drag the divider and restore the rail"
+    },
+    "avoid": {
+      "zh": "过窄的手机布局",
+      "en": "Narrow phones"
+    },
+    "use": "阅读区和目录需要灵活分配宽度",
+    "ms": 160,
+    "useEn": "Balancing sidebar and text"
+  },
+  {
+    "id": "110",
+    "slug": "paper-tones",
+    "en": "Paper tones",
+    "zh": "纸色切换",
+    "hint": {
+      "zh": "切换纸色，保持原行位置",
+      "en": "Switch reading themes without shifting text"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "保持字号与行位不动，背景与正文同步换色避免瞬间低对比",
+      "en": "Testing reading contrast. Switch reading themes without shifting text"
+    },
+    "avoid": {
+      "zh": "必须保留原图色彩",
+      "en": "Color-critical artwork"
+    },
+    "use": "比较长文在不同纸色上的可读性",
+    "ms": 320,
+    "useEn": "Testing reading contrast"
+  },
+  {
+    "id": "083",
+    "slug": "split-spine",
+    "en": "Split spine",
+    "zh": "拆书分界",
+    "hint": {
+      "zh": "选择分界章节，查看两册范围",
+      "en": "Choose a chapter boundary to split the book"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "切换分界章节时在目录原位预览两本书的范围",
+      "en": "Splitting a book by chapter. Choose a chapter boundary to split the book"
+    },
+    "avoid": {
+      "zh": "只有一个章节",
+      "en": "One chapter"
+    },
+    "use": "一本书需要按章节拆成两卷",
+    "ms": 520,
+    "useEn": "Splitting a book by chapter"
+  },
+  {
+    "id": "023",
+    "slug": "tab-contour",
+    "en": "Tab contour",
+    "zh": "自适应标签栏",
+    "hint": {
+      "zh": "切换栏目，选中背景跟随文字宽度",
+      "en": "Switch sections of different widths"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "活动标记随文字宽度变形，来回切换可以中途反向",
+      "en": "Switching sections. Switch sections of different widths"
+    },
+    "avoid": {
+      "zh": "固定等宽分页",
+      "en": "Equal-width pagination"
+    },
+    "use": "同一页面频繁切换栏目",
+    "ms": 340,
+    "useEn": "Switching sections"
+  },
+  {
+    "id": "087",
+    "slug": "print-picker",
+    "en": "Print picker",
+    "zh": "图片多选",
+    "hint": {
+      "zh": "选满两张后，试着再选一张",
+      "en": "Choose two prints and check the limit"
+    },
+    "category": "media",
+    "task": {
+      "zh": "勾选缩略图时联动已选数量与总大小，超限项原位说明",
+      "en": "Selecting an export batch. Choose two prints and check the limit"
+    },
+    "avoid": {
+      "zh": "无需计数的单选",
+      "en": "Single selection"
+    },
+    "use": "从多张配图里挑选导出范围",
+    "ms": 340,
+    "useEn": "Selecting an export batch"
+  },
+  {
+    "id": "086",
+    "slug": "poster-format",
+    "en": "Poster format",
+    "zh": "海报尺寸切换",
+    "hint": {
+      "zh": "切换画幅，查看文字和图片如何重排",
+      "en": "Change the crop while keeping the caption centered"
+    },
+    "category": "media",
+    "task": {
+      "zh": "更换卡片版式时正文保持视觉中心，裁切范围跟着模板改变",
+      "en": "Adapting a poster to a format. Change the crop while keeping the caption centered"
+    },
+    "avoid": {
+      "zh": "不可裁切的素材",
+      "en": "Uncroppable artwork"
+    },
+    "use": "同一内容预览不同分享尺寸",
+    "ms": 360,
+    "useEn": "Adapting a poster to a format"
+  },
+  {
+    "id": "106",
+    "slug": "step-bound",
+    "en": "Quantity stepper",
+    "zh": "数量选择器",
+    "hint": {
+      "zh": "增减份数，到达上限或下限时按钮禁用",
+      "en": "Change the print count up to its limit"
+    },
+    "category": "control",
+    "task": {
+      "zh": "到达上限时仅禁用增加方向，直接键入时允许中间态",
+      "en": "Bounded quantities. Change the print count up to its limit"
+    },
+    "avoid": {
+      "zh": "需要小数精度",
+      "en": "Fractional steps"
+    },
+    "use": "数量有明确的上下限",
+    "ms": 340,
+    "useEn": "Bounded quantities"
+  },
+  {
+    "id": "126",
+    "slug": "node-zoom",
+    "en": "Graph zoom",
+    "zh": "关系图缩放",
+    "hint": {
+      "zh": "以指针所在的节点为中心放大",
+      "en": "Select a node to zoom, then reset"
+    },
+    "category": "data",
+    "task": {
+      "zh": "以指针所在主题为缩放中心，重置时恢复完整范围",
+      "en": "Exploring a dense map. Select a node to zoom, then reset"
+    },
+    "avoid": {
+      "zh": "无关联的条目",
+      "en": "Unlinked items"
+    },
+    "use": "局部放大密集的关系图",
+    "ms": 460,
+    "useEn": "Exploring a dense map"
+  },
+  {
+    "id": "144",
+    "slug": "density-lock",
+    "en": "Density lock",
+    "zh": "列表密度切换",
+    "hint": {
+      "zh": "切换行距，保留当前阅读位置",
+      "en": "Toggle list density with a fixed first row"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "舒适与紧凑切换时锁住第一条可见资料的标题",
+      "en": "Changing list density. Toggle list density with a fixed first row"
+    },
+    "avoid": {
+      "zh": "图片必须保持原尺寸",
+      "en": "Fixed-size images"
+    },
+    "use": "同一批内容切换紧凑与宽松布局",
+    "ms": 340,
+    "useEn": "Changing list density"
+  },
+  {
+    "id": "148",
+    "slug": "undo-stack",
+    "en": "Undo stack",
+    "zh": "撤销删除",
+    "hint": {
+      "zh": "移除一项，再撤销让它回到原位",
+      "en": "Remove an entry and undo the change"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "条目移走后让相邻行补位，撤销时按原排序插回",
+      "en": "Undoing a removal. Remove an entry and undo the change"
+    },
+    "avoid": {
+      "zh": "已经永久删除的内容",
+      "en": "Permanent removal"
+    },
+    "use": "整理列表时允许快速撤销",
+    "ms": 360,
+    "useEn": "Undoing a removal"
+  },
+  {
+    "id": "136",
+    "slug": "budget-fill",
+    "en": "Budget meter",
+    "zh": "预算进度条",
+    "hint": {
+      "zh": "调整预算，查看剩余额度",
+      "en": "Change a budget and compare the remaining amount"
+    },
+    "category": "data",
+    "task": {
+      "zh": "接近预算只强调剩余额度，未知费用单独列出",
+      "en": "Approaching a spending limit. Change a budget and compare the remaining amount"
+    },
+    "avoid": {
+      "zh": "未知费用占比过高",
+      "en": "Mostly unknown costs"
+    },
+    "use": "用量接近预算上限时提醒",
+    "ms": 360,
+    "useEn": "Approaching a spending limit"
+  },
+  {
+    "id": "134",
+    "slug": "recall-card",
+    "en": "Recall card",
+    "zh": "翻卡看答案",
+    "hint": {
+      "zh": "点击卡片揭晓答案",
+      "en": "Recall, flip, then rate your answer"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "先回想自己的结论，再展开上次判断，最后记录记忆程度",
+      "en": "Self-testing before revealing an answer. Recall, flip, then rate your answer"
+    },
+    "avoid": {
+      "zh": "强制计分的考试",
+      "en": "Graded exams"
+    },
+    "use": "先回忆再翻看答案",
+    "ms": 520,
+    "useEn": "Self-testing before revealing an answer"
+  },
+  {
+    "id": "114",
+    "slug": "query-range",
+    "en": "Query range",
+    "zh": "检索范围",
+    "hint": {
+      "zh": "改检索范围，保留输入文字",
+      "en": "Switch scope and preserve the question"
+    },
+    "category": "control",
+    "task": {
+      "zh": "切换全局、单篇和最近资料时，提问内容保留，范围提示原位更换",
+      "en": "Narrowing a search. Switch scope and preserve the question"
+    },
+    "avoid": {
+      "zh": "搜索范围不可变",
+      "en": "Fixed scope"
+    },
+    "use": "在搜索前指定资料范围",
+    "ms": 340,
+    "useEn": "Narrowing a search"
+  },
+  {
+    "id": "153",
+    "slug": "reading-desk",
+    "en": "Two desks",
+    "zh": "今日模式",
+    "hint": {
+      "zh": "切换阅读与研究，保留当前资料",
+      "en": "Keep the same source when switching modes"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "阅读与研究切换时保留当前资料，改变下一步操作",
+      "en": "A daily reading queue. Keep the same source when switching modes"
+    },
+    "avoid": {
+      "zh": "两种模式没有共同资料",
+      "en": "Unrelated collections"
+    },
+    "use": "每天只处理一组阅读任务",
+    "ms": 340,
+    "useEn": "A daily reading queue"
+  },
+  {
+    "id": "128",
+    "slug": "merge-nodes",
+    "en": "Merge preview",
+    "zh": "同义主题合并",
+    "hint": {
+      "zh": "预览合并范围，再确认或取消",
+      "en": "Preview the merge before confirming"
+    },
+    "category": "data",
+    "task": {
+      "zh": "保留目标主题位置，预览哪些资料将转入，取消时恢复双列",
+      "en": "Merging equivalent topics. Preview the merge before confirming"
+    },
+    "avoid": {
+      "zh": "不同层级的主题",
+      "en": "Different topic levels"
+    },
+    "use": "清理指向同一主题的不同名称",
+    "ms": 340,
+    "useEn": "Merging equivalent topics"
+  },
+  {
+    "id": "138",
+    "slug": "paragraph-rewrite",
+    "en": "Revision proof",
+    "zh": "局部改写",
+    "hint": {
+      "zh": "预览改写，选择采用或保留",
+      "en": "Preview a revision, then apply or reject"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "在原段下方展出候选，采用时接替原句，取消时不改变选区",
+      "en": "Reviewing a local rewrite. Preview a revision, then apply or reject"
+    },
+    "avoid": {
+      "zh": "原文不可恢复的编辑",
+      "en": "Destructive edits"
+    },
+    "use": "修改一小段并保留上下文",
+    "ms": 240,
+    "useEn": "Reviewing a local rewrite"
+  },
+  {
+    "id": "024",
+    "slug": "page-window",
+    "en": "Dynamic pagination",
+    "zh": "动态分页",
+    "hint": {
+      "zh": "连续翻页，页码范围跟着移动",
+      "en": "Step through pages without losing your place"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "翻到省略区时保留当前页为锚点，两端换入相邻页码",
+      "en": "Large page ranges. Step through pages without losing your place"
+    },
+    "avoid": {
+      "zh": "没有总页数的无限流",
+      "en": "Infinite feeds"
+    },
+    "use": "页数较多又要快速跳页",
+    "ms": 340,
+    "useEn": "Large page ranges"
+  },
+  {
+    "id": "018",
+    "slug": "tag-fold",
+    "en": "Folded index",
+    "zh": "折叠标签",
+    "hint": {
+      "zh": "点 +N 查看隐藏标签，再点一次收起",
+      "en": "Reveal hidden topics and collapse the index"
+    },
+    "category": "control",
+    "task": {
+      "zh": "从余量数字展开剩余标签，收起后数字留在原位",
+      "en": "Long tag lists. Reveal hidden topics and collapse the index"
+    },
+    "avoid": {
+      "zh": "需同时比较全部标签",
+      "en": "Comparing all tags"
+    },
+    "use": "列表里偶尔有特别多标签",
+    "ms": 340,
+    "useEn": "Long tag lists"
+  },
+  {
+    "id": "028",
+    "slug": "eye-shutter",
+    "en": "Shutter eye",
+    "zh": "显示密码",
+    "hint": {
+      "zh": "切换明文与隐藏状态",
+      "en": "Reveal or hide a sample password"
+    },
+    "category": "control",
+    "task": {
+      "zh": "切换可见性时保持光标与横向滚动位置，不逐字过渡",
+      "en": "Checking a password privately. Reveal or hide a sample password"
+    },
+    "avoid": {
+      "zh": "公共投屏",
+      "en": "Shared screens"
+    },
+    "use": "提交前核对输入的密码",
+    "ms": 340,
+    "useEn": "Checking a password privately"
+  },
+  {
+    "id": "035",
+    "slug": "revision-track",
+    "en": "Revision track",
+    "zh": "版本回看片段",
+    "hint": {
+      "zh": "切换稿件，仅强调修改的字句",
+      "en": "Compare edits within a sentence"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "选择历史条目后只强调变动段，恢复前保留当前稿参照",
+      "en": "Reviewing a small revision. Compare edits within a sentence"
+    },
+    "avoid": {
+      "zh": "完全重写的长文",
+      "en": "Complete rewrites"
+    },
+    "use": "查看某次修订改动了哪一段",
+    "ms": 240,
+    "useEn": "Reviewing a small revision"
+  },
+  {
+    "id": "053",
+    "slug": "media-split",
+    "en": "Storage split",
+    "zh": "存储空间分布",
+    "hint": {
+      "zh": "切换文件类型，查看各自占用的空间",
+      "en": "Filter files to inspect storage usage"
+    },
+    "category": "data",
+    "task": {
+      "zh": "切换媒体类型时让用量和对应文件同步变化",
+      "en": "Storage breakdowns. Filter files to inspect storage usage"
+    },
+    "avoid": {
+      "zh": "估算误差过大的数据",
+      "en": "Uncertain estimates"
+    },
+    "use": "查看不同媒体占用的空间",
+    "ms": 480,
+    "useEn": "Storage breakdowns"
+  },
+  {
+    "id": "095",
+    "slug": "quiz-reveal",
+    "en": "Answer reveal",
+    "zh": "作答揭晓",
+    "hint": {
+      "zh": "选择答案，展开解析",
+      "en": "Pick an answer and reveal the reasoning"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "提交后先保留所选答案，再展开解释，避免下一题提前上移",
+      "en": "Checking a quiz answer. Pick an answer and reveal the reasoning"
+    },
+    "avoid": {
+      "zh": "问卷式自由作答",
+      "en": "Free-form surveys"
+    },
+    "use": "自测后核对答案和解析",
+    "ms": 240,
+    "useEn": "Checking a quiz answer"
+  },
+  {
+    "id": "104",
+    "slug": "accordion-rise",
+    "en": "Accordion rise",
+    "zh": "行内折叠",
+    "hint": {
+      "zh": "连续开合，观察相邻内容的位置",
+      "en": "Toggle sections in quick succession"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "连点展开和收起时从现有高度反向，不重复从头开始",
+      "en": "Short FAQ answers. Toggle sections in quick succession"
+    },
+    "avoid": {
+      "zh": "长篇连续阅读",
+      "en": "Continuous reading"
+    },
+    "use": "常见问题列表里只看一条解答",
+    "ms": 340,
+    "useEn": "Short FAQ answers"
+  },
+  {
+    "id": "079",
+    "slug": "diff-context",
+    "en": "Diff context",
+    "zh": "折叠代码差异",
+    "hint": {
+      "zh": "展开未修改的行，查看改动上下文",
+      "en": "Expand the unchanged lines in a diff"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "从省略处向下展出原文，收起时保持相邻改动可见",
+      "en": "Sparse changes in a long diff. Expand the unchanged lines in a diff"
+    },
+    "avoid": {
+      "zh": "完整上下文始终必要",
+      "en": "Context-sensitive reviews"
+    },
+    "use": "大段文本只修改了少量行",
+    "ms": 340,
+    "useEn": "Sparse changes in a long diff"
+  },
+  {
+    "id": "097",
+    "slug": "task-dock",
+    "en": "Task dock",
+    "zh": "后台任务栏",
+    "hint": {
+      "zh": "收起任务列表，保留运行数量",
+      "en": "Fold the panel into a live task count"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "折叠时将运行数留在入口，重新展开定位刚完成的任务",
+      "en": "Background jobs. Fold the panel into a live task count"
+    },
+    "avoid": {
+      "zh": "需要持续监看的错误",
+      "en": "Errors needing attention"
+    },
+    "use": "长任务运行时继续其他操作",
+    "ms": 340,
+    "useEn": "Background jobs"
+  },
+  {
+    "id": "090",
+    "slug": "orbit-neighbors",
+    "en": "Orbit focus",
+    "zh": "高亮关联节点",
+    "hint": {
+      "zh": "选择一个节点，查看直接相连的节点",
+      "en": "Select a concept to isolate its immediate neighbors"
+    },
+    "category": "data",
+    "task": {
+      "zh": "聚焦概念时压低无关节点，解除时保留缩放和视野",
+      "en": "Exploring immediate neighbors. Select a concept to isolate its immediate neighbors"
+    },
+    "avoid": {
+      "zh": "必须同时检查整个网络",
+      "en": "Whole-network audits"
+    },
+    "use": "在密集关系网中查看相邻节点",
+    "ms": 460,
+    "useEn": "Exploring immediate neighbors"
+  },
+  {
+    "id": "107",
+    "slug": "date-preview",
+    "en": "Date preview",
+    "zh": "确认日期选择",
+    "hint": {
+      "zh": "先选新日期，再决定取消或确认",
+      "en": "Preview a date and cancel or confirm"
+    },
+    "category": "control",
+    "task": {
+      "zh": "选中候选日后保留原日期线索，取消则撤回候选",
+      "en": "Checking a date before applying it. Preview a date and cancel or confirm"
+    },
+    "avoid": {
+      "zh": "即选即用的日期",
+      "en": "Immediate date selection"
+    },
+    "use": "提交日期前需要再确认",
+    "ms": 340,
+    "useEn": "Checking a date before applying it"
+  },
+  {
+    "id": "122",
+    "slug": "reading-veil",
+    "en": "Reading veil",
+    "zh": "滚动隐藏工具栏",
+    "hint": {
+      "zh": "向下读时隐藏工具，轻点正文唤回",
+      "en": "Scroll the passage to hide the tools and tap to restore"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "开始阅读后工具收起，聚焦或主动唤出时回到原位置",
+      "en": "Occasional reading tools. Scroll the passage to hide the tools and tap to restore"
+    },
+    "avoid": {
+      "zh": "依赖常驻操作的界面",
+      "en": "Persistent controls"
+    },
+    "use": "阅读时偶尔需要调用工具",
+    "ms": 340,
+    "useEn": "Occasional reading tools"
+  },
+  {
+    "id": "003",
+    "slug": "margin-link",
+    "en": "Margin link",
+    "zh": "页边批注",
+    "hint": {
+      "zh": "悬停页边批注，高亮对应原句",
+      "en": "Hover a margin note to highlight its passage"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "掠过批注时对应段落加深，移到正文后允许继续选字",
+      "en": "Notes beside a passage. Hover a margin note to highlight its passage"
+    },
+    "avoid": {
+      "zh": "正文空间不足",
+      "en": "Narrow reading columns"
+    },
+    "use": "阅读时随手补一条旁注",
+    "ms": 340,
+    "useEn": "Notes beside a passage"
+  },
+  {
+    "id": "012",
+    "slug": "backlink-peek",
+    "en": "Backlink peek",
+    "zh": "链接预览",
+    "hint": {
+      "zh": "悬停或点击链接，先看引用的段落",
+      "en": "Hover or pin a backlink excerpt"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "悬停或聚焦时在当前行下方露出引用上下文，离开收回",
+      "en": "Checking backlinks. Hover or pin a backlink excerpt"
+    },
+    "avoid": {
+      "zh": "无法公开的原文",
+      "en": "Restricted excerpts"
+    },
+    "use": "从笔记核对另一处提及",
+    "ms": 340,
+    "useEn": "Checking backlinks"
+  },
+  {
+    "id": "013",
+    "slug": "attachment-route",
+    "en": "Attachment route",
+    "zh": "附件去向",
+    "hint": {
+      "zh": "聚焦附件，区分文件和外部链接",
+      "en": "Focus each attachment to see its destination"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "指向文件时显示下载方向，外链则提示离站，标题位置不动",
+      "en": "Routing attachments. Focus each attachment to see its destination"
+    },
+    "avoid": {
+      "zh": "不确定目标的外链",
+      "en": "Unknown destinations"
+    },
+    "use": "拖入附件前确认目标目录",
+    "ms": 340,
+    "useEn": "Routing attachments"
+  },
+  {
+    "id": "022",
+    "slug": "mark-matches",
+    "en": "Search ink",
+    "zh": "搜索高亮",
+    "hint": {
+      "zh": "输入关键词，突出显示匹配文字",
+      "en": "Type a word or switch terms to highlight matches"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "查询改变只换匹配字的底色，中文组词期间保持上一轮",
+      "en": "Repeated search terms. Type a word or switch terms to highlight matches"
+    },
+    "avoid": {
+      "zh": "不支持部分匹配的词典",
+      "en": "Exact matches only"
+    },
+    "use": "一篇长文里有多处相同关键词",
+    "ms": 220,
+    "useEn": "Repeated search terms"
+  },
+  {
+    "id": "027",
+    "slug": "clear-field",
+    "en": "Clear field",
+    "zh": "清空输入",
+    "hint": {
+      "zh": "清空后直接输入，空值可恢复示例",
+      "en": "Clear text and keep typing in the same field"
+    },
+    "category": "control",
+    "task": {
+      "zh": "输入后清空键原位显现，清空时保留输入焦点",
+      "en": "Successive queries. Clear text and keep typing in the same field"
+    },
+    "avoid": {
+      "zh": "清空会造成数据丢失",
+      "en": "Destructive clearing"
+    },
+    "use": "连续更换检索词",
+    "ms": 340,
+    "useEn": "Successive queries"
+  },
+  {
+    "id": "029",
+    "slug": "countdown-lock",
+    "en": "Resend timer",
+    "zh": "重发验证码",
+    "hint": {
+      "zh": "倒计时结束后才能再次发送",
+      "en": "Start a four second cooldown and retry"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "同宽数字更新，到期才恢复按钮强调色",
+      "en": "Resend limits. Start a four second cooldown and retry"
+    },
+    "avoid": {
+      "zh": "实际发送验证码",
+      "en": "Sending real codes"
+    },
+    "use": "验证码重发有等待时间",
+    "ms": 220,
+    "useEn": "Resend limits"
+  },
+  {
+    "id": "031",
+    "slug": "popup-origin",
+    "en": "Origin popover",
+    "zh": "点击展开浮层",
+    "hint": {
+      "zh": "点击邮票查看说明，按 Esc 收起",
+      "en": "Open the stamp and dismiss with Escape"
+    },
+    "category": "control",
+    "task": {
+      "zh": "从触发点附近轻移入场，退出后焦点返回原控件",
+      "en": "Several toolbar popovers. Open the stamp and dismiss with Escape"
+    },
+    "avoid": {
+      "zh": "全屏长文表单",
+      "en": "Long forms"
+    },
+    "use": "工具栏中有多个相邻的弹层入口",
+    "ms": 340,
+    "useEn": "Several toolbar popovers"
+  },
+  {
+    "id": "032",
+    "slug": "impact-check",
+    "en": "Impact check",
+    "zh": "删除前确认",
+    "hint": {
+      "zh": "查看受影响的内容，再决定是否删除",
+      "en": "Review affected items before removing the sample"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "展开影响范围后固定取消位置，等待期间锁住重复提交",
+      "en": "Checking deletion scope. Review affected items before removing the sample"
+    },
+    "avoid": {
+      "zh": "真实不可逆删除",
+      "en": "Irreversible deletion"
+    },
+    "use": "删除前需要确认影响范围",
+    "ms": 240,
+    "useEn": "Checking deletion scope"
+  },
+  {
+    "id": "033",
+    "slug": "draft-toast",
+    "en": "Draft notice",
+    "zh": "更新与草稿",
+    "hint": {
+      "zh": "比较普通通知和需要决定的更新",
+      "en": "Compare transient notices and persistent updates"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "普通通知自动退场，涉及草稿刷新时留到用户明确选择",
+      "en": "Unsaved changes during updates. Compare transient notices and persistent updates"
+    },
+    "avoid": {
+      "zh": "必须立即处理的故障",
+      "en": "Critical failures"
+    },
+    "use": "更新应用时仍有未保存内容",
+    "ms": 240,
+    "useEn": "Unsaved changes during updates"
+  },
+  {
+    "id": "010",
+    "slug": "reply-inline",
+    "en": "Inline reply",
+    "zh": "行内回复",
+    "hint": {
+      "zh": "在原评论下方直接回复",
+      "en": "Reply below a comment and cancel or post locally"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "从被回复行下方展开编辑区，取消时焦点回到原按钮",
+      "en": "Threaded discussions. Reply below a comment and cancel or post locally"
+    },
+    "avoid": {
+      "zh": "真实消息发送",
+      "en": "Production messaging"
+    },
+    "use": "同一条评论下有多轮讨论",
+    "ms": 340,
+    "useEn": "Threaded discussions"
+  },
+  {
+    "id": "044",
+    "slug": "thread-switch",
+    "en": "Thread switch",
+    "zh": "会话切换",
+    "hint": {
+      "zh": "切换会话，识别迟到的消息",
+      "en": "Switch threads while replies arrive"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "左列选中项与右侧标题同步更新，迟到消息不带走焦点",
+      "en": "Alternating conversations. Switch threads while replies arrive"
+    },
+    "avoid": {
+      "zh": "需同时监控多段对话",
+      "en": "Monitoring several threads"
+    },
+    "use": "快速切换多个聊天线程",
+    "ms": 240,
+    "useEn": "Alternating conversations"
+  },
+  {
+    "id": "039",
+    "slug": "result-swap",
+    "en": "Result relay",
+    "zh": "搜索结果防错位",
+    "hint": {
+      "zh": "快速切换关键词，只显示最后一次的结果",
+      "en": "Switch terms quickly to ignore stale results"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "输入新词时旧结果保留到新结果到达，忽略迟到响应",
+      "en": "Overlapping search requests. Switch terms quickly to ignore stale results"
+    },
+    "avoid": {
+      "zh": "本地即时搜索",
+      "en": "Instant local search"
+    },
+    "use": "检索条件频繁变化、结果异步返回",
+    "ms": 240,
+    "useEn": "Overlapping search requests"
+  },
+  {
+    "id": "045",
+    "slug": "draft-delay",
+    "en": "Save latency",
+    "zh": "自动保存",
+    "hint": {
+      "zh": "试试保存延迟或失败后重试",
+      "en": "Compare instant saves, delays and retry"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "短时保存不闪提示，持续等待才出现状态，失败持续可见",
+      "en": "Tracking draft saves. Compare instant saves, delays and retry"
+    },
+    "avoid": {
+      "zh": "不可重试的写入",
+      "en": "Non-retryable writes"
+    },
+    "use": "写作途中确认草稿是否落盘",
+    "ms": 240,
+    "useEn": "Tracking draft saves"
+  },
+  {
+    "id": "049",
+    "slug": "chapter-retry",
+    "en": "Resume interrupted loading",
+    "zh": "断点续传",
+    "hint": {
+      "zh": "导入中断后，点重试从第 3 章继续",
+      "en": "Retry the failed chapter without restarting the others"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "从失败章节重试，完成的章节不重复播放进度",
+      "en": "Interrupted chapter loads. Retry the failed chapter without restarting the others"
+    },
+    "avoid": {
+      "zh": "没有断点的下载",
+      "en": "Non-resumable downloads"
+    },
+    "use": "长文加载中断后从断点继续",
+    "ms": 340,
+    "useEn": "Interrupted chapter loads"
+  },
+  {
+    "id": "059",
+    "slug": "bookmark-fold",
+    "en": "Bookmark fold",
+    "zh": "书签展开",
+    "hint": {
+      "zh": "展开剩余书签，保持首行不动",
+      "en": "Reveal more bookmarks without moving the first"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "展开更多时旧书签保持位置，新行从末尾露出",
+      "en": "Revisiting a marked page. Reveal more bookmarks without moving the first"
+    },
+    "avoid": {
+      "zh": "跨书籍全局搜索",
+      "en": "Global search"
+    },
+    "use": "通过书签快速找回阅读位置",
+    "ms": 340,
+    "useEn": "Revisiting a marked page"
+  },
+  {
+    "id": "065",
+    "slug": "batch-pick",
+    "en": "Batch shelf",
+    "zh": "批量选择",
+    "hint": {
+      "zh": "选中一条笔记，显示批量操作",
+      "en": "Select notes with a visible two item limit"
+    },
+    "category": "control",
+    "task": {
+      "zh": "勾选首条才显现批量操作，最多可选数和当前数量同步变化",
+      "en": "Managing a selection limit. Select notes with a visible two item limit"
+    },
+    "avoid": {
+      "zh": "不限制条数的选择",
+      "en": "Unlimited selection"
+    },
+    "use": "整理多项资源后统一操作",
+    "ms": 240,
+    "useEn": "Managing a selection limit"
+  },
+  {
+    "id": "068",
+    "slug": "margin-map",
+    "en": "Margin map",
+    "zh": "跳转前预览",
+    "hint": {
+      "zh": "悬停页码预读，点击跳转",
+      "en": "Preview pages on hover and click to jump"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "指向标记先预览临近文字，确认后才移动正文",
+      "en": "Locating a margin note. Preview pages on hover and click to jump"
+    },
+    "avoid": {
+      "zh": "无分页的短文",
+      "en": "Short unpaged text"
+    },
+    "use": "通过旁注快速定位长文段落",
+    "ms": 240,
+    "useEn": "Locating a margin note"
+  },
+  {
+    "id": "069",
+    "slug": "page-overlay",
+    "en": "Page overlay",
+    "zh": "PDF标注层",
+    "hint": {
+      "zh": "选中标注，按 Esc 分层退出",
+      "en": "Select a mark and press Escape twice to leave"
+    },
+    "category": "media",
+    "task": {
+      "zh": "选中标注后突出局部，第一次退出只取消选择",
+      "en": "Checking a document overlay. Select a mark and press Escape twice to leave"
+    },
+    "avoid": {
+      "zh": "需要并排长期阅读",
+      "en": "Extended parallel reading"
+    },
+    "use": "校对扫描稿与标注的位置",
+    "ms": 220,
+    "useEn": "Checking a document overlay"
+  },
+  {
+    "id": "078",
+    "slug": "sentence-pair",
+    "en": "Sentence pair",
+    "zh": "逐句核对",
+    "hint": {
+      "zh": "逐句查看依据，识别无法证实的判断",
+      "en": "Match each claim to evidence and flag uncertainty"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "逐句移动时只更新当前依据，低匹配句明确保留不确定状态",
+      "en": "Bilingual proofreading. Match each claim to evidence and flag uncertainty"
+    },
+    "avoid": {
+      "zh": "来源未授权",
+      "en": "Restricted originals"
+    },
+    "use": "逐句校对译文与原文",
+    "ms": 340,
+    "useEn": "Bilingual proofreading"
+  },
+  {
+    "id": "080",
+    "slug": "parallel-draft",
+    "en": "Swap drafts",
+    "zh": "左右对调",
+    "hint": {
+      "zh": "交换两版内容，对照同一段文字",
+      "en": "Swap drafts while keeping the paragraph aligned"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "切换历史版本时沿用同一段落的比较位置",
+      "en": "Switching the reference version. Swap drafts while keeping the paragraph aligned"
+    },
+    "avoid": {
+      "zh": "无法按段对应的文稿",
+      "en": "Unrelated drafts"
+    },
+    "use": "比较两个版本时切换参照方向",
+    "ms": 340,
+    "useEn": "Switching the reference version"
+  },
+  {
+    "id": "085",
+    "slug": "resolve-diff",
+    "en": "Conflict choice",
+    "zh": "冲突选择",
+    "hint": {
+      "zh": "选择本地或快照，检查保留字段",
+      "en": "Choose which version will supply the changed fields"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "在本地与快照之间切换时仅强调将保留的字段",
+      "en": "Resolving version conflicts. Choose which version will supply the changed fields"
+    },
+    "avoid": {
+      "zh": "需要逐字段合并",
+      "en": "Field-level merges"
+    },
+    "use": "同步时需决定保留哪个版本",
+    "ms": 240,
+    "useEn": "Resolving version conflicts"
+  },
+  {
+    "id": "096",
+    "slug": "page-seek",
+    "en": "Page seek",
+    "zh": "页码定位",
+    "hint": {
+      "zh": "试试越界页码，再跳到有效页",
+      "en": "Enter an invalid page then jump to a valid one"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "拒绝无效页码时保留上一页，成功才让新页接替",
+      "en": "Jumping to a known page. Enter an invalid page then jump to a valid one"
+    },
+    "avoid": {
+      "zh": "章节页数未知",
+      "en": "Unknown page count"
+    },
+    "use": "知道页码时快速跳转",
+    "ms": 240,
+    "useEn": "Jumping to a known page"
+  },
+  {
+    "id": "102",
+    "slug": "year-bridge",
+    "en": "Year bridge",
+    "zh": "跨年周报",
+    "hint": {
+      "zh": "从年末翻到新年，保留周序",
+      "en": "Follow the weekly sequence across New Year"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "从年末切到年初时保留周序与当前周的关联",
+      "en": "Weeks spanning New Year. Follow the weekly sequence across New Year"
+    },
+    "avoid": {
+      "zh": "每月统计",
+      "en": "Monthly summaries"
+    },
+    "use": "周报横跨新旧年份",
+    "ms": 300,
+    "useEn": "Weeks spanning New Year"
+  },
+  {
+    "id": "115",
+    "slug": "prompt-join",
+    "en": "Prompt join",
+    "zh": "追问带上下文",
+    "hint": {
+      "zh": "预览追问，保留已经输入的内容",
+      "en": "Preview a follow-up without losing typed text"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "从建议追问接入输入区，已有输入时先预览合并结果",
+      "en": "Following up on an answer. Preview a follow-up without losing typed text"
+    },
+    "avoid": {
+      "zh": "不应自动拼接的独立问题",
+      "en": "Independent questions"
+    },
+    "use": "基于上一段回答继续提问",
+    "ms": 340,
+    "useEn": "Following up on an answer"
+  },
+  {
+    "id": "116",
+    "slug": "evidence-fold",
+    "en": "Evidence fold",
+    "zh": "断言展开证据",
+    "hint": {
+      "zh": "展开结论，再查看一条来源",
+      "en": "Open a claim and inspect a source"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "从结论逐层展开各条来源，收起后焦点回到原断言",
+      "en": "Tracing a claim to evidence. Open a claim and inspect a source"
+    },
+    "avoid": {
+      "zh": "源材料不可访问",
+      "en": "Inaccessible evidence"
+    },
+    "use": "审阅需要证据支撑的断言",
+    "ms": 340,
+    "useEn": "Tracing a claim to evidence"
+  },
+  {
+    "id": "123",
+    "slug": "type-reset",
+    "en": "Type reset",
+    "zh": "排版恢复",
+    "hint": {
+      "zh": "放大排版，再恢复默认",
+      "en": "Enlarge text and reset all reading settings"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "恢复默认时联动字号、行距与版心，目标句保持可见",
+      "en": "Reverting type changes. Enlarge text and reset all reading settings"
+    },
+    "avoid": {
+      "zh": "整页固定排版",
+      "en": "Fixed pages"
+    },
+    "use": "试过多组排版后回到初始设置",
+    "ms": 340,
+    "useEn": "Reverting type changes"
+  },
+  {
+    "id": "129",
+    "slug": "parallel-claims",
+    "en": "Parallel claims",
+    "zh": "观点与争议",
+    "hint": {
+      "zh": "从主题进入分歧对照",
+      "en": "Reveal two competing claims with their sources"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "从主题切到争议时并列呈现分歧，相关出处保持在同一行",
+      "en": "Comparing opposing claims. Reveal two competing claims with their sources"
+    },
+    "avoid": {
+      "zh": "没有对应证据的争论",
+      "en": "Unsupported opinions"
+    },
+    "use": "对照不同立场的材料",
+    "ms": 260,
+    "useEn": "Comparing opposing claims"
+  },
+  {
+    "id": "133",
+    "slug": "add-sources",
+    "en": "Source basket",
+    "zh": "专题加资料",
+    "hint": {
+      "zh": "点选资料，核对已加入数量",
+      "en": "Add sources and check the count"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "选择搜索结果后就地标明已加入，专题数量同步更新",
+      "en": "Adding reading material. Add sources and check the count"
+    },
+    "avoid": {
+      "zh": "超出访问权限的资料",
+      "en": "Restricted material"
+    },
+    "use": "为已有专题补充参考材料",
+    "ms": 340,
+    "useEn": "Adding reading material"
+  },
+  {
+    "id": "142",
+    "slug": "report-rows",
+    "en": "Report rows",
+    "zh": "报告增删行",
+    "hint": {
+      "zh": "新增一行，删除后继续编辑",
+      "en": "Add and remove rows without losing focus"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "新增后聚焦新行，删除时把焦点交给最近的可编辑条目",
+      "en": "Editing a short report. Add and remove rows without losing focus"
+    },
+    "avoid": {
+      "zh": "长表格批量导入",
+      "en": "Bulk table imports"
+    },
+    "use": "报告里随时增删比较项",
+    "ms": 240,
+    "useEn": "Editing a short report"
+  },
+  {
+    "id": "145",
+    "slug": "paired-papers",
+    "en": "Paper pair",
+    "zh": "多篇对比",
+    "hint": {
+      "zh": "选中两篇，进入并排对照",
+      "en": "Select both studies and open the comparison"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "勾选第二篇后对比入口变为可用，取消时解释数量要求",
+      "en": "Reading multiple papers side by side. Select both studies and open the comparison"
+    },
+    "avoid": {
+      "zh": "只有一份来源",
+      "en": "One source"
+    },
+    "use": "横向核对多篇资料",
+    "ms": 220,
+    "useEn": "Reading multiple papers side by side"
+  },
+  {
+    "id": "154",
+    "slug": "next-pick",
+    "en": "Next pick",
+    "zh": "减少推荐",
+    "hint": {
+      "zh": "只替换当前推荐，保留相邻条目",
+      "en": "Replace just the current recommendation"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "反馈后只替换当前推荐，旁边其他内容不重新入场",
+      "en": "Fine-tuning recommendations. Replace just the current recommendation"
+    },
+    "avoid": {
+      "zh": "需要真实推荐模型的评估",
+      "en": "Evaluating a recommender"
+    },
+    "use": "调整后续推荐内容",
+    "ms": 300,
+    "useEn": "Fine-tuning recommendations"
+  },
+  {
+    "id": "155",
+    "slug": "week-recap",
+    "en": "Week recap",
+    "zh": "周回顾展开",
+    "hint": {
+      "zh": "从结论展开本周阅读依据",
+      "en": "Expand the sources behind a weekly finding"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "从一句结论向下展开来源，收起时保留该结论的阅读高度",
+      "en": "Reviewing a week. Expand the sources behind a weekly finding"
+    },
+    "avoid": {
+      "zh": "单条记录",
+      "en": "One record"
+    },
+    "use": "回顾一周内的关键变化",
+    "ms": 340,
+    "useEn": "Reviewing a week"
+  },
+  {
+    "id": "157",
+    "slug": "connection-toggle",
+    "en": "Connection latch",
+    "zh": "异步开关",
+    "hint": {
+      "zh": "模拟连接失败，看开关如何恢复",
+      "en": "Simulate connection success and rollback"
+    },
+    "category": "control",
+    "task": {
+      "zh": "等待期间保留旧状态，失败恢复开关并在附近说明原因",
+      "en": "Temporarily disabling a connection. Simulate connection success and rollback"
+    },
+    "avoid": {
+      "zh": "真实网络状态监测",
+      "en": "Connectivity monitoring"
+    },
+    "use": "临时停用已有连接",
+    "ms": 340,
+    "useEn": "Temporarily disabling a connection"
+  },
+  {
+    "id": "005",
+    "slug": "progress-anchor",
+    "en": "Progress anchor",
+    "zh": "图片加载后校正进度",
+    "hint": {
+      "zh": "插图载入后，阅读进度随篇幅更新",
+      "en": "Load a figure and watch the progress correct"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "图片迟到导致全文变长时，进度平缓校正，主动拖动滚动条时紧跟",
+      "en": "Lazy-loaded chapters. Load a figure and watch the progress correct"
+    },
+    "avoid": {
+      "zh": "固定长度的内容",
+      "en": "Fixed-length content"
+    },
+    "use": "长文分节加载时显示总进度",
+    "ms": 340,
+    "useEn": "Lazy-loaded chapters"
+  },
+  {
+    "id": "007",
+    "slug": "code-fold",
+    "en": "Code fold",
+    "zh": "折叠代码块",
+    "hint": {
+      "zh": "展开长代码，再收回摘要",
+      "en": "Expand the code and collapse from the bottom"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "从长代码底部收起时带回代码标题，避免跳去下一节",
+      "en": "Code-heavy tutorials. Expand the code and collapse from the bottom"
+    },
+    "avoid": {
+      "zh": "需要始终完整显示的内容",
+      "en": "Always-visible examples"
+    },
+    "use": "教程穿插大段示例代码",
+    "ms": 340,
+    "useEn": "Code-heavy tutorials"
+  },
+  {
+    "id": "008",
+    "slug": "anchor-copy",
+    "en": "Section link",
+    "zh": "小节链接复制",
+    "hint": {
+      "zh": "复制本节地址，失败时可手动选择",
+      "en": "Copy the section link or select it manually"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "标题旁链接变为确认符，失败时保留手动复制入口",
+      "en": "Sharing a section. Copy the section link or select it manually"
+    },
+    "avoid": {
+      "zh": "非公开的私密地址",
+      "en": "Private links"
+    },
+    "use": "把同事带到文档的某个小节",
+    "ms": 240,
+    "useEn": "Sharing a section"
+  },
+  {
+    "id": "011",
+    "slug": "post-in-place",
+    "en": "Reply handoff",
+    "zh": "发送失败重试",
+    "hint": {
+      "zh": "发送失败后，在原消息上重试",
+      "en": "Simulate a failed reply and retry without retyping"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "发布成功后编辑区让位给新回复，失败时保留原文",
+      "en": "Following a submitted reply. Simulate a failed reply and retry without retyping"
+    },
+    "avoid": {
+      "zh": "真实社交发布",
+      "en": "Public posting"
+    },
+    "use": "回复提交后需要找到自己的留言",
+    "ms": 240,
+    "useEn": "Following a submitted reply"
+  },
+  {
+    "id": "014",
+    "slug": "return-mark",
+    "en": "Return mark",
+    "zh": "延伸阅读返回",
+    "hint": {
+      "zh": "读一篇关联文章，再返回列表",
+      "en": "Open a related article and return to the same row"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "打开相关文章再返回时短暂标明上次点开的标题",
+      "en": "Returning from related reading. Open a related article and return to the same row"
+    },
+    "avoid": {
+      "zh": "不保留访问历史",
+      "en": "No history available"
+    },
+    "use": "看完相关文章后接着读原文",
+    "ms": 240,
+    "useEn": "Returning from related reading"
+  },
+  {
+    "id": "016",
+    "slug": "cover-reserve",
+    "en": "Cover reserve",
+    "zh": "图片加载失败",
+    "hint": {
+      "zh": "模拟图片加载失败，在原位重试",
+      "en": "Test missing artwork and retry at the same size"
+    },
+    "category": "media",
+    "task": {
+      "zh": "用等比例纸面承接手绘图，载入失败留下可读书名",
+      "en": "Loading shelf art. Test missing artwork and retry at the same size"
+    },
+    "avoid": {
+      "zh": "必须验证真实图像下载",
+      "en": "Testing image delivery"
+    },
+    "use": "书架图片加载慢且尺寸固定",
+    "ms": 320,
+    "useEn": "Loading shelf art"
+  },
+  {
+    "id": "019",
+    "slug": "article-skeleton",
+    "en": "Text skeleton",
+    "zh": "骨架屏加载",
+    "hint": {
+      "zh": "加载正文，观察占位内容如何消失",
+      "en": "Replay a staged text load"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "标题先落定，正文按段替换占位，已读段不再闪动",
+      "en": "Stable article layouts. Replay a staged text load"
+    },
+    "avoid": {
+      "zh": "需要即时呈现的本地文字",
+      "en": "Instant local text"
+    },
+    "use": "排版固定、内容异步返回的文章",
+    "ms": 240,
+    "useEn": "Stable article layouts"
+  },
+  {
+    "id": "020",
+    "slug": "list-fill",
+    "en": "List fill",
+    "zh": "分批加载列表",
+    "hint": {
+      "zh": "逐批填入新内容，已加载的行保持不动",
+      "en": "Fill empty slots without remounting earlier results"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "新数据复用占位高度，刷新时保留已有条目",
+      "en": "Loading more results. Fill empty slots without remounting earlier results"
+    },
+    "avoid": {
+      "zh": "动态行高差别太大",
+      "en": "Highly variable row heights"
+    },
+    "use": "翻到列表末尾继续加载",
+    "ms": 300,
+    "useEn": "Loading more results"
+  },
+  {
+    "id": "030",
+    "slug": "refresh-proof",
+    "en": "Image refresh",
+    "zh": "验证图换新",
+    "hint": {
+      "zh": "换一张样图，失败时保留旧图",
+      "en": "Refresh the sample graphic and preserve it on failure"
+    },
+    "category": "control",
+    "task": {
+      "zh": "旧图保持尺寸到新图解码完成，换图失败仍能重试",
+      "en": "Replacing an unclear image. Refresh the sample graphic and preserve it on failure"
+    },
+    "avoid": {
+      "zh": "真实身份验证",
+      "en": "Identity checks"
+    },
+    "use": "验证码难以辨认时换一张",
+    "ms": 240,
+    "useEn": "Replacing an unclear image"
+  },
+  {
+    "id": "025",
+    "slug": "align-option",
+    "en": "Selected option",
+    "zh": "选项定位",
+    "hint": {
+      "zh": "展开后按方向键浏览，回车确认",
+      "en": "Browse with arrows and commit with Enter"
+    },
+    "category": "control",
+    "task": {
+      "zh": "展开就让已选项可见，键盘浏览与确认选中分开呈现",
+      "en": "Finding the selected option. Browse with arrows and commit with Enter"
+    },
+    "avoid": {
+      "zh": "超长选项列表",
+      "en": "Huge menus"
+    },
+    "use": "在长菜单里找到当前选择",
+    "ms": 180,
+    "useEn": "Finding the selected option"
+  },
+  {
+    "id": "108",
+    "slug": "option-search",
+    "en": "Option search",
+    "zh": "可搜索下拉框",
+    "hint": {
+      "zh": "展开选择框，输入关键词筛选颜色",
+      "en": "Filter choices and clear to return to the selection"
+    },
+    "category": "control",
+    "task": {
+      "zh": "清空查询后返回已选项，输入法确认不误选第一项",
+      "en": "Filtering a long menu. Filter choices and clear to return to the selection"
+    },
+    "avoid": {
+      "zh": "需要模糊检索的长文",
+      "en": "Full-text fuzzy search"
+    },
+    "use": "从大量选项里按名称查找",
+    "ms": 180,
+    "useEn": "Filtering a long menu"
+  },
+  {
+    "id": "156",
+    "slug": "model-scope",
+    "en": "Model scope",
+    "zh": "跨连接选模型",
+    "hint": {
+      "zh": "选择同名模型，辨认连接来源",
+      "en": "Pick between identically named models on different connections"
+    },
+    "category": "control",
+    "task": {
+      "zh": "同名模型保持连接名可见，键盘切换时仅改变候选态",
+      "en": "Choosing a model by provider. Pick between identically named models on different connections"
+    },
+    "avoid": {
+      "zh": "需要联网获取模型清单",
+      "en": "Fetching a live model list"
+    },
+    "use": "跨服务选择不同的模型",
+    "ms": 180,
+    "useEn": "Choosing a model by provider"
+  },
+  {
+    "id": "040",
+    "slug": "answer-follow",
+    "en": "Smart scroll",
+    "zh": "智能滚动",
+    "hint": {
+      "zh": "先回看开头，再追加一条，阅读位置不会跳动",
+      "en": "Go to the start, then add a line without losing your place"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "在文章、聊天和操作记录中追加内容。只在底部自动跟随，上翻后显示未读数量。",
+      "en": "Follow new entries only at the bottom. Count unread items while browsing older content."
+    },
+    "avoid": {
+      "zh": "需要强制滚动的场景",
+      "en": "Forced scrolling"
+    },
+    "use": "长回答、聊天记录和实时日志",
+    "ms": 260,
+    "useEn": "Streaming answers, chats and activity logs"
+  },
+  {
+    "id": "076",
+    "slug": "chat-dock",
+    "en": "Chat dock",
+    "zh": "对话停靠",
+    "hint": {
+      "zh": "查看旧消息，再模拟新消息到达",
+      "en": "Read older messages and simulate incoming replies"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "上翻查看旧答时新增内容计入底部提示，点按回到最新",
+      "en": "Reading while chatting. Read older messages and simulate incoming replies"
+    },
+    "avoid": {
+      "zh": "需要即时弹出的警报",
+      "en": "Urgent alerts"
+    },
+    "use": "阅读时临时唤起对话",
+    "ms": 300,
+    "useEn": "Reading while chatting"
+  },
+  {
+    "id": "077",
+    "slug": "type-history",
+    "en": "Layout history",
+    "zh": "排版历史",
+    "hint": {
+      "zh": "翻看旧指令，追加一条新指令",
+      "en": "Review old commands and append a new one"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "向上查看指令时保留阅读位置，继续跟随时再移动到底部",
+      "en": "Comparing type settings. Review old commands and append a new one"
+    },
+    "avoid": {
+      "zh": "单次应用的指令",
+      "en": "One-off commands"
+    },
+    "use": "比较几套阅读排版",
+    "ms": 260,
+    "useEn": "Comparing type settings"
+  },
+  {
+    "id": "036",
+    "slug": "lead-story",
+    "en": "Lead story",
+    "zh": "头条进入正文",
+    "hint": {
+      "zh": "打开头条，跟随标题回到首页",
+      "en": "Expand the lead and follow the headline back"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "用同一标题衔接首页与文章，返回时复原首屏位置",
+      "en": "Opening a lead story. Expand the lead and follow the headline back"
+    },
+    "avoid": {
+      "zh": "多屏跨站导航",
+      "en": "Cross-site navigation"
+    },
+    "use": "从头条摘要展开长报道",
+    "ms": 340,
+    "useEn": "Opening a lead story"
+  },
+  {
+    "id": "037",
+    "slug": "project-actions",
+    "en": "Project actions",
+    "zh": "项目访问入口",
+    "hint": {
+      "zh": "选中项目，预览访问与代码入口",
+      "en": "Focus a project and inspect its action targets"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "聚焦项目名时展开访问与代码操作，不让邻项换行",
+      "en": "Occasional repository links. Focus a project and inspect its action targets"
+    },
+    "avoid": {
+      "zh": "真实外链跳转",
+      "en": "External redirects"
+    },
+    "use": "作品列表偶尔需要访问仓库",
+    "ms": 340,
+    "useEn": "Occasional repository links"
+  },
+  {
+    "id": "038",
+    "slug": "filter-slide",
+    "en": "Filter slide",
+    "zh": "分类换稿",
+    "hint": {
+      "zh": "切换分类，跟住跨分类的文章",
+      "en": "Filter while tracking a shared article"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "筛选后留在列表中的文章保持身份，新增标题随后出现",
+      "en": "Keeping context across filters. Filter while tracking a shared article"
+    },
+    "avoid": {
+      "zh": "互斥且无重叠的内容",
+      "en": "Unrelated content"
+    },
+    "use": "切换分类时保留列表上下文",
+    "ms": 340,
+    "useEn": "Keeping context across filters"
+  },
+  {
+    "id": "041",
+    "slug": "serial-read",
+    "en": "Series handoff",
+    "zh": "合集顺读",
+    "hint": {
+      "zh": "打开一章，读完后继续下一章",
+      "en": "Finish a chapter and return to the next one"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "读完返回合集时保留刚读条目，下一篇就在视线下方",
+      "en": "Reading a series in order. Finish a chapter and return to the next one"
+    },
+    "avoid": {
+      "zh": "不固定顺序的文章",
+      "en": "Unordered articles"
+    },
+    "use": "连续阅读同一合集的多篇文章",
+    "ms": 240,
+    "useEn": "Reading a series in order"
+  },
+  {
+    "id": "042",
+    "slug": "path-drill",
+    "en": "Path drill",
+    "zh": "知识库层级",
+    "hint": {
+      "zh": "向下浏览，用路径返回父级",
+      "en": "Drill down and return through breadcrumbs"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "从主题深入目录时保留父路径，返回沿原层级收起",
+      "en": "Nested collections. Drill down and return through breadcrumbs"
+    },
+    "avoid": {
+      "zh": "只有单层的目录",
+      "en": "Flat indexes"
+    },
+    "use": "在多层知识库中逐级返回",
+    "ms": 240,
+    "useEn": "Nested collections"
+  },
+  {
+    "id": "043",
+    "slug": "access-request",
+    "en": "Access request",
+    "zh": "阅读申请",
+    "hint": {
+      "zh": "模拟申请与撤回失败",
+      "en": "Request access and simulate a failed withdrawal"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "提交后申请入口就地换成待处理，撤回失败不提前解锁",
+      "en": "Requesting article access. Request access and simulate a failed withdrawal"
+    },
+    "avoid": {
+      "zh": "真实权限变更",
+      "en": "Changing permissions"
+    },
+    "use": "受限文章需先申请权限",
+    "ms": 240,
+    "useEn": "Requesting article access"
+  },
+  {
+    "id": "046",
+    "slug": "image-insert",
+    "en": "Reserved image",
+    "zh": "图片插入",
+    "hint": {
+      "zh": "插入配图，继续编辑下方文字",
+      "en": "Reserve a figure while editing the next line"
+    },
+    "category": "media",
+    "task": {
+      "zh": "在光标处预占图片尺寸，上传期间仍能继续写下一行",
+      "en": "Placing an image at the caret. Reserve a figure while editing the next line"
+    },
+    "avoid": {
+      "zh": "真实文件上传",
+      "en": "Uploading a file"
+    },
+    "use": "正文光标处插入配图",
+    "ms": 320,
+    "useEn": "Placing an image at the caret"
+  },
+  {
+    "id": "048",
+    "slug": "category-create",
+    "en": "Category create",
+    "zh": "新建并选中",
+    "hint": {
+      "zh": "新建分类后，自动选中它",
+      "en": "Create a local category and select it"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "新建分类直接回到已选位置，关闭输入后保留标题行",
+      "en": "Creating a missing category. Create a local category and select it"
+    },
+    "avoid": {
+      "zh": "真实后台写入",
+      "en": "Database writes"
+    },
+    "use": "整理内容时顺手建一个分类",
+    "ms": 340,
+    "useEn": "Creating a missing category"
+  },
+  {
+    "id": "051",
+    "slug": "history-scope",
+    "en": "Full scope",
+    "zh": "历史筛选",
+    "hint": {
+      "zh": "筛选历史，再查看清空范围",
+      "en": "Filter history and preview full removal scope"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "清空前显示实际影响范围，筛选条件留在原处",
+      "en": "Browsing history by period. Filter history and preview full removal scope"
+    },
+    "avoid": {
+      "zh": "真实浏览历史",
+      "en": "Accessing private history"
+    },
+    "use": "按时段查找历史记录",
+    "ms": 340,
+    "useEn": "Browsing history by period"
+  },
+  {
+    "id": "047",
+    "slug": "confirm-upload",
+    "en": "Upload receipt",
+    "zh": "文件上传进度",
+    "hint": {
+      "zh": "上传完成后，等待服务器确认",
+      "en": "Separate transfer from cloud confirmation"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "区分传完与服务端确认，只在确认后将附件归入完成组",
+      "en": "Confirming cloud delivery. Separate transfer from cloud confirmation"
+    },
+    "avoid": {
+      "zh": "真实文件上传",
+      "en": "Testing upload reliability"
+    },
+    "use": "本地保存后还要确认上传完成",
+    "ms": 340,
+    "useEn": "Confirming cloud delivery"
+  },
+  {
+    "id": "084",
+    "slug": "bind-volumes",
+    "en": "Binding order",
+    "zh": "多书合并",
+    "hint": {
+      "zh": "依次检查两本书的合并顺序",
+      "en": "Follow two books into a merged volume"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "依次显出来源顺序，长时间等待切换阶段文案，不虚构百分比",
+      "en": "Combining volumes. Follow two books into a merged volume"
+    },
+    "avoid": {
+      "zh": "真实大文件处理",
+      "en": "Large-file processing"
+    },
+    "use": "将多个分卷整理成一本书",
+    "ms": 520,
+    "useEn": "Combining volumes"
+  },
+  {
+    "id": "112",
+    "slug": "backup-stages",
+    "en": "Backup stages",
+    "zh": "备份导出",
+    "hint": {
+      "zh": "在写盘模拟中取消，再重试",
+      "en": "Cancel a mock backup during write and retry"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "区分选择位置、写盘与完成，取消不出现成功提示",
+      "en": "Tracking an archive export. Cancel a mock backup during write and retry"
+    },
+    "avoid": {
+      "zh": "真实备份",
+      "en": "Data protection"
+    },
+    "use": "导出大型资料库并核对进度",
+    "ms": 240,
+    "useEn": "Tracking an archive export"
+  },
+  {
+    "id": "121",
+    "slug": "poster-status",
+    "en": "Poster status",
+    "zh": "分享长图",
+    "hint": {
+      "zh": "预览范围，区分保存与复制状态",
+      "en": "Preview a mock export with separate save and copy steps"
+    },
+    "category": "media",
+    "task": {
+      "zh": "先展示生成范围，再分别显示本地保存与链接复制结果",
+      "en": "Checking an image before sharing. Preview a mock export with separate save and copy steps"
+    },
+    "avoid": {
+      "zh": "实际上传或复制链接",
+      "en": "Publishing an image"
+    },
+    "use": "分享前检查长图生成结果",
+    "ms": 340,
+    "useEn": "Checking an image before sharing"
+  },
+  {
+    "id": "143",
+    "slug": "intake-line",
+    "en": "Intake line",
+    "zh": "收藏处理队列",
+    "hint": {
+      "zh": "模拟抓取失败，在原行重试",
+      "en": "Retry a failed mock capture in the same row"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "链接入库、抓取、整理共用同一行，失败留在原地重试",
+      "en": "Processing saved links. Retry a failed mock capture in the same row"
+    },
+    "avoid": {
+      "zh": "真实网络请求",
+      "en": "Network requests"
+    },
+    "use": "多条收藏需要依次处理",
+    "ms": 340,
+    "useEn": "Processing saved links"
+  },
+  {
+    "id": "111",
+    "slug": "snapshot-roll",
+    "en": "Snapshot roll",
+    "zh": "快照合并",
+    "hint": {
+      "zh": "预览新增与冲突，再模拟合并",
+      "en": "Review the counts before a simulated snapshot merge"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "预览新增与冲突数量，合并完成再更新本地快照时间",
+      "en": "Reviewing autosaves. Review the counts before a simulated snapshot merge"
+    },
+    "avoid": {
+      "zh": "真实同步",
+      "en": "Real synchronization"
+    },
+    "use": "多次自动保存后整理历史记录",
+    "ms": 340,
+    "useEn": "Reviewing autosaves"
+  },
+  {
+    "id": "050",
+    "slug": "image-batch",
+    "en": "Figure batch",
+    "zh": "图片批量替换",
+    "hint": {
+      "zh": "逐张替换插图，失败项原位重试",
+      "en": "Retry the failed figure in place"
+    },
+    "category": "media",
+    "task": {
+      "zh": "文中本地图片逐张换为云端资源，失败项留在原段",
+      "en": "Replacing shared images. Retry the failed figure in place"
+    },
+    "avoid": {
+      "zh": "服务器图片处理",
+      "en": "Server image processing"
+    },
+    "use": "批量更新同一套素材",
+    "ms": 320,
+    "useEn": "Replacing shared images"
+  },
+  {
+    "id": "081",
+    "slug": "dual-run",
+    "en": "Two tracks",
+    "zh": "双栏生成",
+    "hint": {
+      "zh": "比较两个模拟任务的进度与失败",
+      "en": "Compare two independent simulated streams"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "较快一侧完成后停稳，另一侧独立显示进度和失败",
+      "en": "Reading two drafts in parallel. Compare two independent simulated streams"
+    },
+    "avoid": {
+      "zh": "真实模型速度比较",
+      "en": "Benchmarking models"
+    },
+    "use": "同时查看两版生成结果",
+    "ms": 340,
+    "useEn": "Reading two drafts in parallel"
+  },
+  {
+    "id": "098",
+    "slug": "parse-pages",
+    "en": "Page parse",
+    "zh": "逐页解析",
+    "hint": {
+      "zh": "按模拟回调更新解析页码",
+      "en": "Update pages from simulated completion events"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "页码只随真实进度前进，长时间停留时显示当前阶段",
+      "en": "Multi-page parsing. Update pages from simulated completion events"
+    },
+    "avoid": {
+      "zh": "实际解析速度",
+      "en": "Timing a real parser"
+    },
+    "use": "多页文档解析耗时较长",
+    "ms": 340,
+    "useEn": "Multi-page parsing"
+  },
+  {
+    "id": "139",
+    "slug": "outline-fill",
+    "en": "Outline fill",
+    "zh": "大纲转正文",
+    "hint": {
+      "zh": "先看大纲，再逐节填充文字",
+      "en": "Keep headings in place as sections fill"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "章节标题先占位，再逐节填入文字，已展开章节不被顶走",
+      "en": "Expanding an outline. Keep headings in place as sections fill"
+    },
+    "avoid": {
+      "zh": "真正生成文章",
+      "en": "Generating prose"
+    },
+    "use": "从提纲逐节扩展为初稿",
+    "ms": 240,
+    "useEn": "Expanding an outline"
+  },
+  {
+    "id": "146",
+    "slug": "pause-batch",
+    "en": "Pause batch",
+    "zh": "批量暂停",
+    "hint": {
+      "zh": "暂停队列后原位继续",
+      "en": "Pause a simulated queue and resume from its current row"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "已处理内容留在原组，暂停后标出恢复将从哪一篇继续",
+      "en": "Pausing a batch. Pause a simulated queue and resume from its current row"
+    },
+    "avoid": {
+      "zh": "真实后台任务",
+      "en": "Running background tasks"
+    },
+    "use": "批量处理期间需要暂时停下",
+    "ms": 240,
+    "useEn": "Pausing a batch"
+  },
+  {
+    "id": "052",
+    "slug": "image-usage",
+    "en": "Image usage",
+    "zh": "图片仍被引用",
+    "hint": {
+      "zh": "检查插图引用后模拟移除",
+      "en": "Check dependencies before trying to remove an image"
+    },
+    "category": "media",
+    "task": {
+      "zh": "移除前展开关联内容，保留的文件不播放删除效果",
+      "en": "Checking image references. Check dependencies before trying to remove an image"
+    },
+    "avoid": {
+      "zh": "真实文件管理",
+      "en": "Deleting files"
+    },
+    "use": "清理素材前核对文章引用",
+    "ms": 340,
+    "useEn": "Checking image references"
+  },
+  {
+    "id": "054",
+    "slug": "approval-flow",
+    "en": "Review queue",
+    "zh": "列表移除与补位",
+    "hint": {
+      "zh": "处理首项，下一条申请自动补位",
+      "en": "Process a mock request and keep the next action aligned"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "操作成功后当前行折叠，下一条接到原操作位置",
+      "en": "Review queues. Process a mock request and keep the next action aligned"
+    },
+    "avoid": {
+      "zh": "真实审批",
+      "en": "Binding approvals"
+    },
+    "use": "连续审核多条待办事项",
+    "ms": 340,
+    "useEn": "Review queues"
+  },
+  {
+    "id": "057",
+    "slug": "sort-on-exit",
+    "en": "Sort on exit",
+    "zh": "收藏切换",
+    "hint": {
+      "zh": "点收藏，移出当前行后再排序",
+      "en": "Bookmark a row then move off it to sort"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "切换收藏时图标先确认，等指针离开再重排列表",
+      "en": "Managing a sorted collection. Bookmark a row then move off it to sort"
+    },
+    "avoid": {
+      "zh": "实时竞价排序",
+      "en": "Live ranking"
+    },
+    "use": "在收藏列表中连续整理多条内容",
+    "ms": 340,
+    "useEn": "Managing a sorted collection"
+  },
+  {
+    "id": "058",
+    "slug": "name-conflict",
+    "en": "File name conflict",
+    "zh": "同名文件冲突",
+    "hint": {
+      "zh": "还原同名文件，选择保留两份或取消",
+      "en": "Try a restore and inspect the name conflict"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "还原时提示重名，可保留两份或取消。原文件不会被覆盖。",
+      "en": "Restore a file under a new name or cancel without overwriting the existing file."
+    },
+    "avoid": {
+      "zh": "真实回收站",
+      "en": "Real trash recovery"
+    },
+    "use": "从回收站还原同名文件",
+    "ms": 240,
+    "useEn": "Restoring a duplicate title"
+  },
+  {
+    "id": "060",
+    "slug": "restore-lock",
+    "en": "Restore lock",
+    "zh": "恢复章节",
+    "hint": {
+      "zh": "恢复一章，观察其他操作的锁定",
+      "en": "Restore a chapter and watch the other actions lock"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "选中行进入等待，恢复成功才收起，其他操作显示锁定",
+      "en": "Checking a recovered chapter. Restore a chapter and watch the other actions lock"
+    },
+    "avoid": {
+      "zh": "真实文件恢复",
+      "en": "Recovering a file"
+    },
+    "use": "误删章节后核对恢复位置",
+    "ms": 340,
+    "useEn": "Checking a recovered chapter"
+  },
+  {
+    "id": "064",
+    "slug": "margin-shelf",
+    "en": "Margin shelf",
+    "zh": "侧栏新笔记",
+    "hint": {
+      "zh": "切换侧栏，再标注正文",
+      "en": "Toggle the sidebar and mark the sentence"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "正文划线后侧栏对应行轻显，面板关闭时只改计数",
+      "en": "Writing alongside a passage. Toggle the sidebar and mark the sentence"
+    },
+    "avoid": {
+      "zh": "跨端持久保存",
+      "en": "Cross-device persistence"
+    },
+    "use": "一边阅读一边新增笔记",
+    "ms": 340,
+    "useEn": "Writing alongside a passage"
+  },
+  {
+    "id": "066",
+    "slug": "orphan-note",
+    "en": "Orphan note",
+    "zh": "无法恢复的笔记",
+    "hint": {
+      "zh": "原章节缺失时保留可选文字",
+      "en": "Keep a note selectable if the chapter has gone"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "原章节缺失时就近展开原因，保留可复制的笔记正文",
+      "en": "Recovering an orphan note. Keep a note selectable if the chapter has gone"
+    },
+    "avoid": {
+      "zh": "含隐私的摘录",
+      "en": "Private excerpts"
+    },
+    "use": "原文丢失但仍需取回批注",
+    "ms": 240,
+    "useEn": "Recovering an orphan note"
+  },
+  {
+    "id": "067",
+    "slug": "note-compose",
+    "en": "Note compose",
+    "zh": "批注生成",
+    "hint": {
+      "zh": "保留上下文，等待批注样例",
+      "en": "Keep the source visible as a sample note appears"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "上下文保持可见，生成结束由预览接替等待文案",
+      "en": "Making a note from a passage. Keep the source visible as a sample note appears"
+    },
+    "avoid": {
+      "zh": "真实模型生成",
+      "en": "Model generation"
+    },
+    "use": "从选中的段落生成读书笔记",
+    "ms": 240,
+    "useEn": "Making a note from a passage"
+  },
+  {
+    "id": "073",
+    "slug": "summary-cancel",
+    "en": "Cancel summary",
+    "zh": "取消并重试",
+    "hint": {
+      "zh": "中止任务，再从头开始",
+      "en": "Cancel, retry and verify progress resets"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "取消时把等待态换成可重试入口，旧任务不影响新一轮",
+      "en": "Stopping a long summary. Cancel, retry and verify progress resets"
+    },
+    "avoid": {
+      "zh": "需要真实取消网络请求",
+      "en": "Network cancellation"
+    },
+    "use": "长摘要生成过程中允许取消",
+    "ms": 340,
+    "useEn": "Stopping a long summary"
+  },
+  {
+    "id": "074",
+    "slug": "tool-cluster",
+    "en": "Tool cluster",
+    "zh": "工具分组",
+    "hint": {
+      "zh": "展开工具，选一项返回",
+      "en": "Open tools, select one and restore focus"
+    },
+    "category": "control",
+    "task": {
+      "zh": "展开更多时先呈现当前可用命令，返回后焦点落回入口",
+      "en": "Secondary editor tools. Open tools, select one and restore focus"
+    },
+    "avoid": {
+      "zh": "常驻主操作",
+      "en": "Primary actions"
+    },
+    "use": "编辑器只在需要时展示次要工具",
+    "ms": 340,
+    "useEn": "Secondary editor tools"
+  },
+  {
+    "id": "075",
+    "slug": "cross-library",
+    "en": "Cross library",
+    "zh": "跨库命中",
+    "hint": {
+      "zh": "切换搜索范围，保留查询词",
+      "en": "Switch search scopes without losing the query"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "切换结果类型时保持查询不动，选中项预示将前往哪本书",
+      "en": "Searching multiple libraries. Switch search scopes without losing the query"
+    },
+    "avoid": {
+      "zh": "跨账号数据",
+      "en": "Cross-account access"
+    },
+    "use": "同时检索多个资料库",
+    "ms": 240,
+    "useEn": "Searching multiple libraries"
+  },
+  {
+    "id": "082",
+    "slug": "draft-links",
+    "en": "Draft links",
+    "zh": "卡片汇入成稿",
+    "hint": {
+      "zh": "选中段落，查看对应素材",
+      "en": "Select a paragraph and reveal its source"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "选中段落时对应素材保持突出，取消选择后恢复全文",
+      "en": "Turning excerpts into paragraphs. Select a paragraph and reveal its source"
+    },
+    "avoid": {
+      "zh": "段落和来源无法对应",
+      "en": "Untraceable sources"
+    },
+    "use": "把零散摘记组织为文章",
+    "ms": 340,
+    "useEn": "Turning excerpts into paragraphs"
+  },
+  {
+    "id": "089",
+    "slug": "reference-copy",
+    "en": "Reference copy",
+    "zh": "复制引用",
+    "hint": {
+      "zh": "切换引用格式，复制当前示例",
+      "en": "Change format and copy the sample citation"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "切换引用格式后预览就地更新，复制完成短暂替换按钮文字",
+      "en": "Copying an attributed excerpt. Change format and copy the sample citation"
+    },
+    "avoid": {
+      "zh": "正式学术引用校验",
+      "en": "Citation verification"
+    },
+    "use": "写作时带上出处复制原句",
+    "ms": 240,
+    "useEn": "Copying an attributed excerpt"
+  },
+  {
+    "id": "091",
+    "slug": "detail-orbit",
+    "en": "Orbit detail",
+    "zh": "展开节点详情",
+    "hint": {
+      "zh": "点选节点查看来源，关闭后回到原位置",
+      "en": "Reveal node details without covering the selected topic"
+    },
+    "category": "data",
+    "task": {
+      "zh": "打开详情时确保当前节点仍可见，关闭后回到原视野",
+      "en": "Reviewing node details. Reveal node details without covering the selected topic"
+    },
+    "avoid": {
+      "zh": "密集图谱编辑",
+      "en": "Dense graph editing"
+    },
+    "use": "保留图谱位置并查看节点资料",
+    "ms": 340,
+    "useEn": "Reviewing node details"
+  },
+  {
+    "id": "092",
+    "slug": "character-chain",
+    "en": "Character chain",
+    "zh": "人物关系",
+    "hint": {
+      "zh": "选择人物，主动揭开远端关系",
+      "en": "Choose a character and reveal distant links on demand"
+    },
+    "category": "data",
+    "task": {
+      "zh": "选中人物时先保留一跳关系，再按需揭示远端，隐藏剧透",
+      "en": "Tracing character relationships. Choose a character and reveal distant links on demand"
+    },
+    "avoid": {
+      "zh": "不能提前透露的人物结局",
+      "en": "Spoiler-sensitive stories"
+    },
+    "use": "沿人物关系逐层查找关联",
+    "ms": 340,
+    "useEn": "Tracing character relationships"
+  },
+  {
+    "id": "093",
+    "slug": "concept-merge",
+    "en": "Concept merge",
+    "zh": "概念归并",
+    "hint": {
+      "zh": "预览将合并的标签，再应用到样例",
+      "en": "Preview which tags disappear before merging"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "合并前展示哪些标签会失去独立身份，确认后其余组补位",
+      "en": "Consolidating duplicate concepts. Preview which tags disappear before merging"
+    },
+    "avoid": {
+      "zh": "有歧义的概念",
+      "en": "Ambiguous terms"
+    },
+    "use": "整理多个近义概念",
+    "ms": 340,
+    "useEn": "Consolidating duplicate concepts"
+  },
+  {
+    "id": "094",
+    "slug": "duplicate-choice",
+    "en": "Duplicate choice",
+    "zh": "重复卡片选择",
+    "hint": {
+      "zh": "切换两版笔记，选定保留项",
+      "en": "Inspect two note variants before keeping one"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "交替预览两条笔记的独有文字，决定保留哪一条后再折叠",
+      "en": "Choosing a duplicate to keep. Inspect two note variants before keeping one"
+    },
+    "avoid": {
+      "zh": "自动删除原始笔记",
+      "en": "Automatic deletion"
+    },
+    "use": "导入前决定保留哪张重复卡片",
+    "ms": 260,
+    "useEn": "Choosing a duplicate to keep"
+  },
+  {
+    "id": "099",
+    "slug": "toc-dedupe",
+    "en": "Index cleanup",
+    "zh": "目录去重",
+    "hint": {
+      "zh": "检查重复位置，确认后折叠",
+      "en": "Review duplicates by position before hiding them"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "合并重复目录项前展示会被去掉的链接及位置",
+      "en": "Reviewing a merged index. Review duplicates by position before hiding them"
+    },
+    "avoid": {
+      "zh": "同名但不同地址的章节",
+      "en": "Distinct chapters sharing a name"
+    },
+    "use": "合并文档后清理重复标题",
+    "ms": 340,
+    "useEn": "Reviewing a merged index"
+  },
+  {
+    "id": "100",
+    "slug": "estimate-wait",
+    "en": "Estimate wait",
+    "zh": "费用预估",
+    "hint": {
+      "zh": "更换范围，等待示例价格重算",
+      "en": "Change scope to recalculate a sample estimate"
+    },
+    "category": "data",
+    "task": {
+      "zh": "更换范围后更新估算与确认状态，未算完时不显示旧价格",
+      "en": "Estimating usage costs. Change scope to recalculate a sample estimate"
+    },
+    "avoid": {
+      "zh": "真实计费",
+      "en": "Billing"
+    },
+    "use": "启动按量计费的任务前",
+    "ms": 320,
+    "useEn": "Estimating usage costs"
+  },
+  {
+    "id": "103",
+    "slug": "guide-pause",
+    "en": "Guide pause",
+    "zh": "暂停引导",
+    "hint": {
+      "zh": "收起引导，再回到同一步",
+      "en": "Pause a guide and resume on the same step"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "收起时保留步骤，再次打开直接回到上次位置",
+      "en": "Pausing a walkthrough. Pause a guide and resume on the same step"
+    },
+    "avoid": {
+      "zh": "需要跨设备记忆的流程",
+      "en": "Cross-device tutorials"
+    },
+    "use": "熟悉操作后暂时停止提示",
+    "ms": 340,
+    "useEn": "Pausing a walkthrough"
+  },
+  {
+    "id": "109",
+    "slug": "tag-remainder",
+    "en": "Tag remainder",
+    "zh": "标签余量",
+    "hint": {
+      "zh": "展开隐藏标签，保留文字基线",
+      "en": "Expand wrapped tags without shifting the baseline"
+    },
+    "category": "control",
+    "task": {
+      "zh": "从加号展开隐藏标签，重新折叠时保持文字基线",
+      "en": "Tags in a narrow row. Expand wrapped tags without shifting the baseline"
+    },
+    "avoid": {
+      "zh": "需要横向滚动的工具栏",
+      "en": "Horizontally scrolling toolbars"
+    },
+    "use": "有限宽度内查看其余标签",
+    "ms": 340,
+    "useEn": "Tags in a narrow row"
+  },
+  {
+    "id": "118",
+    "slug": "reading-depth",
+    "en": "Reading depth",
+    "zh": "导读与精读",
+    "hint": {
+      "zh": "在同一节切换导读和精读",
+      "en": "Switch depth while staying in the same section"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "切换阅读层次时保留同一小节的上下文，没有对应段落则回标题",
+      "en": "Moving from overview to close reading. Switch depth while staying in the same section"
+    },
+    "avoid": {
+      "zh": "难以对应的文档",
+      "en": "Unrelated documents"
+    },
+    "use": "先看提要再决定是否精读",
+    "ms": 260,
+    "useEn": "Moving from overview to close reading"
+  },
+  {
+    "id": "119",
+    "slug": "report-refresh",
+    "en": "Report refresh",
+    "zh": "报告重新生成",
+    "hint": {
+      "zh": "模拟失败，旧报告仍然可读",
+      "en": "Keep the old report visible through a failed refresh"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "保留旧报告直到新内容可用，失败只改变任务状态",
+      "en": "Reading during a refresh. Keep the old report visible through a failed refresh"
+    },
+    "avoid": {
+      "zh": "真实报告覆盖",
+      "en": "Overwriting reports"
+    },
+    "use": "报告刷新期间仍需阅读旧版",
+    "ms": 240,
+    "useEn": "Reading during a refresh"
+  },
+  {
+    "id": "120",
+    "slug": "quote-question",
+    "en": "Quote question",
+    "zh": "选段提问",
+    "hint": {
+      "zh": "选一段提问，取消后回到原句",
+      "en": "Attach a paragraph to a draft question, then return"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "选中段落后让摘录接到提问区，取消时恢复阅读位置",
+      "en": "Questions about a selected passage. Attach a paragraph to a draft question, then return"
+    },
+    "avoid": {
+      "zh": "真实问答调用",
+      "en": "Calling a live service"
+    },
+    "use": "针对文章中的某段提问",
+    "ms": 240,
+    "useEn": "Questions about a selected passage"
+  },
+  {
+    "id": "124",
+    "slug": "preview-expand",
+    "en": "Preview expand",
+    "zh": "预览转全文",
+    "hint": {
+      "zh": "从摘要展开，保持标题原位",
+      "en": "Open the full passage without moving its heading"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "沿用同一标题和摘录位置展开全文，返回后回到来源列表",
+      "en": "Opening a longer preview. Open the full passage without moving its heading"
+    },
+    "avoid": {
+      "zh": "跨站全文",
+      "en": "External articles"
+    },
+    "use": "摘要不足以判断时展开全文",
+    "ms": 340,
+    "useEn": "Opening a longer preview"
+  },
+  {
+    "id": "127",
+    "slug": "graph-islands",
+    "en": "Graph islands",
+    "zh": "无路径状态",
+    "hint": {
+      "zh": "区分没有关联和加载失败",
+      "en": "Distinguish disconnected nodes from a loading error"
+    },
+    "category": "data",
+    "task": {
+      "zh": "查不到关联时维持两端选中，区分无路径与依据加载失败",
+      "en": "Disconnected nodes. Distinguish disconnected nodes from a loading error"
+    },
+    "avoid": {
+      "zh": "真实网络诊断",
+      "en": "Network diagnostics"
+    },
+    "use": "搜索的两个节点暂时没有联系",
+    "ms": 320,
+    "useEn": "Disconnected nodes"
+  },
+  {
+    "id": "130",
+    "slug": "topic-landing",
+    "en": "Topic landing",
+    "zh": "列表进入图谱",
+    "hint": {
+      "zh": "从主题列表定位到关系图",
+      "en": "Carry a topic from a list into the graph"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "从当前主题进入关系图，让对应节点先定位再展示邻居",
+      "en": "Opening a topic map. Carry a topic from a list into the graph"
+    },
+    "avoid": {
+      "zh": "没有关系数据",
+      "en": "Missing relationship data"
+    },
+    "use": "从专题目录进入关联图谱",
+    "ms": 240,
+    "useEn": "Opening a topic map"
+  },
+  {
+    "id": "132",
+    "slug": "thought-card",
+    "en": "Thought card",
+    "zh": "判断制卡",
+    "hint": {
+      "zh": "预览带日期的判断卡片，复制文字",
+      "en": "Preview a dated thought card and copy its text"
+    },
+    "category": "media",
+    "task": {
+      "zh": "将当前判断连同日期和来源放入复制预览，结束后回到时间线",
+      "en": "Turning a claim into a flashcard. Preview a dated thought card and copy its text"
+    },
+    "avoid": {
+      "zh": "代替原文的无来源摘录",
+      "en": "Unattributed excerpts"
+    },
+    "use": "将阅读中的判断整理成复习卡",
+    "ms": 320,
+    "useEn": "Turning a claim into a flashcard"
+  },
+  {
+    "id": "135",
+    "slug": "archive-pocket",
+    "en": "Archive pocket",
+    "zh": "专题归档",
+    "hint": {
+      "zh": "归档后重新开启，观察位置变化",
+      "en": "Archive a topic then bring it back"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "从进行中收起前标识归档去向，重新开启时回到原分组",
+      "en": "Temporarily archiving a topic. Archive a topic then bring it back"
+    },
+    "avoid": {
+      "zh": "直接删除",
+      "en": "Permanent deletion"
+    },
+    "use": "暂时收起已完成的专题",
+    "ms": 340,
+    "useEn": "Temporarily archiving a topic"
+  },
+  {
+    "id": "140",
+    "slug": "restore-caret",
+    "en": "Restore caret",
+    "zh": "恢复草稿",
+    "hint": {
+      "zh": "关掉编辑区再打开，从上次的位置继续写",
+      "en": "Reopen a draft and continue typing at the saved caret"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "重新进入时标出恢复位置，开始输入即收起提示",
+      "en": "Continuing at the last caret position. Reopen a draft and continue typing at the saved caret"
+    },
+    "avoid": {
+      "zh": "真实磁盘恢复",
+      "en": "Disk recovery"
+    },
+    "use": "意外退出后接着上次的位置写",
+    "ms": 240,
+    "useEn": "Continuing at the last caret position"
+  },
+  {
+    "id": "141",
+    "slug": "version-restore",
+    "en": "History preview",
+    "zh": "载入旧版",
+    "hint": {
+      "zh": "预览旧稿、载入，再回到当前稿",
+      "en": "Preview history and return to the current draft"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "先预览历史正文，再载入选定版本，保留返回当前稿入口",
+      "en": "Reviewing a snapshot. Preview history and return to the current draft"
+    },
+    "avoid": {
+      "zh": "真实覆盖文档",
+      "en": "Overwriting documents"
+    },
+    "use": "覆盖当前版本前回看旧稿",
+    "ms": 240,
+    "useEn": "Reviewing a snapshot"
+  },
+  {
+    "id": "149",
+    "slug": "result-return",
+    "en": "Search return",
+    "zh": "搜索返回",
+    "hint": {
+      "zh": "进入研究记录，返回时保留查询",
+      "en": "Open a research note then restore query and focus"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "从结果进入研究记录，再返回时恢复查询、分类与光标行",
+      "en": "Returning to search results. Open a research note then restore query and focus"
+    },
+    "avoid": {
+      "zh": "跨设备搜索",
+      "en": "Cross-device searches"
+    },
+    "use": "查看搜索结果后继续筛选",
+    "ms": 240,
+    "useEn": "Returning to search results"
+  },
+  {
+    "id": "150",
+    "slug": "continue-thread",
+    "en": "Continue thread",
+    "zh": "接着追问",
+    "hint": {
+      "zh": "从最后一条回答展开追问",
+      "en": "Continue from the last answer without leaving it"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "保留最后一条回答，让输入区从记录下方接入",
+      "en": "A follow-up in the same thread. Continue from the last answer without leaving it"
+    },
+    "avoid": {
+      "zh": "真实问答服务",
+      "en": "Live chat services"
+    },
+    "use": "讨论需要沿用上一轮语境",
+    "ms": 240,
+    "useEn": "A follow-up in the same thread"
+  },
+  {
+    "id": "151",
+    "slug": "first-line",
+    "en": "First line",
+    "zh": "新建想法",
+    "hint": {
+      "zh": "新建样例，首行变成标题",
+      "en": "Start a note and use its first line as the title"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "空白笔记先接收焦点，首次输入后用首行替换临时标题",
+      "en": "Capturing a quick thought. Start a note and use its first line as the title"
+    },
+    "avoid": {
+      "zh": "需要专门命名的文档",
+      "en": "Formal naming workflows"
+    },
+    "use": "快速记下一条临时想法",
+    "ms": 240,
+    "useEn": "Capturing a quick thought"
+  },
+  {
+    "id": "152",
+    "slug": "note-import",
+    "en": "Import count",
+    "zh": "导入去重",
+    "hint": {
+      "zh": "分别统计空行、重复和新增",
+      "en": "Separate blank, duplicate and imported notes"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "分别呈现导入和跳过条数，只为新增内容提示位置",
+      "en": "Deduplicating imported notes. Separate blank, duplicate and imported notes"
+    },
+    "avoid": {
+      "zh": "真实文件导入",
+      "en": "File processing"
+    },
+    "use": "导入旧笔记时检查重复",
+    "ms": 240,
+    "useEn": "Deduplicating imported notes"
+  },
+  {
+    "id": "158",
+    "slug": "feed-check",
+    "en": "Feed check",
+    "zh": "订阅批量导入",
+    "hint": {
+      "zh": "分类样例订阅，查看后台进度",
+      "en": "Classify sample feeds and watch the simulated queue"
+    },
+    "category": "feedback",
+    "task": {
+      "zh": "让有效、重复、无效三类结果同屏可核对，后台任务独立继续",
+      "en": "Adding multiple feeds. Classify sample feeds and watch the simulated queue"
+    },
+    "avoid": {
+      "zh": "联网订阅",
+      "en": "Live subscriptions"
+    },
+    "use": "一次接入多个订阅源",
+    "ms": 240,
+    "useEn": "Adding multiple feeds"
+  },
+  {
+    "id": "001",
+    "slug": "toc-anchor",
+    "en": "Jump to section",
+    "zh": "目录锚点跳转",
+    "hint": {
+      "zh": "点击目录，定位到对应章节",
+      "en": "Jump to a section and watch its heading"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "停稳后短暂染亮目的标题，连续跳转只提示最后一处",
+      "en": "Long articles with section links. Jump to a section and watch its heading"
+    },
+    "avoid": {
+      "zh": "单屏文章",
+      "en": "Single-screen articles"
+    },
+    "use": "长文目录跳转后容易读错段落",
+    "ms": 220,
+    "useEn": "Long articles with section links"
+  },
+  {
+    "id": "055",
+    "slug": "shelf-flow",
+    "en": "Shelf flow",
+    "zh": "书架筛选",
+    "hint": {
+      "zh": "切换阅读状态，跟住同一本书",
+      "en": "Filter the library and follow the same cover"
+    },
+    "category": "grid",
+    "task": {
+      "zh": "同一本书沿书架滑入新位置，恢复全部时沿原路返回",
+      "en": "Tracking one book after filtering. Filter the library and follow the same cover"
+    },
+    "avoid": {
+      "zh": "整库替换",
+      "en": "Replacing an entire library"
+    },
+    "use": "切换书架分组时追踪同一本书",
+    "ms": 460,
+    "useEn": "Tracking one book after filtering"
+  },
+  {
+    "id": "113",
+    "slug": "inline-evidence",
+    "en": "Inline evidence",
+    "zh": "答案对照引文",
+    "hint": {
+      "zh": "点击引文核对原句，保留答案",
+      "en": "Inspect a citation without obscuring its claim"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "选中引文时就地展开摘录，同时标明对应的判断和原句",
+      "en": "Checking an answer against a quote. Inspect a citation without obscuring its claim"
+    },
+    "avoid": {
+      "zh": "完整学术引文管理",
+      "en": "Citation management"
+    },
+    "use": "核对回答与引文是否一致",
+    "ms": 340,
+    "useEn": "Checking an answer against a quote"
+  },
+  {
+    "id": "125",
+    "slug": "trace-path",
+    "en": "Evidence trail",
+    "zh": "两点之间的证据",
+    "hint": {
+      "zh": "选择两个主题，查看连线",
+      "en": "Pick two topics to trace a source"
+    },
+    "category": "data",
+    "task": {
+      "zh": "选第二个主题后沿真实路径逐段点亮，停在连线上查看共同来源",
+      "en": "Choose two topics and reveal the sources along the shortest path."
+    },
+    "avoid": {
+      "zh": "独立且无连接的标签",
+      "en": "Unrelated tags"
+    },
+    "use": "查看两个节点之间的证据链",
+    "ms": 340,
+    "useEn": "Tracing an evidence path"
+  },
+  {
+    "id": "070",
+    "slug": "line-player",
+    "en": "Line by line",
+    "zh": "逐句跟读",
+    "hint": {
+      "zh": "播放或点选一句，手动滚动暂停跟随",
+      "en": "Play or scroll to pause tracking"
+    },
+    "category": "media",
+    "task": {
+      "zh": "播放焦点在句间交接，用户手动滚动后暂停自动跟随",
+      "en": "Move the reading focus on a timer. Scrolling suspends automatic tracking."
+    },
+    "avoid": {
+      "zh": "逐字音频校准",
+      "en": "Word-level synchronization"
+    },
+    "use": "听有声书时定位当前句子",
+    "ms": 340,
+    "useEn": "Sentence-level narration"
+  },
+  {
+    "id": "006",
+    "slug": "branch-index",
+    "en": "Branch index",
+    "zh": "树形菜单",
+    "hint": {
+      "zh": "展开目录，继续浏览下一级",
+      "en": "Open a folder and a subfolder"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "点击深层目录时子项从父级下方展开，父级纵坐标保持不变",
+      "en": "Keep the parent in place as its children unfold."
+    },
+    "avoid": {
+      "zh": "没有层级的短列表",
+      "en": "Flat lists"
+    },
+    "use": "文件树里逐层找子目录",
+    "ms": 340,
+    "useEn": "Nested files"
+  },
+  {
+    "id": "062",
+    "slug": "ink-selection",
+    "en": "Margin ink",
+    "zh": "选中文字高亮",
+    "hint": {
+      "zh": "点「选中摘录」，再保存高亮",
+      "en": "Select text and keep a highlight"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "松开鼠标后工具贴着选区出现，保存后选区转成永久标注",
+      "en": "Turn a text selection into a saved highlight without moving the line."
+    },
+    "avoid": {
+      "zh": "禁止选择的界面",
+      "en": "Locked text"
+    },
+    "use": "随手摘录正在阅读的一句话",
+    "ms": 240,
+    "useEn": "Annotating a sentence"
+  },
+  {
+    "id": "021",
+    "slug": "search-glide",
+    "en": "Search glide",
+    "zh": "键盘搜索",
+    "hint": {
+      "zh": "输入关键词，用上下键选择结果",
+      "en": "Type to filter and use arrow keys"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "上下键移动时选中底色连续换行，快速越组时直接抵达",
+      "en": "Glide between adjacent matches and snap on longer jumps."
+    },
+    "avoid": {
+      "zh": "需要多选的结果",
+      "en": "Multiple selection"
+    },
+    "use": "键盘快速挑选搜索结果",
+    "ms": 240,
+    "useEn": "Keyboard search"
+  },
+  {
+    "id": "002",
+    "slug": "note-return",
+    "en": "Footnote return",
+    "zh": "脚注跳转与返回",
+    "hint": {
+      "zh": "点脚注查看来源，再回到刚才那一行",
+      "en": "Open a footnote and return"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "从上标展出短注，读完长注返回时只点亮原句末尾的上标",
+      "en": "Preview a footnote, expand it, then restore focus to the marker."
+    },
+    "avoid": {
+      "zh": "必须直接呈现的说明",
+      "en": "Essential inline instructions"
+    },
+    "use": "正文里需要短暂核对注释",
+    "ms": 340,
+    "useEn": "Short footnotes"
+  },
+  {
+    "id": "061",
+    "slug": "quiet-page",
+    "en": "Quiet page",
+    "zh": "专注模式退场",
+    "hint": {
+      "zh": "收起两侧工具，保留阅读位置",
+      "en": "Hide the tools and keep your place"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "两侧工具退开时固定当前阅读句，退出时按原宽度复位",
+      "en": "Move both rails away from the fixed reading line."
+    },
+    "avoid": {
+      "zh": "需要同时参照两栏",
+      "en": "Simultaneous column comparison"
+    },
+    "use": "读长文时暂时隐藏导航",
+    "ms": 340,
+    "useEn": "Reading without distractions"
+  },
+  {
+    "id": "131",
+    "slug": "then-now",
+    "en": "Then and now",
+    "zh": "观点前后对读",
+    "hint": {
+      "zh": "点日期，对照两次判断",
+      "en": "Compare two dated entries"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "选中一次判断，展开此前判断与新增证据，只强调改变的短语",
+      "en": "Keep shared wording quiet and highlight the revised phrase."
+    },
+    "avoid": {
+      "zh": "无对应关系的记录",
+      "en": "Unrelated records"
+    },
+    "use": "回顾同一观点如何随时间变化",
+    "ms": 260,
+    "useEn": "Revisiting a changed opinion"
+  },
+  {
+    "id": "004",
+    "slug": "line-measure",
+    "en": "Line measure",
+    "zh": "调整行宽后保持位置",
+    "hint": {
+      "zh": "先滚动正文，再改变行宽",
+      "en": "Scroll, then change the column width"
+    },
+    "category": "typography",
+    "task": {
+      "zh": "切换版心前取第一行可见文字，重排后让同一句留在原高度",
+      "en": "Anchor the first visible sentence before changing measure."
+    },
+    "avoid": {
+      "zh": "固定版式文档",
+      "en": "Fixed layouts"
+    },
+    "use": "调字号或列宽后接着往下读",
+    "ms": 340,
+    "useEn": "Reflowing a reading column"
+  },
+  {
+    "id": "137",
+    "slug": "source-stitch",
+    "en": "Source stitch",
+    "zh": "素材变脚注",
+    "hint": {
+      "zh": "选择素材，联动编号和出处",
+      "en": "Insert a source and follow its number"
+    },
+    "category": "edit",
+    "task": {
+      "zh": "插入素材后只让新引用编号和对应出处短暂联动",
+      "en": "Number inserted references in order and light up the new pair."
+    },
+    "avoid": {
+      "zh": "来源未经核实的文本",
+      "en": "Unverified text"
+    },
+    "use": "成稿时为引用的素材添加脚注",
+    "ms": 340,
+    "useEn": "Attributing a draft excerpt"
+  },
+  {
+    "id": "063",
+    "slug": "quote-book",
+    "en": "Back to the line",
+    "zh": "笔记回到原句",
+    "hint": {
+      "zh": "打开笔记，定位原句再返回",
+      "en": "Open a note and find its line"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "先定位章节再强调引用，返回时恢复同一条笔记的展开状态",
+      "en": "Restore the expanded notebook entry after reading the source passage."
+    },
+    "avoid": {
+      "zh": "原文定位已失效",
+      "en": "Broken anchors"
+    },
+    "use": "从读书笔记核对原文语境",
+    "ms": 340,
+    "useEn": "Checking a note in context"
+  },
+  {
+    "id": "117",
+    "slug": "proof-focus",
+    "en": "Passage focus",
+    "zh": "证据落到原文",
+    "hint": {
+      "zh": "点开断言，查看原文位置",
+      "en": "Open a claim and locate its evidence"
+    },
+    "category": "nav",
+    "task": {
+      "zh": "等目标段落实际出现后再居中，返回时保留原断言",
+      "en": "Center the evidence after its passage mounts. Return to the same claim."
+    },
+    "avoid": {
+      "zh": "找不到精确原段",
+      "en": "Missing source passages"
+    },
+    "use": "从引用定位到资料中的原句",
+    "ms": 220,
+    "useEn": "Locating an exact quote"
+  },
+  {
+    "slug": "photo-curtain",
+    "id": "160",
+    "zh": "图片前后对比",
+    "en": "Before and after",
+    "category": "media",
+    "ms": 240,
+    "hint": {
+      "zh": "拖动分隔线，对比同一张照片的两种效果",
+      "en": "Drag to compare two treatments"
+    },
+    "task": {
+      "zh": "固定图像坐标，只改变裁切。按方向键微调，双击回到中线。",
+      "en": "Clip the foreground without shifting either image. Nudge with arrows or double-click to center."
+    },
+    "use": "照片调色与修复验收",
+    "useEn": "Reviewing photo edits",
+    "avoid": {
+      "zh": "拍摄角度不同的照片",
+      "en": "Images with different perspectives"
+    }
+  },
+  {
+    "slug": "margin-flow",
+    "id": "161",
+    "zh": "批注自动避让",
+    "en": "Margin notes",
+    "category": "typography",
+    "ms": 360,
+    "hint": {
+      "zh": "改变行宽，相邻批注自动错开",
+      "en": "Switch column widths"
+    },
+    "task": {
+      "zh": "按正文实际高度定位两条批注，后一条为前一条留出空间。",
+      "en": "Measure live paragraphs and move each note below the preceding one."
+    },
+    "use": "长文旁批与校样",
+    "useEn": "Editorial marginalia",
+    "avoid": {
+      "zh": "没有旁栏空间的窄屏",
+      "en": "Pages without margin space"
+    }
+  },
+  {
+    "slug": "path-reverse",
+    "id": "162",
+    "zh": "反向播放路径",
+    "en": "Reverse a path",
+    "category": "data",
+    "ms": 680,
+    "hint": {
+      "zh": "调换起点和终点，查看路径变化",
+      "en": "Swap endpoints and retrace the route"
+    },
+    "task": {
+      "zh": "五个节点保持不动，方向和行进顺序随起终点变化。",
+      "en": "Keep five vertices fixed and reverse traversal in place."
+    },
+    "use": "多跳关系与路线回溯",
+    "useEn": "Multi-hop paths",
+    "avoid": {
+      "zh": "没有方向含义的分组",
+      "en": "Unordered sets"
+    }
+  },
+  {
+    "slug": "bridge-line",
+    "id": "163",
+    "zh": "段间试插",
+    "en": "Try a transition",
+    "category": "edit",
+    "ms": 340,
+    "hint": {
+      "zh": "预览过渡句，再采用或撤回",
+      "en": "Preview, insert or dismiss a sentence"
+    },
+    "task": {
+      "zh": "预览只占用段间空间，采用时正文不再位移，取消恢复原段距。",
+      "en": "Reserve the gap once. Accept without another shift or cancel to restore spacing."
+    },
+    "use": "编辑建议与段间补写",
+    "useEn": "Inline writing suggestions",
+    "avoid": {
+      "zh": "覆盖整篇文稿",
+      "en": "Replacing whole documents"
+    }
+  },
+  {
+    "slug": "frame-step",
+    "id": "164",
+    "zh": "逐帧预览",
+    "en": "Frame stepper",
+    "category": "media",
+    "ms": 400,
+    "hint": {
+      "zh": "拖动定位，用左右键逐帧查看",
+      "en": "Scrub or step with arrow keys"
+    },
+    "task": {
+      "zh": "使用 24 帧每秒的短片，时间码和截帧来自同一解码画面。",
+      "en": "Seek a 24 fps clip and capture the frame displayed at the timecode."
+    },
+    "use": "动作节奏与关键帧检查",
+    "useEn": "Checking motion timing",
+    "avoid": {
+      "zh": "帧率未知的直播流",
+      "en": "Variable-rate live feeds"
+    }
+  },
+  {
+    "slug": "evidence-sides",
+    "id": "165",
+    "zh": "论据换边",
+    "en": "Move evidence",
+    "category": "grid",
+    "ms": 380,
+    "hint": {
+      "zh": "点一条论据，改变归属",
+      "en": "Click an argument to change sides"
+    },
+    "task": {
+      "zh": "同一条论据在两列之间移动。快速反选时位置连续，两列总数守恒。",
+      "en": "Move an argument without duplicating it. Preserve position on reversal and total count."
+    },
+    "use": "支持与反例归类",
+    "useEn": "Sorting evidence",
+    "avoid": {
+      "zh": "可同时属于多组的标签",
+      "en": "Nonexclusive tags"
+    }
+  },
+  {
+    "slug": "chapter-days",
+    "id": "166",
+    "zh": "章节重排",
+    "en": "Reading schedule",
+    "category": "grid",
+    "ms": 420,
+    "hint": {
+      "zh": "重新分配每天阅读的章节",
+      "en": "Adjust daily time and track completed chapters"
+    },
+    "task": {
+      "zh": "六章按顺序重新分天，已读状态跟着章节移动。",
+      "en": "Reflow six chapters across days and preserve completion by chapter ID."
+    },
+    "use": "学习计划与资源排期",
+    "useEn": "Reading plans",
+    "avoid": {
+      "zh": "不能重新分配的固定日程",
+      "en": "Fixed appointments"
+    }
+  },
+  {
+    "slug": "ink-sample",
+    "id": "167",
+    "zh": "图片取色",
+    "en": "Sample ink and paper",
+    "category": "control",
+    "ms": 220,
+    "hint": {
+      "zh": "从图片中取样，查看色值",
+      "en": "Sample ink and paper together"
+    },
+    "task": {
+      "zh": "从样张或本地截图读取像素。对比度不足时保留原配色，提示再次取样。",
+      "en": "Sample a local image. Keep the previous pair and prompt a retry if contrast is insufficient."
+    },
+    "use": "从截图配色到阅读预览",
+    "useEn": "Matching editorial colors",
+    "avoid": {
+      "zh": "渐变或复杂照片的精确取色",
+      "en": "Precise sampling of complex photos"
+    }
+  },
+  {
+    "slug": "canvas-sort",
+    "id": "168",
+    "zh": "画布对齐",
+    "en": "Arrange artwork",
+    "category": "grid",
+    "ms": 460,
+    "hint": {
+      "zh": "选择画布上的对象，再调整排列方式",
+      "en": "Select prints, then arrange them"
+    },
+    "task": {
+      "zh": "只移动选中的图形。未选作品留在原位，散开时恢复初始角度。",
+      "en": "Arrange selected prints only. Scatter restores their angles."
+    },
+    "use": "自由画布批量排版",
+    "useEn": "Arranging a selection",
+    "avoid": {
+      "zh": "有固定阅读顺序的表格",
+      "en": "Ordered data tables"
+    }
+  },
+  {
+    "slug": "photo-lens",
+    "id": "169",
+    "zh": "局部放大镜",
+    "en": "Photo loupe",
+    "category": "media",
+    "ms": 220,
+    "hint": {
+      "zh": "在照片上移动，放大查看细节",
+      "en": "Move to inspect, tap to pin"
+    },
+    "task": {
+      "zh": "镜框靠近边缘时换侧，放大区域始终对应指针位置。支持方向键与回车。",
+      "en": "Flip the lens near edges. Match the source pixel under the pointer. Support arrows and Enter."
+    },
+    "use": "照片细节与纹理检查",
+    "useEn": "Checking image detail",
+    "avoid": {
+      "zh": "需要持续比较整张图",
+      "en": "Whole image comparison"
+    }
+  },
+  {
+    "slug": "pair-glyph",
+    "id": "170",
+    "zh": "字形配对",
+    "en": "Match the glyph",
+    "category": "typography",
+    "ms": 300,
+    "hint": {
+      "zh": "根据字形选择对应的术语",
+      "en": "Match the shape to a term"
+    },
+    "task": {
+      "zh": "答错时保留题面和首答记录，答对后才进入下一题。",
+      "en": "Keep the prompt on a miss. Track first attempts and advance only after a correct match."
+    },
+    "use": "概念辨认练习",
+    "useEn": "Recognition practice",
+    "avoid": {
+      "zh": "开放题评分",
+      "en": "Open-ended answers"
+    }
+  },
+  {
+    "slug": "mini-listen",
+    "id": "171",
+    "zh": "迷你播放器",
+    "en": "Mini player",
+    "category": "media",
+    "ms": 400,
+    "hint": {
+      "zh": "播放后收起，继续听当前段落",
+      "en": "Play, collapse, then restore"
+    },
+    "task": {
+      "zh": "同一音轨在展开与收起间保持进度，自动演示静音，手动播放时朗读。",
+      "en": "Keep one track and playhead. Mute automatic previews and enable voice on manual play."
+    },
+    "use": "边读边听",
+    "useEn": "Reading with narration",
+    "avoid": {
+      "zh": "要求逐词对齐的校音",
+      "en": "Word-level editing"
+    }
+  },
+  {
+    "slug": "region-zoom",
+    "id": "172",
+    "zh": "框选放大",
+    "en": "Zoom to selection",
+    "category": "media",
+    "ms": 320,
+    "hint": {
+      "zh": "在画面上拖出选区，点击放大",
+      "en": "Drag either way and zoom"
+    },
+    "task": {
+      "zh": "以文档比例保存矩形，反向拖动也能定位。轻触不生成空区域。",
+      "en": "Normalize the rectangle to the page. Accept reversed corners and ignore tiny drags."
+    },
+    "use": "版面校对",
+    "useEn": "Reviewing a print layout",
+    "avoid": {
+      "zh": "长文本连续滚动",
+      "en": "Continuous prose"
+    }
+  },
+  {
+    "slug": "shelf-year",
+    "id": "173",
+    "zh": "从图表查看明细",
+    "en": "Year to shelf",
+    "category": "data",
+    "ms": 420,
+    "hint": {
+      "zh": "点击年份，展开当年的书目",
+      "en": "Open a year as a bookshelf"
+    },
+    "task": {
+      "zh": "柱形中的每一格都对应一本书，返回时焦点落回该年。",
+      "en": "Map each segment to a book and return focus to the original year."
+    },
+    "use": "出版统计下钻",
+    "useEn": "Exploring annual totals",
+    "avoid": {
+      "zh": "没有单项明细的数据",
+      "en": "Aggregates without records"
+    }
+  },
+  {
+    "slug": "wrap-word",
+    "id": "174",
+    "zh": "选区加标记",
+    "en": "Wrap a selection",
+    "category": "edit",
+    "ms": 340,
+    "hint": {
+      "zh": "选词后添加或切换成对标记",
+      "en": "Choose a word and wrap it"
+    },
+    "task": {
+      "zh": "成对标记同时展开，切换格式时保留原词，移除后恢复原间距。",
+      "en": "Reveal paired delimiters together. Preserve the word and restore spacing on removal."
+    },
+    "use": "行内格式教学",
+    "useEn": "Inline syntax previews",
+    "avoid": {
+      "zh": "需要完整富文本编辑器的场景",
+      "en": "Full document editing"
+    }
+  },
+  {
+    "slug": "topic-shift",
+    "id": "175",
+    "zh": "移动整组列表项",
+    "en": "Section reorder",
+    "category": "grid",
+    "ms": 360,
+    "hint": {
+      "zh": "调整标题位置，子项随之移动",
+      "en": "Move a heading with its children"
+    },
+    "task": {
+      "zh": "章节作为一个整体换位，编号按新位置更新，第一节和末节限制越界。",
+      "en": "Move headings and children together. Update ordinal labels and clamp at the ends."
+    },
+    "use": "大纲编辑",
+    "useEn": "Editing an outline",
+    "avoid": {
+      "zh": "跨层级移动",
+      "en": "Reparenting nested items"
+    }
+  },
+  {
+    "slug": "brief-sort",
+    "id": "176",
+    "zh": "判断分流",
+    "en": "Triage queue",
+    "category": "feedback",
+    "ms": 340,
+    "hint": {
+      "zh": "用 1、2、3 分流，撤销可追回",
+      "en": "Use 1–3 and undo a decision"
+    },
+    "task": {
+      "zh": "同一条目只能去一个方向，撤销时回到原队首。快捷键只在组件内生效。",
+      "en": "Send each item to one lane. Undo restores the head. Scope shortcuts locally."
+    },
+    "use": "快速整理候选",
+    "useEn": "Triage decisions",
+    "avoid": {
+      "zh": "不可逆的审批",
+      "en": "Irreversible approvals"
+    }
+  },
+  {
+    "slug": "recall-gaps",
+    "id": "177",
+    "zh": "讲解查漏",
+    "en": "Recall gaps",
+    "category": "typography",
+    "ms": 340,
+    "hint": {
+      "zh": "核对讲解，再补上遗漏",
+      "en": "Review the explanation and fill a gap"
+    },
+    "task": {
+      "zh": "样例逐句标明讲对、误解和遗漏。改正与补充可以分别进行。",
+      "en": "Mark correct, inaccurate and missing facts in a worked example. Fix each separately."
+    },
+    "use": "复述讲评",
+    "useEn": "Reviewing a spoken summary",
+    "avoid": {
+      "zh": "没有参考答案的自动评判",
+      "en": "Unverified grading"
+    }
+  },
+  {
+    "slug": "review-return",
+    "id": "178",
+    "zh": "校对回跳",
+    "en": "Resolve a blocker",
+    "category": "edit",
+    "ms": 340,
+    "hint": {
+      "zh": "从问题回到原段，修正后复检",
+      "en": "Jump to the passage and verify a fix"
+    },
+    "task": {
+      "zh": "在原文中修正阻断项，返回后更新状态。普通建议不锁定导出。",
+      "en": "Fix the blocking passage in place. Suggestions must not prevent export."
+    },
+    "use": "发布前校对",
+    "useEn": "Editorial checks",
+    "avoid": {
+      "zh": "无法定位原文的整体评分",
+      "en": "Unanchored scores"
+    }
+  },
+  {
+    "slug": "suggest-join",
+    "id": "179",
+    "zh": "相似建议合票",
+    "en": "Join a suggestion",
+    "category": "feedback",
+    "ms": 340,
+    "hint": {
+      "zh": "核对相似建议，投票或继续提交",
+      "en": "Vote for a match or keep the draft"
+    },
+    "task": {
+      "zh": "查看已有建议不丢失草稿，合票只加一次，撤销还原票数。",
+      "en": "Keep the draft while inspecting a match. Add one vote and undo it exactly."
+    },
+    "use": "反馈去重",
+    "useEn": "Reducing duplicate feedback",
+    "avoid": {
+      "zh": "需要私密处理的工单",
+      "en": "Confidential reports"
+    }
+  },
+  {
+    "slug": "loop-gallery",
+    "id": "180",
+    "zh": "循环看图",
+    "en": "Looping lightbox",
+    "category": "media",
+    "ms": 400,
+    "hint": {
+      "zh": "从最后一张继续向后翻，回到第一张",
+      "en": "Open the last print and advance"
+    },
+    "task": {
+      "zh": "从缩略图原位展开，方向键循环浏览，按 Esc 返回最初的缩略图。",
+      "en": "Expand in place. Cycle with arrows and return focus to the opener on Escape."
+    },
+    "use": "摄影集与作品预览",
+    "useEn": "Photo collections",
+    "avoid": {
+      "zh": "长表单或跨页编辑",
+      "en": "Long forms"
+    }
+  },
+  {
+    "slug": "port-match",
+    "id": "181",
+    "zh": "拖动连线",
+    "en": "Patch routing",
+    "category": "data",
+    "ms": 320,
+    "hint": {
+      "zh": "拖动连线，试试哪个接口能接收两个声道",
+      "en": "Drag the pair into a receiver"
+    },
+    "task": {
+      "zh": "同时预览两根连线。目标必须兼容全部信号才能提交，失败时保留上次接线。",
+      "en": "Preview both cables. Commit only a complete compatible mapping and keep earlier routes on failure."
+    },
+    "use": "工作流节点与音视频轨道",
+    "useEn": "Workflow nodes and media tracks",
+    "avoid": {
+      "zh": "允许部分成功的批处理",
+      "en": "Partial batch updates"
+    }
+  },
+  {
+    "slug": "path-history",
+    "id": "182",
+    "zh": "撤销一次拖动",
+    "en": "Grouped undo",
+    "category": "edit",
+    "ms": 320,
+    "hint": {
+      "zh": "连续拖动控制点，一次撤销整段移动",
+      "en": "Move a control point and undo"
+    },
+    "task": {
+      "zh": "一次连续拖动生成一条历史记录。撤销后重新移动，旧的重做分支失效。",
+      "en": "Treat a continuous drag as one operation. Editing after undo invalidates redo."
+    },
+    "use": "绘图工具与曲线编辑",
+    "useEn": "Curve editors",
+    "avoid": {
+      "zh": "需要逐采样回放的轨迹",
+      "en": "Sample-by-sample playback"
+    }
+  },
+  {
+    "slug": "asset-landing",
+    "id": "183",
+    "zh": "拖放位置预览",
+    "en": "Drop preview",
+    "category": "grid",
+    "ms": 320,
+    "hint": {
+      "zh": "拖入图片，松手前预览放置位置",
+      "en": "Drag the prints or drop local photos"
+    },
+    "task": {
+      "zh": "落下前展示排布位置，拖离取消。支持一次拖入一至四张本地图片，按宽高比排版。",
+      "en": "Preview the layout before drop. Leave to cancel. Arrange up to four local images by aspect ratio."
+    },
+    "use": "画板导入与排版",
+    "useEn": "Asset import",
+    "avoid": {
+      "zh": "大量文件的后台上传",
+      "en": "Large uploads"
+    }
+  },
+  {
+    "slug": "clone-graph",
+    "id": "184",
+    "zh": "复制节点和连线",
+    "en": "Duplicate connected nodes",
+    "category": "data",
+    "ms": 320,
+    "hint": {
+      "zh": "框选多个节点，拖出带连线的副本",
+      "en": "Select and drag out a copy"
+    },
+    "task": {
+      "zh": "仅复制两端都在选区中的边，原有外部连线不变。",
+      "en": "Copy edges only when both endpoints are selected. Preserve external links on the original."
+    },
+    "use": "流程图与关系编辑",
+    "useEn": "Graph editing",
+    "avoid": {
+      "zh": "跨项目同步引用",
+      "en": "Synced references"
+    }
+  },
+  {
+    "slug": "priority-exit",
+    "id": "185",
+    "zh": "筛选列表自动补位",
+    "en": "Filtered list focus",
+    "category": "feedback",
+    "ms": 340,
+    "hint": {
+      "zh": "降低优先级，查看哪一项接替焦点",
+      "en": "Lower a priority and follow focus"
+    },
+    "task": {
+      "zh": "模拟保存成功后才移出筛选，焦点回到筛选按钮。保存失败原行保留，可直接重试。",
+      "en": "Remove a row from the filter only after a simulated save. Focus the filter or retry in place on failure."
+    },
+    "use": "待办清单与反馈分级",
+    "useEn": "Feedback queues",
+    "avoid": {
+      "zh": "无撤回机制的高风险提交",
+      "en": "Irreversible changes"
+    }
+  },
+  {
+    "slug": "breadcrumb",
+    "id": "186",
+    "category": "standard",
+    "ms": 300,
+    "hint": {
+      "zh": "沿路径返回，再进入下一级",
+      "en": "Go back or drill down"
+    },
+    "task": {
+      "zh": "保留祖先路径，进入下级时逐段揭示，末项表示当前位置。",
+      "en": "Keep ancestors visible and mark the current level."
+    },
+    "use": "多级目录",
+    "useEn": "Nested folders",
+    "avoid": {
+      "zh": "非层级流程",
+      "en": "Linear workflows"
+    },
+    "zh": "面包屑",
+    "en": "Breadcrumbs"
+  },
+  {
+    "slug": "confirm-dialog",
+    "id": "187",
+    "category": "standard",
+    "ms": 240,
+    "hint": {
+      "zh": "打开后取消或确认归档",
+      "en": "Cancel or confirm archiving"
+    },
+    "task": {
+      "zh": "背景保持原位，默认聚焦取消，确认后可恢复。",
+      "en": "Start on Cancel and allow restoration after confirmation."
+    },
+    "use": "变更确认",
+    "useEn": "Confirming a change",
+    "avoid": {
+      "zh": "频繁的轻量操作",
+      "en": "Frequent minor actions"
+    },
+    "zh": "确认弹窗",
+    "en": "Confirmation dialog"
+  },
+  {
+    "slug": "side-drawer",
+    "id": "188",
+    "category": "standard",
+    "ms": 360,
+    "hint": {
+      "zh": "展开目录，选择章节",
+      "en": "Open and pick a chapter"
+    },
+    "task": {
+      "zh": "抽屉从右侧推入，选定章节后退回，焦点归位。",
+      "en": "Slide in from the right and return focus on selection."
+    },
+    "use": "章节导航",
+    "useEn": "Chapter navigation",
+    "avoid": {
+      "zh": "全屏编辑",
+      "en": "Full-page editing"
+    },
+    "zh": "侧边抽屉",
+    "en": "Side drawer"
+  },
+  {
+    "slug": "simple-select",
+    "id": "189",
+    "category": "standard",
+    "ms": 260,
+    "hint": {
+      "zh": "展开后用上下键预览格式，回车确认",
+      "en": "Use arrows, then Enter"
+    },
+    "task": {
+      "zh": "展开后区分当前值与候选项，跳过禁用项，Esc 放弃。",
+      "en": "Preview options, skip disabled items and cancel with Escape."
+    },
+    "use": "单项设置",
+    "useEn": "Single choice",
+    "avoid": {
+      "zh": "超长清单",
+      "en": "Long lists"
+    },
+    "zh": "选择框",
+    "en": "Select"
+  },
+  {
+    "slug": "radio-group",
+    "id": "190",
+    "category": "standard",
+    "ms": 180,
+    "hint": {
+      "zh": "选择紧凑、标准或宽松的行距",
+      "en": "Choose one layout"
+    },
+    "task": {
+      "zh": "方向键循环选择，标记随焦点移动。",
+      "en": "Arrow keys cycle through layouts."
+    },
+    "use": "互斥选项",
+    "useEn": "Exclusive settings",
+    "avoid": {
+      "zh": "多项组合",
+      "en": "Multiple choices"
+    },
+    "zh": "单选框",
+    "en": "Radio group"
+  },
+  {
+    "slug": "check-group",
+    "id": "191",
+    "category": "standard",
+    "ms": 200,
+    "hint": {
+      "zh": "切换海报图层，试试全选和取消全选",
+      "en": "Select some, then all"
+    },
+    "task": {
+      "zh": "全选按钮随明细切换未选、半选和全选三态。",
+      "en": "Reflect partial, empty and complete states in the parent."
+    },
+    "use": "批量操作",
+    "useEn": "Batch selection",
+    "avoid": {
+      "zh": "单一答案",
+      "en": "Exclusive choice"
+    },
+    "zh": "复选框",
+    "en": "Checkboxes"
+  },
+  {
+    "slug": "binary-switch",
+    "id": "192",
+    "category": "standard",
+    "ms": 220,
+    "hint": {
+      "zh": "开启实时预览，查看曲线变化",
+      "en": "Toggle live preview"
+    },
+    "task": {
+      "zh": "滑块与状态文字同步，连续操作从当前位置折返。",
+      "en": "Reverse thumb motion from its visible position."
+    },
+    "use": "即时设置",
+    "useEn": "Instant settings",
+    "avoid": {
+      "zh": "需要二次确认",
+      "en": "Changes requiring confirmation"
+    },
+    "zh": "开关",
+    "en": "Switch"
+  },
+  {
+    "slug": "faq-panel",
+    "id": "193",
+    "category": "standard",
+    "ms": 300,
+    "hint": {
+      "zh": "打开另一行，或再次折叠",
+      "en": "Open another row or collapse"
+    },
+    "task": {
+      "zh": "一次展开一项，正文按内容高度展开。",
+      "en": "Reveal one answer at its intrinsic height."
+    },
+    "use": "帮助中心",
+    "useEn": "FAQ",
+    "avoid": {
+      "zh": "同时对照",
+      "en": "Side by side reading"
+    },
+    "zh": "手风琴",
+    "en": "Accordion"
+  },
+  {
+    "slug": "page-nav",
+    "id": "194",
+    "category": "standard",
+    "ms": 220,
+    "hint": {
+      "zh": "翻到首页或末页，查看按钮禁用状态",
+      "en": "Turn pages and test the limits"
+    },
+    "task": {
+      "zh": "页码定位到当前页，首尾禁用越界操作。",
+      "en": "Move the index and disable actions at the ends."
+    },
+    "use": "固定页数",
+    "useEn": "Paged results",
+    "avoid": {
+      "zh": "连续阅读",
+      "en": "Continuous reading"
+    },
+    "zh": "分页器",
+    "en": "Pagination"
+  },
+  {
+    "slug": "standard-tabs",
+    "id": "195",
+    "category": "standard",
+    "ms": 300,
+    "hint": {
+      "zh": "点击或按左右键切换",
+      "en": "Click or use arrow keys"
+    },
+    "task": {
+      "zh": "当前选项保持在同一行，背景随选择连续滑动。",
+      "en": "Move a shared surface between tabs without resizing."
+    },
+    "use": "并列内容",
+    "useEn": "Peer views",
+    "avoid": {
+      "zh": "逐步填写",
+      "en": "Sequential forms"
+    },
+    "zh": "选项卡",
+    "en": "Tabs"
+  },
+  {
+    "slug": "help-tip",
+    "id": "196",
+    "category": "standard",
+    "ms": 180,
+    "hint": {
+      "zh": "悬停、聚焦或轻触查看",
+      "en": "Hover, focus or tap"
+    },
+    "task": {
+      "zh": "延迟显示解释，离开或按 Esc 收起，触屏可切换。",
+      "en": "Show on dwell or focus. Dismiss with Escape or tap."
+    },
+    "use": "补充说明",
+    "useEn": "Brief hints",
+    "avoid": {
+      "zh": "关键操作",
+      "en": "Essential actions"
+    },
+    "zh": "工具提示",
+    "en": "Tooltip"
+  },
+  {
+    "slug": "undo-toast",
+    "id": "197",
+    "category": "standard",
+    "ms": 300,
+    "hint": {
+      "zh": "点击归档，在提示消失前撤销",
+      "en": "Archive and undo"
+    },
+    "task": {
+      "zh": "提示在底部进入，撤销后恢复原状态和焦点。",
+      "en": "Restore the item and its focus from a bottom notification."
+    },
+    "use": "可逆操作",
+    "useEn": "Reversible changes",
+    "avoid": {
+      "zh": "强制确认",
+      "en": "Mandatory confirmation"
+    },
+    "zh": "消息提示",
+    "en": "Toast"
+  }
+]
