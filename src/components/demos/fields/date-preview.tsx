@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { useAnimatedNumber } from "../AnimatedValue";
 export type Props = {
   lang?: "en" | "zh";
   sceneId?: string;
@@ -43,7 +44,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.28,.08,.16,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -51,6 +52,7 @@ export default function Field({
   const arr = (l: number) => Array.from({ length: l }, (_, i) => i);
   const pad = (i: number) => String(i).padStart(2, "0");
   const [chosen, C] = useState(2);
+  const dayShown = Math.round(useAnimatedNumber(chosen + 11, ms));
 
   return (
     <div
@@ -73,7 +75,7 @@ export default function Field({
 
         <div className="rf-page">
           <div className="rf-bar">
-            <b className="rf-title">08 / {pad(chosen + 11)}</b>
+            <b className="rf-title">08 / {pad(dayShown)}</b>
             <span>2026</span>
           </div>
           <div

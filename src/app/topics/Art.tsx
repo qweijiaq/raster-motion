@@ -67,7 +67,12 @@ export function Print({ slug }: { slug: string }) {
         </div>
       ) : slug === "photography" ? (
         <>
-          <img src="/plates/ridge.jpg" alt="" />
+          <img
+            src="/plates/ridge.jpg"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
           <div>光与影</div>
         </>
       ) : slug === "music" ? (

@@ -61,7 +61,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.26,.08,.18,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": "2cqw",
   } as React.CSSProperties;
 
@@ -114,10 +114,18 @@ export default function Field({
               bottom: "5cqw",
               left: "6cqw",
               right: "6cqw",
+              boxShadow: "0 2.5cqw 5cqw -1cqw #00000030",
               opacity: n,
-              transform: n ? "none" : "translateY(5cqw) scale(.97)",
-              transition:
-                "transform " + flow + ",opacity " + ms * 0.7 + "ms ease-out",
+              transform: n ? "none" : "translateY(4.5cqw) scale(.96)",
+              transition: n
+                ? "transform var(--dur) cubic-bezier(.22,1,.36,1), opacity " +
+                  ms * 0.72 +
+                  "ms ease-out"
+                : "transform " +
+                  ms * 0.7 +
+                  "ms cubic-bezier(.32,.72,0,1), opacity " +
+                  ms * 0.55 +
+                  "ms ease-out",
             }}
             inert={!n}
           >

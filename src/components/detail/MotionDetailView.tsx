@@ -14,6 +14,9 @@ import {
   type DeliveryScope,
 } from "@/lib/motion-registry";
 import { getDefaultParams } from "@/lib/url-state";
+import type { MotionParams } from "@/lib/motion-registry/types";
+import { Slider } from "@/components/ui/Slider";
+import { useAnimatedNumber } from "@/components/demos/AnimatedValue";
 import { usePreferences } from "@/lib/preferences";
 
 import { TabLine } from "@/components/ui/TabLine";
@@ -24,7 +27,32 @@ import {
   useGuides,
 } from "@/components/demos/GuidedStage";
 
-export function MotionDetailView({
+export function MotionDetailView(props: {
+  slug: string;
+  source?: string;
+  panel?: {
+    order: string[];
+    format: "code" | "prompt" | "css";
+    setFormat: (val: "code" | "prompt" | "css") => void;
+    expand: boolean;
+    onExpand: (open: boolean) => void;
+    close: () => void;
+    select: (slug: string) => void;
+  };
+}) {
+  const { lang } = usePreferences();
+  if (!getMotionBySlug(props.slug)) {
+    return (
+      <main className="frame detail pt-12 pb-16">
+        <p>{lang === "zh" ? "未找到该组件。" : "Pattern not found."}</p>
+        <Link href="/">{lang === "zh" ? "← 返回组件库" : "← Back to library"}</Link>
+      </main>
+    );
+  }
+  return <MotionDetailContent {...props} />;
+}
+
+function MotionDetailContent({
   slug,
   source,
   panel,
@@ -54,7 +82,21 @@ export function MotionDetailView({
         panel.order[(current + step + panel.order.length) % panel.order.length],
       );
   };
-  const params = useMemo(() => getDefaultParams(motionCase), [motionCase]);
+  const defaultParams = useMemo(
+    () => getDefaultParams(motionCase),
+    [motionCase],
+  );
+  const [params, setParams] = useState<MotionParams>(defaultParams);
+  React.useEffect(() => {
+    setParams(defaultParams);
+  }, [defaultParams]);
+  const primaryParam =
+    motionCase.params.find((p) => p.key === "duration") ?? motionCase.params[0];
+  const primaryValue = primaryParam
+    ? Number(params[primaryParam.key] ?? primaryParam.defaultValue)
+    : 0;
+  const primaryModified =
+    !!primaryParam && primaryValue !== primaryParam.defaultValue;
 
   const [sceneId, setSceneId] = useState(motionCase.scenes[0].id);
 
@@ -83,9 +125,12 @@ export function MotionDetailView({
     "design",
   );
   const duration = Number(params.duration) || 360;
+  const shownDuration = Math.round(
+    useAnimatedNumber(duration, reducedMotion ? 0 : 180),
+  );
   const note = motionNote(slug, lang, duration);
   const canCompare =
-    (!!note || editorialOrder.includes(slug)) && !reducedMotion;
+    (!!primaryParam || !!note || editorialOrder.includes(slug)) && !reducedMotion;
   const zh = lang === "zh";
   const [shared, share] = useState("");
   const [subset, extract] = useState(false);
@@ -161,7 +206,7 @@ export function MotionDetailView({
     if (loading) return "";
     const code = motionCase.buildCode({
       lang,
-      scope: "swiss-style",
+      scope,
       params,
       source: remote,
       sceneId,
@@ -454,9 +499,43 @@ export function MotionDetailView({
               </span>
             </div>
           )}
+          {primaryParam && compare && canCompare && variant !== "instant" && (
+            <div className="pt-3">
+              <Slider
+                label={primaryParam.label[lang]}
+                value={primaryValue}
+                min={primaryParam.min}
+                max={primaryParam.max}
+                step={primaryParam.step}
+                unit={primaryParam.unit ?? ""}
+                onChange={(value) =>
+                  setParams((prev) => ({
+                    ...prev,
+                    [primaryParam.key]: value,
+                  }))
+                }
+                action={
+                  primaryModified ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setParams((prev) => ({
+                          ...prev,
+                          [primaryParam.key]: primaryParam.defaultValue,
+                        }))
+                      }
+                      className="bg-transparent border-0 p-0 text-[12px] text-[var(--ink-secondary)] hover:text-[var(--accent-swiss)] transition-colors whitespace-nowrap"
+                    >
+                      {lang === "zh" ? "重置" : "Reset"}
+                    </button>
+                  ) : null
+                }
+              />
+            </div>
+          )}
           {note && (
             <p className="watch-note">
-              <span>{duration} ms</span>
+              <span>{shownDuration} ms</span>
               {note.why}
             </p>
           )}

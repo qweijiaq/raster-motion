@@ -44,7 +44,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.35,.04,.18,1)",
+    "--flow": "cubic-bezier(.22,1,.36,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -89,14 +89,20 @@ export default function Field({
                     display: "grid",
                     gridTemplateRows: gone ? "0fr" : "1fr",
                     opacity: gone ? 0 : 1,
-                    transform: gone ? "translateX(14cqw)" : "none",
-                    transition:
-                      "grid-template-rows " +
-                      ease +
-                      ", opacity " +
-                      ease +
-                      ", transform " +
-                      ease,
+                    transform: gone ? "translateX(14cqw) scale(.96)" : "none",
+                    transition: gone
+                      ? "grid-template-rows " +
+                        ease +
+                        ", opacity " +
+                        ms * 0.55 +
+                        "ms ease-out, transform " +
+                        ease
+                      : "grid-template-rows " +
+                        ease +
+                        ", opacity " +
+                        ms * 0.72 +
+                        "ms ease-out, transform " +
+                        ease,
                   }}
                 >
                   <div style={{ overflow: "hidden" }}>

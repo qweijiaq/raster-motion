@@ -7,10 +7,20 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { MotionDetailView } from "./MotionDetailView";
+import dynamic from "next/dynamic";
 import { usePreferences } from "@/lib/preferences";
 import "./inspector.css";
 import { getMotionBySlug } from "@/lib/motion-registry";
+
+let inspectorPromise: Promise<typeof import("./MotionDetailView")> | undefined;
+export function preloadInspector() {
+  return (inspectorPromise ??= import("./MotionDetailView"));
+}
+
+const MotionDetailView = dynamic(
+  () => preloadInspector().then((m) => m.MotionDetailView),
+  { ssr: false },
+);
 type Entry = {
   code: boolean;
   original: string;
@@ -68,7 +78,8 @@ export function InspectorProvider({ children }: { children: React.ReactNode }) {
         order = links.map((a) => a.pathname.split("/").pop()!);
       const trigger =
         links.find((a) => a.pathname.endsWith("/" + slug)) ||
-        document.querySelector<HTMLElement>(".brand")!;
+        document.querySelector<HTMLElement>(".brand") ||
+        document.body;
       last.current = trigger;
       set({
         slug,
@@ -127,13 +138,20 @@ function Sheet({ entry, dismiss }: { entry: Entry; dismiss: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const opening = useRef<Animation | null>(null);
   const closing = useRef(false);
+  const closeRef = useRef<() => void>(() => {});
   const { reducedMotion } = usePreferences();
   useLayoutEffect(() => {
     const html = document.documentElement;
-    const old = html.style.overflow;
+    const oldOverflow = html.style.overflow;
+    const oldPaddingRight = html.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - html.clientWidth;
     html.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      html.style.paddingRight = `${scrollbarWidth}px`;
+    }
     return () => {
-      html.style.overflow = old;
+      html.style.overflow = oldOverflow;
+      html.style.paddingRight = oldPaddingRight;
     };
   }, []);
   useLayoutEffect(() => {
@@ -143,31 +161,52 @@ function Sheet({ entry, dismiss }: { entry: Entry; dismiss: () => void }) {
       .querySelector<HTMLElement>(".sheet-close")
       ?.focus({ preventScroll: true });
     if (reducedMotion) return;
-    const stage = box.querySelector<HTMLElement>(".stage")!;
-    const origin = entry.trigger
-      .closest("article")
-      ?.querySelector(".stage")
-      ?.getBoundingClientRect();
-    const target = stage.getBoundingClientRect();
-    const expand =
-      slug === entry.slug &&
-      origin &&
-      origin.bottom > 0 &&
-      origin.top < innerHeight;
-    const shared = expand && origin.width && target.width && target.height;
-    const animation = stage.animate(
-      [
-        {
-          transform: shared ? placement(origin, target) : "translateY(8px)",
-          opacity: shared ? 1 : 0,
-        },
-        { transform: "none", opacity: 1 },
-      ],
-      { duration: shared ? timing.enter : 190, easing: timing.settle },
-    );
-    opening.current = animation;
+    const runOpenAnim = (stage: HTMLElement) => {
+      const origin = entry.trigger
+        .closest("article")
+        ?.querySelector(".stage")
+        ?.getBoundingClientRect();
+      const target = stage.getBoundingClientRect();
+      const expand =
+        slug === entry.slug &&
+        origin &&
+        origin.bottom > 0 &&
+        origin.top < innerHeight;
+      const shared = expand && origin.width && target.width && target.height;
+      const animation = stage.animate(
+        [
+          {
+            transform: shared ? placement(origin, target) : "translateY(8px)",
+            opacity: shared ? 1 : 0,
+          },
+          { transform: "none", opacity: 1 },
+        ],
+        { duration: shared ? timing.enter : 190, easing: timing.settle },
+      );
+      opening.current = animation;
+    };
+
+    const immediateStage = box.querySelector<HTMLElement>(".stage");
+    if (immediateStage) {
+      runOpenAnim(immediateStage);
+      return () => {
+        opening.current?.cancel();
+        opening.current = null;
+      };
+    }
+
+    // MotionDetailView is lazy-loaded via next/dynamic on first open.
+    const mo = new MutationObserver(() => {
+      const stage = box.querySelector<HTMLElement>(".stage");
+      if (stage) {
+        mo.disconnect();
+        runOpenAnim(stage);
+      }
+    });
+    mo.observe(box, { childList: true, subtree: true });
     return () => {
-      animation.cancel();
+      mo.disconnect();
+      opening.current?.cancel();
       opening.current = null;
     };
   }, [slug, entry, reducedMotion]);
@@ -177,7 +216,7 @@ function Sheet({ entry, dismiss }: { entry: Entry; dismiss: () => void }) {
       if (e.key === "Escape") {
         e.preventDefault();
         e.stopPropagation();
-        close();
+        closeRef.current();
       }
       if (e.key !== "Tab") return;
       const stops = Array.from(
@@ -203,7 +242,7 @@ function Sheet({ entry, dismiss }: { entry: Entry; dismiss: () => void }) {
     }
     document.addEventListener("keydown", key);
     return () => document.removeEventListener("keydown", key);
-  });
+  }, []);
   function close() {
     if (closing.current) return;
     closing.current = true;
@@ -249,6 +288,7 @@ function Sheet({ entry, dismiss }: { entry: Entry; dismiss: () => void }) {
     });
     a.finished.then(dismiss, dismiss);
   }
+  closeRef.current = close;
   return (
     <div
       className="sheet-backdrop"

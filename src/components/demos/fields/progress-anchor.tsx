@@ -1,6 +1,7 @@
 "use client";
 import { PrintPlate } from "../PrintPlate";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useAnimatedNumber } from "../AnimatedValue";
 export type Props = {
   lang?: "en" | "zh";
   sceneId?: string;
@@ -37,7 +38,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.35,.04,.18,1)",
+    "--flow": "cubic-bezier(.22,1,.36,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -50,6 +51,9 @@ export default function Field({
   const [progress, P] = useState(0),
     paper = useRef<HTMLDivElement>(null),
     [manual, M] = useState(false);
+  const progressShown = Math.round(
+    useAnimatedNumber(progress * 100, ms, manual),
+  );
   function read() {
     const el = paper.current!;
     P(el.scrollTop / Math.max(1, el.scrollHeight - el.clientHeight));
@@ -81,7 +85,7 @@ export default function Field({
 
         <div className="rf-page">
           <div className="rm-row">
-            <b style={{ fontSize: "6cqw" }}>{Math.round(progress * 100)}%</b>
+            <b style={{ fontSize: "6cqw" }}>{progressShown}%</b>
             <button
               className="rf-action"
               onClick={() => {

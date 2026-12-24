@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { useAnimatedNumber } from "../AnimatedValue";
 export type Props = {
   lang?: "en" | "zh";
   sceneId?: string;
@@ -36,7 +37,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.28,.08,.16,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -44,6 +45,7 @@ export default function Field({
   const [text, T] = useState(
     t("哪几篇提到了留白？", "Which articles discuss space?"),
   );
+  const countShown = Math.round(useAnimatedNumber([248, 1, 13][n], ms));
 
   return (
     <div
@@ -67,8 +69,8 @@ export default function Field({
         <div className="rf-page">
           <div className="rf-bar" style={{ fontSize: "4cqw" }}>
             {t("搜索资料", "Search notes")}
-            <b key={n} className="rm-reveal">
-              {[248, 1, 13][n]} {t("篇", "items")}
+            <b>
+              {countShown} {t("篇", "items")}
             </b>
           </div>
           <div

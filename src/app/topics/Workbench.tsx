@@ -48,23 +48,28 @@ export default function Workbench({
   const from = fileData.source.indexOf(begin),
     inclusive = end.startsWith("+"),
     marker = inclusive ? end.slice(1) : end,
-    to = fileData.source.indexOf(marker, from + begin.length);
-  if (from < 0 || to < 0) throw new Error("Missing study source " + title);
+    to = from >= 0 ? fileData.source.indexOf(marker, from + begin.length) : -1;
+  const hasSnippet = from >= 0 && to >= 0;
   const startLine = fileData.source.lastIndexOf("\n", from) + 1;
   const endLine = to + (inclusive ? marker.length : 0);
-  const lines = fileData.source.slice(startLine, endLine).trimEnd().split("\n");
+  const snippetLines = hasSnippet
+    ? fileData.source.slice(startLine, endLine).trimEnd().split("\n")
+    : [];
   const indent = Math.min(
-    ...lines.filter((line) => line.trim()).map((line) => line.search(/\S/)),
+    ...snippetLines
+      .filter((line) => line.trim())
+      .map((line) => line.search(/\S/)),
   );
   const score = parts.findIndex((p) => p[5] === "Score.tsx");
   const prelude =
-    target === "Score.tsx"
+    target === "Score.tsx" && hasSnippet
       ? fileData.source.slice(
           fileData.source.indexOf("type Cue"),
           fileData.source.indexOf("function develop"),
         )
       : "";
-  const snippet = prelude + lines.map((line) => line.slice(indent)).join("\n");
+  const snippet =
+    prelude + snippetLines.map((line) => line.slice(indent)).join("\n");
   // The full file stays copyable verbatim. Position only its own scroll pane.
   useLayoutEffect(() => {
     const bar = fileRail.current;
@@ -220,12 +225,18 @@ export default function Workbench({
             <header className="issue-row">
               <h2>{title}</h2>
               <button onClick={() => reset((n) => n + 1)}>重新体验</button>
-              <button aria-expanded={code} onClick={() => reveal(!code)}>
-                {code ? "收起代码 ↑" : "实现片段 ↓"}
-              </button>
+              {hasSnippet ? (
+                <button aria-expanded={code} onClick={() => reveal(!code)}>
+                  {code ? "收起代码 ↑" : "实现片段 ↓"}
+                </button>
+              ) : (
+                <button onClick={() => switchMode("source")}>
+                  {cn ? "查看完整源码 ↗" : "Open full source ↗"}
+                </button>
+              )}
             </header>
             <p key={title}>{action}</p>
-            {code && (
+            {code && hasSnippet && (
               <div className="source-desk">
                 <div>
                   {fileData.name} · 局部实现
@@ -262,7 +273,7 @@ export default function Workbench({
         <section className="source-desk">
           <p className="study-context">
             React 19 · TypeScript · Vite　
-            {linked && files[file] === fileData ? (
+            {linked && hasSnippet && files[file] === fileData ? (
               <a
                 className="source-back"
                 href={"#study-" + (part + 1)}
@@ -307,7 +318,7 @@ export default function Workbench({
             />
           </div>
           <pre tabIndex={0} key={file}>
-            {linked && fileData === files[file] ? (
+            {linked && hasSnippet && fileData === files[file] ? (
               <>
                 {fileData.source.slice(0, startLine)}
                 <mark ref={excerpt}>

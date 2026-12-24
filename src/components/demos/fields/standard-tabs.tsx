@@ -154,7 +154,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.26,.08,.18,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": "2cqw",
   } as React.CSSProperties;
 
@@ -219,7 +219,8 @@ export default function Field({
                   insetBlock: 0,
                   background: ink,
 
-                  transition: "transform " + flow + ",width " + flow,
+                  transition:
+                    "transform var(--dur) cubic-bezier(.22,1,.36,1), width var(--dur) cubic-bezier(.22,1,.36,1)",
                 }}
               />
               {labels.map((v, i) => (

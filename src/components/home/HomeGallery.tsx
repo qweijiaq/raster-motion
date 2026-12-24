@@ -19,7 +19,8 @@ import {
   type Section,
 } from "@/lib/motion-registry/edition";
 import { Bookmark, useLibrary } from "./Library";
-import { useInspector } from "../detail/Inspector";
+import { preloadInspector, useInspector } from "../detail/Inspector";
+import { preloadArchive } from "@/components/demos/fields";
 import Link from "next/link";
 import {
   categories,
@@ -34,6 +35,7 @@ import {
   useGuides,
 } from "@/components/demos/GuidedStage";
 import { TabLine } from "@/components/ui/TabLine";
+import { issues } from "@/app/topics/issues";
 
 // The full collection keeps the original browsing order and saved anchors.
 const completeList = [
@@ -71,6 +73,12 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
     setColumns,
   } = useLibrary();
   const searching = !!query.trim();
+  useEffect(() => {
+    void preloadInspector();
+  }, []);
+  useEffect(() => {
+    if (complete || searching || only) void preloadArchive();
+  }, [complete, searching, only]);
   const candidates = (
     complete || only || searching ? completeList : galleryCases
   ).filter(
@@ -199,6 +207,25 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
           </button>
         </div>
       </div>
+      {!complete && !compactHead && (
+        <nav
+          className="topic-strip"
+          aria-label={zh ? "六个专题" : "Six issues"}
+        >
+          {issues.map((issue) => (
+            <Link
+              key={issue.slug}
+              href={"/topics/" + issue.slug}
+              prefetch={false}
+            >
+              <span className="topic-strip-no">{issue.no}</span>
+              <span className="topic-strip-title">
+                {zh ? issue.name : issue.en}
+              </span>
+            </Link>
+          ))}
+        </nav>
+      )}
       <div className="catalog">
         {complete ? (
           <TabLine<MotionCategory | "all">

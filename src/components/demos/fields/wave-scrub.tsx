@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { useAnimatedNumber } from "../AnimatedValue";
 export type Props = {
   lang?: "en" | "zh";
   sceneId?: string;
@@ -36,7 +37,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.2,.65,.24,1)",
+    "--flow": "cubic-bezier(.16,1,.3,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -100,6 +101,7 @@ export default function Field({
   const [pos, P] = useState(38),
     [ghost, G] = useState<number | null>(null);
   const clock = (s: number) => pad(Math.floor(s / 60)) + ":" + pad(s % 60);
+  const shownPos = Math.round(useAnimatedNumber(ghost ?? pos, ms, ghost !== null));
   const slider = slideProps(t("试听位置", "Seek"), ghost ?? pos, 0, 184, G);
   function jump(p: number) {
     P(p);
@@ -221,7 +223,7 @@ export default function Field({
           </div>
           <div className="rm-row" style={{ marginTop: "2cqw" }}>
             <strong style={{ fontSize: "4.6cqw" }}>
-              {clock(ghost ?? pos)}
+              {clock(shownPos)}
             </strong>
             {[17, 82, 143].map((v, i) => (
               <button key={i} className="rf-action" onClick={() => jump(v)}>

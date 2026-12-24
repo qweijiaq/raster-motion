@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { useAnimatedNumber } from "../AnimatedValue";
 export type Props = {
   lang?: "en" | "zh";
   sceneId?: string;
@@ -36,13 +37,14 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.26,.08,.18,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
   const arr = (l: number) => Array.from({ length: l }, (_, i) => i);
   const limits = [100, 80, 150],
     used = 74;
+  const remainingShown = Math.round(useAnimatedNumber(limits[n] - used, ms));
 
   return (
     <div
@@ -71,9 +73,12 @@ export default function Field({
           <div
             aria-live="polite"
             className="rf-title"
-            style={{ color: used / limits[n] > 0.9 ? accent : ink }}
+            style={{
+              color: used / limits[n] > 0.9 ? accent : ink,
+              transition: "color " + ms + "ms cubic-bezier(.22,1,.36,1)",
+            }}
           >
-            ¥{limits[n] - used}.00
+            ¥{remainingShown}.00
           </div>
           <div style={{ display: "flex", gap: ".48cqw", marginBlock: "5cqw" }}>
             {arr(32).map((i) => (

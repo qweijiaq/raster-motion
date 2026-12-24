@@ -10,6 +10,7 @@ interface SliderProps {
   step: number;
   unit: string;
   onChange: (value: number) => void;
+  action?: React.ReactNode;
 }
 
 function clamp(v: number, min: number, max: number) {
@@ -24,6 +25,7 @@ export function Slider({
   step,
   unit,
   onChange,
+  action,
 }: SliderProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
@@ -42,8 +44,11 @@ export function Slider({
   return (
     <div className="space-y-1.5">
       <div className="flex items-baseline justify-between gap-2 text-[13px]">
-        <span className="text-[var(--ink-secondary)]">{label}</span>
-        <span className="font-mono-tabular font-semibold text-[var(--ink-primary)]">
+        <div className="flex items-baseline gap-2.5 min-w-0">
+          <span className="text-[var(--ink-secondary)]">{label}</span>
+          {action}
+        </div>
+        <span className="font-mono-tabular font-semibold text-[var(--ink-primary)] shrink-0">
           {value}
           {unit}
         </span>
@@ -57,9 +62,10 @@ export function Slider({
         aria-valuemin={min}
         aria-valuemax={max}
         aria-valuenow={value}
+        aria-valuetext={unit ? value + " " + unit : undefined}
         onPointerDown={(e) => {
           e.preventDefault();
-          e.currentTarget.focus({preventScroll:true});
+          e.currentTarget.focus({ preventScroll: true });
           e.currentTarget.setPointerCapture(e.pointerId);
           setActive(true);
           update(e.clientX);
@@ -70,7 +76,10 @@ export function Slider({
         onPointerUp={() => setActive(false)}
         onPointerCancel={() => setActive(false)}
         onKeyDown={(e) => {
-          if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+          if (e.key === "Home" || e.key === "End") {
+            e.preventDefault();
+            onChange(e.key === "Home" ? min : max);
+          } else if (e.key === "ArrowRight" || e.key === "ArrowUp") {
             e.preventDefault();
             onChange(clamp(value + step, min, max));
           } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {

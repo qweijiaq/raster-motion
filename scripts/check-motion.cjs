@@ -9,7 +9,9 @@ const { chromium } = require("playwright-core"),
     dir = verifyProfile();
     let p = await b.newPage({ viewport: { width: 1440, height: 1080 } });
     p.setDefaultTimeout(4500);
-    const base = "http://127.0.0.1:" + (process.env.PORT || 4527);
+    const base =
+      process.env.RASTER_URL ||
+      "http://127.0.0.1:" + (process.env.PORT || 4527);
     let err = [];
     p.on("pageerror", (e) => err.push(e.message));
     let q = (s) => p.locator(s),
@@ -47,6 +49,7 @@ const { chromium } = require("playwright-core"),
       await wait(550);
     }
     await click(book + ".caption");
+    await q(".sheet .stage").waitFor();
     await jump(".sheet .stage", ".sheet-close");
     await click('[aria-label="4 列"]');
     await jump(book.trim(), '[aria-label="3 列"]');
@@ -78,7 +81,9 @@ const { chromium } = require("playwright-core"),
       before,
     );
     for (const name of ["precision-dial", "resizable-rail"]) {
+      await q("#show-" + name).scrollIntoViewIfNeeded();
       const slider = q("#show-" + name + " [role=slider]").first();
+      await slider.waitFor();
       await slider.scrollIntoViewIfNeeded();
       const r = await slider.boundingBox(),
         prior = await slider.getAttribute("aria-valuenow");
@@ -115,6 +120,25 @@ const { chromium } = require("playwright-core"),
     assert.match(selection, /168/);
     assert.equal(await q(".sheet #output").textContent(), selection);
     console.log("repeated copy + denied clipboard selection OK");
+    await p.goto(base + "/motion/simple-select?scene=stress");
+    const tune = q('.detail [role="slider"]');
+    const compare = q(".compare-trigger");
+    await compare.waitFor();
+    assert.equal(await tune.count(), 0);
+    await compare.click();
+    const original = await tune.getAttribute("aria-valuenow");
+    await tune.press("End");
+    assert.equal(await tune.getAttribute("aria-valuenow"), "960");
+    await q(".detail .preview-toggle").click();
+    assert.match(await q("#output").textContent(), /"duration":960/);
+    assert.match(await q("#output").textContent(), /sceneId = "stress"/);
+    await p.getByRole("button", { name: "重置", exact: true }).click();
+    assert.equal(await tune.getAttribute("aria-valuenow"), original);
+    await compare.click();
+    assert.equal(await tune.count(), 0);
+    console.log(
+      "duration adjustment, matching scene, reset and default view OK",
+    );
     assert.deepEqual(err, []);
     console.log("pass, dwell, immediate press, drag OK");
   } finally {

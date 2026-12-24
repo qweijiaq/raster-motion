@@ -37,7 +37,7 @@ export default function Field({
     "--ac": accent,
     "--land": "url(/plates/ridge.jpg)",
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.22,.62,.22,1)",
+    "--flow": "cubic-bezier(.16,1,.3,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;

@@ -36,7 +36,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.22,.62,.22,1)",
+    "--flow": "cubic-bezier(.16,1,.3,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -77,6 +77,10 @@ export default function Field({
             <b>{t("样稿", "Draft")}</b>
             <button
               className="rf-action"
+              style={{
+                background: "var(--bg-surface, var(--rm-panel))",
+                color: "var(--ink-primary, var(--rm-ink))",
+              }}
               onClick={() => {
                 if (n !== 1) pos.current = input.current?.selectionStart ?? 0;
                 N(n === 1 ? 2 : 1);

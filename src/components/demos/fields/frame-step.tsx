@@ -36,7 +36,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.36,.04,.16,1)",
+    "--flow": "cubic-bezier(.22,1,.36,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -237,7 +237,13 @@ export default function Field({
             >
               {still ? (
                 <>
-                  <img style={{ width: "17cqw" }} src={still.src} alt="" />
+                  <img
+                    style={{ width: "17cqw" }}
+                    src={still.src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
                   {String(still.index).padStart(2, "0")}
                 </>
               ) : (

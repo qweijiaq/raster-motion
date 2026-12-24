@@ -9,7 +9,9 @@ const { chromium } = require("playwright-core"),
     dir = verifyTemporaryProfile();
     let p = await b.newPage({ viewport: { width: 1280, height: 920 } });
     p.setDefaultTimeout(10000);
-    const base = "http://127.0.0.1:4527/topics";
+    const base =
+      (process.env.RASTER_URL ||
+        "http://127.0.0.1:" + (process.env.PORT || 4527)) + "/topics";
     let err = [];
     p.on("pageerror", (e) => err.push(e.message));
     let q = (s) => p.locator(s),

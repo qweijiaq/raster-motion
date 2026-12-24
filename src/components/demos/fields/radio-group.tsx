@@ -60,7 +60,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.26,.08,.18,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": "2cqw",
   } as React.CSSProperties;
 
@@ -123,6 +123,7 @@ export default function Field({
                     viewBox="0 0 40 26"
                     width="10cqw"
                     fill={n === i ? accent : ink}
+                    style={{ transition: "fill var(--dur) var(--flow)" }}
                   >
                     {[0, 1, 2].map((j) => (
                       <rect
@@ -148,6 +149,7 @@ export default function Field({
                       n === i
                         ? accent
                         : "color-mix(in srgb,currentColor 18%,transparent)",
+                    transition: "background-color var(--dur) var(--flow)",
                   }}
                 >
                   <span

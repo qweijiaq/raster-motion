@@ -60,7 +60,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.26,.08,.18,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": "2cqw",
   } as React.CSSProperties;
 
@@ -227,8 +227,15 @@ export default function Field({
                     display: "grid",
                     gridTemplateRows: on ? "1fr" : "0fr",
                     opacity: on ? 1 : 0,
-                    transition:
-                      "grid-template-rows " + flow + ",opacity " + flow,
+                    transition: on
+                      ? "grid-template-rows var(--dur) cubic-bezier(.22,1,.36,1), opacity " +
+                        ms * 0.8 +
+                        "ms ease-out"
+                      : "grid-template-rows " +
+                        ms * 0.78 +
+                        "ms cubic-bezier(.32,.72,0,1), opacity " +
+                        ms * 0.52 +
+                        "ms ease-out",
                   }}
                 >
                   <div style={{ overflow: "hidden", color: dim }}>

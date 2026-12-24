@@ -13,10 +13,12 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 // are still live when the timeline is paused.
 export function Playback({
   children,
+  zh,
   sample,
   index,
 }: {
   children: ReactNode;
+  zh: boolean;
   sample: string;
   index: number;
 }) {
@@ -196,10 +198,10 @@ export function Playback({
             if (state === "finished") clock.current?.play(true);
           }}
         >
-          慢放
+          {zh ? "慢放" : "Slow"}
         </button>
         <button disabled={disabled} onClick={() => clock.current?.play(true)}>
-          重播{" "}
+          {zh ? "重播" : "Replay"}{" "}
           <svg
             aria-hidden
             viewBox="0 0 18 18"
@@ -216,8 +218,12 @@ export function Playback({
       {disabled && (
         <div className="transport-note">
           {state === "reduced"
-            ? "已跟随系统减少动态效果"
-            : "样张中没有这种格式，恢复原样后可重播。"}
+            ? zh
+              ? "已跟随系统减少动态效果"
+              : "Following system reduced-motion setting"
+            : zh
+              ? "样张中没有这种格式，恢复原样后可重播。"
+              : "This format is absent in the sample. Reset to replay."}
         </div>
       )}
     </section>

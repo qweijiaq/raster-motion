@@ -9,7 +9,9 @@ const { chromium } = require("playwright-core"),
     dir = verifyProfile();
     let p = await b.newPage({ viewport: { width: 1440, height: 1620 } });
     p.setDefaultTimeout(4500);
-    const base = "http://127.0.0.1:" + (process.env.PORT || 4527);
+    const base =
+      process.env.RASTER_URL ||
+      "http://127.0.0.1:" + (process.env.PORT || 4527);
     let err = [];
     p.on("pageerror", (e) => err.push(e.message));
     let q = (s) => p.locator(s),
@@ -33,6 +35,29 @@ const { chromium } = require("playwright-core"),
       );
     const edition = await items();
     assert.equal(edition.length, 60);
+    assert.equal(await q(".topic-strip a").count(), 6);
+    // A newly selected field must not pull in the full archive on first paint.
+    const catalog = require("../src/lib/motion-registry/fields.json");
+    const fieldKeys = (file) => {
+      const path = require("node:path").join(
+        __dirname,
+        "../src/components/demos/fields",
+        file,
+      );
+      const source = fs.readFileSync(path, "utf8");
+      return [...source.matchAll(/^\s*"([\w-]+)": F_/gm)]
+        .map((m) => m[1])
+        .sort();
+    };
+    const slugs = catalog.map((item) => item.slug);
+    assert.deepEqual(
+      fieldKeys("gallery.ts"),
+      slugs.filter((k) => edition.includes(k)).sort(),
+    );
+    assert.deepEqual(
+      fieldKeys("archive.ts"),
+      slugs.filter((k) => !edition.includes(k)).sort(),
+    );
     assert.equal(new Set(edition).size, 60);
     assert.deepEqual(edition.slice(0, 6), [
       "swiss-red-rail",

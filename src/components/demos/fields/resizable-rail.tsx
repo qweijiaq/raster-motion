@@ -38,7 +38,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.2,.65,.24,1)",
+    "--flow": "cubic-bezier(.16,1,.3,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -139,7 +139,7 @@ export default function Field({
               width: n ? 0 : width + "%",
               background: ink,
               color: bg,
-              transition: dragging ? "none" : "width " + ms / 2 + "ms",
+              transition: dragging ? "none" : "width var(--dur) var(--flow)",
               whiteSpace: "nowrap",
               overflow: "hidden",
             }}

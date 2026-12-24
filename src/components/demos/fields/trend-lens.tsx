@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { useAnimatedNumber } from "../AnimatedValue";
 export type Props = {
   lang?: "en" | "zh";
   sceneId?: string;
@@ -36,7 +37,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.28,.08,.16,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -47,6 +48,8 @@ export default function Field({
     y = (i: number) => 53 - series[i] * 0.45;
   const [hover, H] = useState(-1),
     k = hover < 0 ? n : hover;
+  const readShown = Math.round(useAnimatedNumber(series[k], ms));
+  const dayShown = Math.round(useAnimatedNumber(k + 10, ms));
 
   return (
     <div
@@ -70,9 +73,9 @@ export default function Field({
         <div style={{ width: "86%" }}>
           <div className="rm-row">
             <div>
-              <b className="rf-title">{series[k]}</b> {t("次阅读", "reads")}
+              <b className="rf-title">{readShown}</b> {t("次阅读", "reads")}
             </div>
-            <span>08 / {pad(k + 10)}</span>
+            <span>08 / {pad(dayShown)}</span>
           </div>
           <div onPointerLeave={() => H(-1)} style={{ position: "relative" }}>
             <svg
@@ -94,7 +97,7 @@ export default function Field({
                 }}
               >
                 <path
-                  d={"M0 0V" + (54 - y(k))}
+                  d="M0 0V57"
                   stroke={accent}
                   strokeWidth=".4"
                 />

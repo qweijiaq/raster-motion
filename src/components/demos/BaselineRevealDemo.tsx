@@ -96,7 +96,7 @@ export function BaselineRevealDemo({
 
   const dur = Math.round(duration / speedScale);
   const stag = Math.round(Math.min(stagger, duration * 0.16) / speedScale);
-  const ease = "cubic-bezier(.25,.52,.18,1)";
+  const ease = "cubic-bezier(.16,1,.3,1)";
   return (
     <div ref={wrapperRef} className="landscape">
       <button

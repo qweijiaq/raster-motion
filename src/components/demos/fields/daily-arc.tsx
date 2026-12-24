@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { useAnimatedNumber } from "../AnimatedValue";
 export type Props = {
   lang?: "en" | "zh";
   sceneId?: string;
@@ -36,13 +37,14 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.26,.08,.18,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
   const ease = "var(--dur) var(--flow)";
   const goals = [20, 30, 60],
     value = 18 / goals[n];
+  const pctShown = Math.round(useAnimatedNumber(value * 100, ms));
 
   return (
     <div
@@ -97,7 +99,7 @@ export default function Field({
                 18
               </b>{" "}
               {t("分钟", "min")}
-              <div>{Math.round(value * 100)}%</div>
+              <div>{pctShown}%</div>
             </div>
           </div>
           <div className="rm-row">

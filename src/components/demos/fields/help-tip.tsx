@@ -60,7 +60,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.26,.08,.18,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": "2cqw",
   } as React.CSSProperties;
 
@@ -104,7 +104,7 @@ export default function Field({
               aria-describedby={id}
               onPointerEnter={(e) => {
                 if (e.pointerType === "mouse")
-                  timer.current = window.setTimeout(() => N(1), 220);
+                  timer.current = window.setTimeout(() => N(1), 140);
               }}
               onPointerLeave={hide}
               onBlur={hide}
@@ -142,15 +142,24 @@ export default function Field({
                 bottom: "calc(100% + 3cqw)",
                 whiteSpace: "nowrap",
                 pointerEvents: "none",
+                boxShadow: "0 2cqw 4.5cqw -1cqw #00000033",
                 transformOrigin: "50% 100%",
                 transform:
                   "translate(-50%," +
                   (n ? 0 : 1.4) +
                   "cqw) scale(" +
-                  (n ? 1 : 0.95) +
+                  (n ? 1 : 0.92) +
                   ")",
                 opacity: n,
-                transition: "transform " + flow + ",opacity " + flow,
+                transition: n
+                  ? "transform var(--dur) cubic-bezier(.22,1,.36,1), opacity " +
+                    ms * 0.75 +
+                    "ms ease-out"
+                  : "transform " +
+                    ms * 0.68 +
+                    "ms cubic-bezier(.32,.72,0,1), opacity " +
+                    ms * 0.55 +
+                    "ms ease-out",
               }}
             >
               {t("裁切线外各保留 3 毫米", "Add 3 mm on each edge")}

@@ -36,7 +36,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.28,.08,.16,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -80,8 +80,9 @@ export default function Field({
             className="rm-body"
             style={{
               overflowY: "auto",
-              height: "38cqw",
-              fontSize: "4.5cqw",
+              height: "42cqw",
+              fontSize: "4.1cqw",
+              lineHeight: 1.55,
               overscrollBehavior: "contain",
             }}
             onFocus={() => N(0)}

@@ -60,7 +60,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.26,.08,.18,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": "2cqw",
   } as React.CSSProperties;
 
@@ -107,8 +107,12 @@ export default function Field({
             <g
               style={{
                 opacity: n & 2 ? 1 : 0,
-                transform: n & 2 ? "none" : "translateY(14px)",
-                transition: "opacity " + flow + ",transform " + flow,
+                transformOrigin: "50px 80px",
+                transform: n & 2 ? "none" : "translateY(12px) scale(.95)",
+                transition:
+                  "opacity " +
+                  ms * 0.75 +
+                  "ms ease-out, transform var(--dur) cubic-bezier(.22,1,.36,1)",
               }}
             >
               {Array.from({ length: 9 }, (_, j) => (
@@ -174,6 +178,9 @@ export default function Field({
                     background: active
                       ? ink
                       : "color-mix(in srgb,currentColor 14%,transparent)",
+                    transform: active ? "scale(1)" : "scale(.94)",
+                    transition:
+                      "background-color 180ms cubic-bezier(.22,1,.36,1), transform 180ms cubic-bezier(.22,1,.36,1)",
                   }}
                 >
                   <path

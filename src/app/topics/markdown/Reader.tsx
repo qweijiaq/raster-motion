@@ -100,11 +100,13 @@ function draw(name: string, ranges: Range[]) {
     CSS.highlights.set(name, new Highlight(...ranges));
 }
 function Study({
+  zh,
   trialCode,
   typesetCode,
   index,
   open,
 }: {
+  zh: boolean;
   trialCode: string;
   typesetCode: string;
   index: number;
@@ -133,7 +135,7 @@ function Study({
       {hasSample(index) && (
         <>
           <style>{motionCSS(index, ".example")}</style>
-          <Playback index={index} sample={sample}>
+          <Playback index={index} sample={sample} zh={zh}>
             <div
               className="example prose"
               onClick={(e) => {
@@ -171,7 +173,7 @@ function Study({
               Markdown
             </button>
             <button aria-pressed={css} onClick={() => setCSS(true)}>
-              动效 CSS
+              {zh ? "动效 CSS" : "Motion CSS"}
             </button>
             <Copy value={css ? motionCSS(index) : sample} />
           </div>
@@ -209,7 +211,13 @@ function Study({
                   editing(!edit);
                 }}
               >
-                {edit ? "完成编辑" : "改写样张"}
+                {edit
+                  ? zh
+                    ? "完成编辑"
+                    : "Done editing"
+                  : zh
+                    ? "改写样张"
+                    : "Edit sample"}
               </button>
               {sample !== source && (
                 <button onClick={() => setSample(source)}>恢复原样</button>
@@ -249,7 +257,7 @@ function Study({
           aria-haspopup="dialog"
           onClick={(e) => inspect(slug, e.currentTarget)}
         >
-          相关案例与代码 ↗
+          {zh ? "相关案例与代码 ↗" : "Related pattern & code ↗"}
         </button>
       )}
     </div>
@@ -920,7 +928,7 @@ export default function Reader({
         />
         <div className="reader-actions">
           {mode === "inspect" && (
-            <span className="phone-toc">{button("samples", "全部样张")}</span>
+            <span className="phone-toc">{button("samples", zh ? "全部样张" : "All studies")}</span>
           )}
           {mode !== "inspect" && (
             <span className="phone-toc">
@@ -931,7 +939,15 @@ export default function Reader({
             <button
               className="focus-reader"
               aria-pressed={immersive}
-              aria-label={immersive ? "退出沉浸阅读" : "沉浸阅读"}
+              aria-label={
+                zh
+                  ? immersive
+                    ? "退出沉浸阅读"
+                    : "沉浸阅读"
+                  : immersive
+                    ? "Exit focus mode"
+                    : "Focus reading"
+              }
               onClick={() => {
                 show("");
                 preserve(() => immerse(!immersive));
@@ -968,7 +984,13 @@ export default function Reader({
                 show("");
               }}
             >
-              {compare ? "放大样张" : "对照正文"}
+              {compare
+                ? zh
+                  ? "放大样张"
+                  : "Enlarge sample"
+                : zh
+                  ? "对照正文"
+                  : "Compare with text"}
             </button>
           )}
           <span className="reading-buttons">
@@ -1126,8 +1148,10 @@ export default function Reader({
         {mode === "source" ? (
           <aside className="md-editor">
             <div>
-              <Copy value={text} label="复制全文" />
-              <button onClick={download}>下载 .md</button>
+              <Copy value={text} label={zh ? "复制全文" : "Copy all"} />
+              <button onClick={download}>
+                {zh ? "下载 .md" : "Download .md"}
+              </button>
               <a href="/kits/markdown.zip" download>
                 {zh ? "完整项目 ↓" : "Project ↓"}
               </a>
@@ -1161,10 +1185,24 @@ export default function Reader({
           <nav
             ref={sidebar}
             className="reader-nav"
-            aria-label={mode === "read" ? "文章目录" : "组件目录"}
+            aria-label={
+              zh
+                ? mode === "read"
+                  ? "文章目录"
+                  : "组件目录"
+                : mode === "read"
+                  ? "Contents"
+                  : "Studies"
+            }
           >
             <div>
-              {mode === "read" ? "文章目录" : "动效目录"}
+              {zh
+                ? mode === "read"
+                  ? "文章目录"
+                  : "动效目录"
+                : mode === "read"
+                  ? "Contents"
+                  : "Studies"}
               {mode === "read" ? (
                 <span ref={progress} className="reader-progress" />
               ) : (
@@ -1211,7 +1249,7 @@ export default function Reader({
                 className="back-to-pass"
                 onClick={() => changeMode("read")}
               >
-                回到正文 ↗
+                {zh ? "回到正文 ↗" : "Back to article ↗"}
               </button>
               <button
                 aria-label="上一个样张"
@@ -1242,6 +1280,7 @@ export default function Reader({
               {pinned ? "已锁定 · 恢复跟随" : "跟随正文 · 锁定"}
             </button>
             <Study
+              zh={zh}
               trialCode={trialCode}
               typesetCode={typesetCode}
               key={picked}

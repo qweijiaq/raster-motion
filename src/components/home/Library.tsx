@@ -2,7 +2,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import type { Section } from "@/lib/motion-registry/edition";
 import { usePreferences } from "@/lib/preferences";
-import { entries, identity } from "@/lib/discover";
 const key = "raster-bookmarks-v1";
 function useLibraryState() {
   const [origin, setOrigin] = useState("");
@@ -14,7 +13,8 @@ function useLibraryState() {
   const [saved, set] = useState<string[]>([]),
     [error, fail] = useState(false);
   useEffect(() => {
-    function read() {
+    let active = true;
+    async function read() {
       try {
         const list = JSON.parse(localStorage.getItem(key) || "[]");
         if (!Array.isArray(list)) return;
@@ -24,6 +24,8 @@ function useLibraryState() {
         if (prev) {
           const picks = JSON.parse(prev);
           if (Array.isArray(picks)) {
+            const { entries, identity } = await import("@/lib/discover");
+            if (!active) return;
             entries.forEach((d) => {
               if (picks.includes(identity(d))) all.add(d.route);
             });
@@ -31,14 +33,20 @@ function useLibraryState() {
             localStorage.removeItem(legacyKey);
           }
         }
-        set([...all]);
+        if (active) set([...all]);
       } catch {
-        fail(true);
+        if (active) fail(true);
       }
     }
-    read();
-    window.addEventListener("storage", read);
-    return () => window.removeEventListener("storage", read);
+    void read();
+    const onStorage = () => {
+      void read();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => {
+      active = false;
+      window.removeEventListener("storage", onStorage);
+    };
   }, []);
   function toggle(id: string) {
     const list = saved.includes(id)

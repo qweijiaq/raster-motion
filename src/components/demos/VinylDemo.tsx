@@ -39,7 +39,7 @@ export function VinylDemo({
     >
       <style>{`
  .rm-sleeve{appearance:none;display:grid;place-items:center;container-type:inline-size;width:100%;aspect-ratio:4/3;border:none;cursor:pointer;padding:0;overflow:hidden}
- .rm-sleeve>span{width:46cqw;aspect-ratio:1;position:relative;display:block;grid-area:1/1;transition-property:transform;transition-timing-function:cubic-bezier(.28,.09,.15,1)}
+ .rm-sleeve>span{width:46cqw;aspect-ratio:1;position:relative;display:block;grid-area:1/1;transition-property:transform,box-shadow;transition-timing-function:cubic-bezier(.22,1,.36,1)}
  .rm-sleeve .record{border-radius:50%;box-shadow:0 1.2cqw 2cqw #17130f55,inset 0 0 0 .7cqw #121212,inset 0 0 0 .9cqw #393939;display:grid;place-items:center;background:repeating-radial-gradient(circle closest-side,#fff0 0 .3%,#ffffff24 .45%,#0005 .8%,transparent 1.1%),conic-gradient(#111,#434343 10%,#131313 19%,#090909 28%,#353535 40%,#101010 46%,#121212 51%,#494949 60%,#0e0e0e 69%,#292929 76%,#070707 86%,#373737 95%,#111)}
  .rm-sleeve .record span{display:grid;place-items:center;position:relative;border-radius:50%;width:34%;aspect-ratio:1;color:#121212;font:600 2.4cqw/1 Arial;box-shadow:0 0 0 1.7cqw #141414}
  .rm-sleeve .record span:after{content:"";position:absolute;top:47%;width:6%;height:6%;border-radius:50%;background:#101010}
@@ -52,8 +52,12 @@ export function VinylDemo({
         className="record"
         aria-hidden
         style={{
-          transitionDuration: time * (open ? 1 : peek ? 0.52 : 0.78) + "ms",
-          transform: `translateX(${slide / 2}%) rotate(${slide * 1.65 - 48}deg)`,
+          transitionDuration: time * (open ? 1 : peek ? 0.52 : 0.72) + "ms",
+          transitionDelay: open ? "24ms" : "0ms",
+          transform: `translateX(${slide / 2}%) rotate(${slide * 1.65 - 48}deg) scale(${open ? 1.015 : 1})`,
+          boxShadow: open
+            ? "0 2.2cqw 3.6cqw -0.6cqw #17130f66,inset 0 0 0 .7cqw #121212,inset 0 0 0 .9cqw #393939"
+            : "0 1.2cqw 2cqw #17130f55,inset 0 0 0 .7cqw #121212,inset 0 0 0 .9cqw #393939",
         }}
       >
         <span style={{ background: blue ? "#eb4828" : "#ededbb" }}>
@@ -65,8 +69,11 @@ export function VinylDemo({
         className="cover"
         aria-hidden
         style={{
-          transitionDuration: time * (open ? 1 : peek ? 0.52 : 0.78) + "ms",
+          transitionDuration: time * (open ? 0.96 : peek ? 0.52 : 0.72) + "ms",
           transform: `translateX(${-slide / 2}%) rotate(${open ? 0 : peek ? -3 : -6}deg)`,
+          boxShadow: open
+            ? "0 4.2cqw 5cqw -1.6cqw #23180c94,0 .9cqw 1.2cqw -.2cqw #0004, inset 0 0 .2cqw #0003"
+            : "0 3.4cqw 4cqw -1.8cqw #23180c85,0 .65cqw .8cqw -.2cqw #0004, inset 0 0 .2cqw #0003",
         }}
       >
         <svg

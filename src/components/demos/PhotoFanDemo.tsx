@@ -53,7 +53,7 @@ export function PhotoFanDemo({
       <style>{`
  .rm-fan{container-type:inline-size;display:flex;justify-content:center;align-items:center;position:relative;aspect-ratio:4/3;width:100%;isolation:isolate;overflow:hidden}
  .rm-fan button{appearance:none;width:29cqw;height:62cqw;grid-template-columns:100%;display:grid;place-items:center;cursor:pointer;border:0;background:none;padding:0}
- .rm-fan .print-card{grid-area:1/1;position:relative;width:36cqw;aspect-ratio:.79;background:#fffdf7;padding:1.35cqw;box-sizing:border-box;box-shadow:0 3.2cqw 4cqw -1.3cqw #26211c63,0 .45cqw .7cqw #22191225,0 .05cqw .15cqw #0003;pointer-events:none;transform-origin:50% 86%;transition-property:transform;transition-timing-function:cubic-bezier(.2,.78,.18,1)}
+ .rm-fan .print-card{grid-area:1/1;position:relative;width:36cqw;aspect-ratio:.79;background:#fffdf7;padding:1.35cqw;box-sizing:border-box;box-shadow:0 3.2cqw 4cqw -1.3cqw #26211c63,0 .45cqw .7cqw #22191225,0 .05cqw .15cqw #0003;pointer-events:none;transform-origin:50% 86%;transition-property:transform,box-shadow,filter;transition-timing-function:cubic-bezier(.22,1,.36,1)}
  .rm-fan img{display:block;width:100%;height:86%;object-fit:cover;filter:saturate(.78) contrast(1.07)}
  .rm-fan small{display:flex;justify-content:space-between;color:#252529;margin-top:1.7cqw;font:500 2cqw/1.2 "Helvetica Neue",Arial,sans-serif}
  @media(prefers-reduced-motion:reduce){.rm-fan .print-card{transition:none!important}}
@@ -84,11 +84,22 @@ export function PhotoFanDemo({
               className="print-card"
               style={{
                 zIndex: lifted ? 4 : i === 1 ? 2 : 1,
-                transitionDuration: ms * (lifted ? 0.82 : 1) + "ms",
-                transform: `translate(${x - (i - 1) * 29}cqw,${lifted ? -1 : i === 1 ? -1 : 3}cqw) rotate(${lifted ? 0 : i === 1 ? -3 : (i - 1) * spread}deg) scale(${lifted ? 1.13 : active === null ? 1 : 0.9})`,
+                transitionDuration: ms * (lifted ? 0.82 : 0.94) + "ms",
+                transform: `translate(${x - (i - 1) * 29}cqw,${lifted ? -1.4 : i === 1 ? -1 : 3}cqw) rotate(${lifted ? 0 : i === 1 ? -3 : (i - 1) * spread}deg) scale(${lifted ? 1.13 : active === null ? 1 : 0.9})`,
+                boxShadow: lifted
+                  ? "0 4.5cqw 5.6cqw -1.4cqw #26211c7a,0 .8cqw 1.1cqw #22191230,0 .05cqw .2cqw #0003"
+                  : "0 3.2cqw 4cqw -1.3cqw #26211c63,0 .45cqw .7cqw #22191225,0 .05cqw .15cqw #0003",
+                filter:
+                  active !== null && !lifted ? "brightness(0.92)" : "brightness(1)",
               }}
             >
-              <img src={"/plates/" + photo + ".jpg"} alt="" draggable={false} />
+              <img
+                src={"/plates/" + photo + ".jpg"}
+                alt=""
+                draggable={false}
+                loading="lazy"
+                decoding="async"
+              />
               <small>
                 {urban
                   ? ["Tower", "Pavilion", "Interior"][i]

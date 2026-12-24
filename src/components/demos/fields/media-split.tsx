@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { useAnimatedNumber } from "../AnimatedValue";
 export type Props = {
   lang?: "en" | "zh";
   sceneId?: string;
@@ -36,7 +37,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.35,.04,.18,1)",
+    "--flow": "cubic-bezier(.22,1,.36,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -44,6 +45,8 @@ export default function Field({
   const amounts = [58, 29, 13],
     names = cn ? ["图片", "音频", "附件"] : ["Images", "Audio", "Files"],
     colors = [ink, accent, alt ? "#888" : "#858585"];
+  const amountShown = Math.round(useAnimatedNumber(amounts[n], ms));
+  const countShown = Math.round(useAnimatedNumber([243, 69, 17][n], ms));
 
   return (
     <div
@@ -99,8 +102,8 @@ export default function Field({
                   textAlign: "center",
                 }}
               >
-                <b key={n} className="rm-h rm-reveal">
-                  {amounts[n]}
+                <b className="rm-h">
+                  {amountShown}
                 </b>
                 GB
               </div>
@@ -125,7 +128,7 @@ export default function Field({
             </div>
           </div>
           <div key={n} className="rm-reveal" style={{ marginTop: "4cqw" }}>
-            {["Alps.tif", "Echo.wav", "Index.pdf"][n]}　+ {[243, 69, 17][n]}
+            {["Alps.tif", "Echo.wav", "Index.pdf"][n]}　+ {countShown}
           </div>
         </div>
       </div>

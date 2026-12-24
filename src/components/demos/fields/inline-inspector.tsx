@@ -44,7 +44,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.36,.04,.16,1)",
+    "--flow": "cubic-bezier(.22,1,.36,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -128,12 +128,12 @@ export default function Field({
                 zIndex: i === active ? 1 : 0,
                 transform: n
                   ? i !== active
-                    ? "translateX(5cqw)"
+                    ? "translateX(5cqw) scale(.92)"
                     : "translate(" + -i * 29 + "cqw,-2cqw) scale(1.42)"
                   : "none",
                 opacity: n && i !== active ? 0 : 1,
                 transition:
-                  "transform var(--dur) var(--flow),opacity calc(var(--dur)*.5)",
+                  "transform var(--dur) var(--flow), opacity calc(var(--dur)*.45) ease-out",
                 background: [alt ? "#ccc" : "#f04a29", "#dededc", "#282828"][i],
                 color: i === 2 ? "#eee" : "#171717",
                 padding: 0,
@@ -152,8 +152,10 @@ export default function Field({
               left: "51%",
               right: 0,
               opacity: n ? 1 : 0,
-              transform: n ? "none" : "translateY(4cqw)",
-              transition: "opacity var(--dur),transform var(--dur) var(--flow)",
+              transform: n ? "none" : "translateY(3.2cqw)",
+              transition: n
+                ? "opacity calc(var(--dur)*.78) ease-out 75ms, transform var(--dur) var(--flow) 75ms"
+                : "opacity calc(var(--dur)*.45) ease-out 0ms, transform calc(var(--dur)*.45) var(--flow) 0ms",
             }}
           >
             <button

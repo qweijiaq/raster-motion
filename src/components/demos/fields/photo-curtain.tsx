@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { useAnimatedNumber } from "../AnimatedValue";
 export type Props = {
   lang?: "en" | "zh";
   sceneId?: string;
@@ -36,7 +37,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.2,.65,.24,1)",
+    "--flow": "cubic-bezier(.16,1,.3,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -107,6 +108,7 @@ export default function Field({
   };
   const pos = n + 48;
   const [reset, R] = useState(false);
+  const posShown = Math.round(useAnimatedNumber(pos, ms, !reset));
   const shift = reset ? "clip-path " + curve : "none";
   const photo: React.CSSProperties = {
     position: "absolute",
@@ -208,7 +210,7 @@ export default function Field({
           </div>
           <div style={{ ...row, marginTop: "3cqw", fontWeight: 550 }}>
             <span>{t("原图", "Original")}</span>
-            <span>{pos}%</span>
+            <span>{posShown}%</span>
             <span>{t("黑白", "Mono")}</span>
           </div>
         </div>

@@ -44,7 +44,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.22,.62,.22,1)",
+    "--flow": "cubic-bezier(.16,1,.3,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -86,7 +86,9 @@ export default function Field({
                 </button>
               ))
             ) : (
-              <b>{t("已保留 ", "Kept ") + ["A", "B"][i]}</b>
+            <b className="rm-reveal" key="kept">
+              {t("已保留 ", "Kept ") + ["A", "B"][i]}
+            </b>
             )}
           </div>
           <div className="rm-body" style={{ height: "22cqw" }}>
