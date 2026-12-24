@@ -279,6 +279,16 @@ import { EmojiReactionDockDemo } from "./EmojiReactionDockDemo";
 import { TagComposerChipsDemo } from "./TagComposerChipsDemo";
 import { VoiceMemoHoldDemo } from "./VoiceMemoHoldDemo";
 import { SignatureInkPadDemo } from "./SignatureInkPadDemo";
+import { DynamicIslandMorphDemo } from "./DynamicIslandMorphDemo";
+import { RadialPieMenuDemo } from "./RadialPieMenuDemo";
+import { BentoTileExpandDemo } from "./BentoTileExpandDemo";
+import { FloatingCompassTocDemo } from "./FloatingCompassTocDemo";
+import { KanbanCardLiftDemo } from "./KanbanCardLiftDemo";
+import { SplitFlapBoardDemo } from "./SplitFlapBoardDemo";
+import { HourglassSandTimerDemo } from "./HourglassSandTimerDemo";
+import { BatteryChargeLiquidDemo } from "./BatteryChargeLiquidDemo";
+import { WeatherSkyWindowDemo } from "./WeatherSkyWindowDemo";
+import { CheckoutBagSealDemo } from "./CheckoutBagSealDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -1113,6 +1123,26 @@ export function DemoRenderer({
       return <VoiceMemoHoldDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} amp={params.amp} />;
     case "signature-ink-pad":
       return <SignatureInkPadDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "dynamic-island-morph":
+      return <DynamicIslandMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+    case "radial-pie-menu":
+      return <RadialPieMenuDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} radius={params.radius} />;
+    case "bento-tile-expand":
+      return <BentoTileExpandDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+    case "floating-compass-toc":
+      return <FloatingCompassTocDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "kanban-card-lift":
+      return <KanbanCardLiftDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} tilt={params.tilt} />;
+    case "split-flap-board":
+      return <SplitFlapBoardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "hourglass-sand-timer":
+      return <HourglassSandTimerDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "battery-charge-liquid":
+      return <BatteryChargeLiquidDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} amp={params.amp} />;
+    case "weather-sky-window":
+      return <WeatherSkyWindowDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "checkout-bag-seal":
+      return <CheckoutBagSealDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
     default:
       return null;
   }

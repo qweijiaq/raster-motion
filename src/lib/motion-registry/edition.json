@@ -1,5 +1,15 @@
 {
   "selection": {
+    "dynamic-island-morph": "patterns",
+    "radial-pie-menu": "patterns",
+    "bento-tile-expand": "patterns",
+    "floating-compass-toc": "patterns",
+    "kanban-card-lift": "patterns",
+    "split-flap-board": "experiments",
+    "hourglass-sand-timer": "patterns",
+    "battery-charge-liquid": "patterns",
+    "weather-sky-window": "experiments",
+    "checkout-bag-seal": "patterns",
     "credit-card-flip-3d": "components",
     "otp-magnetic-slots": "components",
     "range-price-histogram": "components",
@@ -357,6 +367,16 @@
     "emoji-reaction-dock": "回应 点赞 反应 reaction dock",
     "tag-composer-chips": "标签 折叠 chip tag overflow",
     "voice-memo-hold": "录音 声波 语音 voice memo",
-    "signature-ink-pad": "签名 笔迹 手写 signature ink"
+    "signature-ink-pad": "签名 笔迹 手写 signature ink",
+    "dynamic-island-morph": "灵动岛 胶囊 变形 dynamic island morph",
+    "radial-pie-menu": "环形 菜单 快捷 radial menu",
+    "bento-tile-expand": "便当盒 展开 手风琴 bento expand",
+    "floating-compass-toc": "目录 标尺 导航 toc ruler",
+    "kanban-card-lift": "看板 流转 卡片 kanban card",
+    "split-flap-board": "翻牌屏 车站 机场 split flap board",
+    "hourglass-sand-timer": "沙漏 计时 翻转 hourglass timer",
+    "battery-charge-liquid": "电池 电量 进度 battery charge",
+    "weather-sky-window": "天气 拱窗 昼夜 weather sky",
+    "checkout-bag-seal": "结算 装袋 封口 checkout bag"
   }
 }

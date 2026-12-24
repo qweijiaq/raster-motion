@@ -1,5 +1,8 @@
 // Editorial order is independent of permanent case IDs.
 export const editorialOrder = [
+  "dynamic-island-morph",
+  "radial-pie-menu",
+  "split-flap-board",
   "credit-card-flip-3d",
   "otp-magnetic-slots",
   "cassette-tape-deck",

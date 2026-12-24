@@ -279,6 +279,16 @@ import {
   tagComposerChipsCase,
   voiceMemoHoldCase,
   signatureInkPadCase,
+  dynamicIslandMorphCase,
+  radialPieMenuCase,
+  bentoTileExpandCase,
+  floatingCompassTocCase,
+  kanbanCardLiftCase,
+  splitFlapBoardCase,
+  hourglassSandTimerCase,
+  batteryChargeLiquidCase,
+  weatherSkyWindowCase,
+  checkoutBagSealCase,
 } from "./studies";
 import type { MotionCase } from "./types";
 
@@ -562,6 +572,16 @@ export const MOTION_CASES: MotionCase[] = [
   tagComposerChipsCase,
   voiceMemoHoldCase,
   signatureInkPadCase,
+  dynamicIslandMorphCase,
+  radialPieMenuCase,
+  bentoTileExpandCase,
+  floatingCompassTocCase,
+  kanbanCardLiftCase,
+  splitFlapBoardCase,
+  hourglassSandTimerCase,
+  batteryChargeLiquidCase,
+  weatherSkyWindowCase,
+  checkoutBagSealCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {

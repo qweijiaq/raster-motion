@@ -436,6 +436,16 @@ export const tours: Record<string, Stop[]> = {
   "tag-composer-chips": [{"selector":".tcc-chip.more","action":"click","hold":680}],
   "voice-memo-hold": [{"selector":".vmh-pill","action":"click","hold":980},{"selector":".vmh-pill","action":"click","hold":620}],
   "signature-ink-pad": [{"selector":".sip-btn","action":"click","hold":640},{"selector":".sip-btn","action":"click","hold":980}],
+  "dynamic-island-morph": [{"selector":".dim-btn","index":2,"action":"click","hold":720},{"selector":".dim-btn","index":0,"action":"click","hold":660}],
+  "radial-pie-menu": [{"selector":".rpm-core","action":"click","hold":640},{"selector":".rpm-core","action":"click","hold":700}],
+  "bento-tile-expand": [{"selector":".bte-tile","index":2,"action":"click","hold":700},{"selector":".bte-tile","index":0,"action":"click","hold":680}],
+  "floating-compass-toc": [{"selector":".fct-row","index":4,"action":"click","hold":660},{"selector":".fct-row","index":1,"action":"click","hold":660}],
+  "kanban-card-lift": [{"selector":".kcl-btn","action":"click","hold":740},{"selector":".kcl-btn","action":"click","hold":680}],
+  "split-flap-board": [{"selector":".sfb-btn","action":"click","hold":760},{"selector":".sfb-btn","action":"click","hold":720}],
+  "hourglass-sand-timer": [{"selector":".hst-btn","action":"click","hold":780}],
+  "battery-charge-liquid": [{"selector":".bcl-btn","index":2,"action":"click","hold":720},{"selector":".bcl-btn","index":0,"action":"click","hold":680}],
+  "weather-sky-window": [{"selector":".wsw-btn","index":1,"action":"click","hold":660},{"selector":".wsw-btn","index":2,"action":"click","hold":660}],
+  "checkout-bag-seal": [{"selector":".cbs-btn","action":"click","hold":780},{"selector":".cbs-btn","action":"click","hold":640}],
 };
 
 export function runTour(

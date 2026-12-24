@@ -531,6 +531,16 @@ const notes: Record<string, string[]> = {
   "tag-composer-chips": ["超出数量自动收束为 +N 胶囊避免撑高卡片。","Extra tags fold cleanly into an expandable +N chip.","opacity","0","1"],
   "voice-memo-hold": ["按钮横向弹性变形展开为带实时声波的计时条。","Button morphs wider into a dark live waveform capsule.","width","28cqw","44cqw"],
   "signature-ink-pad": ["沿 SVG 路径从 1 到 0 连续绘制钢笔签名。","Signature draws continuously along pathLength=1.","stroke-dashoffset","1","0"],
+  "dynamic-island-morph": ["黑色胶囊同步弹性过渡宽度、高度与圆角。","Dark capsule morphs width, height, and radius with bounce.","width","22cqw","58cqw"],
+  "radial-pie-menu": ["六个快捷胶囊围绕中心锚点错峰径向展开。","Six action pills bloom radially from the center anchor.","transform","translate(0,0) scale(.4)","translate(22cqw,0) scale(1)"],
+  "bento-tile-expand": ["选中模块 flex 权重平滑扩张，其余收束成窄条。","Active tile expands its flex weight while siblings compress.","flex","1","3.2"],
+  "floating-compass-toc": ["当前与邻近刻度线按距离平滑渐变宽度。","Neighboring tick widths fan smoothly around the active item.","width","4cqw","11cqw"],
+  "kanban-card-lift": ["卡片带轻微倾角跨列平滑飞移。","Card translates across columns with subtle tilt.","transform","translateX(0) rotate(-1.6deg)","translateX(37.4cqw) rotate(4deg)"],
+  "split-flap-board": ["六个字符块错峰绕中轴执行机械翻牌。","Character tiles flip around their horizontal seam in sequence.","transform","rotateX(0deg)","rotateX(75deg)"],
+  "hourglass-sand-timer": ["沙漏累加 180° 带弹性过冲旋转。","Hourglass rotates cumulatively by 180deg with spring settle.","transform","rotate(0deg)","rotate(180deg)"],
+  "battery-charge-liquid": ["电量填充宽度与红橙绿语义色同步过渡。","Fill width and red/amber/green tint transition together.","width","18%","92%"],
+  "weather-sky-window": ["日月元素在拱窗内反向垂直过渡配合天色渐变。","Sun and moon glide vertically as sky gradients cross-fade.","opacity","0","1"],
+  "checkout-bag-seal": ["商品下坠入袋隐去，纸袋轻弹并弹出勾选印章。","Item drops in as the bag bounces and reveals its seal.","transform","scale(.4)","scale(1)"],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];
