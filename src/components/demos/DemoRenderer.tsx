@@ -299,6 +299,16 @@ import { BookSpineShelfDemo } from "./BookSpineShelfDemo";
 import { LouvreBlindsTiltDemo } from "./LouvreBlindsTiltDemo";
 import { DraftingScaleZoomDemo } from "./DraftingScaleZoomDemo";
 import { StampPerforationSheetDemo } from "./StampPerforationSheetDemo";
+import { ToggleRockerSwitchDemo } from "./ToggleRockerSwitchDemo";
+import { DipSwitchBankDemo } from "./DipSwitchBankDemo";
+import { DetentGearWheelDemo } from "./DetentGearWheelDemo";
+import { PushButtonLatchDemo } from "./PushButtonLatchDemo";
+import { AnalogVuNeedleDemo } from "./AnalogVuNeedleDemo";
+import { PrecisionJogShuttleDemo } from "./PrecisionJogShuttleDemo";
+import { MicroJoystickPadDemo } from "./MicroJoystickPadDemo";
+import { PianoKeyChordDemo } from "./PianoKeyChordDemo";
+import { ThermostatRingDialDemo } from "./ThermostatRingDialDemo";
+import { SafetyCoverSwitchDemo } from "./SafetyCoverSwitchDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -1173,6 +1183,26 @@ export function DemoRenderer({
       return <DraftingScaleZoomDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} zoom={params.zoom} />;
     case "stamp-perforation-sheet":
       return <StampPerforationSheetDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "toggle-rocker-switch":
+      return <ToggleRockerSwitchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} tilt={params.tilt} />;
+    case "dip-switch-bank":
+      return <DipSwitchBankDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} snap={params.snap} />;
+    case "detent-gear-wheel":
+      return <DetentGearWheelDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "push-button-latch":
+      return <PushButtonLatchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "analog-vu-needle":
+      return <AnalogVuNeedleDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+    case "precision-jog-shuttle":
+      return <PrecisionJogShuttleDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "micro-joystick-pad":
+      return <MicroJoystickPadDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} radius={params.radius} />;
+    case "piano-key-chord":
+      return <PianoKeyChordDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "thermostat-ring-dial":
+      return <ThermostatRingDialDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "safety-cover-switch":
+      return <SafetyCoverSwitchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
     default:
       return null;
   }

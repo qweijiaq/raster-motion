@@ -551,6 +551,16 @@ const notes: Record<string, string[]> = {
   "louvre-blinds-tilt": ["五片百叶同步绕横轴执行 3D 旋转。","All slats rotateX in unison.","transform","rotateX(0deg)","rotateX(75deg)"],
   "drafting-scale-zoom": ["标尺刻度间距随比例尺平滑缩放。","Tick gap expands cleanly across ratios.","gap","2.4cqw","7.2cqw"],
   "stamp-perforation-sheet": ["邮票点击时旋转抬起并淡出表示撕离。","Stamp lifts, tilts, and fades on tear.","transform","none","scale(.75) rotate(12deg)"],
+  "toggle-rocker-switch": ["拨动工业跷板电源开关。","Flip physical rocker switch.","transform","none","scale(1.06)"],
+  "dip-switch-bank": ["拨动四联二进制开关排。","Toggle 4 binary DIP switches.","transform","none","scale(1.06)"],
+  "detent-gear-wheel": ["每点击步进 45° 棘轮刻度。","Step gear 45° per click.","transform","none","scale(1.06)"],
+  "push-button-latch": ["按下自锁点亮并再次弹起。","Press down to latch lit.","transform","none","scale(1.06)"],
+  "analog-vu-needle": ["切换电平触发阻尼表针。","Pulse level presets with bounce.","transform","none","scale(1.06)"],
+  "precision-jog-shuttle": ["左右拨动飞梭控制帧位。","Rotate shuttle wheel left/right.","transform","none","scale(1.06)"],
+  "micro-joystick-pad": ["轻推摇杆方向并弹性回中。","Click directions and spring back.","transform","none","scale(1.06)"],
+  "piano-key-chord": ["点按琴键或一键奏响和弦。","Play keys or trigger triad.","transform","none","scale(1.06)"],
+  "thermostat-ring-dial": ["调节目标室温与暖冷色温。","Adjust target room temperature.","transform","none","scale(1.06)"],
+  "safety-cover-switch": ["掀开红盖后再拨动触发。","Lift red guard then flip toggle.","transform","none","scale(1.06)"],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

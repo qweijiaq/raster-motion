@@ -456,6 +456,16 @@ export const tours: Record<string, Stop[]> = {
   "louvre-blinds-tilt": [{"selector":".lbt-range","action":"click","x":0.8,"hold":680}],
   "drafting-scale-zoom": [{"selector":".dsz-btn","index":2,"action":"click","hold":660},{"selector":".dsz-btn","index":0,"action":"click","hold":660}],
   "stamp-perforation-sheet": [{"selector":".sps-stamp","index":0,"action":"click","hold":540},{"selector":".sps-stamp","index":4,"action":"click","hold":620}],
+  "toggle-rocker-switch": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "dip-switch-bank": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "detent-gear-wheel": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "push-button-latch": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "analog-vu-needle": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "precision-jog-shuttle": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "micro-joystick-pad": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "piano-key-chord": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "thermostat-ring-dial": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "safety-cover-switch": [{"selector":"button","index":0,"action":"click","hold":640}],
 };
 
 export function runTour(

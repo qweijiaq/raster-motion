@@ -299,6 +299,16 @@ import {
   louvreBlindsTiltCase,
   draftingScaleZoomCase,
   stampPerforationSheetCase,
+  toggleRockerSwitchCase,
+  dipSwitchBankCase,
+  detentGearWheelCase,
+  pushButtonLatchCase,
+  analogVuNeedleCase,
+  precisionJogShuttleCase,
+  microJoystickPadCase,
+  pianoKeyChordCase,
+  thermostatRingDialCase,
+  safetyCoverSwitchCase,
 } from "./studies";
 import type { MotionCase } from "./types";
 
@@ -602,6 +612,16 @@ export const MOTION_CASES: MotionCase[] = [
   louvreBlindsTiltCase,
   draftingScaleZoomCase,
   stampPerforationSheetCase,
+  toggleRockerSwitchCase,
+  dipSwitchBankCase,
+  detentGearWheelCase,
+  pushButtonLatchCase,
+  analogVuNeedleCase,
+  precisionJogShuttleCase,
+  microJoystickPadCase,
+  pianoKeyChordCase,
+  thermostatRingDialCase,
+  safetyCoverSwitchCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {
