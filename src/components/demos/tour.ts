@@ -496,6 +496,16 @@ export const tours: Record<string, Stop[]> = {
   "abacus-bead-slide": [{"selector":"button","index":0,"action":"click","hold":680}],
   "prism-beam-split": [{"selector":"button","index":0,"action":"click","hold":680}],
   "paper-plane-launch": [{"selector":"button","index":0,"action":"click","hold":680}],
+  "metro-map-pin": [{"selector":".mmp-btns button","index":2,"action":"click","hold":680},{"selector":".mmp-btns button","index":0,"action":"click","hold":680}],
+  "aperture-stop-ring": [{"selector":".asr-row button","index":3,"action":"click","hold":650},{"selector":".asr-row button","index":0,"action":"click","hold":650}],
+  "type-specimen-pair": [{"selector":".tsp-btns button","index":2,"action":"click","hold":650},{"selector":".tsp-btns button","index":0,"action":"click","hold":650}],
+  "envelope-wax-lift": [{"selector":".ewl-box","index":0,"action":"click","hold":720},{"selector":".ewl-box","index":0,"action":"click","hold":680}],
+  "compass-rose-north": [{"selector":".crn-row button","index":1,"action":"click","hold":650},{"selector":".crn-row button","index":3,"action":"click","hold":650}],
+  "grid-module-snap": [{"selector":".gms-slot","index":3,"action":"click","hold":650},{"selector":".gms-slot","index":1,"action":"click","hold":650}],
+  "receipt-print-tear": [{"selector":".rpt-btn","index":0,"action":"click","hold":680},{"selector":".rpt-btn","index":0,"action":"click","hold":680}],
+  "loupe-zoom-slide": [{"selector":".lzs-row button","index":2,"action":"click","hold":650},{"selector":".lzs-row button","index":0,"action":"click","hold":650}],
+  "binder-clip-clamp": [{"selector":".bcc-btn","index":0,"action":"click","hold":680},{"selector":".bcc-btn","index":0,"action":"click","hold":680}],
+  "color-chip-fan": [{"selector":".ccf-card","index":1,"action":"click","hold":600},{"selector":".ccf-btn","index":0,"action":"click","hold":680}],
 };
 
 export function runTour(

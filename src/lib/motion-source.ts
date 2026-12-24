@@ -342,6 +342,16 @@ export async function motionSource(item: MotionCase) {
     "abacus-bead-slide": "AbacusBeadSlideDemo",
     "prism-beam-split": "PrismBeamSplitDemo",
     "paper-plane-launch": "PaperPlaneLaunchDemo",
+    "metro-map-pin": "MetroMapPinDemo",
+    "aperture-stop-ring": "ApertureStopRingDemo",
+    "type-specimen-pair": "TypeSpecimenPairDemo",
+    "envelope-wax-lift": "EnvelopeWaxLiftDemo",
+    "compass-rose-north": "CompassRoseNorthDemo",
+    "grid-module-snap": "GridModuleSnapDemo",
+    "receipt-print-tear": "ReceiptPrintTearDemo",
+    "loupe-zoom-slide": "LoupeZoomSlideDemo",
+    "binder-clip-clamp": "BinderClipClampDemo",
+    "color-chip-fan": "ColorChipFanDemo",
   };
   const file = components[item.slug];
   if (!file) return undefined;

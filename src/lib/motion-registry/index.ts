@@ -339,6 +339,16 @@ import {
   abacusBeadSlideCase,
   prismBeamSplitCase,
   paperPlaneLaunchCase,
+  metroMapPinCase,
+  apertureStopRingCase,
+  typeSpecimenPairCase,
+  envelopeWaxLiftCase,
+  compassRoseNorthCase,
+  gridModuleSnapCase,
+  receiptPrintTearCase,
+  loupeZoomSlideCase,
+  binderClipClampCase,
+  colorChipFanCase,
 } from "./studies";
 import type { MotionCase } from "./types";
 
@@ -682,6 +692,16 @@ export const MOTION_CASES: MotionCase[] = [
   abacusBeadSlideCase,
   prismBeamSplitCase,
   paperPlaneLaunchCase,
+  metroMapPinCase,
+  apertureStopRingCase,
+  typeSpecimenPairCase,
+  envelopeWaxLiftCase,
+  compassRoseNorthCase,
+  gridModuleSnapCase,
+  receiptPrintTearCase,
+  loupeZoomSlideCase,
+  binderClipClampCase,
+  colorChipFanCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {

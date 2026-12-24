@@ -475,6 +475,16 @@ function MotionDetailContent({
         "abacus-bead-slide": "AbacusBeadSlideDemo",
         "prism-beam-split": "PrismBeamSplitDemo",
         "paper-plane-launch": "PaperPlaneLaunchDemo",
+        "metro-map-pin": "MetroMapPinDemo",
+        "aperture-stop-ring": "ApertureStopRingDemo",
+        "type-specimen-pair": "TypeSpecimenPairDemo",
+        "envelope-wax-lift": "EnvelopeWaxLiftDemo",
+        "compass-rose-north": "CompassRoseNorthDemo",
+        "grid-module-snap": "GridModuleSnapDemo",
+        "receipt-print-tear": "ReceiptPrintTearDemo",
+        "loupe-zoom-slide": "LoupeZoomSlideDemo",
+        "binder-clip-clamp": "BinderClipClampDemo",
+        "color-chip-fan": "ColorChipFanDemo",
       } as Record<string, string>
     )[slug] ?? "Field";
   async function link() {

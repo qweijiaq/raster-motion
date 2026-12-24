@@ -591,6 +591,16 @@ const notes: Record<string, string[]> = {
   "abacus-bead-slide": ["点击算珠沿横梁清脆拨动。","Slide beads along brass rod.","transform","none","scale(1.1)"],
   "prism-beam-split": ["点击展开三棱镜红黄蓝光谱。","Toggle white beam into spectrum.","transform","none","scale(1.1)"],
   "paper-plane-launch": ["点击发送纸飞机沿弧线飞出。","Launch paper plane on send.","transform","none","scale(1.1)"],
+  "metro-map-pin": ["路线节点共享唯一激活索引","站名标签固定在基线上不跳动","列车点使用 ease-out 平滑减速停站"],
+  "aperture-stop-ring": ["四档经典 f 值等距排列","光圈直径按倒数比例映射","中心保留朱红对焦参照点"],
+  "type-specimen-pair": ["字号放大时字距自动收紧","底部提供清晰尺寸读数","避免硬切造成排版闪烁"],
+  "envelope-wax-lift": ["开启先掀盖再抽信","朱红圆印作为视觉焦点","关闭时逆序收回"],
+  "compass-rose-north": ["红端始终指示目标方位","四个主方向一键切换","弹簧曲线模拟磁阻尼停稳"],
+  "grid-module-snap": ["虚线参考框明确目标落点","单一绝对定位元素无缝过渡","四角点击面积充足易触控"],
+  "receipt-print-tear": ["黑槽提供清晰物理出处","小票内容等宽数字对齐","支持反复打印与撕下重置"],
+  "loupe-zoom-slide": ["视口尺寸锁死零布局抖动","三档倍率对应明确按键状态","网格辅助感知真实放大比例"],
+  "binder-clip-clamp": ["金属双翼对称旋转受力直观","红纸底色强化开关状态辨识","零多余装饰纯几何构成"],
+  "color-chip-fan": ["五张真实瑞士印刷色票","展开后支持单独点选色号","底部铆钉作为统一旋转轴心"],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

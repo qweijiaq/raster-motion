@@ -339,6 +339,16 @@ import { DominoChainFallDemo } from "./DominoChainFallDemo";
 import { AbacusBeadSlideDemo } from "./AbacusBeadSlideDemo";
 import { PrismBeamSplitDemo } from "./PrismBeamSplitDemo";
 import { PaperPlaneLaunchDemo } from "./PaperPlaneLaunchDemo";
+import { MetroMapPinDemo } from "./MetroMapPinDemo";
+import { ApertureStopRingDemo } from "./ApertureStopRingDemo";
+import { TypeSpecimenPairDemo } from "./TypeSpecimenPairDemo";
+import { EnvelopeWaxLiftDemo } from "./EnvelopeWaxLiftDemo";
+import { CompassRoseNorthDemo } from "./CompassRoseNorthDemo";
+import { GridModuleSnapDemo } from "./GridModuleSnapDemo";
+import { ReceiptPrintTearDemo } from "./ReceiptPrintTearDemo";
+import { LoupeZoomSlideDemo } from "./LoupeZoomSlideDemo";
+import { BinderClipClampDemo } from "./BinderClipClampDemo";
+import { ColorChipFanDemo } from "./ColorChipFanDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -1293,6 +1303,26 @@ export function DemoRenderer({
       return <PrismBeamSplitDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
     case "paper-plane-launch":
       return <PaperPlaneLaunchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "metro-map-pin":
+      return <MetroMapPinDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "aperture-stop-ring":
+      return <ApertureStopRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+    case "type-specimen-pair":
+      return <TypeSpecimenPairDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} ratio={params.ratio} />;
+    case "envelope-wax-lift":
+      return <EnvelopeWaxLiftDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "compass-rose-north":
+      return <CompassRoseNorthDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+    case "grid-module-snap":
+      return <GridModuleSnapDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pad={params.pad} />;
+    case "receipt-print-tear":
+      return <ReceiptPrintTearDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} feed={params.feed} />;
+    case "loupe-zoom-slide":
+      return <LoupeZoomSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+    case "binder-clip-clamp":
+      return <BinderClipClampDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "color-chip-fan":
+      return <ColorChipFanDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
     default:
       return null;
   }

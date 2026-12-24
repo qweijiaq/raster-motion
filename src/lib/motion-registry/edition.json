@@ -1,5 +1,15 @@
 {
   "selection": {
+    "metro-map-pin": "patterns",
+    "aperture-stop-ring": "experiments",
+    "type-specimen-pair": "components",
+    "envelope-wax-lift": "experiments",
+    "compass-rose-north": "experiments",
+    "grid-module-snap": "patterns",
+    "receipt-print-tear": "patterns",
+    "loupe-zoom-slide": "components",
+    "binder-clip-clamp": "components",
+    "color-chip-fan": "experiments",
     "pendulum-cradle-balls": "experiments",
     "water-ripple-ring": "experiments",
     "elevator-floor-roll": "patterns",
@@ -477,6 +487,16 @@
     "domino-chain-fall": "多米诺 骨牌 连锁 domino chain",
     "abacus-bead-slide": "算盘 算珠 计数 abacus beads",
     "prism-beam-split": "棱镜 光谱 折射 prism beam",
-    "paper-plane-launch": "纸飞机 发送 提交 paper plane send"
+    "paper-plane-launch": "纸飞机 发送 提交 paper plane send",
+    "metro-map-pin": "地铁 换乘 站点 路线 metro transit station map pin",
+    "aperture-stop-ring": "光圈 刻度 摄影 焦距 aperture f-stop iris camera",
+    "type-specimen-pair": "字号 试纸 排版 基线 type specimen font scale tracking",
+    "envelope-wax-lift": "信封 火漆 启封 邀请函 envelope wax seal letter open",
+    "compass-rose-north": "罗盘 指针 方位 寻北 compass rose needle heading north",
+    "grid-module-snap": "网格 象限 吸附 布局 grid module quadrant snap layout",
+    "receipt-print-tear": "热敏 小票 打印 撕纸 receipt thermal print tear feed",
+    "loupe-zoom-slide": "校样 倍率 放大 推杆 loupe zoom proof scale",
+    "binder-clip-clamp": "长尾夹 固定 锁定 夹子 binder clip clamp toggle",
+    "color-chip-fan": "色卡 扇形 展开 色票 color chip swatch fan palette"
   }
 }
