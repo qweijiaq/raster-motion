@@ -44,6 +44,36 @@ import { PasswordShutterDemo } from "./PasswordShutterDemo";
 import { FloatingConfirmDemo } from "./FloatingConfirmDemo";
 import { MetricBarsDemo } from "./MetricBarsDemo";
 import { SplitPaneDragDemo } from "./SplitPaneDragDemo";
+import { UndoListGlideDemo } from "./UndoListGlideDemo";
+import { BreadcrumbTrailDemo } from "./BreadcrumbTrailDemo";
+import { RadioDetentDemo } from "./RadioDetentDemo";
+import { CheckboxStrokeDemo } from "./CheckboxStrokeDemo";
+import { PageTurnNavDemo } from "./PageTurnNavDemo";
+import { OptionFilterBoxDemo } from "./OptionFilterBoxDemo";
+import { TooltipSpringDemo } from "./TooltipSpringDemo";
+import { ConnectionPillDemo } from "./ConnectionPillDemo";
+import { ToolPaletteDemo } from "./ToolPaletteDemo";
+import { SideRailSheetDemo } from "./SideRailSheetDemo";
+import { TrendSparklineDemo } from "./TrendSparklineDemo";
+import { DailyRingArcDemo } from "./DailyRingArcDemo";
+import { LoupeMagnifierDemo } from "./LoupeMagnifierDemo";
+import { FrameStepperDemo } from "./FrameStepperDemo";
+import { LoopLightboxDemo } from "./LoopLightboxDemo";
+import { PosterReelStripDemo } from "./PosterReelStripDemo";
+import { RegionFocusZoomDemo } from "./RegionFocusZoomDemo";
+import { PrintGridSelectDemo } from "./PrintGridSelectDemo";
+import { CanvasTidySortDemo } from "./CanvasTidySortDemo";
+import { MiniPlayerMorphDemo } from "./MiniPlayerMorphDemo";
+import { InlineExpandCardDemo } from "./InlineExpandCardDemo";
+import { ListDetailMorphDemo } from "./ListDetailMorphDemo";
+import { CodeSnippetFoldDemo } from "./CodeSnippetFoldDemo";
+import { LineWidthMeasureDemo } from "./LineWidthMeasureDemo";
+import { SkeletonToArticleDemo } from "./SkeletonToArticleDemo";
+import { CoverBlurRevealDemo } from "./CoverBlurRevealDemo";
+import { BookmarkFlyInDemo } from "./BookmarkFlyInDemo";
+import { UploadCloudSealDemo } from "./UploadCloudSealDemo";
+import { RetryProgressBarDemo } from "./RetryProgressBarDemo";
+import { InkHighlightNoteDemo } from "./InkHighlightNoteDemo";
 import React, { Suspense } from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -431,6 +461,66 @@ export function DemoRenderer({
           detent={params.detent}
         />
       );
+    case "undo-list-glide":
+      return <UndoListGlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "breadcrumb-trail":
+      return <BreadcrumbTrailDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "radio-detent":
+      return <RadioDetentDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+    case "checkbox-stroke":
+      return <CheckboxStrokeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+    case "page-turn-nav":
+      return <PageTurnNavDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "option-filter-box":
+      return <OptionFilterBoxDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "tooltip-spring":
+      return <TooltipSpringDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "connection-pill":
+      return <ConnectionPillDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "tool-palette":
+      return <ToolPaletteDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stretch={params.stretch} />;
+    case "side-rail-sheet":
+      return <SideRailSheetDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "trend-sparkline":
+      return <TrendSparklineDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} radius={params.radius} />;
+    case "daily-ring-arc":
+      return <DailyRingArcDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+    case "loupe-magnifier":
+      return <LoupeMagnifierDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} zoom={params.zoom} />;
+    case "frame-stepper":
+      return <FrameStepperDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+    case "loop-lightbox":
+      return <LoopLightboxDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "poster-reel-strip":
+      return <PosterReelStripDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} tilt={params.tilt} />;
+    case "region-focus-zoom":
+      return <RegionFocusZoomDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} zoom={params.zoom} />;
+    case "print-grid-select":
+      return <PrintGridSelectDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+    case "canvas-tidy-sort":
+      return <CanvasTidySortDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "mini-player-morph":
+      return <MiniPlayerMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
+    case "inline-expand-card":
+      return <InlineExpandCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "list-detail-morph":
+      return <ListDetailMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "code-snippet-fold":
+      return <CodeSnippetFoldDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "line-width-measure":
+      return <LineWidthMeasureDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
+    case "skeleton-to-article":
+      return <SkeletonToArticleDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "cover-blur-reveal":
+      return <CoverBlurRevealDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+    case "bookmark-fly-in":
+      return <BookmarkFlyInDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "upload-cloud-seal":
+      return <UploadCloudSealDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "retry-progress-bar":
+      return <RetryProgressBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} threshold={params.threshold} />;
+    case "ink-highlight-note":
+      return <InkHighlightNoteDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
     case "vinyl-sleeve":
       return (
         <VinylDemo
