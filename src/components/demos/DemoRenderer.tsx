@@ -18,6 +18,22 @@ import { SpatialPillTabsDemo } from "./SpatialPillTabsDemo";
 import { CardDeckSwipeDemo } from "./CardDeckSwipeDemo";
 import { RotaryKnobDemo } from "./RotaryKnobDemo";
 import { PeelStickerDemo } from "./PeelStickerDemo";
+import { RubberToggleDemo } from "./RubberToggleDemo";
+import { MorphFabDemo } from "./MorphFabDemo";
+import { ScrubberBarDemo } from "./ScrubberBarDemo";
+import { PinPadDemo } from "./PinPadDemo";
+import { ColorSwatchFanDemo } from "./ColorSwatchFanDemo";
+import { MagneticButtonDemo } from "./MagneticButtonDemo";
+import { ToastStackDemo } from "./ToastStackDemo";
+import { StepperRollerDemo } from "./StepperRollerDemo";
+import { AccordionSheetsDemo } from "./AccordionSheetsDemo";
+import { SpotlightCardDemo } from "./SpotlightCardDemo";
+import { SlideToUnlockDemo } from "./SlideToUnlockDemo";
+import { ElasticDrawerDemo } from "./ElasticDrawerDemo";
+import { GaugeMeterDemo } from "./GaugeMeterDemo";
+import { EnvelopeSealDemo } from "./EnvelopeSealDemo";
+import { KeycapPressDemo } from "./KeycapPressDemo";
+import { OrbitLoaderDemo } from "./OrbitLoaderDemo";
 import React, { Suspense } from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -195,6 +211,134 @@ export function DemoRenderer({
           {...{ lang, sceneId, speedScale, reducedMotion }}
           duration={params.duration}
           sheen={params.sheen}
+        />
+      );
+    case "rubber-toggle":
+      return (
+        <RubberToggleDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stretch={params.stretch}
+        />
+      );
+    case "morph-fab":
+      return (
+        <MorphFabDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          width={params.width}
+        />
+      );
+    case "scrubber-bar":
+      return (
+        <ScrubberBarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          fine={params.fine}
+        />
+      );
+    case "pin-pad":
+      return (
+        <PinPadDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          shake={params.shake}
+        />
+      );
+    case "color-swatch-fan":
+      return (
+        <ColorSwatchFanDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
+    case "magnetic-button":
+      return (
+        <MagneticButtonDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          pull={params.pull}
+        />
+      );
+    case "toast-stack":
+      return (
+        <ToastStackDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          gap={params.gap}
+        />
+      );
+    case "stepper-roller":
+      return (
+        <StepperRollerDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          elastic={params.elastic}
+        />
+      );
+    case "accordion-sheets":
+      return (
+        <AccordionSheetsDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
+    case "spotlight-card":
+      return (
+        <SpotlightCardDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          radius={params.radius}
+        />
+      );
+    case "slide-to-unlock":
+      return (
+        <SlideToUnlockDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          threshold={params.threshold}
+        />
+      );
+    case "elastic-drawer":
+      return (
+        <ElasticDrawerDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          scale={params.scale}
+        />
+      );
+    case "gauge-meter":
+      return (
+        <GaugeMeterDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          overshoot={params.overshoot}
+        />
+      );
+    case "envelope-seal":
+      return (
+        <EnvelopeSealDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          rise={params.rise}
+        />
+      );
+    case "keycap-press":
+      return (
+        <KeycapPressDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
+    case "orbit-loader":
+      return (
+        <OrbitLoaderDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
         />
       );
     case "vinyl-sleeve":

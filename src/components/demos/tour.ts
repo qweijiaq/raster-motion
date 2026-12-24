@@ -100,6 +100,76 @@ export const tours: Record<string, Stop[]> = {
     { selector: ".ps-sticker", action: "click", hold: 900 },
     { selector: ".ps-sticker", action: "click", hold: 620 },
   ],
+  "rubber-toggle": [
+    { selector: ".rt-track", action: "click", hold: 700 },
+    { selector: ".rt-track", action: "click", hold: 700 },
+  ],
+  "morph-fab": [
+    { selector: ".mf-trigger", action: "click", hold: 780 },
+    { selector: ".mf-act", index: 1, action: "click", hold: 640 },
+  ],
+  "scrubber-bar": [
+    { selector: ".sb-hit", action: "drag", x: 0.35, progress: 0.72, hold: 760 },
+  ],
+  "pin-pad": [
+    { selector: ".pp-key", index: 1, action: "click", hold: 260 },
+    { selector: ".pp-key", index: 9, action: "click", hold: 260 },
+    { selector: ".pp-key", index: 1, action: "click", hold: 260 },
+    { selector: ".pp-key", index: 5, action: "click", hold: 820 },
+  ],
+  "color-swatch-fan": [
+    { selector: ".csf-blade", index: 3, action: "click", hold: 640 },
+    { selector: ".csf-btn", action: "click", hold: 680 },
+    { selector: ".csf-btn", action: "click", hold: 680 },
+  ],
+  "magnetic-button": [
+    { x: 0.35, y: 0.42, action: "hover", hold: 520 },
+    { x: 0.65, y: 0.56, action: "hover", hold: 520 },
+    { selector: ".mb-btn", action: "click", hold: 720 },
+  ],
+  "toast-stack": [
+    { selector: ".ts-btn", index: 0, action: "click", hold: 780 },
+    { selector: ".ts-btn", index: 0, action: "click", hold: 660 },
+  ],
+  "stepper-roller": [
+    { selector: ".sr-btn", index: 1, action: "click", hold: 460 },
+    { selector: ".sr-btn", index: 1, action: "click", hold: 460 },
+    { selector: ".sr-btn", index: 0, action: "click", hold: 460 },
+  ],
+  "accordion-sheets": [
+    { selector: ".as-head", index: 1, action: "click", hold: 680 },
+    { selector: ".as-head", index: 2, action: "click", hold: 680 },
+  ],
+  "spotlight-card": [
+    { x: 0.32, y: 0.34, action: "hover", hold: 520 },
+    { x: 0.72, y: 0.64, action: "hover", hold: 520 },
+  ],
+  "slide-to-unlock": [
+    { selector: ".stu-thumb", action: "drag", x: 0.5, progress: 0.96, hold: 820 },
+    { selector: ".stu-reset", action: "click", hold: 620 },
+  ],
+  "elastic-drawer": [
+    { selector: ".ed-open", action: "click", hold: 860 },
+    { selector: ".ed-close", action: "click", hold: 680 },
+  ],
+  "gauge-meter": [
+    { selector: ".gm-stops button", index: 2, action: "click", hold: 780 },
+    { selector: ".gm-stops button", index: 0, action: "click", hold: 780 },
+    { selector: ".gm-stops button", index: 1, action: "click", hold: 640 },
+  ],
+  "envelope-seal": [
+    { selector: ".es-seal", action: "click", hold: 960 },
+    { selector: ".es-toggle", action: "click", hold: 720 },
+  ],
+  "keycap-press": [
+    { selector: ".kp-cap", index: 0, action: "click", hold: 420 },
+    { selector: ".kp-cap", index: 1, action: "click", hold: 420 },
+    { selector: ".kp-cap", index: 2, action: "click", hold: 540 },
+  ],
+  "orbit-loader": [
+    { selector: ".ol-tabs button", index: 2, action: "click", hold: 760 },
+    { selector: ".ol-tabs button", index: 1, action: "click", hold: 680 },
+  ],
   "wave-scrub": [drag(38 / 184, 0.77), drag(0.77, 0.34)],
   "precision-dial": [drag(8 / 36, 0.84), drag(0.84, 0.25)],
   "resizable-rail": [drag(0.5, 0.47), tap(0), tap(0)],

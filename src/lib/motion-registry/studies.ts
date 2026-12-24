@@ -75,7 +75,7 @@ function study(info: {
     buildCode: ({ source, lang, params, sceneId }) => {
       if (!source) throw new Error("Missing study source");
       return source.replace(
-        /(lang|sceneId|duration|spread|thickness|travel|depth|threshold|aperture|fold|recoil|boost|elastic|stagger|stretch|tilt|sweep|sheen)\s*=\s*("[^"]+"|\d+)/g,
+        /(lang|sceneId|duration|spread|thickness|travel|depth|threshold|aperture|fold|recoil|boost|elastic|stagger|stretch|tilt|sweep|sheen|width|fine|shake|angle|pull|gap|lift|radius|scale|overshoot|rise|speed)\s*=\s*("[^"]+"|\d+)/g,
         (part, k) => {
           const x = ({ lang, sceneId, ...params } as Record<string, unknown>)[
             k
@@ -575,4 +575,372 @@ export const peelStickerCase = study({
     "Critical controls whose action must always be visible at rest.",
     "默认态就必须一眼看清操作结果的關鍵表单控件。",
   ),
+});
+export const rubberToggleCase = study({
+  id: "CRAFT-15",
+  slug: "rubber-toggle",
+  category: "control",
+  title: text("Rubber Toggle", "橡皮筋开关"),
+  hint: text("Press, drag, or click to stretch and snap", "按住拉伸、拖动或点击切换"),
+  task: text(
+    "A tactile toggle whose knob stretches smoothly while held and snaps across with subtle spring overshoot.",
+    "按住时滑块横向蓄力拉长，松手或切换时带阻尼弹性滑向对侧。",
+  ),
+  how: text(
+    "Widen the knob on pointerdown and support direct horizontal drag across the track. Settle with a damped spring transform on release.",
+    "按下瞬间拉伸圆钮宽度并支持水平拖拽进度映射，松手按弹簧曲线回弹落位。",
+  ),
+  scenes: [
+    ["light", "Porcelain", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 340,
+  second: ["stretch", "Press stretch", "按压拉伸", "%", 10, 48, 28],
+  use: text("Primary binary settings and hardware-style switches.", "关键开关与硬件拟物切换。"),
+  avoid: text("Compact dense table rows with tiny checkboxes.", "空间极小的密集表格勾选。"),
+});
+export const morphFabCase = study({
+  id: "CRAFT-16",
+  slug: "morph-fab",
+  category: "nav",
+  title: text("Morphing Pill", "变形悬浮钮"),
+  hint: text("Tap plus to expand into a quick toolbar", "点击加号展开快捷胶囊"),
+  task: text(
+    "A circular action button expands horizontally into a clean porcelain or obsidian toolbar pill.",
+    "圆形加号按钮原地横向形变为极简工具胶囊，操作后平滑收拢。",
+  ),
+  how: text(
+    "Animate shell width from square circle to pill width while rotating the plus icon out and fading toolbar actions in with a brief stagger.",
+    "同步过渡外壳宽度与内部加号旋转退场，动作项微延迟淡入，收起时逆向还原。",
+  ),
+  scenes: [
+    ["obsidian", "Obsidian", "曜黑胶囊"],
+    ["porcelain", "Porcelain", "瓷白胶囊"],
+  ],
+  duration: 380,
+  second: ["width", "Open width", "展开宽度", "cqw", 56, 78, 66],
+  use: text("Floating quick-create actions and compact mobile toolbars.", "悬浮新建入口与移动端快捷栏。"),
+  avoid: text("Menus with more than 4–5 secondary actions.", "超过 5 项的复杂二级菜单。"),
+});
+export const scrubberBarCase = study({
+  id: "CRAFT-17",
+  slug: "scrubber-bar",
+  category: "control",
+  title: text("Precision Scrubber", "精密时间轴"),
+  hint: text("Drag sideways; pull down for 0.25x fine control", "左右拖动，下拉切至 0.25× 微调"),
+  task: text(
+    "A media scrubber that thickens under your pointer and switches to 0.25x fine speed when pulled vertically.",
+    "拖拽时进度轨微微增厚，向下拉偏离轨道自动进入 0.25× 精密微调模式。",
+  ),
+  how: text(
+    "Track vertical pointer offset during scrub to toggle fine multiplier while keeping scrub position continuous and glitch-free.",
+    "拖动期间监听垂直偏移切换微调倍率，保持时间位置连续无跳变。",
+  ),
+  scenes: [
+    ["light", "Porcelain", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 280,
+  second: ["fine", "Fine trigger", "微调距离", "px", 24, 90, 50],
+  use: text("Audio/video timelines and precision range seeking.", "音视频播放进度与精确拖动定位。"),
+  avoid: text("Discrete step selectors with only 3–4 choices.", "只有少数离散档位的选择器。"),
+});
+export const pinPadCase = study({
+  id: "CRAFT-18",
+  slug: "pin-pad",
+  category: "feedback",
+  title: text("Tactile PIN Pad", "触感数字锁"),
+  hint: text("Enter 2026 to unlock, or wrong code to shake", "输入 2026 解锁，输错触发抖动"),
+  task: text(
+    "Minimal circular keypad with spring-popping indicator dots, crisp shake feedback on mismatch, and green unlock state.",
+    "圆形极简数字键盘，圆点随输入弹性点亮，错误时横向阻尼抖动并清空。",
+  ),
+  how: text(
+    "Pop each dot on entry with overshoot scaling, trigger damped horizontal keyframes on wrong passcode, and clear smoothly.",
+    "输入时圆点过冲放大，校验失败执行横向阻尼摇晃动画并自动复位。",
+  ),
+  scenes: [
+    ["paper", "Paper", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 360,
+  second: ["shake", "Error shake", "错误抖幅", "px", 4, 20, 10],
+  use: text("Short verification codes and lock-screen style confirmation.", "短口令验证与锁屏式确认。"),
+  avoid: text("Long alphanumeric password entry.", "需要完整键盘输入的复杂密码。"),
+});
+export const colorSwatchFanCase = study({
+  id: "CRAFT-19",
+  slug: "color-swatch-fan",
+  category: "media",
+  title: text("Color Swatch Fan", "色卡展开扇"),
+  hint: text("Click blades to inspect, or toggle fold", "点击色片抬起，或折叠收起"),
+  task: text(
+    "A physical Pantone-inspired color deck that fans out from a bottom pin and elevates the chosen swatch.",
+    "围绕底部铆钉扇形展开的色卡组，点击任意色片抬升置顶并展示色值。",
+  ),
+  how: text(
+    "Rotate blades around a shared lower transform-origin, lifting and promoting the active swatch z-index cleanly.",
+    "所有色片共享底部旋转锚点，展开时按对称角度摊开，选中片轻微上提置顶。",
+  ),
+  scenes: [
+    ["swiss", "Swiss tones", "瑞士配色"],
+    ["neutral", "Neutrals", "中性灰阶"],
+  ],
+  duration: 420,
+  second: ["angle", "Spread angle", "展开夹角", "°", 8, 22, 14],
+  use: text("Theme pickers, material swatches, and brand palettes.", "主题配色选择、材质色板与品牌色展示。"),
+  avoid: text("Color pickers requiring arbitrary hex spectrum selection.", "需要任意拾取百万色的专业调色板。"),
+});
+export const magneticButtonCase = study({
+  id: "CRAFT-20",
+  slug: "magnetic-button",
+  category: "control",
+  title: text("Magnetic CTA", "磁吸按钮"),
+  hint: text("Move cursor inside the dashed ring", "在虚线圈内移动感受磁吸偏移"),
+  task: text(
+    "A primary pill button gently attracted toward the pointer with inner-label parallax and spring return on exit.",
+    "光标靠近时按钮与内部文字按不同权重轻柔跟随吸附，离开后弹性归位。",
+  ),
+  how: text(
+    "Map normalized cursor position inside the stage to button translate and a smaller inner label offset, rebounding with overshoot on leave.",
+    "将舞台内归一化光标坐标映射为按钮位移与更小幅度的文字视差，移出时过冲回弹。",
+  ),
+  scenes: [
+    ["ink", "Carbon", "碳黑按钮"],
+    ["porcelain", "Porcelain", "瓷白按钮"],
+  ],
+  duration: 360,
+  second: ["pull", "Magnetic pull", "吸附幅度", "px", 8, 32, 18],
+  use: text("Hero CTAs and signature landing page actions.", "首屏主按钮与品牌展示型行动入口。"),
+  avoid: text("Form submit buttons stacked in tight toolbars.", "密集工具栏内连续排列的普通按钮。"),
+});
+export const toastStackCase = study({
+  id: "CRAFT-21",
+  slug: "toast-stack",
+  category: "feedback",
+  title: text("Stacked Toasts", "层叠通知栈"),
+  hint: text("Hover or tap to fan out notifications", "悬停或点击将堆叠通知扇形展开"),
+  task: text(
+    "Multiple status notices stack compactly in depth and fan smoothly apart on hover or tap.",
+    "多条通知以景深叠层安静停靠，悬停或点击时平滑摊开为可读列表。",
+  ),
+  how: text(
+    "Compute vertical offset, scale, and opacity from stack depth; switch spacing smoothly between collapsed stack and fanned list.",
+    "按层级深度计算纵向偏移、缩放与透明度，在紧凑叠放与展开列表间连续过渡。",
+  ),
+  scenes: [
+    ["light", "Porcelain", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 380,
+  second: ["gap", "Expanded gap", "展开间距", "px", 4, 24, 12],
+  use: text("Transient save confirmations and stacked background events.", "保存提示、导出完成等非阻塞通知。"),
+  avoid: text("Critical blocking errors requiring immediate reading.", "需要用户立刻阻断处理的严重报错。"),
+});
+export const stepperRollerCase = study({
+  id: "CRAFT-22",
+  slug: "stepper-roller",
+  category: "control",
+  title: text("Odometer Stepper", "滚轮步进器"),
+  hint: text("Step through 0–9 and bump the edges", "增减滚动数字，到边界轻撞回弹"),
+  task: text(
+    "A porcelain capsule stepper where digits scroll smoothly vertically and gently bump when hitting 0 or 9.",
+    "极简胶囊步进器，数字纵向滚轮切换，触及 0 或 9 边界时产生轻柔碰撞回弹。",
+  ),
+  how: text(
+    "Slide a vertical 0–9 digit strip inside an overflow-clipped window and apply a brief horizontal nudge when stepping past bounds.",
+    "在裁剪窗口内平移 0–9 数字带，越界操作时对容器施加短暂水平弹撞反馈。",
+  ),
+  scenes: [
+    ["porcelain", "Porcelain", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 300,
+  second: ["elastic", "Edge bump", "边界回弹", "px", 2, 16, 8],
+  use: text("Quantity selectors, seat counts, and short bounded ranges.", "数量增减、人数选择与短区间步进。"),
+  avoid: text("Arbitrary large numbers like prices or zip codes.", "需要直接键入的大数字输入。"),
+});
+export const accordionSheetsCase = study({
+  id: "CRAFT-23",
+  slug: "accordion-sheets",
+  category: "nav",
+  title: text("Elevated Accordion", "浮起折叠板"),
+  hint: text("Open a sheet to lift it above siblings", "展开任意条目感受轻抬与让位"),
+  task: text(
+    "Accordion rows behave like stacked paper sheets: the open item lifts slightly while its neighbors glide aside.",
+    "折叠项宛如独立纸片，展开时自身微抬放大并加深投影，相邻条目顺畅让位。",
+  ),
+  how: text(
+    "Use grid-template-rows 0fr→1fr for silky height expansion while simultaneously rotating the plus icon and elevating the active card.",
+    "用 grid-template-rows 实现顺滑高度过渡，同时驱动加号收拢与当前卡片浮起阴影。",
+  ),
+  scenes: [
+    ["paper", "Paper", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 360,
+  second: ["lift", "Active lift", "浮起高度", "px", 0, 16, 6],
+  use: text("FAQs, progressive settings disclosure, and spec sheets.", "FAQ、渐进式设置披露与参数说明。"),
+  avoid: text("Deeply nested multi-level accordion trees.", "超过两层的复杂嵌套折叠。"),
+});
+export const spotlightCardCase = study({
+  id: "CRAFT-24",
+  slug: "spotlight-card",
+  category: "media",
+  title: text("Specular Card", "随光浮面"),
+  hint: text("Move cursor across the surface", "移动光标感受光斑与微倾"),
+  task: text(
+    "A matte collector card with cursor-tracked radial light and gentle 3D surface tilt.",
+    "哑光展示卡片随光标实时移动柔光高光，并呈现克制的 3D 微倾反馈。",
+  ),
+  how: text(
+    "Update radial-gradient coordinates and subtle rotateX/rotateY angles on pointermove, smoothly leveling on pointerleave.",
+    "指针移动时同步更新径向渐变中心与小角度 rotateX/rotateY，移出后平滑回平。",
+  ),
+  scenes: [
+    ["dark", "Obsidian", "曜黑表面"],
+    ["light", "Porcelain", "瓷白表面"],
+  ],
+  duration: 260,
+  second: ["radius", "Light radius", "光斑半径", "cqw", 24, 64, 42],
+  use: text("Feature showcases, membership passes, and hero cards.", "核心特性卡片、电子凭证与展示封面。"),
+  avoid: text("Dense reading paragraphs where glare hurts legibility.", "大段长文阅读卡片。"),
+});
+export const slideToUnlockCase = study({
+  id: "CRAFT-25",
+  slug: "slide-to-unlock",
+  category: "feedback",
+  title: text("Slide to Confirm", "滑动确认条"),
+  hint: text("Drag the thumb all the way across", "向右滑动圆钮到底完成确认"),
+  task: text(
+    "Prevent accidental commits with a smooth pill track where progress fades the prompt and snaps back before the threshold.",
+    "向右拖拽圆钮逐步填充并淡出提示字样，未达阈值松手回弹，滑满锁定完成态。",
+  ),
+  how: text(
+    "Capture pointer drags along the track width, cross-fade the centered prompt, and snap to completion past the threshold percentage.",
+    "基于轨道宽度实时映射拖拽进度与文案透明度，超过阈值锁定终态并提供重置。",
+  ),
+  scenes: [
+    ["confirm", "Neutral", "默认确认"],
+    ["alert", "Vermilion", "高危确认"],
+  ],
+  duration: 420,
+  second: ["threshold", "Commit point", "触发阈值", "%", 65, 96, 86],
+  use: text("High-stakes publish, payout, or destructive reset actions.", "高风险发布、打款或重置操作。"),
+  avoid: text("Frequent routine actions needing one-tap speed.", "需要单次快速点击的日常高频动作。"),
+});
+export const elasticDrawerCase = study({
+  id: "CRAFT-26",
+  slug: "elastic-drawer",
+  category: "nav",
+  title: text("Layered Sheet", "景深抽屉"),
+  hint: text("Open the bottom sheet to recede the view", "拉出抽屉观察底层画布缩退"),
+  task: text(
+    "Opening a bottom sheet gently scales down and dims the underlying screen for unmistakable spatial depth.",
+    "底部抽屉滑出时底层视图同步缩小、圆角化并压暗，建立清晰的空间层次。",
+  ),
+  how: text(
+    "Synchronize sheet translateY(104% → 0) with backdrop scale(1 → scale) and subtle brightness dimming along one shared easing curve.",
+    "用同一条阻尼曲线同步驱动抽屉上移与底层画布缩退变暗。",
+  ),
+  scenes: [
+    ["light", "Porcelain", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 420,
+  second: ["scale", "Backdrop scale", "底层缩放", "%", 86, 98, 93],
+  use: text("Mobile modals, secondary editors, and contextual sheets.", "移动端半屏弹窗与上下文操作面板。"),
+  avoid: text("Tiny inline popovers or single-line tooltips.", "简单的轻量气泡提示。"),
+});
+export const gaugeMeterCase = study({
+  id: "CRAFT-27",
+  slug: "gauge-meter",
+  category: "feedback",
+  title: text("Needle Gauge", "阻尼仪表"),
+  hint: text("Switch presets to watch needle overshoot", "切换档位看指针过冲落定"),
+  task: text(
+    "A minimal semicircle dial with a vermilion needle and arc that swing cleanly with controlled overshoot.",
+    "极简半圆仪表盘，红色指针与弧形刻度带微幅过冲同步摆动落定。",
+  ),
+  how: text(
+    "Bind both SVG stroke-dasharray and needle rotation angle to the same spring cubic-bezier for unified physical inertia.",
+    "让 SVG 圆弧与指针共用同一弹簧曲线，呈现统一的机械惯性。",
+  ),
+  scenes: [
+    ["paper", "Paper", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 480,
+  second: ["overshoot", "Overshoot", "过冲弹性", "%", 0, 32, 18],
+  use: text("Capacity indicators, score meters, and system load dials.", "负载指示、评分仪表与进度总览。"),
+  avoid: text("Comparing many metrics side by side in a table.", "需要密集横向对比多组数值的表格。"),
+});
+export const envelopeSealCase = study({
+  id: "CRAFT-28",
+  slug: "envelope-seal",
+  category: "media",
+  title: text("Sealed Envelope", "封蜡信函"),
+  hint: text("Click the vermilion seal to open", "点击红蜡封拆开并抽出信笺"),
+  task: text(
+    "Break a vermilion wax seal to fold back the triangular flap and smoothly lift an invitation card out.",
+    "点击红蜡封后三角信盖向后翻折，内页邀请函随后轻柔抽出。",
+  ),
+  how: text(
+    "Chain a rotateX(176deg) flap flip with a slightly delayed translateY card rise while fading the wax seal away.",
+    "先翻折三角盖板并淡出封蜡，再略微延迟向上抽起内部信笺。",
+  ),
+  scenes: [
+    ["ivory", "Paper", "瓷白信封"],
+    ["slate", "Slate", "暗色信封"],
+  ],
+  duration: 520,
+  second: ["rise", "Card rise", "抽出高度", "cqw", 14, 34, 24],
+  use: text("Invitations, gift reveals, and memorable message moments.", "邀请函、礼卡揭晓与仪式感通知。"),
+  avoid: text("Standard enterprise inbox row actions.", "高频办公邮件列表中的日常操作。"),
+});
+export const keycapPressCase = study({
+  id: "CRAFT-29",
+  slug: "keycap-press",
+  category: "control",
+  title: text("Mechanical Keycaps", "机械键帽"),
+  hint: text("Press keys to feel bottom-out travel", "按下键帽感受触底行程与回弹"),
+  task: text(
+    "Sculpted shortcut keycaps with solid skirt depth that travel straight down into their recess when pressed.",
+    "带立体键裙厚度的极简快捷键帽，按下时真实下沉触底并压缩投影。",
+  ),
+  how: text(
+    "Animate translateY alongside matching vertical box-shadow compression for crisp physical bottom-out tactility.",
+    "同步过渡 translateY 与等量底部立体阴影厚度，还原清脆机械手感。",
+  ),
+  scenes: [
+    ["ivory", "Porcelain", "瓷白键帽"],
+    ["graphite", "Graphite", "石墨键帽"],
+  ],
+  duration: 180,
+  second: ["travel", "Key travel", "按键行程", "mm", 6, 22, 14],
+  use: text("Command-palette hints, keyboard tutorials, and shortcut demos.", "快捷键教学、命令面板提示与交互演示。"),
+  avoid: text("Replacing regular accessible text links or forms.", "替代常规表单按钮或文本链接。"),
+});
+export const orbitLoaderCase = study({
+  id: "CRAFT-30",
+  slug: "orbit-loader",
+  category: "feedback",
+  title: text("Orbit Sync", "轨道同步环"),
+  hint: text("Toggle Idle, Sync, and Done states", "切换待机、同步与完成态"),
+  task: text(
+    "A hairline orbital ring with a single vermilion satellite that smoothly morphs into a checkmark core on completion.",
+    "单根细轨与红点卫星平稳公转，完成瞬间卫星收束、核心变红落定勾选。",
+  ),
+  how: text(
+    "Pause/run the orbital spin cleanly across states while morphing the center core background, ring tint, and satellite scale.",
+    "根据状态切换控制公转启停，完成时卫星缩隐并平滑切换核心勾选态。",
+  ),
+  scenes: [
+    ["light", "Porcelain", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 460,
+  second: ["speed", "Orbit speed", "公转速度", "%", 50, 180, 100],
+  use: text("Lightweight sync indicators and stateful progress badges.", "轻量同步状态与任务完成过渡。"),
+  avoid: text("Long downloads where users need exact percentage ETAs.", "需要精确百分比与剩余时间的大文件下载。"),
 });
