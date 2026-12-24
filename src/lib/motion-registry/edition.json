@@ -1,5 +1,15 @@
 {
   "selection": {
+    "architect-blueprint-fold": "experiments",
+    "letterpress-block-press": "experiments",
+    "pantone-fan-spread": "components",
+    "drafting-compass-arc": "experiments",
+    "paper-guillotine-trim": "experiments",
+    "registration-mark-align": "patterns",
+    "book-spine-shelf": "patterns",
+    "louvre-blinds-tilt": "components",
+    "drafting-scale-zoom": "components",
+    "stamp-perforation-sheet": "experiments",
     "dynamic-island-morph": "patterns",
     "radial-pie-menu": "patterns",
     "bento-tile-expand": "patterns",
@@ -377,6 +387,16 @@
     "hourglass-sand-timer": "沙漏 计时 翻转 hourglass timer",
     "battery-charge-liquid": "电池 电量 进度 battery charge",
     "weather-sky-window": "天气 拱窗 昼夜 weather sky",
-    "checkout-bag-seal": "结算 装袋 封口 checkout bag"
+    "checkout-bag-seal": "结算 装袋 封口 checkout bag",
+    "architect-blueprint-fold": "蓝图 折页 建筑 blueprint fold",
+    "letterpress-block-press": "凹印 凸版 印刷 letterpress",
+    "pantone-fan-spread": "色卡 潘通 扇形 pantone swatch",
+    "drafting-compass-arc": "圆规 绘圆 圆弧 drafting compass",
+    "paper-guillotine-trim": "裁纸 裁剪 出血 guillotine trim",
+    "registration-mark-align": "套准 校准 十字 registration align",
+    "book-spine-shelf": "书脊 书架 导航 book spine shelf",
+    "louvre-blinds-tilt": "百叶窗 调光 隐私 blinds tilt",
+    "drafting-scale-zoom": "比例尺 缩放 刻度 ruler zoom",
+    "stamp-perforation-sheet": "邮票 齿孔 集章 stamp sheet"
   }
 }

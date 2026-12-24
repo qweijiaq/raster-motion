@@ -289,6 +289,16 @@ import { HourglassSandTimerDemo } from "./HourglassSandTimerDemo";
 import { BatteryChargeLiquidDemo } from "./BatteryChargeLiquidDemo";
 import { WeatherSkyWindowDemo } from "./WeatherSkyWindowDemo";
 import { CheckoutBagSealDemo } from "./CheckoutBagSealDemo";
+import { ArchitectBlueprintFoldDemo } from "./ArchitectBlueprintFoldDemo";
+import { LetterpressBlockPressDemo } from "./LetterpressBlockPressDemo";
+import { PantoneFanSpreadDemo } from "./PantoneFanSpreadDemo";
+import { DraftingCompassArcDemo } from "./DraftingCompassArcDemo";
+import { PaperGuillotineTrimDemo } from "./PaperGuillotineTrimDemo";
+import { RegistrationMarkAlignDemo } from "./RegistrationMarkAlignDemo";
+import { BookSpineShelfDemo } from "./BookSpineShelfDemo";
+import { LouvreBlindsTiltDemo } from "./LouvreBlindsTiltDemo";
+import { DraftingScaleZoomDemo } from "./DraftingScaleZoomDemo";
+import { StampPerforationSheetDemo } from "./StampPerforationSheetDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -1143,6 +1153,26 @@ export function DemoRenderer({
       return <WeatherSkyWindowDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
     case "checkout-bag-seal":
       return <CheckoutBagSealDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+    case "architect-blueprint-fold":
+      return <ArchitectBlueprintFoldDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} fold={params.fold} />;
+    case "letterpress-block-press":
+      return <LetterpressBlockPressDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "pantone-fan-spread":
+      return <PantoneFanSpreadDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "drafting-compass-arc":
+      return <DraftingCompassArcDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "paper-guillotine-trim":
+      return <PaperGuillotineTrimDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "registration-mark-align":
+      return <RegistrationMarkAlignDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "book-spine-shelf":
+      return <BookSpineShelfDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
+    case "louvre-blinds-tilt":
+      return <LouvreBlindsTiltDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "drafting-scale-zoom":
+      return <DraftingScaleZoomDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} zoom={params.zoom} />;
+    case "stamp-perforation-sheet":
+      return <StampPerforationSheetDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
     default:
       return null;
   }

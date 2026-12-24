@@ -20,6 +20,16 @@ export const identity = (d: (typeof entries)[number]) =>
   d.slug + "/" + d.legacy;
 
 const terms: Record<string, string> = {
+  "architect-blueprint-fold": "蓝图 折页 建筑 blueprint fold",
+  "letterpress-block-press": "凹印 凸版 印刷 letterpress",
+  "pantone-fan-spread": "色卡 潘通 扇形 pantone swatch",
+  "drafting-compass-arc": "圆规 绘圆 圆弧 drafting compass",
+  "paper-guillotine-trim": "裁纸 裁剪 出血 guillotine trim",
+  "registration-mark-align": "套准 校准 十字 registration align",
+  "book-spine-shelf": "书脊 书架 导航 book spine shelf",
+  "louvre-blinds-tilt": "百叶窗 调光 隐私 blinds tilt",
+  "drafting-scale-zoom": "比例尺 缩放 刻度 ruler zoom",
+  "stamp-perforation-sheet": "邮票 齿孔 集章 stamp sheet",
   "dynamic-island-morph": "灵动岛 胶囊 变形 dynamic island morph",
   "radial-pie-menu": "环形 菜单 快捷 radial menu",
   "bento-tile-expand": "便当盒 展开 手风琴 bento expand",

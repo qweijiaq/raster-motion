@@ -541,6 +541,16 @@ const notes: Record<string, string[]> = {
   "battery-charge-liquid": ["电量填充宽度与红橙绿语义色同步过渡。","Fill width and red/amber/green tint transition together.","width","18%","92%"],
   "weather-sky-window": ["日月元素在拱窗内反向垂直过渡配合天色渐变。","Sun and moon glide vertically as sky gradients cross-fade.","opacity","0","1"],
   "checkout-bag-seal": ["商品下坠入袋隐去，纸袋轻弹并弹出勾选印章。","Item drops in as the bag bounces and reveals its seal.","transform","scale(.4)","scale(1)"],
+  "architect-blueprint-fold": ["左右翼板绕内折痕执行 3D 折叠。","Side panels fold around inner creases.","transform","rotateY(72deg)","none"],
+  "letterpress-block-press": ["文字通过双层上下光影模拟凹印压痕。","Dual shadows create crisp debossed depth.","color","#E0311F","#E8E3D9"],
+  "pantone-fan-spread": ["色卡绕底边支点扇形展开并轻提选中项。","Cards fan out from bottom pivot.","transform","rotate(-28deg)","rotate(0deg)"],
+  "drafting-compass-arc": ["圆规臂与 SVG 描边偏移同步旋转绘制。","Arm rotation matches stroke-dashoffset sweep.","stroke-dashoffset","1","0"],
+  "paper-guillotine-trim": ["刀片闭合同时右侧废边旋转落离。","Blade closes as scrap detaches.","transform","none","translate(8cqw,10cqw) rotate(16deg)"],
+  "registration-mark-align": ["双色十字标反向弹性平移至重合。","Two ink marks snap smoothly into alignment.","transform","translate(5px,3px)","translate(0,0)"],
+  "book-spine-shelf": ["选中书脊绕底线向上弹性抽出。","Selected spine lifts cleanly from shelf.","transform","none","translateY(-5.8cqw)"],
+  "louvre-blinds-tilt": ["五片百叶同步绕横轴执行 3D 旋转。","All slats rotateX in unison.","transform","rotateX(0deg)","rotateX(75deg)"],
+  "drafting-scale-zoom": ["标尺刻度间距随比例尺平滑缩放。","Tick gap expands cleanly across ratios.","gap","2.4cqw","7.2cqw"],
+  "stamp-perforation-sheet": ["邮票点击时旋转抬起并淡出表示撕离。","Stamp lifts, tilts, and fades on tear.","transform","none","scale(.75) rotate(12deg)"],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];
