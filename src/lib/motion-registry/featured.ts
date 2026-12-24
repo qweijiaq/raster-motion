@@ -1,5 +1,7 @@
 // Editorial order is independent of permanent case IDs.
 export const editorialOrder = [
+  "card-peek-fan",
+  "donut-segment-focus",
   "copy-code-morph",
   "search-shortcut-bar",
   "pricing-cycle-flip",

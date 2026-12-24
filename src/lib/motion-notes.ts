@@ -571,6 +571,16 @@ const notes: Record<string, string[]> = {
   "theme-sun-moon-morph": ["点击将太阳平滑过渡为弯月。","Morph sun rays into crescent moon.","transform","none","scale(1.08)"],
   "notification-bell-ring": ["点击触发铃铛钟摆轻摇提醒。","Swing bell on new notification.","transform","none","scale(1.08)"],
   "download-arrow-tray": ["点击箭头落入托盘并亮起完成态。","Drop arrow into tray to confirm.","transform","none","scale(1.08)"],
+  "card-peek-fan": ["展开重叠卡组预览内容。","Fan stacked cards horizontally.","transform","none","scale(1.06)"],
+  "drawer-sheet-detent": ["点击切换抽屉三档停靠高度。","Snap sheet between 3 heights.","transform","none","scale(1.06)"],
+  "sparkline-hover-dot": ["点击沿折线滑动高亮数据点。","Step highlighted point on line.","transform","none","scale(1.06)"],
+  "donut-segment-focus": ["切换扇区加粗高亮占比。","Focus segment to thicken stroke.","transform","none","scale(1.06)"],
+  "heatmap-cell-wave": ["点击触发对角线热力密度波。","Trigger diagonal intensity wave.","transform","none","scale(1.06)"],
+  "timeline-milestone-rail": ["平滑推进里程碑进度标点。","Glide vermilion marker across steps.","transform","none","scale(1.06)"],
+  "split-compare-bars": ["平滑切换双方占比分布。","Swap A vs B distribution.","transform","none","scale(1.06)"],
+  "masonry-filter-reflow": ["切换类别平滑弱化非匹配块。","Filter colored tiles cleanly.","transform","none","scale(1.06)"],
+  "carousel-dot-morph": ["当前指示点弹性拉长为胶囊。","Stretch active dot into pill.","transform","none","scale(1.06)"],
+  "tooltip-arrow-slide": ["单个气泡在按钮间平滑滑移。","Glide single tooltip across items.","transform","none","scale(1.06)"],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

@@ -476,6 +476,16 @@ export const tours: Record<string, Stop[]> = {
   "theme-sun-moon-morph": [{"selector":"button","index":0,"action":"click","hold":640}],
   "notification-bell-ring": [{"selector":"button","index":0,"action":"click","hold":640}],
   "download-arrow-tray": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "card-peek-fan": [{"selector":"button","index":0,"action":"click","hold":620}],
+  "drawer-sheet-detent": [{"selector":"button","index":0,"action":"click","hold":620}],
+  "sparkline-hover-dot": [{"selector":"button","index":0,"action":"click","hold":620}],
+  "donut-segment-focus": [{"selector":"button","index":0,"action":"click","hold":620}],
+  "heatmap-cell-wave": [{"selector":"button","index":0,"action":"click","hold":620}],
+  "timeline-milestone-rail": [{"selector":"button","index":0,"action":"click","hold":620}],
+  "split-compare-bars": [{"selector":"button","index":0,"action":"click","hold":620}],
+  "masonry-filter-reflow": [{"selector":"button","index":0,"action":"click","hold":620}],
+  "carousel-dot-morph": [{"selector":"button","index":0,"action":"click","hold":620}],
+  "tooltip-arrow-slide": [{"selector":"button","index":0,"action":"click","hold":620}],
 };
 
 export function runTour(

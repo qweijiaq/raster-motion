@@ -20,6 +20,16 @@ export const identity = (d: (typeof entries)[number]) =>
   d.slug + "/" + d.legacy;
 
 const terms: Record<string, string> = {
+  "card-peek-fan": "卡组 扇形 预览 card peek fan",
+  "drawer-sheet-detent": "抽屉 停靠 吸附 sheet detent",
+  "sparkline-hover-dot": "折线 探点 迷你图 sparkline",
+  "donut-segment-focus": "环形图 占比 饼图 donut chart",
+  "heatmap-cell-wave": "热力图 涟漪 打卡 heatmap",
+  "timeline-milestone-rail": "里程碑 时间轴 进度 timeline",
+  "split-compare-bars": "对比 条形图 占比 split bar",
+  "masonry-filter-reflow": "瀑布 筛选 重排 bento filter",
+  "carousel-dot-morph": "轮播 指示点 胶囊 carousel dots",
+  "tooltip-arrow-slide": "提示 气泡 滑移 tooltip slide",
   "copy-code-morph": "复制 徽章 变形 copy morph check",
   "like-heart-orbit": "点赞 红心 粒子 like heart",
   "pill-counter-badge": "角标 计数 通知 badge counter",
