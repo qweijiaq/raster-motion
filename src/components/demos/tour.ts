@@ -35,25 +35,24 @@ const drag = (x: number, progress: number): Stop => ({
 const leave: Stop = { x: 0.86, y: 0.28, action: "leave", hold: 540 };
 export const tours: Record<string, Stop[]> = {
   "yearbook-calendar": [
-    { selector: ".yc-arrow", index: 1, action: "click", hold: 560 },
-    { selector: ".yc-arrow", index: 1, action: "click", hold: 520 },
-    { selector: ".yc-spine-btn", index: 2, action: "click", hold: 880 },
-    { selector: ".yc-spine-btn", index: 1, action: "click", hold: 640 },
+    { selector: ".yc2-chev", index: 1, action: "click", hold: 760 },
+    { selector: ".yc2-chev", index: 0, action: "click", hold: 760 },
+    { selector: ".yc2-year-btn", action: "click", hold: 880 },
   ],
   "ticket-tear": [
-    { selector: ".tt-stub", action: "drag", x: 0.45, progress: 0.9, hold: 860 },
-    { selector: ".tt-undo", action: "click", hold: 680 },
+    { selector: ".tt2-stub", action: "drag", x: 0.45, progress: 0.9, hold: 860 },
+    { selector: ".tt2-undo", action: "click", hold: 680 },
   ],
   "index-cards": [
-    { selector: ".ic-tab", index: 2, action: "hover", hold: 540 },
-    { selector: ".ic-tab", index: 2, action: "click", hold: 760 },
-    { selector: ".ic-tab", index: 3, action: "click", hold: 760 },
-    { selector: ".ic-tab", index: 0, action: "click", hold: 640 },
+    { selector: ".ic2-tab", index: 2, action: "hover", hold: 540 },
+    { selector: ".ic2-tab", index: 2, action: "click", hold: 760 },
+    { selector: ".ic2-tab", index: 3, action: "click", hold: 760 },
+    { selector: ".ic2-tab", index: 0, action: "click", hold: 640 },
   ],
   "focus-ring": [
-    { selector: ".fr-presets button", index: 2, action: "click", hold: 760 },
-    { selector: ".fr-presets button", index: 1, action: "click", hold: 620 },
-    { selector: ".fr-presets button", index: 0, action: "click", hold: 640 },
+    { selector: ".fr2-presets button", index: 2, action: "click", hold: 760 },
+    { selector: ".fr2-presets button", index: 1, action: "click", hold: 620 },
+    { selector: ".fr2-presets button", index: 0, action: "click", hold: 640 },
   ],
   "wave-scrub": [drag(38 / 184, 0.77), drag(0.77, 0.34)],
   "precision-dial": [drag(8 / 36, 0.84), drag(0.84, 0.25)],

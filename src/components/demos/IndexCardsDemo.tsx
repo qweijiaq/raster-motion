@@ -11,7 +11,6 @@ const CARDS = [
       zh: "先确立栏宽、行距与装订边距，再把信息落进稳定的节奏里。",
       en: "Define column rhythm and margins before placing content.",
     },
-    accent: "#C43419",
   },
   {
     id: "rhythm",
@@ -22,7 +21,6 @@ const CARDS = [
       zh: "高频动作轻脆直达，跨越层级的切换才赋予完整的重量感。",
       en: "Keep frequent actions crisp; reserve ceremony for shifts in level.",
     },
-    accent: "#2D3A4B",
   },
   {
     id: "ratio",
@@ -33,7 +31,6 @@ const CARDS = [
       zh: "用字重与面积差建立视觉层级，无需靠堆砌颜色和边框。",
       en: "Contrast scale and weight instead of adding noisy borders.",
     },
-    accent: "#9E5B24",
   },
   {
     id: "space",
@@ -44,7 +41,6 @@ const CARDS = [
       zh: "留白不是空余，而是让眼睛自然分辨亲密关系与阅读顺序。",
       en: "White space lets the eye read grouping and sequence at once.",
     },
-    accent: "#2F5E4E",
   },
 ] as const;
 
@@ -72,72 +68,75 @@ export function IndexCardsDemo({
 
   return (
     <div
-      className="rm-ic"
+      className="rm-ic2"
       data-dark={dark}
-      style={{ "--ic-ms": ms + "ms" } as React.CSSProperties}
+      style={{ "--ic2-ms": ms + "ms" } as React.CSSProperties}
       onPointerLeave={() => setPeek(null)}
     >
       <style>{`
-        .rm-ic{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#ECEBE6;color:#171716;display:flex;align-items:flex-end;justify-content:center;padding:6cqw 6cqw 4.5cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
-        .rm-ic[data-dark="true"]{background:#141413;color:#f2f0ea}
-        .rm-ic *{box-sizing:border-box}
-        .ic-deck{position:relative;width:78cqw;height:56cqw}
-        .ic-card{position:absolute;inset:auto 0 0 0;height:44cqw;border-radius:1.4cqw;display:flex;flex-direction:column;justify-content:space-between;padding:4.6cqw 5cqw 4.2cqw;transform-origin:50% 100%;border:1px solid #00000018;transition:transform var(--ic-ms) cubic-bezier(.22,1,.36,1),box-shadow var(--ic-ms) cubic-bezier(.22,1,.36,1),filter var(--ic-ms) ease}
-        .rm-ic[data-dark="true"] .ic-card{border-color:#ffffff18}
-        .ic-tab{appearance:none;position:absolute;top:-6.6cqw;height:7.2cqw;width:17.5cqw;border-radius:1.1cqw 1.1cqw 0 0;border:1px solid #00000018;border-bottom:0;font:inherit;font-size:2.45cqw;font-weight:600;display:flex;align-items:center;justify-content:center;gap:1cqw;cursor:pointer;transition:color 180ms ease}
-        .rm-ic[data-dark="true"] .ic-tab{border-color:#ffffff18}
-        .ic-tab span{font-size:2cqw;opacity:.62;font-weight:500}
-        .ic-no{font-size:2.4cqw;font-weight:700;letter-spacing:.1em}
-        .ic-title{font-size:5.6cqw;font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-top:1.2cqw}
-        .ic-body{font-size:2.85cqw;line-height:1.55;opacity:.76;max-width:56cqw}
-        .ic-rule{height:2px;width:9cqw;border-radius:2px}
-        @media(prefers-reduced-motion:reduce){.rm-ic *{transition:none!important}}
+        .rm-ic2{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;align-items:flex-end;justify-content:center;padding:6cqw 7cqw 6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+        .rm-ic2[data-dark="true"]{background:#111112;color:#F4F4F5}
+        .rm-ic2 *{box-sizing:border-box}
+        .ic2-deck{position:relative;width:74cqw;height:52cqw}
+        .ic2-card{position:absolute;inset:auto 0 0 0;height:40cqw;border-radius:3cqw;display:flex;flex-direction:column;justify-content:space-between;padding:4.6cqw 5cqw 4.2cqw;transform-origin:50% 100%;border:1px solid rgba(0,0,0,.055);transition:transform var(--ic2-ms) cubic-bezier(.22,1,.36,1),box-shadow var(--ic2-ms) cubic-bezier(.22,1,.36,1),opacity var(--ic2-ms) ease}
+        .rm-ic2[data-dark="true"] .ic2-card{border-color:rgba(255,255,255,.08)}
+        .ic2-tab{appearance:none;position:absolute;top:-6cqw;height:6.6cqw;width:16.2cqw;border-radius:1.8cqw 1.8cqw 0 0;border:1px solid rgba(0,0,0,.055);border-bottom:0;font:inherit;font-size:2.25cqw;font-weight:560;display:flex;align-items:center;justify-content:center;gap:.9cqw;cursor:pointer;transition:color 180ms ease}
+        .rm-ic2[data-dark="true"] .ic2-tab{border-color:rgba(255,255,255,.08)}
+        .ic2-tab span{font-size:1.85cqw;color:#8E8E93;font-weight:500}
+        .ic2-no{font-size:2.1cqw;font-weight:560;letter-spacing:.08em;color:#8E8E93}
+        .ic2-title{font-size:4.9cqw;font-weight:650;letter-spacing:-.035em;line-height:1.1;margin-top:1cqw}
+        .ic2-body{font-size:2.6cqw;line-height:1.58;color:#71717A;max-width:52cqw}
+        .rm-ic2[data-dark="true"] .ic2-body{color:#A1A1AA}
+        .ic2-rule{height:2px;width:6.4cqw;border-radius:99px;background:#18181B;opacity:.18}
+        .rm-ic2[data-dark="true"] .ic2-rule{background:#FFFFFF;opacity:.22}
+        @media(prefers-reduced-motion:reduce){.rm-ic2 *{transition:none!important}}
       `}</style>
 
-      <div className="ic-deck" role="tablist" aria-label={cn ? "索引卡片" : "Index cards"}>
+      <div className="ic2-deck" role="tablist" aria-label={cn ? "索引卡片" : "Index cards"}>
         {CARDS.map((card, i) => {
           const isFront = i === active;
-          const depthRank = isFront
-            ? 0
-            : (i - active + CARDS.length) % CARDS.length;
+          const depthRank = isFront ? 0 : (i - active + CARDS.length) % CARDS.length;
           const isPeeked = peek === i && !isFront;
-          const y = isFront
-            ? 0
-            : -depthRank * spread * 0.62 - (isPeeked ? 3.2 : 0);
-          const scale = isFront ? 1 : Math.max(0.84, 1 - depthRank * 0.042);
+          const y = isFront ? 0 : -depthRank * spread * 0.56 - (isPeeked ? 2.6 : 0);
+          const scale = isFront ? 1 : Math.max(0.86, 1 - depthRank * 0.036);
           const cardBg = dark
-            ? ["#232322", "#262625", "#292927", "#2c2c2a"][i]
-            : ["#FFFFFF", "#F8F6F1", "#F2EFE8", "#ECE8DE"][i];
-          const tabLeft = i * 19.8 + "cqw";
+            ? ["#1E1E20", "#222225", "#262629", "#2B2B2E"][i]
+            : ["#FFFFFF", "#FBFBFC", "#F6F6F7", "#F1F1F3"][i];
+          const tabLeft = i * 18.8 + "cqw";
 
           return (
             <div
               key={card.id}
-              className="ic-card"
+              className="ic2-card"
               style={{
                 zIndex: isFront ? 20 : 10 - depthRank,
                 background: cardBg,
-                color: dark ? "#F4F3EE" : "#171716",
+                color: dark ? "#F4F4F5" : "#18181B",
                 transform: `translateY(${y}cqw) scale(${scale})`,
                 boxShadow: isFront
-                  ? "0 3cqw 5.5cqw -1.6cqw #0000003d, 0 .5cqw 1cqw #0000001a"
-                  : `0 ${1 + depthRank * 0.5}cqw ${2 + depthRank}cqw -1cqw #00000028`,
-                filter: isFront
-                  ? "brightness(1)"
-                  : isPeeked
-                    ? "brightness(.98)"
-                    : `brightness(${Math.max(0.86, 1 - depthRank * 0.04)})`,
+                  ? dark
+                    ? "0 2.4cqw 5cqw -1.4cqw rgba(0,0,0,.6)"
+                    : "0 2.2cqw 4.8cqw -1.4cqw rgba(0,0,0,.13), 0 .3cqw 1cqw rgba(0,0,0,.04)"
+                  : dark
+                    ? "0 1cqw 2cqw -0.8cqw rgba(0,0,0,.4)"
+                    : "0 .8cqw 2cqw -0.8cqw rgba(0,0,0,.07)",
               }}
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={isFront}
-                className="ic-tab"
+                className="ic2-tab"
                 style={{
                   left: tabLeft,
                   background: cardBg,
-                  color: isFront ? card.accent : dark ? "#d8d6d0" : "#3a3a38",
+                  color: isFront
+                    ? dark
+                      ? "#FFFFFF"
+                      : "#18181B"
+                    : dark
+                      ? "#A1A1AA"
+                      : "#71717A",
                 }}
                 onPointerEnter={(e) => {
                   if (e.pointerType === "mouse") setPeek(i);
@@ -151,22 +150,18 @@ export function IndexCardsDemo({
                     e.preventDefault();
                     const next = (i + 1) % CARDS.length;
                     setActive(next);
-                    (
-                      e.currentTarget
-                        .closest(".ic-deck")
-                        ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
-                        [next]
-                    )?.focus();
+                    e.currentTarget
+                      .closest(".ic2-deck")
+                      ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+                      [next]?.focus();
                   } else if (e.key === "ArrowLeft") {
                     e.preventDefault();
                     const prev = (i + CARDS.length - 1) % CARDS.length;
                     setActive(prev);
-                    (
-                      e.currentTarget
-                        .closest(".ic-deck")
-                        ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
-                        [prev]
-                    )?.focus();
+                    e.currentTarget
+                      .closest(".ic2-deck")
+                      ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+                      [prev]?.focus();
                   }
                 }}
               >
@@ -175,13 +170,13 @@ export function IndexCardsDemo({
               </button>
 
               <div>
-                <div className="ic-no" style={{ color: card.accent }}>
+                <div className="ic2-no">
                   {card.no} / 0{CARDS.length}
                 </div>
-                <div className="ic-title">{card.title[lang]}</div>
+                <div className="ic2-title">{card.title[lang]}</div>
               </div>
-              <div className="ic-body">{card.body[lang]}</div>
-              <div className="ic-rule" style={{ background: card.accent }} />
+              <div className="ic2-body">{card.body[lang]}</div>
+              <div className="ic2-rule" />
             </div>
           );
         })}

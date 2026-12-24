@@ -20,12 +20,11 @@ export function TicketTearDemo({
   const archive = sceneId === "archive";
   const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
 
-  const [pull, setPull] = useState(0); // 0..1
+  const [pull, setPull] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [torn, setTorn] = useState(false);
   const startX = useRef(0);
   const trackWidth = useRef(120);
-
   const commitRatio = Math.max(0.45, Math.min(0.85, threshold / 100));
 
   function detach() {
@@ -40,61 +39,60 @@ export function TicketTearDemo({
     setTorn(false);
   }
 
-  const accent = archive ? "#263B59" : "#C43419";
-  const paper = archive ? "#F4F2EB" : "#F8F6F0";
-  const stubShift = torn ? 26 : pull * 13;
-  const stubRot = torn ? 19 : pull * 9.5;
-  const bodyRecoil = torn ? 0 : -pull * 1.4;
+  const stubShift = torn ? 22 : pull * 12;
+  const stubRot = torn ? 14 : pull * 7.5;
+  const bodyRecoil = torn ? 0 : -pull * 1.1;
 
   return (
     <div
-      className="rm-tt"
-      style={
-        {
-          "--tt-ms": ms + "ms",
-          "--tt-accent": accent,
-          "--tt-paper": paper,
-        } as React.CSSProperties
-      }
+      className="rm-tt2"
+      style={{ "--tt2-ms": ms + "ms" } as React.CSSProperties}
     >
       <style>{`
-        .rm-tt{container-type:inline-size;width:100%;aspect-ratio:4/3;background:var(--bg-stage,#f3f3f1);color:#181817;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5cqw;padding:5cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
-        [data-theme="dark"] .rm-tt{background:#181817;color:#f3f2ee}
-        .rm-tt *{box-sizing:border-box}
-        .tt-row{position:relative;display:flex;align-items:stretch;width:78cqw;height:36cqw;filter:drop-shadow(0 2.4cqw 4.2cqw #00000028)}
-        .tt-main{flex:1;background:var(--tt-paper);color:#181817;border-radius:1.4cqw 0 0 1.4cqw;padding:3.8cqw 4.2cqw;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform var(--tt-ms) cubic-bezier(.22,1,.36,1)}
-        .tt-main::after{content:"";position:absolute;top:0;bottom:0;right:0;width:.45cqw;background:radial-gradient(circle at right,transparent .42cqw,var(--tt-paper) .45cqw) 0 0/.9cqw 2.4cqw repeat-y}
-        .tt-k{font-size:2.1cqw;letter-spacing:.12em;text-transform:uppercase;opacity:.62;font-weight:600}
-        .tt-title{font-size:5.6cqw;font-weight:700;letter-spacing:-.045em;line-height:1.05;margin-top:.8cqw}
-        .tt-meta{display:flex;justify-content:space-between;font-size:2.25cqw;opacity:.75;border-top:1px solid #00000022;padding-top:1.4cqw}
-        .tt-stamp{position:absolute;right:4cqw;top:4.5cqw;border:.45cqw solid var(--tt-accent);color:var(--tt-accent);padding:.7cqw 2cqw;font-size:2.6cqw;font-weight:700;letter-spacing:.14em;border-radius:.6cqw;pointer-events:none;opacity:0;transform:scale(1.38) rotate(-11deg);transition:opacity 180ms ease,transform 320ms cubic-bezier(.34,1.45,.64,1)}
-        .tt-stamp.is-on{opacity:.94;transform:scale(1) rotate(-5deg)}
-        .tt-stub{appearance:none;border:0;text-align:center;width:21cqw;background:var(--tt-accent);color:#fff;border-radius:0 1.4cqw 1.4cqw 0;padding:3.4cqw 2cqw;display:flex;flex-direction:column;justify-content:space-between;align-items:center;cursor:grab;touch-action:none;transform-origin:0% 0%;position:relative;border-left:1.5px dashed #ffffff88}
-        .tt-stub:active{cursor:grabbing}
-        .tt-stub strong{font-size:4.4cqw;font-weight:700;letter-spacing:-.03em}
-        .tt-stub span{font-size:2cqw;letter-spacing:.08em;opacity:.88}
-        .tt-stub small{font-size:2.1cqw;font-weight:600;background:#ffffff24;padding:.6cqw 1.6cqw;border-radius:2cqw}
-        .tt-bar{width:78cqw;display:flex;align-items:center;justify-content:space-between;font-size:2.4cqw;opacity:.78}
-        .tt-undo{appearance:none;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:600;padding:1cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:transform 160ms cubic-bezier(.22,1,.36,1),opacity 180ms ease}
-        .tt-undo:hover{opacity:.76}
-        .tt-undo:active{transform:scale(.94)}
-        .tt-progress{height:.5cqw;width:22cqw;background:color-mix(in srgb,currentColor 14%,transparent);border-radius:99px;overflow:hidden}
-        .tt-progress i{display:block;height:100%;background:var(--tt-accent);transition:width 120ms ease}
-        @media(prefers-reduced-motion:reduce){.rm-tt *{transition:none!important}}
+        .rm-tt2{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;padding:5cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+        [data-theme="dark"] .rm-tt2{background:#111112;color:#F4F4F5}
+        .rm-tt2 *{box-sizing:border-box}
+        .tt2-row{position:relative;display:flex;align-items:stretch;width:76cqw;height:33cqw;filter:drop-shadow(0 2cqw 3.8cqw rgba(0,0,0,.11)) drop-shadow(0 .3cqw .8cqw rgba(0,0,0,.04))}
+        [data-theme="dark"] .tt2-row{filter:drop-shadow(0 2.2cqw 4.2cqw rgba(0,0,0,.55))}
+        .tt2-main{flex:1;background:#FFFFFF;color:#18181B;border-radius:2.4cqw 0 0 2.4cqw;padding:3.8cqw 4.4cqw;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border:1px solid rgba(0,0,0,.05);border-right:0;transition:transform var(--tt2-ms) cubic-bezier(.22,1,.36,1)}
+        [data-theme="dark"] .tt2-main{background:#1E1E20;color:#F4F4F5;border-color:rgba(255,255,255,.08)}
+        .tt2-main::before,.tt2-main::after{content:"";position:absolute;right:-1.3cqw;width:2.6cqw;height:2.6cqw;border-radius:50%;background:#F4F4F5;z-index:4}
+        [data-theme="dark"] .tt2-main::before,[data-theme="dark"] .tt2-main::after{background:#111112}
+        .tt2-main::before{top:-1.3cqw}
+        .tt2-main::after{bottom:-1.3cqw}
+        .tt2-k{display:flex;align-items:center;gap:1.1cqw;font-size:1.95cqw;letter-spacing:.08em;text-transform:uppercase;color:#8E8E93;font-weight:560}
+        .tt2-dot{width:1.1cqw;height:1.1cqw;border-radius:50%;background:#E0311F}
+        .tt2-title{font-size:4.8cqw;font-weight:650;letter-spacing:-.035em;line-height:1.08;margin-top:1cqw}
+        .tt2-meta{display:flex;justify-content:space-between;font-size:2.1cqw;color:#8E8E93;border-top:1px solid rgba(128,128,128,.16);padding-top:1.3cqw}
+        .tt2-stamp{position:absolute;right:4.2cqw;top:4.2cqw;border:.3cqw solid #E0311F;color:#E0311F;padding:.45cqw 1.6cqw;font-size:2.1cqw;font-weight:650;letter-spacing:.1em;border-radius:99px;pointer-events:none;opacity:0;transform:scale(1.26) rotate(-8deg);transition:opacity 180ms ease,transform 340ms cubic-bezier(.34,1.4,.64,1)}
+        .tt2-stamp.is-on{opacity:.95;transform:scale(1) rotate(-4deg)}
+        .tt2-stub{appearance:none;border:1px solid rgba(0,0,0,.05);border-left:1.5px dashed rgba(128,128,128,.35);text-align:center;width:19cqw;background:#FAFAFB;color:#18181B;border-radius:0 2.4cqw 2.4cqw 0;padding:3.4cqw 1.8cqw;display:flex;flex-direction:column;justify-content:space-between;align-items:center;cursor:grab;touch-action:none;transform-origin:0% 0%;position:relative}
+        [data-theme="dark"] .tt2-stub{background:#262629;color:#F4F4F5;border-color:rgba(255,255,255,.08);border-left-color:rgba(255,255,255,.22)}
+        .tt2-stub:active{cursor:grabbing}
+        .tt2-stub::before,.tt2-stub::after{content:"";position:absolute;left:-1.3cqw;width:2.6cqw;height:2.6cqw;border-radius:50%;background:#F4F4F5;z-index:4}
+        [data-theme="dark"] .tt2-stub::before,[data-theme="dark"] .tt2-stub::after{background:#111112}
+        .tt2-stub::before{top:-1.3cqw}
+        .tt2-stub::after{bottom:-1.3cqw}
+        .tt2-stub span{font-size:1.9cqw;letter-spacing:.08em;color:#8E8E93;font-weight:560}
+        .tt2-stub strong{font-size:4cqw;font-weight:650;letter-spacing:-.04em}
+        .tt2-stub small{font-size:1.95cqw;color:#8E8E93;font-weight:500}
+        .tt2-undo{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.2cqw;font-weight:560;padding:.9cqw 2.4cqw;border-radius:99px;cursor:pointer;opacity:0;transform:translateY(.6cqw);pointer-events:none;transition:opacity 200ms ease,transform 260ms cubic-bezier(.22,1,.36,1),background-color 160ms ease}
+        .tt2-undo.is-on{opacity:1;transform:none;pointer-events:auto}
+        .tt2-undo:hover{background:rgba(128,128,128,.2)}
+        @media(prefers-reduced-motion:reduce){.rm-tt2 *{transition:none!important}}
       `}</style>
 
-      <div className="tt-row">
+      <div className="tt2-row">
         <div
-          className="tt-main"
-          style={{
-            transform: `translateX(${bodyRecoil}cqw)`,
-          }}
+          className="tt2-main"
+          style={{ transform: `translateX(${bodyRecoil}cqw)` }}
         >
           <div>
-            <div className="tt-k">
-              {archive ? "ARCHIVE SLIP · № 014" : "KUNSTHALLE ZÜRICH · PASS"}
+            <div className="tt2-k">
+              <i className="tt2-dot" aria-hidden />
+              {archive ? "ARCHIVE · № 014" : "KUNSTHALLE ZÜRICH"}
             </div>
-            <div className="tt-title">
+            <div className="tt2-title">
               {archive
                 ? cn
                   ? "春季刊归档"
@@ -104,10 +102,10 @@ export function TicketTearDemo({
                   : "Swiss Grid"}
             </div>
           </div>
-          <div className={torn ? "tt-stamp is-on" : "tt-stamp"} aria-hidden={!torn}>
+          <div className={torn ? "tt2-stamp is-on" : "tt2-stamp"} aria-hidden={!torn}>
             {archive ? (cn ? "已归档" : "ARCHIVED") : cn ? "已验票" : "ADMITTED"}
           </div>
-          <div className="tt-meta">
+          <div className="tt2-meta">
             <span>{archive ? "2026 · VOL. 04" : "HALL 02 · 14:30"}</span>
             <span>{archive ? "24 PP" : "SEAT A-12"}</span>
           </div>
@@ -115,7 +113,7 @@ export function TicketTearDemo({
 
         <button
           type="button"
-          className="tt-stub"
+          className="tt2-stub"
           disabled={torn}
           aria-label={
             archive
@@ -133,7 +131,7 @@ export function TicketTearDemo({
             transition: dragging
               ? "none"
               : torn
-                ? `transform ${ms}ms cubic-bezier(.32,.72,0,1), opacity ${Math.round(ms * 0.65)}ms ease-out`
+                ? `transform ${ms}ms cubic-bezier(.32,.72,0,1), opacity ${Math.round(ms * 0.6)}ms ease-out`
                 : `transform ${ms}ms cubic-bezier(.34,1.35,.64,1), opacity ${ms}ms ease`,
           }}
           onPointerDown={(e) => {
@@ -167,45 +165,19 @@ export function TicketTearDemo({
             if (!e.detail && !torn) detach();
           }}
         >
-          <span>{archive ? "RM" : "NO. 042"}</span>
+          <span>NO. 042</span>
           <strong>{archive ? "→" : "02"}</strong>
-          <small>{cn ? "向右撕开" : "Tear →"}</small>
+          <small>{cn ? "撕开" : "Tear"}</small>
         </button>
       </div>
 
-      <div className="tt-bar">
-        {torn ? (
-          <>
-            <span role="status">
-              {archive
-                ? cn
-                  ? "副联已撕下，确认已生效"
-                  : "Stub detached · Archived"
-                : cn
-                  ? "检票完成，请入场"
-                  : "Ticket validated · Enjoy the show"}
-            </span>
-            <button type="button" className="tt-undo" onClick={reattach}>
-              {cn ? "拼回副联 ↶" : "Reattach ↶"}
-            </button>
-          </>
-        ) : (
-          <>
-            <span>
-              {pull > 0.05
-                ? cn
-                  ? `已撕开 ${Math.round(pull * 100)}%（松手弹回）`
-                  : `${Math.round(pull * 100)}% — release to cancel`
-                : cn
-                  ? "拖动或点击右侧副联沿齿孔撕开"
-                  : "Drag or click stub along the seam"}
-            </span>
-            <div className="tt-progress" aria-hidden>
-              <i style={{ width: Math.round((pull / commitRatio) * 100) + "%" }} />
-            </div>
-          </>
-        )}
-      </div>
+      <button
+        type="button"
+        className={torn ? "tt2-undo is-on" : "tt2-undo"}
+        onClick={reattach}
+      >
+        {cn ? "拼回副联 ↶" : "Reattach ↶"}
+      </button>
     </div>
   );
 }

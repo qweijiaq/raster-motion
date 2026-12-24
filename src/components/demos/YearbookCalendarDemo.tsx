@@ -1,25 +1,19 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 
-const YEARS = [2025, 2026, 2027] as const;
-const SPINE_COLORS: Record<number, string> = {
-  2025: "#2D3A4B",
-  2026: "#C43419",
-  2027: "#9E5B24",
-};
 const MONTHS_EN = [
-  "JAN",
-  "FEB",
-  "MAR",
-  "APR",
-  "MAY",
-  "JUN",
-  "JUL",
-  "AUG",
-  "SEP",
-  "OCT",
-  "NOV",
-  "DEC",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 const MONTHS_ZH = [
   "一月",
@@ -35,26 +29,69 @@ const MONTHS_ZH = [
   "十一月",
   "十二月",
 ];
+const YEARS = [2026, 2027, 2028] as const;
 
-type FlipLeaf = {
-  id: number;
-  year: number;
-  month: number;
-  dir: 1 | -1;
+type CalendarCell = {
+  day: number;
+  offset: -1 | 0 | 1;
 };
 
-type VolumeState = {
-  year: number;
-  month: number;
-  dir: 1 | -1;
-};
+function buildCells(year: number, month: number): CalendarCell[] {
+  const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7; // Mon=0
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const prevDays = new Date(year, month, 0).getDate();
+  const cells: CalendarCell[] = [];
 
-function MonthGrid({
+  for (let i = firstWeekday - 1; i >= 0; i--) {
+    cells.push({ day: prevDays - i, offset: -1 });
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    cells.push({ day: d, offset: 0 });
+  }
+  const remainder = cells.length % 7 === 0 ? 0 : 7 - (cells.length % 7);
+  for (let d = 1; d <= remainder; d++) {
+    cells.push({ day: d, offset: 1 });
+  }
+  // Keep consistent 5 or 6 row height for crisp pad geometry
+  while (cells.length < 35) {
+    cells.push({ day: cells.length - (firstWeekday + daysInMonth) + 1, offset: 1 });
+  }
+  return cells;
+}
+
+function shiftYM(year: number, month: number, delta: number) {
+  let m = month + delta;
+  let y = year;
+  while (m > 11) {
+    m -= 12;
+    y += 1;
+  }
+  while (m < 0) {
+    m += 12;
+    y -= 1;
+  }
+  return { year: y, month: m };
+}
+
+function eventColor(year: number, month: number, day: number): string | null {
+  const key = (year * 13 + month * 7 + day) % 29;
+  if (day === 2 && month % 2 === 0) return "#18181B";
+  if (day === 6 && month % 3 === 0) return "#2563EB";
+  if (day === 18) return "#16A34A";
+  if (day === 21) return "#E11D48";
+  if (day === 24 && month % 2 === 0) return "#0284C7";
+  if (key === 5) return "#EA580C";
+  return null;
+}
+
+function MonthSheet({
   year,
   month,
   selectedDay,
   onSelectDay,
-  spine,
+  onPrev,
+  onNext,
+  onCycleYear,
   cn,
   dark,
   interactive = true,
@@ -63,76 +100,142 @@ function MonthGrid({
   month: number;
   selectedDay: number;
   onSelectDay?: (d: number) => void;
-  spine: string;
+  onPrev?: () => void;
+  onNext?: () => void;
+  onCycleYear?: () => void;
   cn: boolean;
   dark: boolean;
   interactive?: boolean;
 }) {
-  const firstDay = new Date(year, month, 1).getDay();
-  const totalDays = new Date(year, month + 1, 0).getDate();
-  const clamped = Math.min(selectedDay, totalDays);
-  const weekLabels = cn
-    ? ["日", "一", "二", "三", "四", "五", "六"]
-    : ["S", "M", "T", "W", "T", "F", "S"];
+  const cells = buildCells(year, month);
+  const rows = Math.ceil(cells.length / 7);
+  const weekdays = cn
+    ? ["一", "二", "三", "四", "五", "六", "日"]
+    : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
   return (
     <div
-      className="yc-sheet"
+      className="yc2-sheet"
       style={{
-        background: dark ? "#232322" : "#FAF9F5",
-        color: dark ? "#F2F0EA" : "#171716",
+        background: dark ? "#1E1E20" : "#FFFFFF",
+        color: dark ? "#F4F4F5" : "#18181B",
       }}
     >
-      <div className="yc-sheet-head">
-        <span className="yc-month-no" style={{ color: spine }}>
-          {String(month + 1).padStart(2, "0")}
-        </span>
-        <span className="yc-month-name">
-          {cn ? MONTHS_ZH[month] : MONTHS_EN[month]}
-        </span>
-        <span className="yc-year-mark">{year}</span>
-      </div>
-      <div className="yc-weekdays">
-        {weekLabels.map((w, i) => (
-          <span key={i}>{w}</span>
-        ))}
-      </div>
-      <div className="yc-grid">
-        {Array.from({ length: firstDay }).map((_, i) => (
-          <span key={"b-" + i} />
-        ))}
-        {Array.from({ length: totalDays }, (_, i) => {
-          const day = i + 1;
-          const active = day === clamped;
-          return interactive ? (
+      <div className="yc2-head">
+        <div className="yc2-title-group">
+          <span className="yc2-month">{cn ? MONTHS_ZH[month] : MONTHS_EN[month]}</span>
+          {interactive ? (
             <button
-              key={day}
               type="button"
-              className={active ? "yc-day is-active" : "yc-day"}
-              aria-pressed={active}
+              className="yc2-year-btn"
+              onPointerDown={(e) => e.stopPropagation()}
               onClick={(e) => {
                 e.stopPropagation();
-                onSelectDay?.(day);
+                onCycleYear?.();
               }}
-              style={
-                active
-                  ? ({ "--stamp": spine } as React.CSSProperties)
-                  : undefined
-              }
+              aria-label={cn ? `切换年份，当前 ${year}` : `Switch year, current ${year}`}
             >
-              {day}
+              {year}
+            </button>
+          ) : (
+            <span className="yc2-year-btn">{year}</span>
+          )}
+        </div>
+
+        <div className="yc2-arrows">
+          {interactive ? (
+            <>
+              <button
+                type="button"
+                className="yc2-chev"
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onPrev?.();
+                }}
+                aria-label={cn ? "上个月" : "Previous month"}
+              >
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M10 3.5L5.5 8 10 12.5" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className="yc2-chev"
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onNext?.();
+                }}
+                aria-label={cn ? "下个月" : "Next month"}
+              >
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M6 3.5L10.5 8 6 12.5" />
+                </svg>
+              </button>
+            </>
+          ) : (
+            <>
+              <span className="yc2-chev">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M10 3.5L5.5 8 10 12.5" />
+                </svg>
+              </span>
+              <span className="yc2-chev">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M6 3.5L10.5 8 6 12.5" />
+                </svg>
+              </span>
+            </>
+          )}
+        </div>
+      </div>
+
+      <div className="yc2-weekdays">
+        {weekdays.map((w) => (
+          <span key={w}>{w}</span>
+        ))}
+      </div>
+
+      <div
+        className="yc2-grid"
+        style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
+      >
+        {cells.map((cell, i) => {
+          const isCurrent = cell.offset === 0;
+          const isSelected = isCurrent && cell.day === selectedDay;
+          const marker = isCurrent ? eventColor(year, month, cell.day) : null;
+          return interactive && isCurrent ? (
+            <button
+              key={i}
+              type="button"
+              className={isSelected ? "yc2-day is-selected" : "yc2-day"}
+              aria-pressed={isSelected}
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelectDay?.(cell.day);
+              }}
+            >
+              <span>{cell.day}</span>
+              {marker && !isSelected && (
+                <i className="yc2-dot" style={{ background: marker }} aria-hidden />
+              )}
             </button>
           ) : (
             <span
-              key={day}
-              className={active ? "yc-day is-active" : "yc-day"}
-              style={
-                active
-                  ? ({ "--stamp": spine } as React.CSSProperties)
-                  : undefined
+              key={i}
+              className={
+                isSelected
+                  ? "yc2-day is-selected"
+                  : isCurrent
+                    ? "yc2-day"
+                    : "yc2-day is-muted"
               }
             >
-              {day}
+              <span>{cell.day}</span>
+              {marker && !isSelected && (
+                <i className="yc2-dot" style={{ background: marker }} aria-hidden />
+              )}
             </span>
           );
         })}
@@ -158,226 +261,361 @@ export function YearbookCalendarDemo({
 }) {
   const cn = lang === "zh";
   const dark = sceneId === "night";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
+  const ms = reducedMotion ? 0 : Math.max(180, Math.round(duration / speedScale));
 
-  const [year, setYear] = useState<number>(2026);
-  const [month, setMonth] = useState<number>(3);
-  const [day, setDay] = useState<number>(18);
-  const [flips, setFlips] = useState<FlipLeaf[]>([]);
-  const [leavingVol, setLeavingVol] = useState<VolumeState | null>(null);
-  const [volDir, setVolDir] = useState<1 | -1>(1);
+  const [year, setYear] = useState(2026);
+  const [month, setMonth] = useState(0); // January
+  const [selectedDay, setSelectedDay] = useState(14);
+
+  // Active peel state: when curl is active, we render `frontYM` curling off `underYM`
+  const [peel, setPeel] = useState<{
+    front: { year: number; month: number };
+    under: { year: number; month: number };
+    target: { year: number; month: number };
+  } | null>(null);
+  const [curl, setCurl] = useState(0); // 0 = flat, 1 = completely rolled past top rings
+  const [tilt, setTilt] = useState(0); // subtle deg tilt tracking pointer X
+
+  // Volume swap (year change)
   const [volTick, setVolTick] = useState(0);
+  const [volOut, setVolOut] = useState<{ year: number; month: number; dir: 1 | -1 } | null>(null);
 
-  const flipId = useRef(0);
-  const timers = useRef<number[]>([]);
+  const rafRef = useRef(0);
+  const volTimer = useRef(0);
+  const curlRef = useRef(0);
+  const tiltRef = useRef(0);
+  const padRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{
+    active: boolean;
+    pointerId: number;
+    startY: number;
+    startX: number;
+    lastY: number;
+    lastT: number;
+    velocity: number;
+    mode: "next" | "prev";
+  } | null>(null);
+
+  curlRef.current = curl;
+  tiltRef.current = tilt;
 
   useEffect(() => {
-    const list = timers.current;
-    return () => list.forEach((t) => window.clearTimeout(t));
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      window.clearTimeout(volTimer.current);
+    };
   }, []);
 
-  const maxDay = new Date(year, month + 1, 0).getDate();
-  const safeDay = Math.min(day, maxDay);
-  const spine = SPINE_COLORS[year] ?? "#C43419";
+  const stopAnim = useCallback(() => {
+    cancelAnimationFrame(rafRef.current);
+  }, []);
 
-  function switchYear(nextYear: number) {
-    if (nextYear === year) return;
-    const dir: 1 | -1 = nextYear > year ? 1 : -1;
-    setVolDir(dir);
-    setFlips([]);
-    if (ms > 0) {
-      setLeavingVol({ year, month, dir });
-      const id = window.setTimeout(() => setLeavingVol(null), ms);
-      timers.current.push(id);
-    } else {
-      setLeavingVol(null);
-    }
-    setYear(nextYear);
-    setVolTick((v) => v + 1);
-  }
+  const animateCurl = useCallback(
+    (
+      fromP: number,
+      toP: number,
+      fromTilt: number,
+      onDone: () => void,
+      customMs?: number,
+    ) => {
+      stopAnim();
+      const totalMs = reducedMotion ? 0 : (customMs ?? ms);
+      if (totalMs <= 0 || Math.abs(toP - fromP) < 0.002) {
+        setCurl(toP);
+        setTilt(0);
+        onDone();
+        return;
+      }
+      const start = performance.now();
+      const tick = (now: number) => {
+        const raw = Math.min(1, (now - start) / totalMs);
+        // Smooth damped roll feel
+        const eased =
+          toP === 0
+            ? 1 - Math.pow(1 - raw, 3.2) // gentle settle onto stack
+            : 1 - Math.pow(1 - raw, 2.6);
+        setCurl(fromP + (toP - fromP) * eased);
+        setTilt(fromTilt * (1 - eased));
+        if (raw < 1) {
+          rafRef.current = requestAnimationFrame(tick);
+        } else {
+          onDone();
+        }
+      };
+      rafRef.current = requestAnimationFrame(tick);
+    },
+    [ms, reducedMotion, stopAnim],
+  );
 
-  function flipMonth(delta: 1 | -1) {
-    const prevY = year;
-    const prevM = month;
-    let nextM = month + delta;
-    let nextY = year;
-    if (nextM > 11) {
-      nextM = 0;
-      nextY = Math.min(2027, year + 1);
-      if (nextY === year) nextM = 0;
-    } else if (nextM < 0) {
-      nextM = 11;
-      nextY = Math.max(2025, year - 1);
-      if (nextY === year) nextM = 11;
-    }
-
-    if (nextY !== prevY) {
-      switchYear(nextY);
-      setMonth(nextM);
+  const flipNext = useCallback(() => {
+    stopAnim();
+    const base = peel ? peel.target : { year, month };
+    const next = shiftYM(base.year, base.month, 1);
+    if (reducedMotion) {
+      setYear(next.year);
+      setMonth(next.month);
+      setPeel(null);
+      setCurl(0);
+      setTilt(0);
       return;
     }
+    setPeel({ front: base, under: next, target: next });
+    setCurl(0.02);
+    animateCurl(
+      0.02,
+      1,
+      -1.1,
+      () => {
+        setYear(next.year);
+        setMonth(next.month);
+        setPeel(null);
+        setCurl(0);
+        setTilt(0);
+      },
+      ms,
+    );
+  }, [animateCurl, month, ms, peel, reducedMotion, stopAnim, year]);
 
-    if (ms > 0) {
-      const id = ++flipId.current;
-      const leaf: FlipLeaf =
-        delta === 1
-          ? { id, year: prevY, month: prevM, dir: 1 }
-          : { id, year: nextY, month: nextM, dir: -1 };
-      setFlips((old) => [...old.slice(-3), leaf]);
-      const t = window.setTimeout(() => {
-        setFlips((old) => old.filter((f) => f.id !== id));
-      }, Math.round(ms * 0.92));
-      timers.current.push(t);
+  const flipPrev = useCallback(() => {
+    stopAnim();
+    const base = peel ? peel.target : { year, month };
+    const prev = shiftYM(base.year, base.month, -1);
+    if (reducedMotion) {
+      setYear(prev.year);
+      setMonth(prev.month);
+      setPeel(null);
+      setCurl(0);
+      setTilt(0);
+      return;
     }
-    setMonth(nextM);
-  }
+    setPeel({ front: prev, under: base, target: prev });
+    setCurl(0.98);
+    animateCurl(
+      0.98,
+      0,
+      0.9,
+      () => {
+        setYear(prev.year);
+        setMonth(prev.month);
+        setPeel(null);
+        setCurl(0);
+        setTilt(0);
+      },
+      ms,
+    );
+  }, [animateCurl, month, ms, peel, reducedMotion, stopAnim, year]);
 
-  const deskBg = dark ? "#151514" : "#ECEBE6";
-  const deskInk = dark ? "#F4F3EE" : "#191918";
-  const persp = Math.round(180 - depth * 2.5) + "cqw";
+  const switchYear = useCallback(
+    (nextYear: number) => {
+      if (nextYear === year) return;
+      stopAnim();
+      setPeel(null);
+      setCurl(0);
+      setTilt(0);
+      const dir: 1 | -1 = nextYear > year ? 1 : -1;
+      if (!reducedMotion) {
+        setVolOut({ year, month, dir });
+        window.clearTimeout(volTimer.current);
+        volTimer.current = window.setTimeout(() => setVolOut(null), ms + 40);
+      }
+      setYear(nextYear);
+      setVolTick((t) => t + 1);
+    },
+    [month, ms, reducedMotion, stopAnim, year],
+  );
+
+  const cycleYear = useCallback(() => {
+    const idx = YEARS.indexOf(year as (typeof YEARS)[number]);
+    const next = YEARS[(idx + 1) % YEARS.length];
+    switchYear(next);
+  }, [switchYear, year]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 || reducedMotion) return;
+    if ((e.target as HTMLElement).closest(".yc2-head button")) return;
+    stopAnim();
+    const pad = padRef.current;
+    if (!pad) return;
+    const next = shiftYM(year, month, 1);
+    dragRef.current = {
+      active: true,
+      pointerId: e.pointerId,
+      startY: e.clientY,
+      startX: e.clientX,
+      lastY: e.clientY,
+      lastT: performance.now(),
+      velocity: 0,
+      mode: "next",
+    };
+    setPeel((old) => old ?? { front: { year, month }, under: next, target: next });
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = dragRef.current;
+    const pad = padRef.current;
+    if (!d || !d.active || !pad || e.pointerId !== d.pointerId) return;
+    const dy = d.startY - e.clientY;
+    if (dy > 5 && !e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    const rect = pad.getBoundingClientRect();
+    const travel = Math.max(120, rect.height * 0.88);
+    const p = Math.max(0, Math.min(1, dy / travel));
+
+    const now = performance.now();
+    const dt = Math.max(8, now - d.lastT);
+    d.velocity = (d.lastY - e.clientY) / dt; // px/ms upward
+    d.lastY = e.clientY;
+    d.lastT = now;
+
+    // Subtle pointer-driven horizontal tilt (matches real paper corner lift)
+    const relX = (e.clientX - rect.left) / rect.width - 0.5;
+    const rollTilt = Math.max(-2.8, Math.min(2.8, -relX * 5.2 * Math.sin(p * Math.PI)));
+
+    setCurl(p);
+    setTilt(rollTilt);
+  };
+
+  const handlePointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = dragRef.current;
+    if (!d || !d.active || e.pointerId !== d.pointerId) return;
+    d.active = false;
+    const p = curlRef.current;
+    const t = tiltRef.current;
+    if (p < 0.04) {
+      setPeel(null);
+      setCurl(0);
+      setTilt(0);
+      dragRef.current = null;
+      return;
+    }
+    const shouldCommit = p >= 0.42 || d.velocity > 0.45;
+    const next = shiftYM(year, month, 1);
+
+    if (shouldCommit) {
+      const remMs = Math.max(180, Math.round((1 - p) * ms * 0.95));
+      animateCurl(
+        p,
+        1,
+        t,
+        () => {
+          setYear(next.year);
+          setMonth(next.month);
+          setPeel(null);
+          setCurl(0);
+          setTilt(0);
+        },
+        remMs,
+      );
+    } else {
+      const remMs = Math.max(160, Math.round(Math.max(0.28, p) * ms * 0.85));
+      animateCurl(
+        p,
+        0,
+        t,
+        () => {
+          setPeel(null);
+          setCurl(0);
+          setTilt(0);
+        },
+        remMs,
+      );
+    }
+    dragRef.current = null;
+  };
+
+  // Curl geometry (cylindrical paper roll rising smoothly from bottom to top rings)
+  const isPeeling = !!peel && curl > 0.001;
+  const frontYM = peel ? peel.front : { year, month };
+  const underYM = peel ? peel.under : { year, month };
+  const cutPct = curl * 100; // clipped from bottom of front sheet
+  const sinP = Math.sin(curl * Math.PI);
+  const depthScale = 0.72 + (depth / 32) * 0.52;
+  const rollHeightCqw = (2.2 + sinP * 11.2 * depthScale).toFixed(2);
+  const rollBottomPct = Math.min(97, cutPct);
+  const castOpacity = (0.06 + sinP * 0.2).toFixed(3);
+  const creaseShade = (sinP * 0.09).toFixed(3);
 
   return (
     <div
-      className="rm-yc"
+      className="rm-yc2"
       data-dark={dark}
-      style={
-        {
-          background: deskBg,
-          color: deskInk,
-          "--yc-ms": ms + "ms",
-          "--yc-persp": persp,
-          "--yc-spine": spine,
-        } as React.CSSProperties
-      }
+      style={{ "--yc2-ms": ms + "ms" } as React.CSSProperties}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") {
           e.preventDefault();
-          flipMonth(1);
+          flipNext();
         } else if (e.key === "ArrowLeft") {
           e.preventDefault();
-          flipMonth(-1);
+          flipPrev();
         }
       }}
     >
       <style>{`
-        .rm-yc{container-type:inline-size;width:100%;aspect-ratio:4/3;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:4.2cqw 5cqw 3.8cqw;user-select:none;-webkit-user-select:none;font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
-        .rm-yc *{box-sizing:border-box}
-        .rm-yc button{appearance:none;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0}
-        .yc-top{display:flex;align-items:center;justify-content:space-between;gap:2cqw;z-index:20}
-        .yc-spines{display:flex;gap:1.4cqw}
-        .yc-spine-btn{display:flex;align-items:center;gap:1.1cqw;padding:1cqw 2.2cqw;border-radius:.7cqw;font-size:2.55cqw;font-weight:600;letter-spacing:.02em;opacity:.62;transition:opacity 180ms ease,transform 220ms cubic-bezier(.22,1,.36,1),background-color 220ms ease}
-        .yc-spine-btn:hover{opacity:.9}
-        .yc-spine-btn[aria-pressed="true"]{opacity:1;background:color-mix(in srgb,currentColor 8%,transparent);transform:translateY(-.3cqw)}
-        .yc-dot{width:1.4cqw;height:3.2cqw;border-radius:.35cqw;display:block}
-        .yc-nav{display:flex;align-items:center;gap:1cqw}
-        .yc-arrow{width:6.2cqw;height:6.2cqw;border-radius:50%;display:grid;place-items:center;font-size:3.2cqw;background:color-mix(in srgb,currentColor 7%,transparent);transition:transform 160ms cubic-bezier(.22,1,.36,1),background-color 180ms ease}
-        .yc-arrow:hover{background:color-mix(in srgb,currentColor 13%,transparent)}
-        .yc-arrow:active{transform:scale(.92)}
-        .yc-desk{position:relative;flex:1;display:grid;place-items:center;margin:2.2cqw 0 1.4cqw}
-        .yc-vol{position:relative;width:62cqw;height:46cqw;transform-origin:50% 65%}
-        .yc-vol-enter-next{animation:yc-vol-in-next var(--yc-ms) cubic-bezier(.22,1,.36,1) both}
-        .yc-vol-enter-prev{animation:yc-vol-in-prev var(--yc-ms) cubic-bezier(.22,1,.36,1) both}
-        .yc-vol-leave{position:absolute;inset:0;margin:auto;pointer-events:none;z-index:2}
-        .yc-vol-leave-next{animation:yc-vol-out-next var(--yc-ms) cubic-bezier(.32,.72,0,1) both}
-        .yc-vol-leave-prev{animation:yc-vol-out-prev var(--yc-ms) cubic-bezier(.32,.72,0,1) both}
-        @keyframes yc-vol-in-next{from{opacity:0;transform:translateX(38cqw) rotate(3.2deg) scale(.92)}to{opacity:1;transform:none}}
-        @keyframes yc-vol-in-prev{from{opacity:0;transform:translateX(-38cqw) rotate(-3.2deg) scale(.92)}to{opacity:1;transform:none}}
-        @keyframes yc-vol-out-next{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-42cqw) rotate(-3.6deg) scale(.9)}}
-        @keyframes yc-vol-out-prev{from{opacity:1;transform:none}to{opacity:0;transform:translateX(42cqw) rotate(3.6deg) scale(.9)}}
-        .yc-thickness{position:absolute;inset:1.1cqw -.9cqw -1.2cqw .9cqw;border-radius:1.2cqw;background:var(--yc-spine);box-shadow:0 3.2cqw 5.5cqw -1.8cqw #00000055,0 .8cqw 1.4cqw -.4cqw #00000028}
-        .yc-stack-edge{position:absolute;inset:.5cqw -.35cqw -.55cqw .35cqw;border-radius:1.1cqw;background:linear-gradient(180deg,#d8d4ca,#efece5);border:1px solid #00000018}
-        .rm-yc[data-dark="true"] .yc-stack-edge{background:linear-gradient(180deg,#3b3a38,#2b2a28);border-color:#ffffff14}
-        .yc-book{position:relative;width:100%;height:100%;perspective:var(--yc-persp);z-index:3}
-        .yc-rings{position:absolute;top:-1.9cqw;left:5cqw;right:5cqw;display:flex;justify-content:space-between;z-index:30;pointer-events:none}
-        .yc-ring{width:1.4cqw;height:4.2cqw;border-radius:1cqw;background:linear-gradient(90deg,#1a1a1a,#6a6a6a 42%,#1a1a1a);box-shadow:0 .4cqw .6cqw #0004}
-        .yc-sheet{position:absolute;inset:0;border-radius:1cqw;padding:4cqw 4.2cqw 2.4cqw;display:flex;flex-direction:column;border:1px solid #00000014;box-shadow:0 .4cqw 1.2cqw #00000012;overflow:hidden}
-        .rm-yc[data-dark="true"] .yc-sheet{border-color:#ffffff14}
-        .yc-sheet-head{display:flex;align-items:baseline;gap:1.8cqw;border-bottom:1.5px solid currentColor;padding-bottom:1.2cqw;margin-bottom:1.4cqw}
-        .yc-month-no{font-size:6.4cqw;font-weight:700;letter-spacing:-.05em;line-height:.9}
-        .yc-month-name{font-size:3.2cqw;font-weight:600;letter-spacing:.08em}
-        .yc-year-mark{margin-left:auto;font-size:2.4cqw;opacity:.55;font-weight:500}
-        .yc-weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:2cqw;opacity:.55;margin-bottom:.7cqw;font-weight:600}
-        .yc-grid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:1fr;flex:1;align-items:center;justify-items:center}
-        .yc-day{width:5.4cqw;height:4.2cqw;border-radius:50%;display:grid;place-items:center;font-size:2.35cqw;font-weight:500;position:relative;transition:background-color 160ms ease,color 160ms ease}
-        button.yc-day:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
-        .yc-day.is-active{color:#fff;font-weight:700;background:var(--stamp);animation:yc-stamp 280ms cubic-bezier(.34,1.45,.64,1) both}
-        @keyframes yc-stamp{from{transform:scale(1.26)}to{transform:scale(1)}}
-        .yc-leaf{position:absolute;inset:0;transform-origin:50% 0%;transform-style:preserve-3d;pointer-events:none;z-index:12}
-        .yc-leaf-fwd{animation:yc-flip-fwd calc(var(--yc-ms)*.92) cubic-bezier(.32,.08,.22,1) forwards}
-        .yc-leaf-bwd{animation:yc-flip-bwd calc(var(--yc-ms)*.92) cubic-bezier(.22,1,.36,1) forwards}
-        @keyframes yc-flip-fwd{
-          0%{transform:rotateX(0deg);filter:brightness(1)}
-          45%{filter:brightness(.86)}
-          100%{transform:rotateX(-168deg);filter:brightness(.76)}
-        }
-        @keyframes yc-flip-bwd{
-          0%{transform:rotateX(-168deg);filter:brightness(.76)}
-          55%{filter:brightness(.88)}
-          100%{transform:rotateX(0deg);filter:brightness(1)}
-        }
-        .yc-face-front{position:absolute;inset:0;backface-visibility:hidden}
-        .yc-face-back{position:absolute;inset:0;backface-visibility:hidden;transform:rotateX(180deg);border-radius:1cqw;background:linear-gradient(180deg,#e4dfd3,#f2eee6);border:1px solid #00000018}
-        .rm-yc[data-dark="true"] .yc-face-back{background:linear-gradient(180deg,#2c2b29,#1e1d1c);border-color:#ffffff12}
-        .yc-foot{display:flex;align-items:center;justify-content:space-between;font-size:2.35cqw;opacity:.74;z-index:20}
-        .yc-foot strong{font-weight:650;color:var(--yc-spine)}
-        @media(prefers-reduced-motion:reduce){.rm-yc *{animation:none!important;transition:none!important}}
+        .rm-yc2{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:grid;place-items:center;padding:5cqw 8cqw 5.5cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+        .rm-yc2[data-dark="true"]{background:#111112;color:#F4F4F5}
+        .rm-yc2 *{box-sizing:border-box}
+        .yc2-stage{position:relative;width:62cqw;height:55cqw}
+        .yc2-stack-wrap{position:relative;width:100%;height:100%}
+        .yc2-vol-in{animation:yc2-in var(--yc2-ms) cubic-bezier(.22,1,.36,1) both}
+        .yc2-vol-out{position:absolute;inset:0;pointer-events:none;z-index:1;animation:yc2-out var(--yc2-ms) cubic-bezier(.32,.72,0,1) both}
+        @keyframes yc2-in{from{opacity:0;transform:translateX(14cqw) scale(.96)}to{opacity:1;transform:none}}
+        @keyframes yc2-out{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-16cqw) scale(.94)}}
+        .yc2-edge{position:absolute;border-radius:3.6cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.045);box-shadow:0 .6cqw 1.6cqw -0.6cqw rgba(0,0,0,.08)}
+        .rm-yc2[data-dark="true"] .yc2-edge{background:#1B1B1D;border-color:rgba(255,255,255,.06);box-shadow:0 .8cqw 2cqw -0.6cqw rgba(0,0,0,.4)}
+        .yc2-edge-3{inset:1.9cqw 2.4cqw -1.8cqw 2.4cqw;opacity:.85}
+        .yc2-edge-2{inset:1.3cqw 1.5cqw -1.1cqw 1.5cqw;opacity:.92}
+        .yc2-edge-1{inset:.7cqw .7cqw -.5cqw .7cqw;opacity:.97}
+        .yc2-pad{position:relative;width:100%;height:100%;border-radius:3.6cqw;overflow:hidden;border:1px solid rgba(0,0,0,.055);box-shadow:0 2.2cqw 5cqw -1.6cqw rgba(0,0,0,.14),0 .4cqw 1.2cqw rgba(0,0,0,.05);cursor:grab;touch-action:none;z-index:3}
+        .yc2-pad:active{cursor:grabbing}
+        .rm-yc2[data-dark="true"] .yc2-pad{border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5.5cqw -1.4cqw rgba(0,0,0,.55)}
+        .yc2-rings{position:absolute;top:-2.1cqw;left:4.2cqw;right:4.2cqw;display:flex;justify-content:space-between;z-index:30;pointer-events:none}
+        .yc2-ring-slot{position:relative;display:flex;flex-direction:column;align-items:center}
+        .yc2-ring-metal{width:1.1cqw;height:4.3cqw;border-radius:99px;background:linear-gradient(90deg,#A8A8AE 0%,#FFFFFF 38%,#D4D4D8 68%,#8E8E93 100%);box-shadow:.18cqw .4cqw .65cqw rgba(0,0,0,.22)}
+        .rm-yc2[data-dark="true"] .yc2-ring-metal{background:linear-gradient(90deg,#48484A 0%,#D1D1D6 38%,#787880 68%,#2C2C2E 100%)}
+        .yc2-punch{width:1.65cqw;height:1.1cqw;border-radius:99px;background:#D4D4D8;box-shadow:inset 0 .2cqw .35cqw rgba(0,0,0,.24);margin-top:-.65cqw;z-index:-1}
+        .rm-yc2[data-dark="true"] .yc2-punch{background:#0E0E10;box-shadow:inset 0 .2cqw .4cqw rgba(0,0,0,.6)}
+        .yc2-layer{position:absolute;inset:0;border-radius:3.6cqw;overflow:hidden}
+        .yc2-sheet{width:100%;height:100%;padding:5.4cqw 4.2cqw 3.2cqw;display:flex;flex-direction:column}
+        .yc2-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.8cqw}
+        .yc2-title-group{display:flex;align-items:baseline;gap:1.5cqw}
+        .yc2-month{font-size:3.55cqw;font-weight:650;letter-spacing:-.028em}
+        .yc2-year-btn{appearance:none;border:0;background:none;padding:0;font:inherit;font-size:3.45cqw;font-weight:500;color:#8E8E93;cursor:pointer;transition:color 160ms ease}
+        .yc2-year-btn:hover{color:#18181B}
+        .rm-yc2[data-dark="true"] .yc2-year-btn:hover{color:#FFFFFF}
+        .yc2-arrows{display:flex;align-items:center;gap:1.2cqw}
+        .yc2-chev{appearance:none;border:0;background:none;color:inherit;opacity:.48;width:5cqw;height:5cqw;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity 160ms ease,background-color 160ms ease,transform 150ms cubic-bezier(.22,1,.36,1)}
+        .yc2-chev svg{width:3.2cqw;height:3.2cqw}
+        .yc2-chev:hover{opacity:.95;background:rgba(128,128,128,.12)}
+        .yc2-chev:active{transform:scale(.9)}
+        .yc2-weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:2.05cqw;font-weight:500;color:#9CA3AF;margin-bottom:1.6cqw}
+        .yc2-grid{display:grid;grid-template-columns:repeat(7,1fr);flex:1;align-items:center;justify-items:center;row-gap:.4cqw}
+        .yc2-day{appearance:none;border:0;background:none;color:inherit;font:inherit;width:5.4cqw;height:5.4cqw;border-radius:50%;display:grid;place-items:center;position:relative;font-size:2.45cqw;font-weight:520;cursor:pointer;padding:0 0 .35cqw;transition:background-color 150ms ease,color 150ms ease,transform 180ms cubic-bezier(.34,1.35,.64,1)}
+        .yc2-day:hover{background:rgba(128,128,128,.1)}
+        .yc2-day.is-muted{color:#C7C7CC;cursor:default}
+        .rm-yc2[data-dark="true"] .yc2-day.is-muted{color:#48484A}
+        .yc2-day.is-muted:hover{background:none}
+        .yc2-day.is-selected{background:#18181B;color:#FFFFFF;font-weight:600;padding:0;transform:scale(1.04)}
+        .rm-yc2[data-dark="true"] .yc2-day.is-selected{background:#F4F4F5;color:#111112}
+        .yc2-dot{position:absolute;bottom:.26cqw;width:.72cqw;height:.72cqw;border-radius:50%;pointer-events:none}
+        .yc2-crease-shadow{position:absolute;left:0;right:0;bottom:0;height:14cqw;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,0,0,var(--crease,0)))}
+        .yc2-under-shadow{position:absolute;left:-4%;right:-4%;pointer-events:none;border-radius:50%;filter:blur(1.4cqw);background:rgba(0,0,0,var(--cast,0));z-index:12}
+        .yc2-roll{position:absolute;left:-2.5%;right:-2.5%;pointer-events:none;border-radius:1.4cqw;z-index:18;transform-origin:50% 50%;background:linear-gradient(180deg,#F7F7F8 0%,#FFFFFF 22%,#F4F4F5 54%,#DFDFE4 84%,#C8C8CE 100%);box-shadow:0 1.4cqw 2.4cqw -0.6cqw rgba(0,0,0,.22),0 .3cqw .6cqw rgba(0,0,0,.09),inset 0 .25cqw .4cqw rgba(255,255,255,.95)}
+        .rm-yc2[data-dark="true"] .yc2-roll{background:linear-gradient(180deg,#2C2C2E 0%,#3A3A3D 22%,#262628 56%,#1A1A1C 86%,#0E0E10 100%);box-shadow:0 1.6cqw 2.8cqw -0.6cqw rgba(0,0,0,.62),inset 0 .25cqw .4cqw rgba(255,255,255,.16)}
+        @media(prefers-reduced-motion:reduce){.rm-yc2 *{animation:none!important;transition:none!important}}
       `}</style>
 
-      <div className="yc-top">
-        <div className="yc-spines" role="group" aria-label={cn ? "年份册" : "Year volumes"}>
-          {YEARS.map((y) => (
-            <button
-              key={y}
-              type="button"
-              className="yc-spine-btn"
-              aria-pressed={year === y}
-              onClick={() => switchYear(y)}
-            >
-              <span className="yc-dot" style={{ background: SPINE_COLORS[y] }} />
-              {y}
-            </button>
-          ))}
-        </div>
-        <div className="yc-nav">
-          <button
-            type="button"
-            className="yc-arrow"
-            aria-label={cn ? "上个月" : "Previous month"}
-            onClick={() => flipMonth(-1)}
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            className="yc-arrow"
-            aria-label={cn ? "下个月" : "Next month"}
-            onClick={() => flipMonth(1)}
-          >
-            ›
-          </button>
-        </div>
-      </div>
-
-      <div className="yc-desk">
-        {leavingVol && (
-          <div
-            className={
-              "yc-vol yc-vol-leave " +
-              (leavingVol.dir === 1 ? "yc-vol-leave-next" : "yc-vol-leave-prev")
-            }
-            aria-hidden
-          >
-            <div
-              className="yc-thickness"
-              style={{ background: SPINE_COLORS[leavingVol.year] }}
-            />
-            <div className="yc-stack-edge" />
-            <div className="yc-book">
-              <MonthGrid
-                year={leavingVol.year}
-                month={leavingVol.month}
-                selectedDay={safeDay}
-                spine={SPINE_COLORS[leavingVol.year]}
+      <div className="yc2-stage">
+        {volOut && (
+          <div className="yc2-vol-out" aria-hidden>
+            <div className="yc2-edge yc2-edge-3" />
+            <div className="yc2-edge yc2-edge-2" />
+            <div className="yc2-edge yc2-edge-1" />
+            <div className="yc2-pad">
+              <MonthSheet
+                year={volOut.year}
+                month={volOut.month}
+                selectedDay={selectedDay}
                 cn={cn}
                 dark={dark}
                 interactive={false}
@@ -388,64 +626,110 @@ export function YearbookCalendarDemo({
 
         <div
           key={year + "-" + volTick}
-          className={
-            "yc-vol " +
-            (volTick > 0
-              ? volDir === 1
-                ? "yc-vol-enter-next"
-                : "yc-vol-enter-prev"
-              : "")
-          }
+          className={volTick > 0 ? "yc2-stack-wrap yc2-vol-in" : "yc2-stack-wrap"}
         >
-          <div className="yc-thickness" />
-          <div className="yc-stack-edge" />
-          <div className="yc-book">
-            <div className="yc-rings" aria-hidden>
-              {Array.from({ length: 7 }).map((_, i) => (
-                <span key={i} className="yc-ring" />
-              ))}
-            </div>
-            <MonthGrid
-              year={year}
-              month={month}
-              selectedDay={safeDay}
-              onSelectDay={setDay}
-              spine={spine}
-              cn={cn}
-              dark={dark}
-            />
-            {flips.map((leaf) => (
-              <div
-                key={leaf.id}
-                className={
-                  "yc-leaf " + (leaf.dir === 1 ? "yc-leaf-fwd" : "yc-leaf-bwd")
-                }
-                aria-hidden
-              >
-                <div className="yc-face-front">
-                  <MonthGrid
-                    year={leaf.year}
-                    month={leaf.month}
-                    selectedDay={safeDay}
-                    spine={SPINE_COLORS[leaf.year]}
-                    cn={cn}
-                    dark={dark}
-                    interactive={false}
-                  />
-                </div>
-                <div className="yc-face-back" />
+          <div className="yc2-edge yc2-edge-3" aria-hidden />
+          <div className="yc2-edge yc2-edge-2" aria-hidden />
+          <div className="yc2-edge yc2-edge-1" aria-hidden />
+
+          <div className="yc2-rings" aria-hidden>
+            {Array.from({ length: 11 }).map((_, i) => (
+              <div className="yc2-ring-slot" key={i}>
+                <i className="yc2-ring-metal" />
+                <i className="yc2-punch" />
               </div>
             ))}
           </div>
-        </div>
-      </div>
 
-      <div className="yc-foot">
-        <span>{cn ? "切年换册 · 切月翻页 · 点击盖章" : "Volume per year · Page per month"}</span>
-        <strong aria-live="polite">
-          {year} · {String(month + 1).padStart(2, "0")} ·{" "}
-          {String(safeDay).padStart(2, "0")}
-        </strong>
+          <div
+            ref={padRef}
+            className="yc2-pad"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerEnd}
+            onPointerCancel={handlePointerEnd}
+          >
+            {/* Revealed underlying next month during curl */}
+            <div className="yc2-layer" aria-hidden={isPeeling ? undefined : true}>
+              <MonthSheet
+                year={underYM.year}
+                month={underYM.month}
+                selectedDay={selectedDay}
+                onSelectDay={setSelectedDay}
+                onPrev={flipPrev}
+                onNext={flipNext}
+                onCycleYear={cycleYear}
+                cn={cn}
+                dark={dark}
+                interactive={!isPeeling}
+              />
+            </div>
+
+            {/* Active front month page clipped by rising cylindrical roll */}
+            <div
+              className="yc2-layer"
+              style={
+                isPeeling
+                  ? {
+                      clipPath: `inset(0 0 ${cutPct.toFixed(2)}% 0)`,
+                      zIndex: 8,
+                    }
+                  : { zIndex: 8 }
+              }
+            >
+              <MonthSheet
+                year={frontYM.year}
+                month={frontYM.month}
+                selectedDay={selectedDay}
+                onSelectDay={setSelectedDay}
+                onPrev={flipPrev}
+                onNext={flipNext}
+                onCycleYear={cycleYear}
+                cn={cn}
+                dark={dark}
+                interactive={!isPeeling}
+              />
+              {isPeeling && (
+                <div
+                  className="yc2-crease-shadow"
+                  style={
+                    {
+                      bottom: `${cutPct.toFixed(2)}%`,
+                      "--crease": creaseShade,
+                    } as React.CSSProperties
+                  }
+                />
+              )}
+            </div>
+
+            {/* Moving cast shadow + cylindrical rolled paper back */}
+            {isPeeling && (
+              <>
+                <div
+                  className="yc2-under-shadow"
+                  style={
+                    {
+                      bottom: `calc(${rollBottomPct.toFixed(2)}% - ${rollHeightCqw}cqw * 0.42)`,
+                      height: `calc(${rollHeightCqw}cqw * 0.95)`,
+                      transform: `rotate(${tilt.toFixed(2)}deg)`,
+                      "--cast": castOpacity,
+                    } as React.CSSProperties
+                  }
+                  aria-hidden
+                />
+                <div
+                  className="yc2-roll"
+                  style={{
+                    bottom: `calc(${rollBottomPct.toFixed(2)}% - 1.1cqw)`,
+                    height: `${rollHeightCqw}cqw`,
+                    transform: `rotate(${tilt.toFixed(2)}deg)`,
+                  }}
+                  aria-hidden
+                />
+              </>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
