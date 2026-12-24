@@ -120,13 +120,18 @@ export function Print({ slug }: { slug: string }) {
         <div className="cover-gesture" aria-hidden>
           <span /><i />
         </div>
-      ) : (
+      ) : slug === "feedback" ? (
         <div className="cover-feedback" aria-hidden>
           <svg viewBox="0 0 120 120">
             <circle cx="60" cy="60" r="38" fill="none" stroke="rgba(255,255,255,.2)" strokeWidth="8" />
             <circle cx="60" cy="60" r="38" fill="none" stroke="#e0311f" strokeWidth="8" strokeLinecap="round" strokeDasharray="175 240" transform="rotate(-90 60 60)" />
             <path d="M44 61 L55 72 L77 49" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
+        </div>
+      ) : (
+        <div className="cover-mono" aria-hidden>
+          <span>{({ scroll:"13", cards:"14", navigation:"15", loading:"16", spring:"17", typography:"18", icons:"19", overlays:"20", lists:"21", search:"22", charts:"23", a11y:"24" } as Record<string, string>)[slug] ?? "00"}</span>
+          <b>{({ scroll:"↕", cards:"▤", navigation:"⇄", loading:"◔", spring:"∿", typography:"Aa", icons:"✦", overlays:"◱", lists:"≡", search:"⌕", charts:"▥", a11y:"◐" } as Record<string, string>)[slug] ?? "●"}</b>
         </div>
       )}
     </div>

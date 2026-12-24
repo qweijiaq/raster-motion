@@ -1,0 +1,9 @@
+.lists-lab{display:grid;gap:16px;user-select:none}
+.ll-list{display:grid;gap:10px}
+.ll-row{background:var(--mist);border:1px solid color-mix(in srgb,var(--ink-primary) 7%,transparent);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:14px;animation:issue-in .26s var(--glide)}
+.ll-row small{font:600 12px var(--font-mono);color:var(--hot)}
+.ll-row strong{font-size:15px;font-weight:580;flex:1}
+.ll-acts{display:flex;gap:8px}
+.ll-acts button{padding:5px 10px;border-radius:6px;background:var(--bg-surface,var(--bg-canvas));font-size:12px}
+.ll-acts button.del:hover{color:var(--hot)}
+.ll-undo{padding:7px 14px;border-radius:99px;background:var(--ink-primary);color:var(--bg-canvas);font-size:13px}

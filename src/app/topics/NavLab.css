@@ -1,0 +1,16 @@
+.nav-lab{user-select:none}
+.nav-shell{display:flex;background:var(--mist);border:1px solid color-mix(in srgb,var(--ink-primary) 7%,transparent);border-radius:12px;overflow:hidden;min-height:310px}
+.nav-shell aside{width:176px;background:var(--bg-surface,var(--bg-canvas));border-right:1px solid color-mix(in srgb,var(--ink-primary) 8%,transparent);padding:16px;display:flex;flex-direction:column;gap:8px;transition:width .32s var(--glide);flex-shrink:0}
+.nav-shell aside.is-shut{width:64px;align-items:center}
+.nav-shell aside button{padding:9px 10px;border-radius:8px;font-size:13px;display:flex;gap:10px;align-items:center;white-space:nowrap;overflow:hidden}
+.nav-shell aside button span{font:600 11px var(--font-mono);color:var(--quiet)}
+.nav-shell aside button[aria-pressed="true"]{background:var(--mist);color:var(--hot);font-weight:600}
+.nav-rail-btn{color:var(--quiet);font-size:12px!important;margin-bottom:8px}
+.nav-main{flex:1;padding:24px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.nav-crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--quiet)}
+.nav-crumb em{margin-right:6px;font-style:normal;opacity:.4}
+.nav-crumb button:last-child{color:var(--ink-primary);font-weight:600}
+.nav-pane{background:var(--bg-surface,var(--bg-canvas));border-radius:10px;padding:24px;flex:1;display:flex;flex-direction:column;gap:10px}
+.nav-pane strong{font-size:22px;font-weight:660;letter-spacing:-.03em}
+.nav-pane p{margin:0;font-size:14px;color:var(--quiet)}
+.nav-drill{margin-top:auto;width:max-content;padding:8px 16px;border-radius:99px;background:var(--ink-primary);color:var(--bg-canvas);font-size:13px}

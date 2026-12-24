@@ -208,7 +208,7 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
           className="topic-strip"
           aria-label={zh ? `${issues.length} 个专题` : `${issues.length} issues`}
         >
-          {issues.map((issue) => (
+          {issues.slice(0, 11).map((issue) => (
             <Link
               key={issue.slug}
               href={"/topics/" + issue.slug}
@@ -220,6 +220,12 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
               </span>
             </Link>
           ))}
+          <Link href="/topics" prefetch={false}>
+            <span className="topic-strip-no">{issues.length}</span>
+            <span className="topic-strip-title">
+              {zh ? "全部专题 →" : "All topics →"}
+            </span>
+          </Link>
         </nav>
       )}
       <div className="catalog">

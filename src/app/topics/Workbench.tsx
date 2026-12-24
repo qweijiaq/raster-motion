@@ -19,6 +19,18 @@ import TimeLab from "./TimeLab";
 import DepthLab from "./DepthLab";
 import GestureLab from "./GestureLab";
 import FeedbackLab from "./FeedbackLab";
+import ScrollLab from "./ScrollLab";
+import CardsLab from "./CardsLab";
+import NavLab from "./NavLab";
+import LoadingLab from "./LoadingLab";
+import SpringLab from "./SpringLab";
+import TypeLab from "./TypeLab";
+import IconsLab from "./IconsLab";
+import OverlaysLab from "./OverlaysLab";
+import ListsLab from "./ListsLab";
+import SearchLab from "./SearchLab";
+import ChartsLab from "./ChartsLab";
+import A11yLab from "./A11yLab";
 const hasKit = new Set(["photography", "music", "anatomy", "data", "forms"]);
 const views: Record<string, React.ComponentType<ExampleProps>> = {
   photography: Photography,
@@ -32,6 +44,18 @@ const views: Record<string, React.ComponentType<ExampleProps>> = {
   depth: DepthLab,
   gesture: GestureLab,
   feedback: FeedbackLab,
+  scroll: ScrollLab,
+  cards: CardsLab,
+  navigation: NavLab,
+  loading: LoadingLab,
+  spring: SpringLab,
+  typography: TypeLab,
+  icons: IconsLab,
+  overlays: OverlaysLab,
+  lists: ListsLab,
+  search: SearchLab,
+  charts: ChartsLab,
+  a11y: A11yLab,
 };
 export default function Workbench({
   slug,

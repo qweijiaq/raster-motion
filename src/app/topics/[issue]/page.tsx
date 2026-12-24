@@ -15,6 +15,18 @@ const files: Record<string, string> = {
   depth: "DepthLab",
   gesture: "GestureLab",
   feedback: "FeedbackLab",
+  scroll: "ScrollLab",
+  cards: "CardsLab",
+  navigation: "NavLab",
+  loading: "LoadingLab",
+  spring: "SpringLab",
+  typography: "TypeLab",
+  icons: "IconsLab",
+  overlays: "OverlaysLab",
+  lists: "ListsLab",
+  search: "SearchLab",
+  charts: "ChartsLab",
+  a11y: "A11yLab",
 };
 const withScore = new Set(["photography", "music", "data", "forms"]);
 export const dynamicParams = false;

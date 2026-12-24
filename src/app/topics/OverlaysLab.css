@@ -1,0 +1,18 @@
+.overlays-lab{display:grid;gap:18px;user-select:none}
+.ol-stage{position:relative;height:310px;background:var(--mist);border:1px solid color-mix(in srgb,var(--ink-primary) 7%,transparent);border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.ol-bg-hint{font-size:14px;color:var(--quiet)}
+.ol-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:opacity .26s ease}
+.ol-backdrop.is-on{opacity:1;pointer-events:auto}
+.ol-panel{position:absolute;background:var(--bg-surface,var(--bg-canvas));padding:24px;border-radius:12px;box-shadow:0 24px 48px -18px rgba(0,0,0,.28);display:grid;gap:8px;opacity:0;pointer-events:none;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+.ol-panel.is-on{opacity:1;pointer-events:auto}
+.ol-panel.kind-0{width:min(320px,80%);transform:translateY(14px) scale(.95)}
+.ol-panel.kind-0.is-on{transform:none}
+.ol-panel.kind-1{top:10px;right:10px;bottom:10px;width:240px;transform:translateX(110%);align-content:start}
+.ol-panel.kind-1.is-on{transform:none}
+.ol-panel.kind-2{left:14px;right:14px;bottom:10px;transform:translateY(110%)}
+.ol-panel.kind-2.is-on{transform:none}
+.ol-panel small{font:600 11px var(--font-mono);color:var(--hot)}
+.ol-panel h3{margin:0;font-size:18px}
+.ol-panel p{margin:0;font-size:13px;color:var(--quiet)}
+.ol-panel button{margin-top:8px;width:max-content;padding:7px 14px;border-radius:99px;background:var(--ink-primary);color:var(--bg-canvas);font-size:12px}
+.ol-open{padding:7px 16px;border-radius:99px;background:var(--mist);font-size:13px}
