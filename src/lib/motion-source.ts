@@ -1,97 +1,6 @@
 import { readFile } from "node:fs/promises";
 import type { MotionCase } from "./motion-registry";
 
-/**
- * Extract only the CSS rules relevant to a single exported field demo
- * instead of inlining the full 10.7 KB shared stylesheet into every copy.
- */
-function extractFieldCss(fullCss: string, slug: string, source: string): string {
-  const blocks: string[] = [];
-  let i = 0;
-  while (i < fullCss.length) {
-    while (i < fullCss.length && /\s/.test(fullCss[i])) i++;
-    if (i >= fullCss.length) break;
-    // Skip comments
-    if (fullCss.startsWith("/*", i)) {
-      const end = fullCss.indexOf("*/", i + 2);
-      if (end < 0) break;
-      i = end + 2;
-      continue;
-    }
-    const open = fullCss.indexOf("{", i);
-    if (open < 0) break;
-    const header = fullCss.slice(i, open).trim();
-    let depth = 1;
-    let j = open + 1;
-    while (j < fullCss.length && depth > 0) {
-      if (fullCss[j] === "{") depth++;
-      else if (fullCss[j] === "}") depth--;
-      j++;
-    }
-    const body = fullCss.slice(open, j);
-    blocks.push(header + " " + body);
-    i = j;
-  }
-
-  // Collect class tokens, data-folio tokens, and animation names used by this component
-  const folios = new Set<string>();
-  for (const m of source.matchAll(/data-folio="([^"]+)"/g)) {
-    for (const f of m[1].split(/\s+/)) if (f) folios.add(f);
-  }
-
-  const kept: string[] = [];
-  const keyframes: string[] = [];
-
-  for (const block of blocks) {
-    const header = block.slice(0, block.indexOf("{")).trim();
-    if (header.startsWith("@keyframes")) {
-      keyframes.push(block);
-      continue;
-    }
-    // Always keep base .rm-field & prefers-reduced-motion rules
-    if (header.startsWith("@media")) {
-      const matchedStudy = header.includes(slug);
-      const innerHasGeneric =
-        !block.includes("data-study=") &&
-        (block.includes(".rm-field") || block.includes("prefers-reduced-motion"));
-      if (matchedStudy || innerHasGeneric) kept.push(block);
-      continue;
-    }
-    const studyMatch = header.match(/data-study="([^"]+)"/);
-    if (studyMatch) {
-      if (studyMatch[1] === slug) kept.push(block);
-      continue;
-    }
-    const folioMatch = [...header.matchAll(/data-folio~="([^"]+)"/g)];
-    if (folioMatch.length > 0) {
-      if (folioMatch.some((m) => folios.has(m[1]))) kept.push(block);
-      continue;
-    }
-    // Keep generic shared rules that appear in source
-    if (
-      header.startsWith(".rm-field") ||
-      header.startsWith(":root") ||
-      header.startsWith("[data-theme") ||
-      source.includes(header.replace(/[:.,>+~#\s].*$/, "").replace(/^\./, ""))
-    ) {
-      // Skip study-specific rules referencing other studies
-      if (!header.includes("data-study=") || header.includes(`data-study="${slug}"`)) {
-        kept.push(block);
-      }
-    }
-  }
-
-  const joined = kept.join("\n") + "\n" + source;
-  for (const kf of keyframes) {
-    const nameMatch = kf.match(/^@keyframes\s+([\w-]+)/);
-    if (nameMatch && joined.includes(nameMatch[1])) {
-      kept.push(kf);
-    }
-  }
-
-  return kept.join("\n");
-}
-
 export async function motionSource(item: MotionCase) {
   const components: Record<string, string> = {
     "yearbook-calendar": "YearbookCalendarDemo",
@@ -333,58 +242,11 @@ export async function motionSource(item: MotionCase) {
     "week-recap-card": "WeekRecapCardDemo",
     "word-wrap-breathe": "WordWrapBreatheDemo",
     "year-bridge-span": "YearBridgeSpanDemo",
-    "vinyl-sleeve": "VinylDemo",
-    "photo-fan": "PhotoFanDemo",
-    "swiss-red-rail": "SwissRedRailDemo",
   };
-  const file =
-    item.id.startsWith("F") && /^F[0-9]{3}$/.test(item.id)
-      ? "fields/" + item.slug
-      : components[item.slug];
-  let source = file
-    ? await readFile(
-        process.cwd() + "/src/components/demos/" + file + ".tsx",
-        "utf8",
-      )
-    : undefined;
-
-  if (source && file?.startsWith("fields/")) {
-    if (source.includes('from "../PrintPlate"')) {
-      const print = await readFile(
-        process.cwd() + "/src/components/demos/PrintPlate.tsx",
-        "utf8",
-      );
-      source =
-        source.replace('import { PrintPlate } from "../PrintPlate";', "") +
-        "\n" +
-        print
-          .slice(print.indexOf("export function PrintPlate"))
-          .replace("export function", "function");
-    }
-    if (source.includes('from "../AnimatedValue"')) {
-      const anim = await readFile(
-        process.cwd() + "/src/components/demos/AnimatedValue.tsx",
-        "utf8",
-      );
-      source =
-        source.replace(
-          /import\s*\{[^}]*\}\s*from\s*"\.\.\/AnimatedValue";/,
-          "",
-        ) +
-        "\n" +
-        anim
-          .slice(anim.indexOf("export function useAnimatedNumber"))
-          .replace(/export\s+function/g, "function");
-    }
-    const fullSkin = await readFile(
-      process.cwd() + "/src/components/demos/fields/field.css",
-      "utf8",
-    );
-    const trimmedSkin = extractFieldCss(fullSkin, item.slug, source);
-    source = source.replace(
-      "{/* standalone field skin */}",
-      () => "<style>{" + JSON.stringify(trimmedSkin) + "}</style>",
-    );
-  }
-  return source;
+  const file = components[item.slug];
+  if (!file) return undefined;
+  return readFile(
+    process.cwd() + "/src/components/demos/" + file + ".tsx",
+    "utf8",
+  );
 }

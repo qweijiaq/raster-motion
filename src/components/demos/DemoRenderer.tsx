@@ -1,9 +1,5 @@
 "use client";
 
-import "./fields/field.css";
-import { fields } from "./fields";
-import { VinylDemo } from "./VinylDemo";
-import { PhotoFanDemo } from "./PhotoFanDemo";
 import { YearbookCalendarDemo } from "./YearbookCalendarDemo";
 import { TicketTearDemo } from "./TicketTearDemo";
 import { IndexCardsDemo } from "./IndexCardsDemo";
@@ -243,19 +239,9 @@ import { VersionRestoreScrubDemo } from "./VersionRestoreScrubDemo";
 import { WeekRecapCardDemo } from "./WeekRecapCardDemo";
 import { WordWrapBreatheDemo } from "./WordWrapBreatheDemo";
 import { YearBridgeSpanDemo } from "./YearBridgeSpanDemo";
-import React, { Suspense } from "react";
+import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
-import { SwissRedRailDemo } from "./SwissRedRailDemo";
-import { BaselineRevealDemo } from "./BaselineRevealDemo";
-import { TypographicInversionDemo } from "./TypographicInversionDemo";
-import { ModularExpansionDemo } from "./ModularExpansionDemo";
-import { AsymmetricSplitWipeDemo } from "./AsymmetricSplitWipeDemo";
-import { MondaineRhythmDemo } from "./MondaineRhythmDemo";
-import { TabularCounterDemo } from "./TabularCounterDemo";
-import { ListToDetailDemo } from "./ListToDetailDemo";
-import { CrosshairGridDemo } from "./CrosshairGridDemo";
-import { StickyMastheadDemo } from "./StickyMastheadDemo";
 
 export interface DemoRendererProps {
   slug: string;
@@ -288,27 +274,6 @@ export function DemoRenderer({
   onProgressChange,
   compact = false,
 }: DemoRendererProps) {
-  const Field = fields[slug];
-  if (Field)
-    return (
-      <Suspense
-        fallback={
-          <div
-            aria-hidden="true"
-            style={{
-              width: "100%",
-              aspectRatio: "4/3",
-              background: "var(--bg-stage)",
-            }}
-          />
-        }
-      >
-        <Field
-          key={slug + "-" + lang + (sceneId === "stress" ? "-stress" : "")}
-          {...{ lang, sceneId, params, speedScale, reducedMotion }}
-        />
-      </Suspense>
-    );
   switch (slug) {
     case "yearbook-calendar":
       return (
@@ -1028,146 +993,6 @@ export function DemoRenderer({
       return <WordWrapBreatheDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
     case "year-bridge-span":
       return <YearBridgeSpanDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
-    case "vinyl-sleeve":
-      return (
-        <VinylDemo
-          {...{ lang, sceneId, speedScale, reducedMotion }}
-          duration={params.duration}
-          travel={params.travel}
-        />
-      );
-    case "photo-fan":
-      return (
-        <PhotoFanDemo
-          {...{ lang, sceneId, speedScale, reducedMotion }}
-          duration={params.duration}
-          spread={params.spread}
-        />
-      );
-    case "swiss-red-rail":
-      return (
-        <SwissRedRailDemo
-          lang={lang}
-          sceneId={sceneId}
-          duration={params.duration ?? 240}
-          thickness={params.thickness ?? 2}
-          speedScale={speedScale}
-          reducedMotion={reducedMotion}
-          compact={compact}
-        />
-      );
-    case "baseline-reveal":
-      return (
-        <BaselineRevealDemo
-          lang={lang}
-          sceneId={sceneId}
-          duration={params.duration ?? 360}
-          stagger={params.stagger ?? 50}
-          speedScale={speedScale}
-          replayKey={replayKey}
-          reducedMotion={reducedMotion}
-          autoPlayOnce={autoPlayOnce}
-          storageKey={storageKey}
-          compact={compact}
-        />
-      );
-    case "typographic-inversion":
-      return (
-        <TypographicInversionDemo
-          lang={lang}
-          sceneId={sceneId}
-          duration={params.duration ?? 200}
-          shift={params.shift ?? 8}
-          speedScale={speedScale}
-          reducedMotion={reducedMotion}
-          compact={compact}
-        />
-      );
-    case "modular-expansion":
-      return (
-        <ModularExpansionDemo
-          lang={lang}
-          sceneId={sceneId}
-          expandRatio={params.expandRatio ?? 58}
-          duration={params.duration ?? 300}
-          speedScale={speedScale}
-          reducedMotion={reducedMotion}
-          compact={compact}
-        />
-      );
-    case "asymmetric-split-wipe":
-      return (
-        <AsymmetricSplitWipeDemo
-          replayKey={replayKey}
-          lang={lang}
-          sceneId={sceneId}
-          duration={params.duration ?? 360}
-          offsetDelay={params.offsetDelay ?? 50}
-          speedScale={speedScale}
-          reducedMotion={reducedMotion}
-          compact={compact}
-        />
-      );
-    case "mondaine-rhythm":
-      return (
-        <MondaineRhythmDemo
-          lang={lang}
-          sceneId={sceneId}
-          cycleDuration={params.cycleDuration ?? 2000}
-          pausePercent={params.pausePercent ?? 14}
-          speedScale={speedScale}
-          reducedMotion={reducedMotion}
-          compact={compact}
-        />
-      );
-    case "tabular-counter":
-      return (
-        <TabularCounterDemo
-          lang={lang}
-          sceneId={sceneId}
-          duration={params.duration ?? 380}
-          digitStagger={params.digitStagger ?? 40}
-          speedScale={speedScale}
-          reducedMotion={reducedMotion}
-          compact={compact}
-        />
-      );
-    case "list-to-detail":
-      return (
-        <ListToDetailDemo
-          lang={lang}
-          sceneId={sceneId}
-          duration={params.duration ?? 340}
-          contentDelay={params.contentDelay ?? 60}
-          speedScale={speedScale}
-          reducedMotion={reducedMotion}
-          compact={compact}
-        />
-      );
-    case "crosshair-grid":
-      return (
-        <CrosshairGridDemo
-          lang={lang}
-          sceneId={sceneId}
-          snapRadius={params.snapRadius ?? 28}
-          reducedMotion={reducedMotion}
-          compact={compact}
-        />
-      );
-    case "sticky-masthead":
-      return (
-        <StickyMastheadDemo
-          lang={lang}
-          sceneId={sceneId}
-          scrollDistance={params.scrollDistance ?? 180}
-          collapsedHeight={params.collapsedHeight ?? 56}
-          reducedMotion={reducedMotion}
-          externalProgress={externalProgress}
-          resetSignal={resetSignal}
-          onProgressChange={onProgressChange}
-          compact={compact}
-        />
-      );
     default:
       return null;
   }

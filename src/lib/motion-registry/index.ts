@@ -1,9 +1,5 @@
 import { editionOrder, isPublished } from "./edition";
-import { fieldCases } from "./fields";
 import {
-  swissRedRailCase,
-  vinylCase,
-  fanCase,
   yearbookCalendarCase,
   ticketTearCase,
   indexCardsCase,
@@ -244,19 +240,9 @@ import {
   wordWrapBreatheCase,
   yearBridgeSpanCase,
 } from "./studies";
-import { baselineRevealCase } from "./baseline-reveal";
-import { typographicInversionCase } from "./typographic-inversion";
-import { modularExpansionCase } from "./modular-expansion";
-import { asymmetricSplitWipeCase } from "./asymmetric-split-wipe";
-import { mondaineRhythmCase } from "./mondaine-rhythm";
-import { tabularCounterCase } from "./tabular-counter";
-import { listToDetailCase } from "./list-to-detail";
-import { crosshairGridCase } from "./crosshair-grid";
-import { stickyMastheadCase } from "./sticky-masthead";
 import type { MotionCase } from "./types";
 
 export const MOTION_CASES: MotionCase[] = [
-  ...fieldCases,
   yearbookCalendarCase,
   ticketTearCase,
   indexCardsCase,
@@ -496,18 +482,6 @@ export const MOTION_CASES: MotionCase[] = [
   weekRecapCardCase,
   wordWrapBreatheCase,
   yearBridgeSpanCase,
-  vinylCase,
-  swissRedRailCase,
-  fanCase,
-  baselineRevealCase,
-  mondaineRhythmCase,
-  asymmetricSplitWipeCase,
-  tabularCounterCase,
-  modularExpansionCase,
-  stickyMastheadCase,
-  crosshairGridCase,
-  listToDetailCase,
-  typographicInversionCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {

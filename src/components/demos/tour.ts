@@ -1,6 +1,5 @@
 // Each stop names a target in the isolated preview. Fractions are relative to
 // that target, so the script follows both localized labels and responsive sizes.
-import { sceneTours } from "./scene-tours";
 export interface Stop {
   selector?: string;
   index?: number;
@@ -13,25 +12,6 @@ export interface Stop {
   endY?: number;
   hold?: number;
 }
-const tap = (index: number, hold = 730): Stop => ({
-  selector: "button",
-  index,
-  action: "click",
-  hold,
-});
-const hover = (index: number, hold = 680): Stop => ({
-  selector: "button",
-  index,
-  action: "hover",
-  hold,
-});
-const drag = (x: number, progress: number): Stop => ({
-  selector: '[role="slider"]',
-  action: "drag",
-  x,
-  progress,
-  hold: 640,
-});
 const leave: Stop = { x: 0.86, y: 0.28, action: "leave", hold: 540 };
 export const tours: Record<string, Stop[]> = {
   "yearbook-calendar": [
@@ -416,58 +396,7 @@ export const tours: Record<string, Stop[]> = {
   "week-recap-card": [{ selector: "button", index: 0, action: "click", hold: 700 }],
   "word-wrap-breathe": [{ selector: "button", index: 0, action: "click", hold: 700 }],
   "year-bridge-span": [{ selector: "button", index: 0, action: "click", hold: 700 }],
-  "wave-scrub": [drag(38 / 184, 0.77), drag(0.77, 0.34)],
-  "precision-dial": [drag(8 / 36, 0.84), drag(0.84, 0.25)],
-  "resizable-rail": [drag(0.5, 0.47), tap(0), tap(0)],
-  "vinyl-sleeve": [
-    { ...hover(0, 530), x: 0.59, y: 0.61 },
-    { ...tap(0, 980), x: 0.72, y: 0.48 },
-    { ...tap(0, 790), x: 0.79, y: 0.58 },
-  ],
-  "swiss-red-rail": [hover(1), hover(2), tap(3, 880), hover(0), leave, tap(0)],
-  "photo-fan": [
-    hover(0),
-    hover(1),
-    hover(2),
-    tap(2),
-    { ...leave, x: 0.88, y: 0.12 },
-    tap(2),
-  ],
-  "baseline-reveal": [{ ...tap(0, 1120), x: 0.92, y: 0.89 }],
-  "mondaine-rhythm": [
-    { ...tap(0, 1100), x: 0.93, y: 0.91 },
-    { ...tap(0, 1080), x: 0.93, y: 0.91 },
-  ],
-  "asymmetric-split-wipe": [
-    { ...tap(0), x: 0.68, y: 0.51 },
-    { ...tap(0), x: 0.58, y: 0.43 },
-    { ...tap(0), x: 0.63, y: 0.63 },
-  ],
-  "tabular-counter": [tap(1), tap(2), tap(0)],
-  "modular-expansion": [tap(1), tap(2), tap(0)],
-  "sticky-masthead": [
-    { x: 0.72, y: 0.72, action: "scroll", progress: 1, hold: 700 },
-    { x: 0.7, y: 0.43, action: "scroll", progress: 0 },
-  ],
-  "crosshair-grid": [
-    { x: 0.33, y: 0.26 },
-    { x: 0.68, y: 0.49 },
-    { x: 0.82, y: 0.76 },
-    { x: 0.5, y: 0.5 },
-  ],
-  "list-to-detail": [{ ...tap(1, 1220), y: 0.4 }, tap(0)],
-  "typographic-inversion": [hover(1), hover(2), hover(0)],
 };
-
-let fieldRoutesPromise: Promise<Record<string, Stop[]>> | undefined;
-function loadRoutes() {
-  if (!fieldRoutesPromise) {
-    fieldRoutesPromise = import("./fields/routes.json").then(
-      (mod) => mod.default as Record<string, Stop[]>,
-    );
-  }
-  return fieldRoutesPromise;
-}
 
 export function runTour(
   root: HTMLElement,
@@ -476,7 +405,7 @@ export function runTour(
   speed: number,
   scrollDistance: number,
   finish: () => void,
-  sceneId: string,
+  _sceneId: string,
 ) {
   let frame = 0,
     stopped = false;
@@ -517,10 +446,8 @@ export function runTour(
     previous = undefined;
   }
   async function play() {
-    const guide =
-      (sceneId === "stress" ? sceneTours[slug] : undefined) ??
-      tours[slug] ??
-      (await loadRoutes())[slug];
+    void _sceneId;
+    const guide = tours[slug];
     if (!guide || stopped) return;
     cursor.style.opacity = "1";
     const ring = root
@@ -549,9 +476,9 @@ export function runTour(
         (box.top - bounds.top + box.height * (stop.y ?? 0.5)) / bounds.height;
       const dx = tx - x,
         dy = ty - y;
-      const tracking = slug === "crosshair-grid";
+      const tracking = false;
       const duration =
-        (tracking ? 740 : 165 + Math.sqrt(Math.hypot(dx, dy)) * 480) /
+        (165 + Math.sqrt(Math.hypot(dx, dy)) * 480) /
         Math.sqrt(speed);
       await tween(duration, (t) => {
         progress(t * 0.5);

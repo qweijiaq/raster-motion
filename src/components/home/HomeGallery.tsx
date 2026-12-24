@@ -20,7 +20,6 @@ import {
 } from "@/lib/motion-registry/edition";
 import { Bookmark, useLibrary } from "./Library";
 import { preloadInspector, useInspector } from "../detail/Inspector";
-import { preloadArchive } from "@/components/demos/fields";
 import Link from "next/link";
 import {
   categories,
@@ -76,9 +75,6 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
   useEffect(() => {
     void preloadInspector();
   }, []);
-  useEffect(() => {
-    if (complete || searching || only) void preloadArchive();
-  }, [complete, searching, only]);
   const candidates = (
     complete || only || searching ? completeList : galleryCases
   ).filter(

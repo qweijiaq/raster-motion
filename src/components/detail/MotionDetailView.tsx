@@ -133,9 +133,6 @@ function MotionDetailContent({
     (!!primaryParam || !!note || editorialOrder.includes(slug)) && !reducedMotion;
   const zh = lang === "zh";
   const [shared, share] = useState("");
-  const [subset, extract] = useState(false);
-  const isSelect = slug === "simple-select";
-  const isPhoto = slug === "photo-fan";
   const label =
     (
       {
@@ -378,9 +375,6 @@ function MotionDetailContent({
         "week-recap-card": "WeekRecapCardDemo",
         "word-wrap-breathe": "WordWrapBreatheDemo",
         "year-bridge-span": "YearBridgeSpanDemo",
-        "vinyl-sleeve": "VinylDemo",
-        "photo-fan": "PhotoFanDemo",
-        "swiss-red-rail": "SwissRedRailDemo",
       } as Record<string, string>
     )[slug] ?? "Field";
   async function link() {
@@ -410,11 +404,7 @@ function MotionDetailContent({
   const showOutput = panel?.expand ?? expanded;
   const setShowOutput = panel?.onExpand ?? expand;
   const [remote, setRemote] = useState(source);
-  const media = isPhoto
-    ? "photos"
-    : remote?.includes("/plates/")
-      ? "assets-" + slug
-      : "";
+  const media = remote?.includes("/plates/") ? "assets-" + slug : "";
   const [failed, fail] = useState(false);
   const [attempt, retry] = useState(0);
   React.useEffect(() => {
@@ -434,9 +424,6 @@ function MotionDetailContent({
   const loading = !!panel && deliveryMode === "code" && remote === undefined;
   const [copyError, setCopyError] = useState(false);
   const speedScale = slowMo ? 0.4 : 1;
-  const needsReplay =
-    motionCase.slug === "baseline-reveal" ||
-    motionCase.slug === "asymmetric-split-wipe";
 
   const output = useMemo(() => {
     if (deliveryMode === "prompt")
@@ -450,8 +437,6 @@ function MotionDetailContent({
       source: remote,
       sceneId,
     });
-    if (isSelect && subset)
-      return code.split("// Example")[0].trim() + "\nexport default Select;";
     return code.trimEnd();
   }, [
     deliveryMode,
@@ -462,8 +447,6 @@ function MotionDetailContent({
     motionCase,
     sceneId,
     loading,
-    subset,
-    isSelect,
     note?.css,
   ]);
   const confirmation = React.useRef<number | undefined>(undefined);
@@ -671,42 +654,22 @@ function MotionDetailContent({
                   ↻ {lang === "zh" ? "回到顶部" : "Top"}
                 </button>
               ) : (
-                <>
-                  {needsReplay && (
-                    <button
-                      type="button"
-                      onClick={() => setReplayKey((c) => c + 1)}
-                      className="bg-transparent border-0 p-0 cursor-pointer text-[var(--ink-primary)] font-medium"
-                    >
-                      ↻{" "}
-                      {slug === "asymmetric-split-wipe"
-                        ? lang === "zh"
-                          ? "下一张"
-                          : "Next print"
-                        : lang === "zh"
-                          ? "重播"
-                          : "Replay"}
-                    </button>
-                  )}
-                  {slug !== "crosshair-grid" && (
-                    <button
-                      type="button"
-                      disabled={reducedMotion}
-                      aria-pressed={slowMo}
-                      onClick={() => {
-                        setSlowMo((v) => !v);
-                        setReplayKey((c) => c + 1);
-                      }}
-                      className={`bg-transparent border-0 p-0 cursor-pointer font-mono-tabular transition-colors ${
-                        slowMo
-                          ? "text-[var(--accent-swiss)] font-semibold"
-                          : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                      }`}
-                    >
-                      {slowMo ? "0.4×" : "1×"} {lang === "zh" ? "慢看" : "Slow"}
-                    </button>
-                  )}
-                </>
+                <button
+                  type="button"
+                  disabled={reducedMotion}
+                  aria-pressed={slowMo}
+                  onClick={() => {
+                    setSlowMo((v) => !v);
+                    setReplayKey((c) => c + 1);
+                  }}
+                  className={`bg-transparent border-0 p-0 cursor-pointer font-mono-tabular transition-colors ${
+                    slowMo
+                      ? "text-[var(--accent-swiss)] font-semibold"
+                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                  }`}
+                >
+                  {slowMo ? "0.4×" : "1×"} {lang === "zh" ? "慢看" : "Slow"}
+                </button>
               )}
             </div>
           </div>
@@ -854,50 +817,22 @@ function MotionDetailContent({
             </div>
             {deliveryMode === "code" && (
               <div className="delivery-meta">
-                {isSelect ? (
-                  <>
-                    <button
-                      aria-pressed={!subset}
-                      onClick={() => extract(false)}
-                    >
-                      {zh ? "完整示例" : "Example"}
-                    </button>
-                    <button aria-pressed={subset} onClick={() => extract(true)}>
-                      {zh ? "可复用组件" : "Component"}
-                    </button>
-                  </>
-                ) : (
-                  <span>
-                    {remote
-                      ? (zh ? "完整示例 · React · " : "Example · React · ") +
-                        label +
-                        ".tsx"
-                      : loading
-                        ? "…"
-                        : zh
-                          ? "实现代码"
-                          : "Implementation"}
-                  </span>
-                )}
+                <span>
+                  {remote
+                    ? (zh ? "完整示例 · React · " : "Example · React · ") +
+                      label +
+                      ".tsx"
+                    : loading
+                      ? "…"
+                      : zh
+                        ? "实现代码"
+                        : "Implementation"}
+                </span>
                 {media && (
                   <a download href={"/kits/" + media + ".zip"}>
                     {zh ? "示例素材 ↓" : "Assets ↓"}
                   </a>
                 )}
-              </div>
-            )}
-            {isSelect && deliveryMode === "code" && (
-              <div className="inline-usage">
-                <span>React 19 · Select.tsx</span>
-                <code>
-                  {(subset
-                    ? 'import Select from "./Select";'
-                    : 'import { Select } from "./Select";') +
-                    '\n<Select label="Format" options={options} value={value} onChange={setValue} disabled={busy} />'}
-                </code>
-                <small>
-                  {zh ? "选项格式" : "Option"}　{"{ value, label, disabled? }"}
-                </small>
               </div>
             )}
             {deliveryMode === "css" && (
