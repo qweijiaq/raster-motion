@@ -319,6 +319,16 @@ import {
   themeSunMoonMorphCase,
   notificationBellRingCase,
   downloadArrowTrayCase,
+  cardPeekFanCase,
+  drawerSheetDetentCase,
+  sparklineHoverDotCase,
+  donutSegmentFocusCase,
+  heatmapCellWaveCase,
+  timelineMilestoneRailCase,
+  splitCompareBarsCase,
+  masonryFilterReflowCase,
+  carouselDotMorphCase,
+  tooltipArrowSlideCase,
 } from "./studies";
 import type { MotionCase } from "./types";
 
@@ -642,6 +652,16 @@ export const MOTION_CASES: MotionCase[] = [
   themeSunMoonMorphCase,
   notificationBellRingCase,
   downloadArrowTrayCase,
+  cardPeekFanCase,
+  drawerSheetDetentCase,
+  sparklineHoverDotCase,
+  donutSegmentFocusCase,
+  heatmapCellWaveCase,
+  timelineMilestoneRailCase,
+  splitCompareBarsCase,
+  masonryFilterReflowCase,
+  carouselDotMorphCase,
+  tooltipArrowSlideCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {

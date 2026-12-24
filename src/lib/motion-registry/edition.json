@@ -1,5 +1,15 @@
 {
   "selection": {
+    "card-peek-fan": "patterns",
+    "drawer-sheet-detent": "patterns",
+    "sparkline-hover-dot": "patterns",
+    "donut-segment-focus": "patterns",
+    "heatmap-cell-wave": "experiments",
+    "timeline-milestone-rail": "patterns",
+    "split-compare-bars": "patterns",
+    "masonry-filter-reflow": "patterns",
+    "carousel-dot-morph": "patterns",
+    "tooltip-arrow-slide": "patterns",
     "copy-code-morph": "components",
     "like-heart-orbit": "components",
     "pill-counter-badge": "components",
@@ -437,6 +447,16 @@
     "pricing-cycle-flip": "定价 月付 年付 pricing toggle",
     "theme-sun-moon-morph": "昼夜 主题 深浅 theme sun moon",
     "notification-bell-ring": "铃铛 提醒 通知 bell ring",
-    "download-arrow-tray": "下载 托盘 完成 download tray"
+    "download-arrow-tray": "下载 托盘 完成 download tray",
+    "card-peek-fan": "卡组 扇形 预览 card peek fan",
+    "drawer-sheet-detent": "抽屉 停靠 吸附 sheet detent",
+    "sparkline-hover-dot": "折线 探点 迷你图 sparkline",
+    "donut-segment-focus": "环形图 占比 饼图 donut chart",
+    "heatmap-cell-wave": "热力图 涟漪 打卡 heatmap",
+    "timeline-milestone-rail": "里程碑 时间轴 进度 timeline",
+    "split-compare-bars": "对比 条形图 占比 split bar",
+    "masonry-filter-reflow": "瀑布 筛选 重排 bento filter",
+    "carousel-dot-morph": "轮播 指示点 胶囊 carousel dots",
+    "tooltip-arrow-slide": "提示 气泡 滑移 tooltip slide"
   }
 }

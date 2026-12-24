@@ -319,6 +319,16 @@ import { PricingCycleFlipDemo } from "./PricingCycleFlipDemo";
 import { ThemeSunMoonMorphDemo } from "./ThemeSunMoonMorphDemo";
 import { NotificationBellRingDemo } from "./NotificationBellRingDemo";
 import { DownloadArrowTrayDemo } from "./DownloadArrowTrayDemo";
+import { CardPeekFanDemo } from "./CardPeekFanDemo";
+import { DrawerSheetDetentDemo } from "./DrawerSheetDetentDemo";
+import { SparklineHoverDotDemo } from "./SparklineHoverDotDemo";
+import { DonutSegmentFocusDemo } from "./DonutSegmentFocusDemo";
+import { HeatmapCellWaveDemo } from "./HeatmapCellWaveDemo";
+import { TimelineMilestoneRailDemo } from "./TimelineMilestoneRailDemo";
+import { SplitCompareBarsDemo } from "./SplitCompareBarsDemo";
+import { MasonryFilterReflowDemo } from "./MasonryFilterReflowDemo";
+import { CarouselDotMorphDemo } from "./CarouselDotMorphDemo";
+import { TooltipArrowSlideDemo } from "./TooltipArrowSlideDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -1233,6 +1243,26 @@ export function DemoRenderer({
       return <NotificationBellRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
     case "download-arrow-tray":
       return <DownloadArrowTrayDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "card-peek-fan":
+      return <CardPeekFanDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "drawer-sheet-detent":
+      return <DrawerSheetDetentDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
+    case "sparkline-hover-dot":
+      return <SparklineHoverDotDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} radius={params.radius} />;
+    case "donut-segment-focus":
+      return <DonutSegmentFocusDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "heatmap-cell-wave":
+      return <HeatmapCellWaveDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "timeline-milestone-rail":
+      return <TimelineMilestoneRailDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "split-compare-bars":
+      return <SplitCompareBarsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
+    case "masonry-filter-reflow":
+      return <MasonryFilterReflowDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+    case "carousel-dot-morph":
+      return <CarouselDotMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
+    case "tooltip-arrow-slide":
+      return <TooltipArrowSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
     default:
       return null;
   }
