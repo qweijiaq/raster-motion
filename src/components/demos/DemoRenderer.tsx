@@ -74,6 +74,27 @@ import { BookmarkFlyInDemo } from "./BookmarkFlyInDemo";
 import { UploadCloudSealDemo } from "./UploadCloudSealDemo";
 import { RetryProgressBarDemo } from "./RetryProgressBarDemo";
 import { InkHighlightNoteDemo } from "./InkHighlightNoteDemo";
+import { MonthRollerSheetDemo } from "./MonthRollerSheetDemo";
+import { UnderlineTabGlideDemo } from "./UnderlineTabGlideDemo";
+import { YearShelfExpandDemo } from "./YearShelfExpandDemo";
+import { VernierScaleSliderDemo } from "./VernierScaleSliderDemo";
+import { PriorityFilterExitDemo } from "./PriorityFilterExitDemo";
+import { MicroToggleWaveDemo } from "./MicroToggleWaveDemo";
+import { AssetDropLandingDemo } from "./AssetDropLandingDemo";
+import { ActionUndoBannerDemo } from "./ActionUndoBannerDemo";
+import { StreamChatFollowDemo } from "./StreamChatFollowDemo";
+import { FaqPlusMorphDemo } from "./FaqPlusMorphDemo";
+import { BoundedMeterStepDemo } from "./BoundedMeterStepDemo";
+import { SortOrderReorderDemo } from "./SortOrderReorderDemo";
+import { ReadingDepthBarDemo } from "./ReadingDepthBarDemo";
+import { ConflictRenamePillDemo } from "./ConflictRenamePillDemo";
+import { AsyncResultSwapDemo } from "./AsyncResultSwapDemo";
+import { ReplyInsertGlideDemo } from "./ReplyInsertGlideDemo";
+import { CommandCursorGlideDemo } from "./CommandCursorGlideDemo";
+import { BatchHistoryUndoDemo } from "./BatchHistoryUndoDemo";
+import { KineticGridMorphDemo } from "./KineticGridMorphDemo";
+import { VinylSleevePullDemo } from "./VinylSleevePullDemo";
+import { ContactFanDeckDemo } from "./ContactFanDeckDemo";
 import React, { Suspense } from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -521,6 +542,48 @@ export function DemoRenderer({
       return <RetryProgressBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} threshold={params.threshold} />;
     case "ink-highlight-note":
       return <InkHighlightNoteDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "month-roller-sheet":
+      return <MonthRollerSheetDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "underline-tab-glide":
+      return <UnderlineTabGlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+    case "year-shelf-expand":
+      return <YearShelfExpandDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "vernier-scale-slider":
+      return <VernierScaleSliderDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} elastic={params.elastic} />;
+    case "priority-filter-exit":
+      return <PriorityFilterExitDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "micro-toggle-wave":
+      return <MicroToggleWaveDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "asset-drop-landing":
+      return <AssetDropLandingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "action-undo-banner":
+      return <ActionUndoBannerDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "stream-chat-follow":
+      return <StreamChatFollowDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "faq-plus-morph":
+      return <FaqPlusMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "bounded-meter-step":
+      return <BoundedMeterStepDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} elastic={params.elastic} />;
+    case "sort-order-reorder":
+      return <SortOrderReorderDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "reading-depth-bar":
+      return <ReadingDepthBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} elastic={params.elastic} />;
+    case "conflict-rename-pill":
+      return <ConflictRenamePillDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} shake={params.shake} />;
+    case "async-result-swap":
+      return <AsyncResultSwapDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "reply-insert-glide":
+      return <ReplyInsertGlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "command-cursor-glide":
+      return <CommandCursorGlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "batch-history-undo":
+      return <BatchHistoryUndoDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "kinetic-grid-morph":
+      return <KineticGridMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "vinyl-sleeve-pull":
+      return <VinylSleevePullDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "contact-fan-deck":
+      return <ContactFanDeckDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
     case "vinyl-sleeve":
       return (
         <VinylDemo
