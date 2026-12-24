@@ -95,6 +95,36 @@ import { BatchHistoryUndoDemo } from "./BatchHistoryUndoDemo";
 import { KineticGridMorphDemo } from "./KineticGridMorphDemo";
 import { VinylSleevePullDemo } from "./VinylSleevePullDemo";
 import { ContactFanDeckDemo } from "./ContactFanDeckDemo";
+import { BaselineRiseDemo } from "./BaselineRiseDemo";
+import { SwissRailClockDemo } from "./SwissRailClockDemo";
+import { SplitCurtainWipeDemo } from "./SplitCurtainWipeDemo";
+import { OdometerCounterDemo } from "./OdometerCounterDemo";
+import { ModularGridExpandDemo } from "./ModularGridExpandDemo";
+import { MastheadCompressDemo } from "./MastheadCompressDemo";
+import { CrosshairSnapGridDemo } from "./CrosshairSnapGridDemo";
+import { TypeInvertHoverDemo } from "./TypeInvertHoverDemo";
+import { AccessGatePillDemo } from "./AccessGatePillDemo";
+import { AccordionLiftRowsDemo } from "./AccordionLiftRowsDemo";
+import { SourceChipIntakeDemo } from "./SourceChipIntakeDemo";
+import { AlignGlyphBarDemo } from "./AlignGlyphBarDemo";
+import { AnchorCopyBadgeDemo } from "./AnchorCopyBadgeDemo";
+import { ApprovalQueueFlowDemo } from "./ApprovalQueueFlowDemo";
+import { ArchivePocketDropDemo } from "./ArchivePocketDropDemo";
+import { AttachmentRouteChipDemo } from "./AttachmentRouteChipDemo";
+import { BacklinkPeekCardDemo } from "./BacklinkPeekCardDemo";
+import { BackupStageStepsDemo } from "./BackupStageStepsDemo";
+import { BatchPickBarDemo } from "./BatchPickBarDemo";
+import { BindVolumesStackDemo } from "./BindVolumesStackDemo";
+import { BookmarkFoldTabDemo } from "./BookmarkFoldTabDemo";
+import { BranchTreeExpandDemo } from "./BranchTreeExpandDemo";
+import { BridgeLineConnectDemo } from "./BridgeLineConnectDemo";
+import { BriefSortSwitchDemo } from "./BriefSortSwitchDemo";
+import { BudgetThresholdBarDemo } from "./BudgetThresholdBarDemo";
+import { CategorySlotCreateDemo } from "./CategorySlotCreateDemo";
+import { ChapterDaysStripDemo } from "./ChapterDaysStripDemo";
+import { CharacterChainLinkDemo } from "./CharacterChainLinkDemo";
+import { ChatDockCornerDemo } from "./ChatDockCornerDemo";
+import { ClearFieldSweepDemo } from "./ClearFieldSweepDemo";
 import React, { Suspense } from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -584,6 +614,66 @@ export function DemoRenderer({
       return <VinylSleevePullDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
     case "contact-fan-deck":
       return <ContactFanDeckDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "baseline-rise":
+      return <BaselineRiseDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "swiss-rail-clock":
+      return <SwissRailClockDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "split-curtain-wipe":
+      return <SplitCurtainWipeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "odometer-counter":
+      return <OdometerCounterDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "modular-grid-expand":
+      return <ModularGridExpandDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "masthead-compress":
+      return <MastheadCompressDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "crosshair-snap-grid":
+      return <CrosshairSnapGridDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} radius={params.radius} />;
+    case "type-invert-hover":
+      return <TypeInvertHoverDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "access-gate-pill":
+      return <AccessGatePillDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "accordion-lift-rows":
+      return <AccordionLiftRowsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "source-chip-intake":
+      return <SourceChipIntakeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "align-glyph-bar":
+      return <AlignGlyphBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "anchor-copy-badge":
+      return <AnchorCopyBadgeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "approval-queue-flow":
+      return <ApprovalQueueFlowDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "archive-pocket-drop":
+      return <ArchivePocketDropDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+    case "attachment-route-chip":
+      return <AttachmentRouteChipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "backlink-peek-card":
+      return <BacklinkPeekCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "backup-stage-steps":
+      return <BackupStageStepsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "batch-pick-bar":
+      return <BatchPickBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "bind-volumes-stack":
+      return <BindVolumesStackDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+    case "bookmark-fold-tab":
+      return <BookmarkFoldTabDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} fold={params.fold} />;
+    case "branch-tree-expand":
+      return <BranchTreeExpandDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "bridge-line-connect":
+      return <BridgeLineConnectDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+    case "brief-sort-switch":
+      return <BriefSortSwitchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "budget-threshold-bar":
+      return <BudgetThresholdBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} threshold={params.threshold} />;
+    case "category-slot-create":
+      return <CategorySlotCreateDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "chapter-days-strip":
+      return <ChapterDaysStripDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+    case "character-chain-link":
+      return <CharacterChainLinkDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "chat-dock-corner":
+      return <ChatDockCornerDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "clear-field-sweep":
+      return <ClearFieldSweepDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
     case "vinyl-sleeve":
       return (
         <VinylDemo
