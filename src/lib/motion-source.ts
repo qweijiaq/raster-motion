@@ -302,6 +302,16 @@ export async function motionSource(item: MotionCase) {
     "louvre-blinds-tilt": "LouvreBlindsTiltDemo",
     "drafting-scale-zoom": "DraftingScaleZoomDemo",
     "stamp-perforation-sheet": "StampPerforationSheetDemo",
+    "toggle-rocker-switch": "ToggleRockerSwitchDemo",
+    "dip-switch-bank": "DipSwitchBankDemo",
+    "detent-gear-wheel": "DetentGearWheelDemo",
+    "push-button-latch": "PushButtonLatchDemo",
+    "analog-vu-needle": "AnalogVuNeedleDemo",
+    "precision-jog-shuttle": "PrecisionJogShuttleDemo",
+    "micro-joystick-pad": "MicroJoystickPadDemo",
+    "piano-key-chord": "PianoKeyChordDemo",
+    "thermostat-ring-dial": "ThermostatRingDialDemo",
+    "safety-cover-switch": "SafetyCoverSwitchDemo",
   };
   const file = components[item.slug];
   if (!file) return undefined;

@@ -1,5 +1,8 @@
 // Editorial order is independent of permanent case IDs.
 export const editorialOrder = [
+  "toggle-rocker-switch",
+  "analog-vu-needle",
+  "thermostat-ring-dial",
   "architect-blueprint-fold",
   "pantone-fan-spread",
   "dynamic-island-morph",

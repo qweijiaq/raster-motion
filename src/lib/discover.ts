@@ -20,6 +20,16 @@ export const identity = (d: (typeof entries)[number]) =>
   d.slug + "/" + d.legacy;
 
 const terms: Record<string, string> = {
+  "toggle-rocker-switch": "跷板 开关 电源 rocker switch",
+  "dip-switch-bank": "拨码 开关 dip switch binary",
+  "detent-gear-wheel": "棘轮 齿轮 刻度 gear wheel",
+  "push-button-latch": "自锁 按钮 按键 latch button",
+  "analog-vu-needle": "电平表 表针 vu meter audio",
+  "precision-jog-shuttle": "飞梭 旋钮 剪辑 jog shuttle",
+  "micro-joystick-pad": "摇杆 方向 控杆 joystick",
+  "piano-key-chord": "钢琴 琴键 和弦 piano chord",
+  "thermostat-ring-dial": "温控 空调 旋钮 thermostat dial",
+  "safety-cover-switch": "防误触 翻盖 开关 safety switch",
   "architect-blueprint-fold": "蓝图 折页 建筑 blueprint fold",
   "letterpress-block-press": "凹印 凸版 印刷 letterpress",
   "pantone-fan-spread": "色卡 潘通 扇形 pantone swatch",
