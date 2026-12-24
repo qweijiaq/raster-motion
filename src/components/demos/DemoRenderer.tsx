@@ -269,6 +269,16 @@ import { TurntableTonearmDemo } from "./TurntableTonearmDemo";
 import { DimmerLampPullDemo } from "./DimmerLampPullDemo";
 import { LoupeRgbSubpixelDemo } from "./LoupeRgbSubpixelDemo";
 import { CinemaClapboardSnapDemo } from "./CinemaClapboardSnapDemo";
+import { CreditCardFlip3dDemo } from "./CreditCardFlip3dDemo";
+import { OtpMagneticSlotsDemo } from "./OtpMagneticSlotsDemo";
+import { RangePriceHistogramDemo } from "./RangePriceHistogramDemo";
+import { TimeWheelDrumDemo } from "./TimeWheelDrumDemo";
+import { ColorWheelLoupeDemo } from "./ColorWheelLoupeDemo";
+import { StarRatingBurstDemo } from "./StarRatingBurstDemo";
+import { EmojiReactionDockDemo } from "./EmojiReactionDockDemo";
+import { TagComposerChipsDemo } from "./TagComposerChipsDemo";
+import { VoiceMemoHoldDemo } from "./VoiceMemoHoldDemo";
+import { SignatureInkPadDemo } from "./SignatureInkPadDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -1083,6 +1093,26 @@ export function DemoRenderer({
       return <LoupeRgbSubpixelDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} zoom={params.zoom} />;
     case "cinema-clapboard-snap":
       return <CinemaClapboardSnapDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "credit-card-flip-3d":
+      return <CreditCardFlip3dDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "otp-magnetic-slots":
+      return <OtpMagneticSlotsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "range-price-histogram":
+      return <RangePriceHistogramDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+    case "time-wheel-drum":
+      return <TimeWheelDrumDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} depth={params.depth} />;
+    case "color-wheel-loupe":
+      return <ColorWheelLoupeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "star-rating-burst":
+      return <StarRatingBurstDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+    case "emoji-reaction-dock":
+      return <EmojiReactionDockDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+    case "tag-composer-chips":
+      return <TagComposerChipsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "voice-memo-hold":
+      return <VoiceMemoHoldDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} amp={params.amp} />;
+    case "signature-ink-pad":
+      return <SignatureInkPadDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
     default:
       return null;
   }

@@ -272,6 +272,16 @@ export async function motionSource(item: MotionCase) {
     "dimmer-lamp-pull": "DimmerLampPullDemo",
     "loupe-rgb-subpixel": "LoupeRgbSubpixelDemo",
     "cinema-clapboard-snap": "CinemaClapboardSnapDemo",
+    "credit-card-flip-3d": "CreditCardFlip3dDemo",
+    "otp-magnetic-slots": "OtpMagneticSlotsDemo",
+    "range-price-histogram": "RangePriceHistogramDemo",
+    "time-wheel-drum": "TimeWheelDrumDemo",
+    "color-wheel-loupe": "ColorWheelLoupeDemo",
+    "star-rating-burst": "StarRatingBurstDemo",
+    "emoji-reaction-dock": "EmojiReactionDockDemo",
+    "tag-composer-chips": "TagComposerChipsDemo",
+    "voice-memo-hold": "VoiceMemoHoldDemo",
+    "signature-ink-pad": "SignatureInkPadDemo",
   };
   const file = components[item.slug];
   if (!file) return undefined;

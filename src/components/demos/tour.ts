@@ -426,6 +426,16 @@ export const tours: Record<string, Stop[]> = {
   "dimmer-lamp-pull": [{"selector":".dlp-pull","action":"click","hold":680},{"selector":".dlp-pull","action":"click","hold":680}],
   "loupe-rgb-subpixel": [{"selector":".lrs-poster","action":"hover","x":0.35,"y":0.5,"hold":620},{"selector":".lrs-poster","action":"hover","x":0.68,"y":0.45,"hold":620}],
   "cinema-clapboard-snap": [{"selector":".ccs-btn","action":"click","hold":740}],
+  "credit-card-flip-3d": [{"selector":".ccf-btn","action":"click","hold":820},{"selector":".ccf-btn","action":"click","hold":680}],
+  "otp-magnetic-slots": [{"selector":".oms-btn","action":"click","hold":640},{"selector":".oms-btn","action":"click","hold":820}],
+  "range-price-histogram": [{"selector":".rph-btn","index":0,"action":"click","hold":680},{"selector":".rph-btn","index":2,"action":"click","hold":680}],
+  "time-wheel-drum": [{"selector":".twd-col","index":0,"action":"click","hold":620},{"selector":".twd-col","index":1,"action":"click","hold":620}],
+  "color-wheel-loupe": [{"selector":".cwl-dot","index":2,"action":"click","hold":640},{"selector":".cwl-dot","index":3,"action":"click","hold":640}],
+  "star-rating-burst": [{"selector":".srb-star","index":4,"action":"click","hold":640},{"selector":".srb-star","index":2,"action":"click","hold":640}],
+  "emoji-reaction-dock": [{"selector":".erd-btn","index":1,"action":"click","hold":640},{"selector":".erd-btn","index":2,"action":"click","hold":640}],
+  "tag-composer-chips": [{"selector":".tcc-chip.more","action":"click","hold":680}],
+  "voice-memo-hold": [{"selector":".vmh-pill","action":"click","hold":980},{"selector":".vmh-pill","action":"click","hold":620}],
+  "signature-ink-pad": [{"selector":".sip-btn","action":"click","hold":640},{"selector":".sip-btn","action":"click","hold":980}],
 };
 
 export function runTour(

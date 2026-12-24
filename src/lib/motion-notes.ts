@@ -521,6 +521,16 @@ const notes: Record<string, string[]> = {
   "dimmer-lamp-pull": ["拉绳弹性回缩，同时过渡光锥与环境底色。","Cord rebounds while light cone and room tone cross-fade.","transform","translateY(0)","translateY(4.5cqw)"],
   "loupe-rgb-subpixel": ["光学透镜随指针平滑跟随并带红青边缘色散。","Lens glides with pointer showing subtle chromatic fringe.","left","40%","60%"],
   "cinema-clapboard-snap": ["打板绕左铰链快速抬起并弹性合拢递增计数。","Clapper lifts and snaps back around its left hinge.","transform","rotate(-26deg)","rotate(0deg)","0% 100%"],
+  "credit-card-flip-3d": ["双面卡片绕 Y 轴执行 180° 3D 翻转。","Card rotates 180deg around Y-axis with backface culling.","transform","rotateY(0deg)","rotateY(180deg)"],
+  "otp-magnetic-slots": ["六个槽位按 3+3 分组并错峰弹性落位。","Grouped 3+3 slots cascade upward with staggered bounce.","transform","translateY(2cqw) scale(.85)","none"],
+  "range-price-histogram": ["选中区间内柱条高亮，区间外同步弱化。","Active range bars highlight while out-of-range bars fade.","opacity","0.25","1"],
+  "time-wheel-drum": ["时分滚筒在上下渐隐遮罩中平移对齐。","Hour and minute tracks roll inside masked rails.","transform","translateY(0)","translateY(-9.3cqw)"],
+  "color-wheel-loupe": ["色点弹性抬起放大并同步过渡水滴背景色。","Active swatch lifts while droplet tint cross-fades.","transform","scale(1)","scale(1.24) translateY(-1cqw)"],
+  "star-rating-burst": ["星标悬停微倾放大，点击后弹性落定。","Stars tilt playfully on hover and pop on click.","transform","scale(1)","scale(1.18) rotate(-8deg)"],
+  "emoji-reaction-dock": ["悬停时胶囊带过冲放大并轻微上浮。","Hovered pill scales up and lifts with overshoot.","transform","scale(1)","scale(1.28) translateY(-.8cqw)"],
+  "tag-composer-chips": ["超出数量自动收束为 +N 胶囊避免撑高卡片。","Extra tags fold cleanly into an expandable +N chip.","opacity","0","1"],
+  "voice-memo-hold": ["按钮横向弹性变形展开为带实时声波的计时条。","Button morphs wider into a dark live waveform capsule.","width","28cqw","44cqw"],
+  "signature-ink-pad": ["沿 SVG 路径从 1 到 0 连续绘制钢笔签名。","Signature draws continuously along pathLength=1.","stroke-dashoffset","1","0"],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

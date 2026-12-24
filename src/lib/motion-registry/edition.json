@@ -1,5 +1,15 @@
 {
   "selection": {
+    "credit-card-flip-3d": "components",
+    "otp-magnetic-slots": "components",
+    "range-price-histogram": "components",
+    "time-wheel-drum": "components",
+    "color-wheel-loupe": "components",
+    "star-rating-burst": "components",
+    "emoji-reaction-dock": "patterns",
+    "tag-composer-chips": "components",
+    "voice-memo-hold": "patterns",
+    "signature-ink-pad": "components",
     "cassette-tape-deck": "experiments",
     "mixer-fader-bank": "components",
     "synth-patch-cables": "experiments",
@@ -337,6 +347,16 @@
     "turntable-tonearm": "唱机 黑胶 唱臂 turntable tonearm",
     "dimmer-lamp-pull": "台灯 拉绳 关灯 色温 lamp pull theme",
     "loupe-rgb-subpixel": "放大镜 棱镜 色散 子像素 loupe rgb",
-    "cinema-clapboard-snap": "场记板 打板 电影 clapboard take"
+    "cinema-clapboard-snap": "场记板 打板 电影 clapboard take",
+    "credit-card-flip-3d": "银行卡 翻转 支付 credit card flip cvv",
+    "otp-magnetic-slots": "验证码 otp slot 2fa",
+    "range-price-histogram": "价格 区间 直方图 histogram range",
+    "time-wheel-drum": "时间 滚轮 滚筒 time picker wheel",
+    "color-wheel-loupe": "取色 色盘 颜色 color picker",
+    "star-rating-burst": "评分 星级 打分 star rating",
+    "emoji-reaction-dock": "回应 点赞 反应 reaction dock",
+    "tag-composer-chips": "标签 折叠 chip tag overflow",
+    "voice-memo-hold": "录音 声波 语音 voice memo",
+    "signature-ink-pad": "签名 笔迹 手写 signature ink"
   }
 }

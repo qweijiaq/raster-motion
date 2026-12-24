@@ -269,6 +269,16 @@ import {
   dimmerLampPullCase,
   loupeRgbSubpixelCase,
   cinemaClapboardSnapCase,
+  creditCardFlip3dCase,
+  otpMagneticSlotsCase,
+  rangePriceHistogramCase,
+  timeWheelDrumCase,
+  colorWheelLoupeCase,
+  starRatingBurstCase,
+  emojiReactionDockCase,
+  tagComposerChipsCase,
+  voiceMemoHoldCase,
+  signatureInkPadCase,
 } from "./studies";
 import type { MotionCase } from "./types";
 
@@ -542,6 +552,16 @@ export const MOTION_CASES: MotionCase[] = [
   dimmerLampPullCase,
   loupeRgbSubpixelCase,
   cinemaClapboardSnapCase,
+  creditCardFlip3dCase,
+  otpMagneticSlotsCase,
+  rangePriceHistogramCase,
+  timeWheelDrumCase,
+  colorWheelLoupeCase,
+  starRatingBurstCase,
+  emojiReactionDockCase,
+  tagComposerChipsCase,
+  voiceMemoHoldCase,
+  signatureInkPadCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {
