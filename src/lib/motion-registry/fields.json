@@ -6,7 +6,7 @@
     "en": "In-place inspector",
     "category": "grid",
     "hint": {
-      "zh": "点击海报查看规格，再点一次收起",
+      "zh": "打开详情，留意关闭时的落点",
       "en": "Open a print, then close it"
     },
     "task": {
@@ -27,7 +27,7 @@
     "en": "Book hinge",
     "zh": "翻书",
     "hint": {
-      "zh": "点封面翻开书，点书页合上",
+      "zh": "点封面翻开，再点书页合上",
       "en": "Open the cover, then close the page"
     },
     "category": "media",
@@ -49,7 +49,7 @@
     "en": "Wave scrub",
     "zh": "音频进度条",
     "hint": {
-      "zh": "拖动波形，跳到想听的位置",
+      "zh": "拖动试听，松手才跳转",
       "en": "Drag the waveform and release to seek"
     },
     "category": "media",
@@ -71,7 +71,7 @@
     "en": "Calendar shift",
     "zh": "日期选择器",
     "hint": {
-      "zh": "翻到下个月，选择日期",
+      "zh": "翻到下个月，再选一天",
       "en": "Flip months and choose a day"
     },
     "category": "control",
@@ -137,7 +137,7 @@
     "en": "Portrait stack",
     "zh": "头像组",
     "hint": {
-      "zh": "悬停或点头像查看姓名",
+      "zh": "指向头像，看相邻头像让出位置",
       "en": "Focus a portrait to reveal the name"
     },
     "category": "control",
@@ -401,7 +401,7 @@
     "en": "Quantity stepper",
     "zh": "数量选择器",
     "hint": {
-      "zh": "增减份数，到达上限或下限时按钮禁用",
+      "zh": "加到上限，试着再加一次",
       "en": "Change the print count up to its limit"
     },
     "category": "control",
@@ -467,7 +467,7 @@
     "en": "Undo stack",
     "zh": "撤销删除",
     "hint": {
-      "zh": "移除一项，再撤销让它回到原位",
+      "zh": "删掉中间一项，再撤销",
       "en": "Remove an entry and undo the change"
     },
     "category": "feedback",
@@ -643,7 +643,7 @@
     "en": "Folded index",
     "zh": "折叠标签",
     "hint": {
-      "zh": "点 +N 查看隐藏标签，再点一次收起",
+      "zh": "展开其余标签，再收回一行",
       "en": "Reveal hidden topics and collapse the index"
     },
     "category": "control",
@@ -1125,9 +1125,9 @@
     "id": "039",
     "slug": "result-swap",
     "en": "Result relay",
-    "zh": "搜索结果防错位",
+    "zh": "保留最新搜索结果",
     "hint": {
-      "zh": "快速切换关键词，只显示最后一次的结果",
+      "zh": "快速换词，观察最后一次结果",
       "en": "Switch terms quickly to ignore stale results"
     },
     "category": "nav",
@@ -1171,7 +1171,7 @@
     "en": "Resume interrupted loading",
     "zh": "断点续传",
     "hint": {
-      "zh": "导入中断后，点重试从第 3 章继续",
+      "zh": "重试只从中断的章节继续",
       "en": "Retry the failed chapter without restarting the others"
     },
     "category": "feedback",
@@ -1611,7 +1611,7 @@
     "en": "Progress anchor",
     "zh": "图片加载后校正进度",
     "hint": {
-      "zh": "插图载入后，阅读进度随篇幅更新",
+      "zh": "图片加载后，原来的段落仍在眼前",
       "en": "Load a figure and watch the progress correct"
     },
     "category": "typography",
@@ -1677,7 +1677,7 @@
     "en": "Reply handoff",
     "zh": "发送失败重试",
     "hint": {
-      "zh": "发送失败后，在原消息上重试",
+      "zh": "发送失败后直接重试",
       "en": "Simulate a failed reply and retry without retyping"
     },
     "category": "edit",
@@ -1721,7 +1721,7 @@
     "en": "Cover reserve",
     "zh": "图片加载失败",
     "hint": {
-      "zh": "模拟图片加载失败，在原位重试",
+      "zh": "加载失败后，在原位重试",
       "en": "Test missing artwork and retry at the same size"
     },
     "category": "media",
@@ -1831,7 +1831,7 @@
     "en": "Option search",
     "zh": "可搜索下拉框",
     "hint": {
-      "zh": "展开选择框，输入关键词筛选颜色",
+      "zh": "输入颜色名称，回车选中",
       "en": "Filter choices and clear to return to the selection"
     },
     "category": "control",
@@ -1875,7 +1875,7 @@
     "en": "Smart scroll",
     "zh": "智能滚动",
     "hint": {
-      "zh": "先回看开头，再追加一条，阅读位置不会跳动",
+      "zh": "往上翻，再追加一条消息",
       "en": "Go to the start, then add a line without losing your place"
     },
     "category": "typography",
@@ -2579,12 +2579,12 @@
     "en": "Tool cluster",
     "zh": "工具分组",
     "hint": {
-      "zh": "展开工具，选一项返回",
+      "zh": "展开工具，选好后回到入口",
       "en": "Open tools, select one and restore focus"
     },
     "category": "control",
     "task": {
-      "zh": "展开更多时先呈现当前可用命令，返回后焦点落回入口",
+      "zh": "选择工具后收起面板，焦点回到入口。再次打开时保留上次选择。",
       "en": "Secondary editor tools. Open tools, select one and restore focus"
     },
     "avoid": {
@@ -3415,7 +3415,7 @@
     "en": "Line measure",
     "zh": "调整行宽后保持位置",
     "hint": {
-      "zh": "先滚动正文，再改变行宽",
+      "zh": "换个行宽，找回刚才读的那行",
       "en": "Scroll, then change the column width"
     },
     "category": "typography",
@@ -3505,7 +3505,7 @@
     "category": "media",
     "ms": 240,
     "hint": {
-      "zh": "拖动分隔线，对比同一张照片的两种效果",
+      "zh": "拖动分界线，双击回到中线",
       "en": "Drag to compare two treatments"
     },
     "task": {
@@ -3791,7 +3791,7 @@
     "category": "data",
     "ms": 420,
     "hint": {
-      "zh": "点击年份，展开当年的书目",
+      "zh": "点柱形，展开那一年读的书",
       "en": "Open a year as a bookshelf"
     },
     "task": {
@@ -3835,7 +3835,7 @@
     "category": "grid",
     "ms": 360,
     "hint": {
-      "zh": "调整标题位置，子项随之移动",
+      "zh": "移动标题，整组内容跟着走",
       "en": "Move a heading with its children"
     },
     "task": {
@@ -3945,7 +3945,7 @@
     "category": "media",
     "ms": 400,
     "hint": {
-      "zh": "从最后一张继续向后翻，回到第一张",
+      "zh": "点最后一张，按右键回到第一张",
       "en": "Open the last print and advance"
     },
     "task": {
@@ -4011,7 +4011,7 @@
     "category": "grid",
     "ms": 320,
     "hint": {
-      "zh": "拖入图片，松手前预览放置位置",
+      "zh": "拖入图片，观察松手前的占位",
       "en": "Drag the prints or drop local photos"
     },
     "task": {
@@ -4050,12 +4050,12 @@
   {
     "slug": "priority-exit",
     "id": "185",
-    "zh": "筛选列表自动补位",
+    "zh": "筛选列表补位",
     "en": "Filtered list focus",
     "category": "feedback",
     "ms": 340,
     "hint": {
-      "zh": "降低优先级，查看哪一项接替焦点",
+      "zh": "调低优先级，看下一行补位",
       "en": "Lower a priority and follow focus"
     },
     "task": {
@@ -4097,7 +4097,7 @@
     "category": "standard",
     "ms": 240,
     "hint": {
-      "zh": "打开后取消或确认归档",
+      "zh": "打开弹窗，按 Esc 返回",
       "en": "Cancel or confirm archiving"
     },
     "task": {
@@ -4119,7 +4119,7 @@
     "category": "standard",
     "ms": 360,
     "hint": {
-      "zh": "展开目录，选择章节",
+      "zh": "选一章，再打开目录",
       "en": "Open and pick a chapter"
     },
     "task": {
@@ -4141,7 +4141,7 @@
     "category": "standard",
     "ms": 260,
     "hint": {
-      "zh": "展开后用上下键预览格式，回车确认",
+      "zh": "用方向键预选，回车确认",
       "en": "Use arrows, then Enter"
     },
     "task": {
@@ -4229,7 +4229,7 @@
     "category": "standard",
     "ms": 300,
     "hint": {
-      "zh": "打开另一行，或再次折叠",
+      "zh": "展开一条，再换到下一条",
       "en": "Open another row or collapse"
     },
     "task": {
@@ -4273,7 +4273,7 @@
     "category": "standard",
     "ms": 300,
     "hint": {
-      "zh": "点击或按左右键切换",
+      "zh": "快速来回切换，看指示条转向",
       "en": "Click or use arrow keys"
     },
     "task": {

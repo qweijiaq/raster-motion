@@ -225,7 +225,7 @@
 @keyframes step-in {
   from {
     opacity: 0;
-    transform: translateX(calc(var(--step-dir) * 24px));
+    transform: translateX(calc(var(--step-dir) * min(4vw, 24px)));
   }
 }
 .admission .issue-row strong,

@@ -1,30 +1,15 @@
 const { chromium } = require("playwright-core"),
-  { execSync } = require("child_process"),
+  verifyProfile = require("./test-profile.cjs"),
   fs = require("fs"),
   assert = require("node:assert");
 (async () => {
-  const before = execSync("ps ax -o command", { encoding: "utf8" });
   const b = await chromium.launch({ channel: "chrome" });
   let dir;
   try {
-    if (process.platform === "darwin") {
-      let line = execSync("ps ax -o command", { encoding: "utf8" })
-        .split("\n")
-        .find(
-          (l) =>
-            !before.includes(l) &&
-            l.startsWith(
-              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --",
-            ) &&
-            l.includes("--remote-debugging-pipe"),
-        );
-      dir = line.match(/--user-data-dir=(\S+)/)[1];
-      console.log(dir, line.includes("--use-mock-keychain"));
-      assert(line.includes("--use-mock-keychain"));
-    }
+    dir = verifyProfile();
     let p = await b.newPage({ viewport: { width: 1440, height: 1620 } });
     p.setDefaultTimeout(4500);
-    const base = "http://127.0.0.1:4527";
+    const base = "http://127.0.0.1:" + (process.env.PORT || 4527);
     let err = [];
     p.on("pageerror", (e) => err.push(e.message));
     let q = (s) => p.locator(s),
@@ -47,21 +32,24 @@ const { chromium } = require("playwright-core"),
         as.map((a) => a.id.slice(5)),
       );
     const edition = await items();
-    assert.equal(edition.length, 108);
-    assert.equal(new Set(edition).size, 108);
+    assert.equal(edition.length, 60);
+    assert.equal(new Set(edition).size, 60);
     assert.deepEqual(edition.slice(0, 6), [
-      "vinyl-sleeve",
-      "photo-fan",
       "swiss-red-rail",
-      "photo-lens",
+      "simple-select",
+      "vinyl-sleeve",
+      "undo-stack",
+      "photo-fan",
       "book-hinge",
-      "wave-scrub",
     ]);
+    assert(
+      edition.includes("tool-cluster") && !edition.includes("approval-flow"),
+    );
     const groups = [];
     for (const [name, count] of [
-      ["通用组件", 38],
-      ["交互模式", 47],
-      ["实验交互", 23],
+      ["通用组件", 26],
+      ["交互模式", 25],
+      ["实验交互", 9],
     ]) {
       await p.getByRole("tab", { name, exact: true }).click();
       await wait(430);
@@ -70,7 +58,7 @@ const { chromium } = require("playwright-core"),
       groups.push(...ids);
     }
     assert.deepEqual(groups.sort(), [...edition].sort());
-    await p.getByRole("tab", { name: "全部", exact: true }).click();
+    await p.getByRole("tab", { name: "精选", exact: true }).click();
     await wait(450);
     const saved = q(".discovery button").filter({ hasText: "收藏" });
     await saved.click();
@@ -115,11 +103,18 @@ const { chromium } = require("playwright-core"),
       );
     }
     await click("#show-answer-follow .caption");
-    await q(".sheet aside [role=tab]").nth(1).click();
+    await q(".delivery-nav [role=tab]").first().click();
+    await q(".sheet .delivery button[aria-expanded]").first().click();
     await p.waitForFunction(() =>
       document.querySelector("#output")?.textContent.includes("Scroll"),
     );
     await p.keyboard.press("Escape");
+    await p.goto(base + "/#show-approval-flow");
+    await p.waitForURL("**/collection#show-approval-flow");
+    await q("#show-approval-flow").waitFor({ state: "attached" });
+    const complete = await items();
+    assert.equal(new Set(complete).size, 209);
+    assert(edition.every((id) => complete.includes(id)));
     await p.goto(base + "/#show-chat-dock");
     await p.waitForURL("**/collection#show-chat-dock");
     await wait(550);
@@ -134,7 +129,7 @@ const { chromium } = require("playwright-core"),
     await p.goto(base + "/lab");
     await wait(480);
     await p.getByRole("button", { name: "存档", exact: true }).click();
-    assert.equal(await q(".inventory li").count(), 101);
+    assert.equal(await q(".inventory li").count(), 149);
     await p.setViewportSize({ width: 390, height: 844 });
     await p.goto(base);
     await wait(560);
@@ -143,13 +138,13 @@ const { chromium } = require("playwright-core"),
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
-    assert.equal((await items()).length, 108);
+    assert.equal((await items()).length, 60);
     assert.deepEqual(err, []);
     console.log(
-      "108 gallery, 3 sections, archive, old bookmarks, search, conflict and smart scrolling OK",
+      "60 gallery, 3 sections, archive, old bookmarks, search, conflict and smart scrolling OK",
     );
   } finally {
     await b.close();
-    console.log("remaining", dir && fs.existsSync(dir));
+    if (dir) assert(!fs.existsSync(dir));
   }
 })();

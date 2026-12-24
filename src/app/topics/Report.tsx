@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useLayoutEffect, useState } from "react";
 import { hours, pad } from "./Art";
-import { Segments } from "./Controls";
+import { Segments, type ExampleProps } from "./Controls";
 import "./Report.css";
 const metrics = [
   hours,
@@ -23,7 +23,7 @@ const titles = [
   "雪线以北",
 ];
 const total = (nums: number[]) => nums.reduce((a, b) => a + b, 0);
-export default function Report({ lesson = -1 }: { lesson?: number }) {
+export default function Report({ lesson = -1, onStudy }: ExampleProps) {
   const [metric, choose] = useState(0),
     [month, pick] = useState(
       lesson === 2 ? 5 : lesson === 3 ? 8 : lesson === 4 ? 3 : 11,
@@ -59,6 +59,7 @@ export default function Report({ lesson = -1 }: { lesson?: number }) {
     return () => cancelAnimationFrame(handle);
   }, [metric]);
   function next(i: number) {
+    onStudy?.(3);
     pick(i);
     focus(0);
   }
@@ -140,13 +141,19 @@ export default function Report({ lesson = -1 }: { lesson?: number }) {
         <Segments
           label="统计指标"
           value={metric}
-          set={choose}
+          set={(i) => {
+            choose(i);
+            onStudy?.(6);
+          }}
           options={["阅读时长", "阅读页数"]}
         />
         <Segments
           label="图表类型"
           value={chart}
-          set={draw}
+          set={(i) => {
+            draw(i);
+            onStudy?.(i ? 2 : 1);
+          }}
           options={["柱形", "折线"]}
         />
       </div>
@@ -163,7 +170,10 @@ export default function Report({ lesson = -1 }: { lesson?: number }) {
                 style={{ width: (100 * n) / v + "%" }}
                 aria-label={"第 " + (i + 1) + " 本书占比"}
                 aria-pressed={book === i}
-                onClick={() => focus(i)}
+                onClick={() => {
+                  focus(i);
+                  onStudy?.(4);
+                }}
               />
             ))}
           </div>
@@ -177,7 +187,10 @@ export default function Report({ lesson = -1 }: { lesson?: number }) {
               className="issue-row"
               key={i}
               aria-pressed={book === i}
-              onClick={() => focus(i)}
+              onClick={() => {
+                focus(i);
+                onStudy?.(4);
+              }}
             >
               <small>{pad(i + 1)}</small>
               <b>{titles[(month + i) % 12]}</b>

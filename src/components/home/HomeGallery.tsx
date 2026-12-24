@@ -225,7 +225,17 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
               window.scrollTo({ top: 0, behavior: "instant" });
             }}
             options={[
-              { value: "all", label: zh ? "全部" : "All" },
+              {
+                value: "all",
+                label:
+                  searching || only
+                    ? zh
+                      ? "全部"
+                      : "All"
+                    : zh
+                      ? "精选"
+                      : "Selected",
+              },
               ...sectionKeys.map((value) => ({
                 value,
                 label: sections[value][lang],
@@ -383,8 +393,8 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
               ? "返回动效库"
               : "Back to library"
             : zh
-              ? "完整目录（含存档）"
-              : "Full collection with archive"}{" "}
+              ? "完整目录 · " + MOTION_CASES.length
+              : "Full collection · " + MOTION_CASES.length}{" "}
           ↗
         </Link>
       </div>

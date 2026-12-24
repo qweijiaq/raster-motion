@@ -1,5 +1,13 @@
 "use client";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+// Only the live example reports actions. Independent kits and study copies
+// run without a host, and never pass document or file contents upstream.
+export type ExampleProps = {
+  lesson?: number;
+  autoDemo?: boolean;
+  reducedMotion?: boolean;
+  onStudy?: (index: number) => void;
+};
 export function Track({
   value,
   min = 0,

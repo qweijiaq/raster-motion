@@ -1,27 +1,15 @@
 const { chromium } = require("playwright-core"),
-  { execSync } = require("child_process"),
+  verifyProfile = require("./test-profile.cjs"),
   fs = require("fs"),
   assert = require("node:assert");
 (async () => {
   const b = await chromium.launch({ channel: "chrome" });
   let dir;
   try {
-    if (process.platform === "darwin") {
-      let line = execSync("ps ax -o command", { encoding: "utf8" })
-        .split("\n")
-        .find(
-          (l) =>
-            l.startsWith(
-              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --",
-            ) && l.includes("--remote-debugging-pipe"),
-        );
-      dir = line.match(/--user-data-dir=(\S+)/)[1];
-      console.log(dir, line.includes("--use-mock-keychain"));
-      assert(line.includes("--use-mock-keychain"));
-    }
+    dir = verifyProfile();
     let p = await b.newPage({ viewport: { width: 1440, height: 1620 } });
     p.setDefaultTimeout(4500);
-    const base = "http://127.0.0.1:4527";
+    const base = "http://127.0.0.1:" + (process.env.PORT || 4527);
     let err = [];
     p.on("pageerror", (e) => err.push(e.message));
     let q = (s) => p.locator(s),
@@ -180,6 +168,6 @@ const { chromium } = require("playwright-core"),
     assert(!err.length);
   } finally {
     await b.close();
-    console.log("remaining", dir && fs.existsSync(dir));
+    if (dir) assert(!fs.existsSync(dir));
   }
 })();

@@ -4,10 +4,12 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict");
 (async () => {
   const b = await chromium.launch({ channel: "chrome" });
+  let dir;
   try {
+    dir = require("./test-profile.cjs")();
     let p = await b.newPage({ viewport: { width: 1440, height: 900 } });
     p.setDefaultTimeout(4500);
-    const base = "http://127.0.0.1:4527";
+    const base = "http://127.0.0.1:" + (process.env.PORT || 4527);
     let err = [];
     p.on("pageerror", (e) => err.push(e.message));
     let q = (s) => p.locator(s),
@@ -190,5 +192,6 @@ const fs = require("node:fs"),
     assert.deepEqual(err, []);
   } finally {
     await b.close();
+    if (dir) assert(!fs.existsSync(dir));
   }
 })();

@@ -111,7 +111,7 @@ export default function Field({
         "书角加纸护套，外层使用瓦楞纸。",
         "发货前可在订单页修改收件信息。",
         "可在订单详情里核对抬头并重新下载。",
-        "若收到的书有缺页或倒装，请保留书口与页码照片。",
+        "收到书后如果发现缺页或倒装，先拍下封底版次和出错的跨页。打开订单，选择有问题的那本书，附上照片和页码。整套购买的书只需寄回有问题的一册。若是收到的书与订单不符，请同时拍下外包装上的书名标签，方便核对版次。确认换书后，进度会更新在原订单里。换书前记得取出夹在书里的票根、明信片和便签。",
       ]
     : [
         "The paper is warm white, 120 gsm, and takes pencil well.",
@@ -125,7 +125,7 @@ export default function Field({
         "Corners are protected.",
         "Edit before dispatch.",
         "Download from your order.",
-        "Keep a photo of damaged pages.",
+        "For missing or inverted pages, photograph the edition and the affected spread. Select the book in your order, attach the photos and note the page numbers. For a set, only return the affected volume. If the title differs from the order, include the label on the wrapping so we can check the edition. Track your replacement in the original order. Remove notes and bookmarks first.",
       ];
   return (
     <div
@@ -236,6 +236,7 @@ export default function Field({
                       tabIndex={sceneId === "stress" && on ? 0 : undefined}
                       style={{
                         maxHeight: "33cqw",
+                        whiteSpace: "pre-line",
                         overflowY: "auto",
                         overflowWrap: "anywhere",
                         paddingBottom: "4cqw",
@@ -245,7 +246,10 @@ export default function Field({
                     >
                       {sceneId === "stress"
                         ? i === 0
-                          ? answers.slice(0, 6).join(" ")
+                          ? t(
+                              "内页用 120 克本白书纸，封面用 250 克未涂布纸。这里的克重指每平方米纸张的重量。\n\n内页略带暖色，摸上去有轻微的纹理，适合用铅笔做批注。\n\n如果习惯用钢笔，可以先在书末的空白页试一笔，等墨水干透后翻到背面，看看有没有洇透。",
+                              "The text is printed on 120 gsm warm white paper, with a 250 gsm uncoated cover. The weight is measured per square metre.\n\nThe soft grain takes pencil well.\n\nTest your fountain pen on the blank endpaper first. Let the ink dry, then turn the page to check for bleed-through.",
+                            )
                           : answers[i]
                         : [
                             t("120 克本白书纸", "120 gsm natural paper"),

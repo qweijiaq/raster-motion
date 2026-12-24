@@ -413,6 +413,9 @@ export default function Reader({
       el.dataset.sourceLine = String(line);
     });
   }, [parsed]);
+  // A control low on a phone screen can be several blocks below the scroll anchor.
+  // Follow that interaction only while its target is still in the reading viewport.
+  const used = useRef<{ el: Element; index: number } | null>(null);
   function currentPosition() {
     return mode === "inspect" && (!compare || innerWidth <= 800) && held.current
       ? held.current
@@ -448,8 +451,18 @@ export default function Reader({
             : el
               ? identify(el)
               : -1;
-      pick(Math.max(0, i));
-      pin(false);
+      const recent = used.current;
+      const bounds = recent?.el.getBoundingClientRect();
+      const inView =
+        mode === "read" &&
+        recent &&
+        paper.current?.contains(recent.el) &&
+        bounds &&
+        bounds.bottom > (topbar.current?.getBoundingClientRect().bottom ?? 0) &&
+        bounds.top < innerHeight;
+      pick(inView ? recent.index : Math.max(0, i));
+      pin(!!inView);
+      used.current = null;
     }
     show("");
     immerse(false);
@@ -1241,6 +1254,14 @@ export default function Reader({
           ref={paper}
           className="prose paper"
           lang="zh"
+          onClickCapture={(e) => {
+            if (mode !== "read") return;
+            const el = (e.target as Element).closest<HTMLElement>(
+              "button, [role=checkbox], summary",
+            );
+            const index = el ? identify(el) : -1;
+            used.current = el && index >= 0 ? { el, index } : null;
+          }}
           onPointerUp={() => setTimeout(capture, 10)}
           onKeyUp={capture}
           onMouseOver={(e) => {

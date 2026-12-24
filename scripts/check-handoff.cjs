@@ -1,28 +1,13 @@
 const { chromium } = require("playwright-core");
-const { execSync } = require("node:child_process");
+const verifyTemporaryProfile = require("./test-profile.cjs");
 const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const base = process.env.RASTER_URL || "http://127.0.0.1:4527";
 (async () => {
-  const prev = execSync("ps ax -o command", { encoding: "utf8" });
   const b = await chromium.launch({ channel: "chrome" });
   let dir;
   try {
-    if (process.platform === "darwin") {
-      const line = execSync("ps ax -o command", { encoding: "utf8" })
-        .split("\n")
-        .find(
-          (s) =>
-            !prev.includes(s) &&
-            s.startsWith(
-              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --",
-            ) &&
-            s.includes("--remote-debugging-pipe"),
-        );
-      assert(line?.includes("--use-mock-keychain"));
-      dir = line.match(/--user-data-dir=(\S+)/)[1];
-      console.log(dir, "--use-mock-keychain");
-    }
+    dir = verifyTemporaryProfile();
     const p = await b.newPage({ viewport: { width: 1366, height: 768 } });
     const errors = [];
     p.setDefaultTimeout(6500);

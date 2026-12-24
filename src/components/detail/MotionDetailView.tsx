@@ -58,6 +58,26 @@ export function MotionDetailView({
 
   const [sceneId, setSceneId] = useState(motionCase.scenes[0].id);
 
+  // Share a reproducible fixture, never the visitor's input or selected file.
+  React.useLayoutEffect(() => {
+    if (panel) return;
+    const restore = () => {
+      const id = new URL(location.href).searchParams.get("scene");
+      setSceneId(
+        motionCase.scenes.find((s) => s.id === id)?.id ??
+          motionCase.scenes[0].id,
+      );
+    };
+    restore();
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, [motionCase, !!panel]);
+
+  function sceneUrl(url: URL, id: string) {
+    if (id === motionCase.scenes[0].id) url.searchParams.delete("scene");
+    else url.searchParams.set("scene", id);
+    return url.href;
+  }
   const [compare, setCompare] = useState(false);
   const [variant, setVariant] = useState<"instant" | "linear" | "design">(
     "design",
@@ -80,7 +100,7 @@ export function MotionDetailView({
           ? "SwissRedRailDemo"
           : "Field";
   async function link() {
-    const url = new URL("/motion/" + slug, location.origin).href;
+    const url = sceneUrl(new URL("/motion/" + slug, location.origin), sceneId);
     try {
       await navigator.clipboard.writeText(url);
       share(zh ? "已复制链接" : "Link copied");
@@ -147,8 +167,8 @@ export function MotionDetailView({
       sceneId,
     });
     if (isSelect && subset)
-      return code.split("// Example")[0].trim() + "\nexport default Select;\n";
-    return code;
+      return code.split("// Example")[0].trim() + "\nexport default Select;";
+    return code.trimEnd();
   }, [
     deliveryMode,
     lang,
@@ -316,7 +336,14 @@ export function MotionDetailView({
               value={sceneId}
               onChange={(id) => {
                 guides.stop(slug);
+                share("");
                 setSceneId(id);
+                if (!panel)
+                  history.replaceState(
+                    history.state,
+                    "",
+                    sceneUrl(new URL(location.href), id),
+                  );
               }}
               options={motionCase.scenes.map((s) => ({
                 value: s.id,
@@ -459,7 +486,9 @@ export function MotionDetailView({
               <Bookmark id={slug} title={motionCase.title[lang]} />
             </div>
             <p className="m-0 text-[14.5px] leading-[1.55] text-[var(--ink-secondary)]">
-              {motionCase.taskPrompt[lang]}
+              {motionCase.scenes.find((s) => s.id === sceneId)?.description[
+                lang
+              ] || motionCase.taskPrompt[lang]}
             </p>
           </header>
 

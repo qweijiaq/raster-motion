@@ -233,6 +233,7 @@ export default function Field({
               {drawer ? (
                 <div style={{ marginTop: "4cqw" }}>
                   <div
+                    data-chapters
                     style={{
                       maxHeight: "40cqw",
                       overflowY: "auto",
@@ -253,6 +254,7 @@ export default function Field({
                     {chapters.map((v, i) => (
                       <button
                         key={i}
+                        data-chapter={i + 1}
                         aria-current={i === n ? "page" : undefined}
                         onClick={() => {
                           N(i);

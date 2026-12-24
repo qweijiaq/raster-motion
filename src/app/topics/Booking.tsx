@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { TicketArt, pad } from "./Art";
-import { Segments } from "./Controls";
+import { Segments, type ExampleProps } from "./Controls";
 import "./Booking.css";
 const times = ["10:00", "13:30", "16:00"];
 const steps = ["选择场次", "联系信息", "核对预约", "领取样票"];
@@ -17,7 +17,7 @@ function dates() {
     };
   });
 }
-export default function Booking({ lesson = -1 }: { lesson?: number }) {
+export default function Booking({ lesson = -1, onStudy }: ExampleProps) {
   const [days, fill] = useState<ReturnType<typeof dates>>([]),
     [day, choose] = useState(0),
     [slot, time] = useState(lesson === 1 ? 2 : 0),
@@ -80,6 +80,7 @@ export default function Booking({ lesson = -1 }: { lesson?: number }) {
   function submit(e: React.FormEvent) {
     e.preventDefault();
     if (step === 1) {
+      onStudy?.(3);
       touch([true, true]);
       if (errors[0] || errors[1]) {
         (errors[0] ? n : mail).current?.focus();
@@ -99,8 +100,10 @@ export default function Booking({ lesson = -1 }: { lesson?: number }) {
     contact("");
     touch([false, false]);
     go(0);
+    onStudy?.(0);
   }
   function save() {
+    onStudy?.(5);
     const lines = Array.from(
       { length: 13 },
       (_, i) =>
@@ -161,6 +164,7 @@ export default function Booking({ lesson = -1 }: { lesson?: number }) {
                     onClick={() => {
                       const s = spaces(i),
                         t = s[slot] ? slot : 0;
+                      onStudy?.(t !== slot ? 1 : num > s[t] ? 2 : 0);
                       adjust(i, t);
                       say(
                         [
@@ -186,6 +190,7 @@ export default function Booking({ lesson = -1 }: { lesson?: number }) {
                   )}
                   value={slot}
                   set={(i) => {
+                    onStudy?.(num > remaining[i] ? 2 : 1);
                     adjust(day, i);
                     say(
                       num > remaining[i]
@@ -206,6 +211,7 @@ export default function Booking({ lesson = -1 }: { lesson?: number }) {
                     disabled={num === 1}
                     aria-label="减少人数"
                     onClick={() => {
+                      onStudy?.(2);
                       count(num - 1);
                       remember(null);
                       say("");
@@ -219,6 +225,7 @@ export default function Booking({ lesson = -1 }: { lesson?: number }) {
                     disabled={num >= limit}
                     aria-label="增加人数"
                     onClick={() => {
+                      onStudy?.(2);
                       count(num + 1);
                       remember(null);
                       say("");
@@ -252,9 +259,10 @@ export default function Booking({ lesson = -1 }: { lesson?: number }) {
                     aria-describedby={
                       (lesson >= 0 ? "sample-" : "") + "booking-error-" + i
                     }
-                    onBlur={() =>
-                      touch((old) => old.map((v, j) => v || i === j))
-                    }
+                    onBlur={() => {
+                      onStudy?.(3);
+                      touch((old) => old.map((v, j) => v || i === j));
+                    }}
                   />
                   <small
                     role="status"
@@ -283,6 +291,7 @@ export default function Booking({ lesson = -1 }: { lesson?: number }) {
                         className="ticket-edit"
                         aria-label={k === "场次" ? "修改场次" : "修改联系信息"}
                         onClick={() => {
+                          onStudy?.(4);
                           edit(true);
                           go(k === "场次" ? 0 : 1);
                         }}

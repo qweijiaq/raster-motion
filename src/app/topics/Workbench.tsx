@@ -5,21 +5,14 @@ import Link from "next/link";
 import { TabLine } from "@/components/ui/TabLine";
 
 import { issues, recipes } from "./issues";
-import { CopySource } from "./Controls";
+import { CopySource, type ExampleProps } from "./Controls";
 import Photography from "./Photography";
 import Music from "./Music";
 import Anatomy from "./Anatomy";
 import Report from "./Report";
 import { Score } from "./Score";
 import Booking from "./Booking";
-const views: Record<
-  string,
-  React.ComponentType<{
-    lesson?: number;
-    autoDemo?: boolean;
-    reducedMotion?: boolean;
-  }>
-> = {
+const views: Record<string, React.ComponentType<ExampleProps>> = {
   photography: Photography,
   music: Music,
   anatomy: Anatomy,
@@ -42,6 +35,10 @@ export default function Workbench({
   const [mode, change] = useState("view"),
     [part, pick] = useState(0),
     [file, show] = useState(0);
+  const [linked, setLinked] = useState(false);
+  const excerpt = useRef<HTMLElement>(null);
+  const fileRail = useRef<HTMLDivElement>(null);
+  const nav = useRef<HTMLDivElement>(null);
   const [code, reveal] = useState(false),
     [attempt, reset] = useState(0);
   const View = views[slug],
@@ -53,13 +50,9 @@ export default function Workbench({
     marker = inclusive ? end.slice(1) : end,
     to = fileData.source.indexOf(marker, from + begin.length);
   if (from < 0 || to < 0) throw new Error("Missing study source " + title);
-  const lines = fileData.source
-    .slice(
-      fileData.source.lastIndexOf("\n", from) + 1,
-      to + (inclusive ? marker.length : 0),
-    )
-    .trimEnd()
-    .split("\n");
+  const startLine = fileData.source.lastIndexOf("\n", from) + 1;
+  const endLine = to + (inclusive ? marker.length : 0);
+  const lines = fileData.source.slice(startLine, endLine).trimEnd().split("\n");
   const indent = Math.min(
     ...lines.filter((line) => line.trim()).map((line) => line.search(/\S/)),
   );
@@ -72,6 +65,19 @@ export default function Workbench({
         )
       : "";
   const snippet = prelude + lines.map((line) => line.slice(indent)).join("\n");
+  // The full file stays copyable verbatim. Position only its own scroll pane.
+  useLayoutEffect(() => {
+    const bar = fileRail.current;
+    const selected = bar?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (bar && selected && bar.scrollWidth > bar.clientWidth)
+      bar.scrollLeft =
+        selected.offsetLeft - (bar.clientWidth - selected.offsetWidth) / 2;
+    const focus = excerpt.current;
+    if (!focus) return;
+    const pane = focus.parentElement!;
+    pane.scrollTop +=
+      focus.getBoundingClientRect().top - pane.getBoundingClientRect().top - 24;
+  }, [mode, file, part]);
   useLayoutEffect(() => {
     const el = rail.current,
       a = el?.querySelector<HTMLElement>("[aria-pressed=true]");
@@ -86,6 +92,7 @@ export default function Workbench({
       const m = location.hash.match(/^#study-(\d+)$/);
       if (m && parts[Number(m[1]) - 1]) {
         pick(Number(m[1]) - 1);
+        setLinked(true);
         reveal(false);
         change("study");
       }
@@ -101,7 +108,28 @@ export default function Workbench({
       location.pathname + location.search + hash,
     );
   }
+  function follow(index: number) {
+    if (!parts[index]) return;
+    pick(index);
+    setLinked(true);
+    reveal(false);
+  }
   function switchMode(value: string, index = part) {
+    if (value === "source" && linked) show(files.indexOf(fileData));
+    if (value === "study") {
+      setLinked(true);
+      if (index !== part) reveal(false);
+    }
+    const viaButton =
+      value === "study" &&
+      mode !== "study" &&
+      !nav.current?.contains(document.activeElement);
+    if (viaButton)
+      requestAnimationFrame(() =>
+        nav.current
+          ?.querySelector<HTMLElement>("[role=tab][aria-selected=true]")
+          ?.focus({ preventScroll: true }),
+      );
     pick(index);
     link(value === "study" ? "#study-" + (index + 1) : "");
     document
@@ -112,7 +140,7 @@ export default function Workbench({
 
   return (
     <main className="frame series feature">
-      <div className="edition-bar">
+      <div className="edition-bar" ref={nav}>
         <Link href="/topics">← {cn ? "专题" : "Topics"}</Link>
         <TabLine
           value={mode}
@@ -149,8 +177,14 @@ export default function Workbench({
               </button>
             )}
             <button className="study-entry" onClick={() => switchMode("study")}>
-              {parts.length}
-              {cn ? " 个交互拆解" : " studies"} ↗
+              <span className="study-cue" key={linked ? part : -1}>
+                {linked
+                  ? cn
+                    ? "拆解 · " + title
+                    : "Study " + String(part + 1).padStart(2, "0")
+                  : parts.length + (cn ? " 个交互拆解" : " studies")}{" "}
+                ↗
+              </span>
             </button>
           </div>
         ) : mode === "source" ? (
@@ -172,9 +206,8 @@ export default function Workbench({
                 key={label}
                 aria-pressed={i === part}
                 onClick={() => {
-                  pick(i);
+                  follow(i);
                   link("#study-" + (i + 1));
-                  reveal(false);
                   reset((n) => n + 1);
                 }}
               >
@@ -196,7 +229,11 @@ export default function Workbench({
               <div className="source-desk">
                 <div>
                   {fileData.name} · 局部实现
-                  <CopySource source={snippet} />
+                  <CopySource
+                    key={part}
+                    source={snippet}
+                    label={cn ? "复制片段" : "Copy snippet"}
+                  />
                 </div>
                 <p className="snippet-info">
                   {target === "Score.tsx"
@@ -225,37 +262,67 @@ export default function Workbench({
         <section className="source-desk">
           <p className="study-context">
             React 19 · TypeScript · Vite　
-            {cn
-              ? "解压后运行 npm install 和 npm run dev。项目含入口、样式和所需素材。"
-              : "Run npm install and npm run dev. Includes styles and required assets."}
+            {linked && files[file] === fileData ? (
+              <a
+                className="source-back"
+                href={"#study-" + (part + 1)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  switchMode("study");
+                }}
+              >
+                {cn
+                  ? title +
+                    " · 第 " +
+                    fileData.source.slice(0, startLine).split("\n").length +
+                    " 行"
+                  : "Study " +
+                    (part + 1) +
+                    " · Line " +
+                    fileData.source.slice(0, startLine).split("\n").length}{" "}
+                ↗
+              </a>
+            ) : cn ? (
+              "解压后运行 npm install 和 npm run dev。"
+            ) : (
+              "Run npm install and npm run dev."
+            )}
           </p>
           <div className="file-actions">
-            <div className="file-rail">
+            <div className="file-rail" ref={fileRail}>
               {files.map(({ name }, i) => (
                 <button
                   key={name}
                   aria-pressed={i === file}
-                  onClick={(e) => {
-                    show(i);
-                    const tab = e.currentTarget,
-                      rail = tab.parentElement!;
-                    rail.scrollLeft =
-                      tab.offsetLeft - (rail.clientWidth - tab.offsetWidth) / 2;
-                  }}
+                  onClick={() => show(i)}
                 >
                   {name}
                 </button>
               ))}
             </div>
-            <CopySource source={files[file].source} />
+            <CopySource
+              key={file}
+              source={files[file].source}
+              label={cn ? "复制文件" : "Copy file"}
+            />
           </div>
           <pre tabIndex={0} key={file}>
-            {files[file].source}
+            {linked && fileData === files[file] ? (
+              <>
+                {fileData.source.slice(0, startLine)}
+                <mark ref={excerpt}>
+                  {fileData.source.slice(startLine, endLine)}
+                </mark>
+                {fileData.source.slice(endLine)}
+              </>
+            ) : (
+              files[file].source
+            )}
           </pre>
         </section>
       )}
       <div className="live-edition" lang="zh-CN" hidden={mode !== "view"}>
-        <View {...playback} />
+        <View {...playback} onStudy={follow} />
       </div>
     </main>
   );

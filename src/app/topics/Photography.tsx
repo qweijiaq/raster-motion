@@ -1,6 +1,6 @@
 "use client";
 import { useLayoutEffect, useState, useRef, useEffect } from "react";
-import { Segments } from "./Controls";
+import { Segments, type ExampleProps } from "./Controls";
 import { pad } from "./Art";
 import "./Photography.css";
 import { Viewer, type Light } from "./markdown/Lightbox";
@@ -30,7 +30,7 @@ const roll = [
     "归途",
   ][i],
 }));
-export default function Photography({ lesson = -1 }: { lesson?: number }) {
+export default function Photography({ lesson = -1, onStudy }: ExampleProps) {
   const [frames, load] = useState(roll),
     [id, select] = useState(roll[lesson === 3 ? 1 : lesson === 4 ? 4 : 0].id),
     [layout, change] = useState(
@@ -91,8 +91,9 @@ export default function Photography({ lesson = -1 }: { lesson?: number }) {
       { duration: 540, easing: "cubic-bezier(.18,.8,.22,1)" },
     );
   }, [layout]);
-  function pick(n: number) {
+  function pick(n: number, user = true) {
     if (!set.length) return;
+    if (user) onStudy?.(0);
     turn(n < index ? -1 : 1);
     select(set[(n + set.length) % set.length].id);
   }
@@ -111,11 +112,12 @@ export default function Photography({ lesson = -1 }: { lesson?: number }) {
       rail.scrollLeft = b.offsetLeft - rail.clientWidth / 2 + b.offsetWidth / 2;
   }, [current, layout]);
   function keep(key: string) {
+    onStudy?.(layout ? 5 : 1);
     save((prev) =>
       prev.includes(key) ? prev.filter((x) => x !== key) : [...prev, key],
     );
     if (only && current.id === key && set.length > 1)
-      pick(index === set.length - 1 ? index - 1 : index + 1);
+      pick(index === set.length - 1 ? index - 1 : index + 1, false);
   }
   // Preserve input order and avoid launching a decoder for every original.
   async function add(files: File[]) {
@@ -186,6 +188,7 @@ export default function Photography({ lesson = -1 }: { lesson?: number }) {
   }
   function enqueue(files: File[]) {
     if (!files.length) return;
+    onStudy?.(6);
     busy((n) => n + files.length);
     note("");
     queued.current = queued.current.then(() => add(files));
@@ -215,19 +218,23 @@ export default function Photography({ lesson = -1 }: { lesson?: number }) {
         <Segments
           label="照片布局"
           value={layout}
-          set={change}
+          set={(i) => {
+            change(i);
+            onStudy?.(i ? 5 : 0);
+          }}
           options={["单张", "网格"]}
         />
         <div className="issue-row">
           {current && (
             <button
-              onClick={(e) =>
+              onClick={(e) => {
+                onStudy?.(2);
                 view({
                   trigger: e.currentTarget,
                   photos: set.map((f) => ({ src: f.src, alt: f.name })),
                   index,
-                })
-              }
+                });
+              }}
             >
               放映 ↗
             </button>
@@ -238,6 +245,7 @@ export default function Photography({ lesson = -1 }: { lesson?: number }) {
               if (!only && kept.length && !likes)
                 select(frames.find((f) => kept.includes(f.id))!.id);
               filter(!only);
+              onStudy?.(1);
             }}
           >
             {only ? "全部照片" : "已选 " + kept.length}
@@ -272,8 +280,9 @@ export default function Photography({ lesson = -1 }: { lesson?: number }) {
               <button
                 onClick={(e) => {
                   opening.current = e.currentTarget.getBoundingClientRect();
-                  pick(i);
+                  pick(i, false);
                   change(0);
+                  onStudy?.(8);
                 }}
               >
                 <img
@@ -418,7 +427,10 @@ export default function Photography({ lesson = -1 }: { lesson?: number }) {
             <Segments
               label="查看方式"
               value={tool}
-              set={choose}
+              set={(i) => {
+                choose(i);
+                onStudy?.([0, 3, 4][i]);
+              }}
               options={["原片", "黑白对比", "放大"]}
             />
             <div className="issue-row">

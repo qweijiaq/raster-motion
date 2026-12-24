@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 
-import { Segments, Track, CopySource } from "./Controls";
+import { Segments, Track, CopySource, type ExampleProps } from "./Controls";
 import "./Anatomy.css";
 const names = ["匀速", "缓出", "弹簧"];
 const descriptions = [
@@ -22,11 +22,8 @@ export default function Anatomy({
   lesson = -1,
   autoDemo = false,
   reducedMotion = false,
-}: {
-  lesson?: number;
-  autoDemo?: boolean;
-  reducedMotion?: boolean;
-}) {
+  onStudy,
+}: ExampleProps) {
   const [scene, setScene] = useState(
       lesson === 5 ? 3 : lesson === 2 ? 1 : lesson === 3 ? 2 : 0,
     ),
@@ -138,6 +135,7 @@ export default function Anatomy({
           value={scene}
           set={(i) => {
             setScene(i);
+            onStudy?.([0, 2, 3, 5][i]);
             run(0);
             jump(22 / 60);
           }}
@@ -157,7 +155,10 @@ export default function Anatomy({
             <button
               key={i}
               aria-pressed={focus === i}
-              onClick={() => select(i)}
+              onClick={() => {
+                onStudy?.([0, 2, 3, 5][scene]);
+                select(i);
+              }}
             >
               <div className="issue-row">
                 <b>{name}</b>
@@ -242,7 +243,13 @@ export default function Anatomy({
         })}
       </div>
       <div className="timeline">
-        <button aria-label="倒放" onClick={() => play(-1)}>
+        <button
+          aria-label="倒放"
+          onClick={() => {
+            onStudy?.(4);
+            play(-1);
+          }}
+        >
           ←
         </button>
         <button
@@ -286,7 +293,13 @@ export default function Anatomy({
         <h2>{names[focus]}</h2>
         <p>{descriptions[focus]}</p>
         {scene === 0 && (
-          <button aria-pressed={trail} onClick={() => trace(!trail)}>
+          <button
+            aria-pressed={trail}
+            onClick={() => {
+              onStudy?.(1);
+              trace(!trail);
+            }}
+          >
             {trail ? "隐藏轨迹" : "显示轨迹"}
           </button>
         )}

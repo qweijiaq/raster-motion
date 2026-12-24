@@ -1,23 +1,12 @@
 const { chromium } = require("playwright-core"),
-  { execSync } = require("child_process"),
+  verifyTemporaryProfile = require("./test-profile.cjs"),
   fs = require("fs"),
   assert = require("node:assert");
 (async () => {
-  const prev = execSync("ps ax -o command", { encoding: "utf8" });
   const b = await chromium.launch({ channel: "chrome" });
-  let line = execSync("ps ax -o command", { encoding: "utf8" })
-    .split("\n")
-    .find(
-      (l) =>
-        !prev.includes(l) &&
-        l.startsWith(
-          "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --",
-        ) &&
-        l.includes("--remote-debugging-pipe"),
-    );
-  let dir = line.match(/--user-data-dir=(\S+)/)[1];
-  console.log(dir, line.includes("--use-mock-keychain"));
+  let dir;
   try {
+    dir = verifyTemporaryProfile();
     let p = await b.newPage({ viewport: { width: 1280, height: 920 } });
     p.setDefaultTimeout(10000);
     const base = "http://127.0.0.1:4527/topics";
@@ -29,7 +18,6 @@ const { chromium } = require("playwright-core"),
     p.on("console", (m) => {
       if (m.type() === "error") console.log(m.text().slice(0, 180));
     });
-    assert(line.includes("--use-mock-keychain"));
     const shot = async (name) => {
       if (process.env.MOTION_SHOTS)
         await p.screenshot({
@@ -135,6 +123,6 @@ const { chromium } = require("playwright-core"),
     assert.deepEqual(err, []);
   } finally {
     await b.close();
-    console.log("remaining", fs.existsSync(dir));
+    if (dir) assert(!fs.existsSync(dir));
   }
 })();

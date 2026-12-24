@@ -2,17 +2,67 @@ import info from "./fields.json";
 import type { MotionCase } from "./types";
 import { handoff } from "./handoff";
 // Fixtures use the same interaction code as the standard scenes.
-const dense: Record<string, [string, string]> = {
-  "simple-select": ["120 项", "120 options"],
-  "tool-cluster": ["18 个工具", "18 tools"],
-  "standard-tabs": ["24 栏", "24 tabs"],
-  "confirm-dialog": ["长说明", "Long text"],
-  "side-drawer": ["60 章", "60 chapters"],
-  "faq-panel": ["长问答", "Long answers"],
-  breadcrumb: ["12 层", "12 levels"],
-  "tag-fold": ["48 个标签", "48 tags"],
-  "loop-gallery": ["60 张图", "60 photos"],
-  "option-search": ["120 项", "120 options"],
+const dense: Record<string, [string, string, string, string]> = {
+  "simple-select": [
+    "120 项",
+    "120 options",
+    "跳到最后一项，确认后再展开。长名称会换行，勾选仍在视野内。",
+    "Choose the last option and reopen. The label wraps and the selection stays in view.",
+  ],
+  "tool-cluster": [
+    "18 个工具",
+    "18 tools",
+    "在「页面」下选「页码」。下次展开，仍从上次用过的那组工具开始。",
+    "Choose Page \u2192 Folio. Reopen to resume in the same group.",
+  ],
+  "standard-tabs": [
+    "24 栏",
+    "24 tabs",
+    "按 End 到最后一栏，再往回切一栏。留意标签和指示条是否对齐。",
+    "Press End and step back one tab. Watch the marker stay aligned.",
+  ],
+  "confirm-dialog": [
+    "长说明",
+    "Long text",
+    "滚到第 24 段。只让说明滚动，确认与取消始终留在原位。",
+    "Read through paragraph 24. Both actions stay in place as the copy scrolls.",
+  ],
+  "side-drawer": [
+    "60 章",
+    "60 chapters",
+    "选第 60 章再打开目录，看看高亮章节停在哪里。",
+    "Choose chapter 60, then reopen the drawer to find the active chapter.",
+  ],
+  "faq-panel": [
+    "长问答",
+    "Long answers",
+    "翻到末尾展开最后一问，长回答可以单独滚动。",
+    "Open the last question. The long answer scrolls independently.",
+  ],
+  breadcrumb: [
+    "12 层",
+    "12 levels",
+    "打开省略的九层路径，选中最后一层，回到两级之前。",
+    "Open the nine hidden levels and choose the last one to go back two levels.",
+  ],
+  "tag-fold": [
+    "48 个标签",
+    "48 tags",
+    "展开余下 45 个标签。滚到末尾，收起入口仍在原位。",
+    "Reveal the other 45 tags and scroll to the end. The collapse control stays put.",
+  ],
+  "loop-gallery": [
+    "60 张图",
+    "60 photos",
+    "从第一张向前翻一张，再收起。缩略图跟到第 60 张。",
+    "Step back from the first photo, then close. The strip follows you to plate 60.",
+  ],
+  "option-search": [
+    "120 项",
+    "120 options",
+    "输入 120 缩小范围，回车确认。再打开时，完整列表回到刚选的颜色。",
+    "Filter by 120 and confirm. Reopen the full list at the selected color.",
+  ],
 };
 export const fieldCases: MotionCase[] = info.map((m) => {
   const name = { zh: m.zh, en: m.en };
@@ -38,7 +88,7 @@ export const fieldCases: MotionCase[] = info.map((m) => {
             {
               id: "stress",
               label: { zh: dense[m.slug][0], en: dense[m.slug][1] },
-              description: m.task,
+              description: { zh: dense[m.slug][2], en: dense[m.slug][3] },
             },
           ]
         : []),
@@ -86,12 +136,8 @@ export const fieldCases: MotionCase[] = info.map((m) => {
             "ms as a base. Transition only changed properties. Reverse from the visible frame, track drags directly and preserve committed actions.",
         sceneId === "stress" && dense[m.slug]
           ? lang === "zh"
-            ? "使用" +
-              dense[m.slug][0] +
-              "的样本，检验末项可达、键盘操作和焦点恢复。"
-            : "Test " +
-              dense[m.slug][1] +
-              ", last item access and focus return."
+            ? "使用" + dense[m.slug][0] + "的样本。" + dense[m.slug][2]
+            : "Test " + dense[m.slug][1] + ". " + dense[m.slug][3]
           : "",
         sceneId === "mono"
           ? lang === "zh"

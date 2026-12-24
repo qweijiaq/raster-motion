@@ -253,13 +253,14 @@ function Playback({
       demo.speedScale ?? 1,
       demo.params.scrollDistance ?? 180,
       () => callback.current(),
+      demo.sceneId,
     );
     return () => {
       observer.disconnect();
       resize.disconnect();
       cancel();
     };
-  }, [demo.slug, demo.speedScale, demo.params.scrollDistance]);
+  }, [demo.slug, demo.sceneId, demo.speedScale, demo.params.scrollDistance]);
   return (
     <div className="guide-layer" aria-hidden inert>
       <div ref={pointer} className="guide-cursor">

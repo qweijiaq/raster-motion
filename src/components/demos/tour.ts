@@ -1,12 +1,15 @@
 // Each stop names a target in the isolated preview. Fractions are relative to
 // that target, so the script follows both localized labels and responsive sizes.
 import routes from "./fields/routes.json";
-interface Stop {
+import { sceneTours } from "./scene-tours";
+export interface Stop {
   selector?: string;
   index?: number;
   x?: number;
   y?: number;
-  action?: "click" | "hover" | "scroll" | "leave" | "drag";
+  action?: "click" | "hover" | "scroll" | "leave" | "drag" | "type";
+  text?: string;
+  horizontal?: boolean;
   progress?: number;
   endY?: number;
   hold?: number;
@@ -83,6 +86,7 @@ export function runTour(
   speed: number,
   scrollDistance: number,
   finish: () => void,
+  sceneId: string,
 ) {
   let frame = 0,
     stopped = false;
@@ -123,7 +127,7 @@ export function runTour(
     previous = undefined;
   }
   async function play() {
-    const guide = tours[slug];
+    const guide = (sceneId === "stress" && sceneTours[slug]) || tours[slug];
     if (!guide) return;
     cursor.style.opacity = "1";
     const ring = root
@@ -139,7 +143,9 @@ export function runTour(
       const bounds = root.getBoundingClientRect();
       if (!bounds.width || !bounds.height) return;
       const target = stop.selector
-        ? root.querySelectorAll<HTMLElement>(stop.selector)[stop.index ?? 0]
+        ? root.querySelectorAll<HTMLElement>(":scope " + stop.selector)[
+            stop.index ?? 0
+          ]
         : root;
       if (!target) return;
       if (previous && previous !== target) clearHover();
@@ -185,6 +191,26 @@ export function runTour(
           );
           target.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
           previous = target;
+        }
+      }
+      if (stop.action === "type" && target instanceof HTMLInputElement) {
+        // Only change the disposable preview. Never focus it or inject global keys.
+        for (const char of stop.text ?? "") {
+          await wait(172 / Math.sqrt(speed));
+          if (stopped || !root.contains(target)) return;
+          target.setRangeText(
+            char,
+            target.value.length,
+            target.value.length,
+            "end",
+          );
+          target.dispatchEvent(
+            new InputEvent("input", {
+              bubbles: true,
+              inputType: "insertText",
+              data: char,
+            }),
+          );
         }
       }
       if (stop.action === "click") {
@@ -245,15 +271,26 @@ export function runTour(
         cursor.dataset.pressed = "false";
       }
       if (stop.action === "scroll") {
-        const page = root.querySelector<HTMLElement>(".magazine");
+        const page = stop.selector
+          ? target
+          : root.querySelector<HTMLElement>(".magazine");
         if (!page) return;
-        const initial = page.scrollTop;
+        const prop = stop.horizontal ? "scrollLeft" : "scrollTop";
+        const initial = page[prop];
+        const extent = !stop.selector
+          ? scrollDistance
+          : stop.horizontal
+            ? page.scrollWidth - page.clientWidth
+            : page.scrollHeight - page.clientHeight;
+        const end = extent * (stop.progress ?? 1);
         cursor.dataset.scroll = "true";
-        await tween(920 / speed, (t) => {
-          page.scrollTop =
-            initial +
-            (scrollDistance * (stop.progress ?? 0) - initial) * ease(t);
-        });
+        await tween(
+          (Math.abs(end - initial) > page.clientHeight * 6 ? 1210 : 920) /
+            speed,
+          (t) => {
+            page[prop] = initial + (end - initial) * ease(t);
+          },
+        );
         cursor.dataset.scroll = "false";
       }
       await tween((stop.hold ?? 440) / speed, (t) => progress(0.5 + 0.5 * t));

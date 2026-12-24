@@ -1,23 +1,12 @@
 const { chromium } = require("playwright-core"),
-  { execSync } = require("child_process"),
+  verifyTemporaryProfile = require("./test-profile.cjs"),
   fs = require("fs"),
   assert = require("node:assert");
 (async () => {
-  const prev = execSync("ps ax -o command", { encoding: "utf8" });
   const b = await chromium.launch({ channel: "chrome" });
-  let line = execSync("ps ax -o command", { encoding: "utf8" })
-    .split("\n")
-    .find(
-      (l) =>
-        !prev.includes(l) &&
-        l.startsWith(
-          "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --",
-        ) &&
-        l.includes("--remote-debugging-pipe"),
-    );
-  let dir = line.match(/--user-data-dir=(\S+)/)[1];
-  console.log(dir, line.includes("--use-mock-keychain"));
+  let dir;
   try {
+    dir = verifyTemporaryProfile();
     let p = await b.newPage({ viewport: { width: 1440, height: 960 } });
     p.setDefaultTimeout(4500);
     const base =
@@ -27,7 +16,6 @@ const { chromium } = require("playwright-core"),
     let q = (s) => p.locator(s),
       click = (s) => q(s).first().click(),
       wait = (ms) => p.waitForTimeout(ms);
-    assert(line.includes("--use-mock-keychain"));
     const mode = async (name) => {
       await p.getByRole("tab", { name, exact: true }).click();
       await wait(260);
@@ -371,6 +359,6 @@ const { chromium } = require("playwright-core"),
     assert.deepEqual(err, []);
   } finally {
     await b.close();
-    console.log("remaining", fs.existsSync(dir));
+    if (dir) assert(!fs.existsSync(dir));
   }
 })();

@@ -1,34 +1,13 @@
 // Run against the app or the unzipped independent reader.
 const { chromium } = require("playwright-core");
-const { execSync } = require("node:child_process"),
+const verifyTemporaryProfile = require("./test-profile.cjs"),
   fs = require("node:fs"),
   assert = require("node:assert/strict");
 (async () => {
-  const prev = execSync("ps ax -o command", { encoding: "utf8" });
   const browser = await chromium.launch({ channel: "chrome" });
   let dir;
   try {
-    if (process.platform === "darwin") {
-      const line = execSync("ps ax -o command", { encoding: "utf8" })
-        .split("\n")
-        .find(
-          (l) =>
-            !prev.includes(l) &&
-            l.startsWith(
-              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --",
-            ) &&
-            l.includes("--remote-debugging-pipe"),
-        );
-      dir = line.match(/--user-data-dir=(\S+)/)[1];
-      assert(
-        [
-          "--use-mock-keychain",
-          "--no-first-run",
-          "--no-default-browser-check",
-        ].every((flag) => line.includes(flag)),
-      );
-      console.log(dir, "temporary profile");
-    }
+    dir = verifyTemporaryProfile();
     const p = await browser.newPage({ viewport: { width: 1366, height: 768 } });
     p.setDefaultTimeout(5000);
     const errors = [];

@@ -14,7 +14,7 @@ pnpm run build:kits
 pnpm dev -H 127.0.0.1 -p 4527
 ```
 
-打开 [127.0.0.1:4527](http://127.0.0.1:4527/)。首页有 108 个精选案例，搜索和完整目录覆盖 209 个案例。
+打开 [127.0.0.1:4527](http://127.0.0.1:4527/)。首页精选 60 个案例，包含 26 个通用组件、25 个交互模式和 9 个实验交互。搜索、收藏与完整目录覆盖全部 209 个案例，原来的链接仍然有效。
 
 首次开发时先运行 `build:kits`，以便专题源码包和组件素材包可以直接下载。修改相关源码或素材后，重新生成下载包即可。生产构建会自动执行这一步。
 
@@ -36,20 +36,20 @@ pnpm start -H 127.0.0.1 -p 4527
 
 ### 内容增多时
 
-下列案例都有第三个场景。切换场景即可试用，不需要手动调整参数。
+下列案例都有第三个场景。点播放可以看到演示怎样处理长内容，随时可以接手操作。分享链接和完整示例都保留当前场景。例如打开[含 120 项的选择框](http://127.0.0.1:4527/motion/simple-select?scene=stress)，接收者可以从相同的样本开始试用。链接不携带你输入的文字或临时选中的值。
 
 | 案例 | 可验证的行为 |
 | --- | --- |
-| [工具分组](http://127.0.0.1:4527/#case-tool-cluster) | 18 个工具分为三组，选中「页码」再打开，仍停在「页面」组 |
-| [标签页](http://127.0.0.1:4527/#case-standard-tabs) | 在 24 栏之间用方向键、Home 和 End 切换，指示条跟随选中项 |
-| [选择框](http://127.0.0.1:4527/#case-simple-select)与[可搜索下拉框](http://127.0.0.1:4527/#case-option-search) | 在 120 项中定位、搜索和确认末项 |
-| [确认弹窗](http://127.0.0.1:4527/#case-confirm-dialog)与[侧边抽屉](http://127.0.0.1:4527/#case-side-drawer) | 滚动 24 段说明或选择第 60 章，检查底部操作和返回焦点 |
-| [手风琴](http://127.0.0.1:4527/#case-faq-panel)与[面包屑](http://127.0.0.1:4527/#case-breadcrumb) | 展开第 12 条回答，从 12 层路径跳回中间层级 |
-| [折叠标签](http://127.0.0.1:4527/#case-tag-fold)与[循环看图](http://127.0.0.1:4527/#case-loop-gallery) | 展开 48 个标签中的隐藏项，在 60 张图的首尾之间切换 |
+| [工具分组](http://127.0.0.1:4527/motion/tool-cluster?scene=stress) | 18 个工具分为三组，选中「页码」再打开，仍停在「页面」组 |
+| [标签页](http://127.0.0.1:4527/motion/standard-tabs?scene=stress) | 在 24 栏之间用方向键、Home 和 End 切换，指示条跟随选中项 |
+| [选择框](http://127.0.0.1:4527/motion/simple-select?scene=stress)与[可搜索下拉框](http://127.0.0.1:4527/motion/option-search?scene=stress) | 在 120 项中定位、搜索和确认末项 |
+| [确认弹窗](http://127.0.0.1:4527/motion/confirm-dialog?scene=stress)与[侧边抽屉](http://127.0.0.1:4527/motion/side-drawer?scene=stress) | 滚动 24 段说明或选择第 60 章，检查底部操作和返回焦点 |
+| [手风琴](http://127.0.0.1:4527/motion/faq-panel?scene=stress)与[面包屑](http://127.0.0.1:4527/motion/breadcrumb?scene=stress) | 展开第 12 条回答，从 12 层路径跳回中间层级 |
+| [折叠标签](http://127.0.0.1:4527/motion/tag-fold?scene=stress)与[循环看图](http://127.0.0.1:4527/motion/loop-gallery?scene=stress) | 展开 48 个标签中的隐藏项，在 60 张图的首尾之间切换 |
 
 ## 专题
 
-每个专题把相关组件放在一个能从头用到尾的场景里。进入「拆解」查看交互细节，进入「源码」查看实现或下载独立的 Vite 项目。
+每个专题把相关组件放在一个能从头用到尾的场景里。例如在[光与影](http://127.0.0.1:4527/topics/photography)中点开一张缩略图，进入「拆解」会直接看到「从缩略图展开」。切到「源码」可查看对应实现，回到「体验」仍能接着看这张照片。Markdown 专题会根据刚操作的正文元素和阅读位置定位样张。
 
 | 专题 | 可以尝试的操作 |
 | --- | --- |
@@ -69,6 +69,11 @@ pnpm start -H 127.0.0.1 -p 4527
 | 命令 | 检查内容 |
 | --- | --- |
 | `pnpm run lint` | TypeScript 类型检查，实际执行 `tsc --noEmit` |
+| `pnpm run check:edition` | 精选顺序、分类、目录、别名搜索与旧收藏 |
+| `pnpm run check:scenes` | 10 个长内容场景的演示终点、分享链接和复制示例，可设置 `WIDTH=360` 检查窄屏 |
+| `pnpm run check:journeys` | 六个专题的操作、拆解定位、返回状态和窄屏布局，包含五个专题的源码定位与复制 |
+| `pnpm run check:motion` | 快速划过、悬停接管、直接按下、拖动、反向切换和拒绝剪贴板时的手动复制 |
+| `pnpm run check:focus` | 深浅主题下的输入焦点、键盘操作、禁用状态和强制色彩模式 |
 | `pnpm run check:density` | 10 个案例的窄屏浅色、宽屏深色操作，以及六个专题的内容和源码操作 |
 | `node scripts/check-tours.cjs` | 209 个案例的默认演示步骤和事件，结果写入 `tour-check.json` |
 | `node scripts/check-essentials.cjs` | 常用控件的手动操作路径和移动端深色布局 |

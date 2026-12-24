@@ -841,3 +841,52 @@
     scroll-behavior: smooth;
   }
 }
+
+/* Keep the reading cue on the same baseline as the chapter actions. */
+.study-cue {
+  display: inline-block;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-cue {
+    animation: cue-arrive 280ms var(--glide) both;
+  }
+  .source-desk pre mark {
+    animation: source-focus 0.48s ease-out both;
+  }
+}
+@keyframes cue-arrive {
+  from {
+    opacity: 0.42;
+    transform: translateY(3px);
+  }
+}
+@keyframes source-focus {
+  from {
+    background-color: transparent;
+  }
+}
+.source-desk pre mark {
+  color: var(--ink-primary);
+  background: color-mix(in srgb, var(--ink-primary) 9%, transparent);
+  display: block;
+  min-width: 100%;
+  width: max-content;
+  padding-block: 6px;
+}
+@media (max-width: 760px) {
+  .study-actions {
+    column-gap: 15px;
+  }
+}
+
+.source-desk pre:has(mark) {
+  color: var(--quiet);
+}
+.source-back {
+  color: var(--ink-primary);
+}
+.source-back:hover,
+.source-back:focus-visible {
+  color: var(--hot);
+}

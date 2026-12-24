@@ -1,27 +1,15 @@
 const { chromium } = require("playwright-core"),
-  { execSync } = require("child_process"),
+  verifyProfile = require("./test-profile.cjs"),
   fs = require("fs"),
   assert = require("node:assert");
 (async () => {
   const b = await chromium.launch({ channel: "chrome" });
   let dir;
   try {
-    if (process.platform === "darwin") {
-      const line = execSync("ps ax -o command", { encoding: "utf8" })
-        .split("\n")
-        .find(
-          (l) =>
-            l.startsWith(
-              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --",
-            ) && l.includes("--remote-debugging-pipe"),
-        );
-      assert(line?.includes("--use-mock-keychain"));
-      dir = line.match(/--user-data-dir=(\S+)/)[1];
-      console.log("Chrome mock keychain, temporary profile", dir);
-    }
-    let p = await b.newPage({ viewport: { width: 1440, height: 4350 } });
+    dir = verifyProfile();
+    let p = await b.newPage({ viewport: { width: 1440, height: 1080 } });
     p.setDefaultTimeout(4500);
-    const base = "http://127.0.0.1:4527";
+    const base = "http://127.0.0.1:" + (process.env.PORT || 4527);
     let err = [];
     p.on("pageerror", (e) => err.push(e.message));
     let q = (s) => p.locator(s),
@@ -64,7 +52,11 @@ const { chromium } = require("playwright-core"),
     await jump(book.trim(), '[aria-label="3 列"]');
     await click(book + ".guide-button");
     await wait(400);
-    await q(book + ".stage").hover();
+    // Use consecutive pointer moves. Locator auto-wait here can consume
+    // the entire dwell interval on a busy host.
+    const stage = q(book + ".stage");
+    const box = await stage.boundingBox();
+    await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await p.mouse.move(1, 1);
     await wait(200);
     assert.equal(await q(book + ".guide-preview").count(), 1);
@@ -109,7 +101,7 @@ const { chromium } = require("playwright-core"),
       });
     });
     await click(book + ".caption");
-    const copy = q(".sheet aside button.w-full");
+    const copy = q(".sheet .take-code");
     await copy.click();
     await wait(1050);
     await copy.click();

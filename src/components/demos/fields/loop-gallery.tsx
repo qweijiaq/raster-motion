@@ -60,9 +60,12 @@ export default function Field({
   const [page, turnPage] = useState(0);
   const album = [
     ...originals,
-    ...["lake", "hills", "valley", "museum", "tower", "home"].map(
-      (name) => "/plates/" + name + ".jpg",
-    ),
+    "/plates/lake.jpg",
+    "/plates/hills.jpg",
+    "/plates/valley.jpg",
+    "/plates/museum.jpg",
+    "/plates/tower.jpg",
+    "/plates/home.jpg",
   ];
   const images =
     sceneId === "stress"
@@ -271,11 +274,17 @@ export default function Field({
                       <button
                         style={{ fontSize: "5cqw", width: "8cqw" }}
                         aria-label={t("上一张", "Previous")}
+                        data-prev-photo
                         onClick={() => cycle(-1)}
                       >
                         ←
                       </button>
-                      <span>0{n} / 03</span>
+                      {!many && (
+                        <span>
+                          {String(n).padStart(2, "0")} /{" "}
+                          {String(views.length).padStart(2, "0")}
+                        </span>
+                      )}
                       <button
                         style={{
                           fontSize: "5cqw",
@@ -290,6 +299,7 @@ export default function Field({
                     </>
                   )}
                   <button
+                    data-close-photo
                     ref={closeButton}
                     style={{ ...control, marginLeft: "3cqw" }}
                     onClick={shut}

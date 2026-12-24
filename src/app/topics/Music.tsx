@@ -1,7 +1,7 @@
 "use client";
 import { useLayoutEffect, useEffect, useState, useRef } from "react";
 import { Groove, pad } from "./Art";
-import { Track } from "./Controls";
+import { Track, type ExampleProps } from "./Controls";
 import "./Music.css";
 type Song = { name: string; src: string; lines?: string[]; times?: number[] };
 const samples: Song[] = [
@@ -28,7 +28,7 @@ const samples: Song[] = [
 ];
 const clock = (t: number) =>
   pad(Math.floor(t / 60)) + ":" + pad(Math.floor(t % 60));
-export default function Music({ lesson = -1 }: { lesson?: number }) {
+export default function Music({ lesson = -1, onStudy }: ExampleProps) {
   const [songs, queue] = useState(samples),
     [at, select] = useState(0),
     [playing, play] = useState(false),
@@ -156,6 +156,7 @@ export default function Music({ lesson = -1 }: { lesson?: number }) {
   function shift(i: number, d: number) {
     const j = i + d;
     if (j < 0 || j >= songs.length) return;
+    onStudy?.(7);
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       rows.current?.querySelectorAll(".track-row").forEach((row, k) => {
         if (k !== i && k !== j) return;
@@ -203,7 +204,12 @@ export default function Music({ lesson = -1 }: { lesson?: number }) {
       <div className="deck" inert={lesson === 6}>
         <div className="issue-row">
           <small>RASTER　/　{pad(at + 1)}</small>
-          <button onClick={() => shrink(!compact)}>
+          <button
+            onClick={() => {
+              shrink(!compact);
+              onStudy?.(4);
+            }}
+          >
             {compact ? "展开 ↗" : "迷你播放 ↘"}
           </button>
         </div>
@@ -241,7 +247,10 @@ export default function Music({ lesson = -1 }: { lesson?: number }) {
             value={time}
             step={0.1}
             desc={clock(time)}
-            set={seek}
+            set={(t) => {
+              seek(t);
+              onStudy?.(1);
+            }}
           >
             {bars.length ? (
               <div className="audio-bars">
@@ -271,7 +280,11 @@ export default function Music({ lesson = -1 }: { lesson?: number }) {
           <button
             className="play-record"
             aria-label={playing ? "暂停" : "播放"}
-            onClick={() => (playing ? audio.current?.pause() : start())}
+            onClick={() => {
+              onStudy?.(0);
+              if (playing) audio.current?.pause();
+              else start();
+            }}
           >
             <svg viewBox="0 0 22 20">
               <path
@@ -289,13 +302,20 @@ export default function Music({ lesson = -1 }: { lesson?: number }) {
           </button>
         </div>
         <div className="gain">
-          <button aria-pressed={silent} onClick={() => mute(!silent)}>
+          <button
+            aria-pressed={silent}
+            onClick={() => {
+              mute(!silent);
+              onStudy?.(3);
+            }}
+          >
             {silent ? "恢复" : "静音"}
           </button>
           <Track
             label="音量"
             value={silent ? 0 : gain}
             set={(n) => {
+              onStudy?.(3);
               volume(n);
               mute(false);
             }}
@@ -322,6 +342,7 @@ export default function Music({ lesson = -1 }: { lesson?: number }) {
               if (tracks.length) {
                 const all = [...songs, ...tracks];
                 queue(all);
+                onStudy?.(2);
                 go(songs.length, all, false);
               }
               e.target.value = "";
@@ -370,6 +391,7 @@ export default function Music({ lesson = -1 }: { lesson?: number }) {
               key={i}
               aria-current={active === i}
               onClick={() => {
+                onStudy?.(5);
                 seek(song.times![i]);
                 start();
               }}
