@@ -32,6 +32,10 @@ export default async function Issue({ params }: Props) {
   const names = [
     files[issue] + ".tsx",
     ...(issue === "gesture" ? ["gesture-physics.ts"] : []),
+    ...(issue === "grid" ? ["grid-math.ts"] : []),
+    ...(issue === "color" ? ["color-science.ts"] : []),
+    ...(issue === "time" ? ["time-rhythm.ts"] : []),
+    ...(issue === "feedback" ? ["feedback-machine.ts"] : []),
     "Art.tsx",
     "Controls.tsx",
     ...(withScore.has(issue) ? ["Score.tsx"] : []),
