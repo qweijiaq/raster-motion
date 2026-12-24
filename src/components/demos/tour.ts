@@ -54,6 +54,25 @@ export const tours: Record<string, Stop[]> = {
     { selector: ".fr2-presets button", index: 1, action: "click", hold: 620 },
     { selector: ".fr2-presets button", index: 0, action: "click", hold: 640 },
   ],
+  "dog-ear-bookmark": [
+    { selector: ".de2-hotspot", action: "hover", hold: 600 },
+    { selector: ".de2-hotspot", action: "click", hold: 900 },
+    { selector: ".de2-hotspot", action: "click", hold: 640 },
+  ],
+  "hold-to-seal": [
+    { selector: ".hs-btn", action: "click", hold: 900 },
+  ],
+  "magnetic-dock": [
+    { selector: ".md-item", index: 1, action: "hover", hold: 420 },
+    { selector: ".md-item", index: 3, action: "hover", hold: 480 },
+    { selector: ".md-item", index: 4, action: "click", hold: 680 },
+    { ...leave, x: 0.5, y: 0.12 },
+  ],
+  "prism-dimmer": [
+    { selector: ".pd-stops button", index: 2, action: "click", hold: 740 },
+    { selector: ".pd-stops button", index: 0, action: "click", hold: 740 },
+    { selector: ".pd-stops button", index: 1, action: "click", hold: 620 },
+  ],
   "wave-scrub": [drag(38 / 184, 0.77), drag(0.77, 0.34)],
   "precision-dial": [drag(8 / 36, 0.84), drag(0.84, 0.25)],
   "resizable-rail": [drag(0.5, 0.47), tap(0), tap(0)],

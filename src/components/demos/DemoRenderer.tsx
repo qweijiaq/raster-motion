@@ -8,6 +8,10 @@ import { YearbookCalendarDemo } from "./YearbookCalendarDemo";
 import { TicketTearDemo } from "./TicketTearDemo";
 import { IndexCardsDemo } from "./IndexCardsDemo";
 import { FocusRingDemo } from "./FocusRingDemo";
+import { DogEarBookmarkDemo } from "./DogEarBookmarkDemo";
+import { HoldToSealDemo } from "./HoldToSealDemo";
+import { MagneticDockDemo } from "./MagneticDockDemo";
+import { PrismDimmerDemo } from "./PrismDimmerDemo";
 import React, { Suspense } from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -105,6 +109,38 @@ export function DemoRenderer({
           {...{ lang, sceneId, speedScale, reducedMotion }}
           duration={params.duration}
           aperture={params.aperture}
+        />
+      );
+    case "dog-ear-bookmark":
+      return (
+        <DogEarBookmarkDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          fold={params.fold}
+        />
+      );
+    case "hold-to-seal":
+      return (
+        <HoldToSealDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          recoil={params.recoil}
+        />
+      );
+    case "magnetic-dock":
+      return (
+        <MagneticDockDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          boost={params.boost}
+        />
+      );
+    case "prism-dimmer":
+      return (
+        <PrismDimmerDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          elastic={params.elastic}
         />
       );
     case "vinyl-sleeve":

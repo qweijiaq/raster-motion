@@ -75,7 +75,7 @@ function study(info: {
     buildCode: ({ source, lang, params, sceneId }) => {
       if (!source) throw new Error("Missing study source");
       return source.replace(
-        /(lang|sceneId|duration|spread|thickness|travel|depth|threshold|aperture)\s*=\s*("[^"]+"|\d+)/g,
+        /(lang|sceneId|duration|spread|thickness|travel|depth|threshold|aperture|fold|recoil|boost|elastic)\s*=\s*("[^"]+"|\d+)/g,
         (part, k) => {
           const x = ({ lang, sceneId, ...params } as Record<string, unknown>)[
             k
@@ -284,5 +284,121 @@ export const focusRingCase = study({
   avoid: text(
     "Forms that require exact multi-digit numeric input.",
     "要求精确输入多位数字的工程表单。",
+  ),
+});
+export const dogEarBookmarkCase = study({
+  id: "CRAFT-05",
+  slug: "dog-ear-bookmark",
+  category: "control",
+  title: text("Folded Leaf", "折角书签"),
+  hint: text("Hover, drag, or click the corner", "悬停、拖动或点击折下书角"),
+  task: text(
+    "Bookmark a reading page by folding down its top-right corner with real diagonal crease shading instead of toggling a flat star.",
+    "通过直接折下右上书角来收藏页面，保留纸背反面与折痕阴影，替代冰冷的图标涂色。",
+  ),
+  how: text(
+    "Clip the page polygon diagonally while growing a shaded paper-back flap and radial crease shadow. Hover peeks at 36%, drag maps continuously, releasing below 42% springs flat, clicking commits the fold.",
+    "用对角 clip-path 与渐变纸背三角同步折合，悬停轻掀 36%，拖拽实时跟随，未过 42% 弹性抚平，点击锁定折角与底部页码红点。",
+  ),
+  scenes: [
+    ["paper", "Cotton leaf", "棉纸白页"],
+    ["obsidian", "Night leaf", "暗色页张"],
+  ],
+  duration: 440,
+  second: ["fold", "Fold depth", "折角尺寸", "cqw", 12, 26, 19],
+  use: text(
+    "Editorial readers, saved essays, and printable notes.",
+    "长文阅读器、文章收藏与电子书签。",
+  ),
+  avoid: text(
+    "Dense table rows where corners clip neighboring controls.",
+    "空间极度拥挤、容易遮挡相邻控件的表格行。",
+  ),
+});
+export const holdToSealCase = study({
+  id: "CRAFT-06",
+  slug: "hold-to-seal",
+  category: "feedback",
+  title: text("Hold to Seal", "长按确认"),
+  hint: text("Press and hold to confirm, release to cancel", "长按蓄力确认，提前松手回弹"),
+  task: text(
+    "Replace accidental-click popups with a smooth hold-to-confirm pill that fills continuously and recoils if you let go early.",
+    "用连续蓄力的长按按钮替代打断心流的二次弹窗，提前松手平滑回弹，满格瞬间扩散光环并落定勾选。",
+  ),
+  how: text(
+    "Drive progress from 0 to 1 in rAF while pressing pointer or Space/Enter. Sync both the pill fill and circular progress ring. Release before 1 to smoothly unwind; reach 1 to trigger a crisp expanding halo and checkmark.",
+    "按住期间用 rAF 连续推进填充条与圆环进度。未满松手按阻尼曲线平滑回退；满格时触发一圈克制的扩散光环与状态灯切换。",
+  ),
+  scenes: [
+    ["publish", "Publish", "发布确认"],
+    ["delete", "Destructive", "危险删除"],
+  ],
+  duration: 860,
+  second: ["recoil", "Release recoil", "回弹时长", "ms", 120, 500, 260],
+  use: text(
+    "Irreversible publishes, deletions, and financial commits.",
+    "发布、永久删除、转账等高风险防误触确认。",
+  ),
+  avoid: text(
+    "Everyday toggles that users click dozens of times in a row.",
+    "需要连续快速点击的日常高频操作。",
+  ),
+});
+export const magneticDockCase = study({
+  id: "CRAFT-07",
+  slug: "magnetic-dock",
+  category: "nav",
+  title: text("Magnetic Dock", "磁吸工具坞"),
+  hint: text("Glide across icons for proximity lift", "划过图标感受高斯放大"),
+  task: text(
+    "A floating porcelain tool dock where icons swell smoothly along a Gaussian curve around the cursor and snap back on leave.",
+    "悬浮瓷白工具坞，光标划过时周围图标按高斯钟形曲线平滑放大抬升，移开柔和归位。",
+  ),
+  how: text(
+    "Compute normalized pointer distance to each icon slot and map exp(-d² / 1.35) to scale, liftY, and soft depth shadow. Leave restores resting state smoothly; click commits selection and active dot.",
+    "根据指针到各图标中心的距离实时计算高斯衰减权重，驱动缩放、上提与投影同步变化。移出后柔和归位，点击切换选中态与指示点。",
+  ),
+  scenes: [
+    ["light", "Porcelain", "瓷白浅色"],
+    ["dark", "Anodized", "暗色金属"],
+  ],
+  duration: 320,
+  second: ["boost", "Magnification", "放大倍率", "%", 20, 75, 46],
+  use: text(
+    "Compact creative toolbars and floating app docks.",
+    "创意软件底栏、快捷工具坞与编辑器导航。",
+  ),
+  avoid: text(
+    "Long text navigation links where scale shifts hurt scanning.",
+    "以长文字为主的常规顶部导航栏。",
+  ),
+});
+export const prismDimmerCase = study({
+  id: "CRAFT-08",
+  slug: "prism-dimmer",
+  category: "control",
+  title: text("Elastic Dimmer", "橡皮筋调光"),
+  hint: text("Drag vertically and pull past 0% or 100%", "上下拖动，越界拉出阻尼弹性"),
+  task: text(
+    "A tactile vertical dimmer column with real rubber-band overscroll stretch past its min and max bounds.",
+    "像控制中心一样的垂直调光柱，拖到 0% 或 100% 之外仍能拉出柔和橡皮筋形变并弹性归位。",
+  ),
+  how: text(
+    "Map vertical drag directly to 0–100% fill height, ambient glow, and sun icon scale/rotation. Past bounds, apply opposing scaleY stretch and scaleX compression anchored at the opposite end, rebounding via spring curve on release.",
+    "垂直拖拽实时映射填充高度、环境柔光与太阳图标微旋转。越界时以对侧边缘为锚点施加纵向拉伸与横向微收，松手按弹簧曲线回弹。",
+  ),
+  scenes: [
+    ["studio", "Studio white", "影棚白光"],
+    ["warm", "Warm amber", "暗房暖光"],
+  ],
+  duration: 380,
+  second: ["elastic", "Overscroll", "越界弹性", "%", 4, 18, 10],
+  use: text(
+    "Volume, brightness, opacity, and tactile touch sliders.",
+    "亮度、音量、透明度等需要手感边界反馈的连续调节器。",
+  ),
+  avoid: text(
+    "Ultra-precise engineering values needing decimal typing.",
+    "需要键盘输入多位小数的精确参数框。",
   ),
 });

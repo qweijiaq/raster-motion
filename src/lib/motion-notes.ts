@@ -167,6 +167,37 @@ const notes: Record<string, string[]> = {
     "blur(7px)",
     "blur(0px)",
   ],
+  "dog-ear-bookmark": [
+    "悬停右上角轻掀预览，拖动过 42% 锁定折角，松手未满自动抚平。",
+    "Hover to peek, drag past 42% to lock the dog-ear fold, or release early to smooth flat.",
+    "clip-path",
+    "polygon(0 0, 100% 0, 100% 0, 100% 100%, 0 100%)",
+    "polygon(0 0, 65% 0, 100% 25%, 100% 100%, 0 100%)",
+  ],
+  "hold-to-seal": [
+    "长按期间填充条与圆环同步推进，提前松手阻尼回退，满格触发扩散光环。",
+    "Fill and ring advance together; early release unwinds smoothly while completion bursts a halo.",
+    "transform",
+    "scaleX(0)",
+    "scaleX(1)",
+    "0% 50%",
+  ],
+  "magnetic-dock": [
+    "光标划过工具坞时周围图标按高斯钟形曲线同步放大抬升，移开柔和归位。",
+    "Icons swell smoothly along a Gaussian curve around the cursor and settle softly on exit.",
+    "transform",
+    "translateY(0) scale(1)",
+    "translateY(-3.8cqw) scale(1.46)",
+    "50% 100%",
+  ],
+  "prism-dimmer": [
+    "拖动超过 0% 或 100% 时整根调光柱产生橡皮筋拉伸形变，松手弹性归位。",
+    "Pull past 0% or 100% to feel rubber-band stretch anchored to the opposite end.",
+    "transform",
+    "scale(1, 1)",
+    "scale(0.96, 1.1)",
+    "50% 100%",
+  ],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

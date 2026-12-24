@@ -8,6 +8,10 @@ import {
   ticketTearCase,
   indexCardsCase,
   focusRingCase,
+  dogEarBookmarkCase,
+  holdToSealCase,
+  magneticDockCase,
+  prismDimmerCase,
 } from "./studies";
 import { baselineRevealCase } from "./baseline-reveal";
 import { typographicInversionCase } from "./typographic-inversion";
@@ -26,6 +30,10 @@ export const MOTION_CASES: MotionCase[] = [
   ticketTearCase,
   indexCardsCase,
   focusRingCase,
+  dogEarBookmarkCase,
+  holdToSealCase,
+  magneticDockCase,
+  prismDimmerCase,
   vinylCase,
   swissRedRailCase,
   fanCase,
