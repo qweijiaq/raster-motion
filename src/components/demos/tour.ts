@@ -170,6 +170,53 @@ export const tours: Record<string, Stop[]> = {
     { selector: ".ol-tabs button", index: 2, action: "click", hold: 760 },
     { selector: ".ol-tabs button", index: 1, action: "click", hold: 680 },
   ],
+  "tactile-select": [
+    { selector: ".tsel-opt", index: 2, action: "hover", hold: 520 },
+    { selector: ".tsel-opt", index: 2, action: "click", hold: 660 },
+    { selector: ".tsel-trigger", action: "click", hold: 620 },
+  ],
+  "curtain-compare": [
+    { selector: ".cc-presets button", index: 0, action: "click", hold: 700 },
+    { selector: ".cc-presets button", index: 2, action: "click", hold: 700 },
+    { selector: ".cc-presets button", index: 1, action: "click", hold: 620 },
+  ],
+  "waveform-scrub": [
+    { x: 0.35, y: 0.56, action: "hover", hold: 520 },
+    { x: 0.68, y: 0.56, action: "hover", hold: 520 },
+    { selector: ".ws-play", action: "click", hold: 900 },
+  ],
+  "avatar-fan": [
+    { selector: ".af-disc", index: 0, action: "hover", hold: 500 },
+    { selector: ".af-disc", index: 3, action: "hover", hold: 500 },
+    { selector: ".af-disc", index: 1, action: "click", hold: 620 },
+  ],
+  "book-cover-open": [
+    { selector: ".bco-cover", action: "hover", hold: 620 },
+    { selector: ".bco-cover", action: "click", hold: 1000 },
+    { selector: ".bco-btn", action: "click", hold: 680 },
+  ],
+  "tag-overflow": [
+    { selector: ".to-more", action: "click", hold: 840 },
+    { selector: ".to-more", action: "click", hold: 660 },
+  ],
+  "password-shutter": [
+    { selector: ".ps2-eye", action: "click", hold: 860 },
+    { selector: ".ps2-eye", action: "click", hold: 680 },
+  ],
+  "floating-confirm": [
+    { selector: ".fc2-trigger", action: "click", hold: 820 },
+    { selector: ".fc2-ok", action: "click", hold: 760 },
+    { selector: ".fc2-undo", action: "click", hold: 620 },
+  ],
+  "metric-bars": [
+    { selector: ".mb2-seg button", index: 1, action: "click", hold: 760 },
+    { selector: ".mb2-col", index: 5, action: "click", hold: 640 },
+    { selector: ".mb2-seg button", index: 0, action: "click", hold: 640 },
+  ],
+  "split-pane-drag": [
+    { selector: ".spd-toggle", action: "click", hold: 740 },
+    { selector: ".spd-toggle", action: "click", hold: 700 },
+  ],
   "wave-scrub": [drag(38 / 184, 0.77), drag(0.77, 0.34)],
   "precision-dial": [drag(8 / 36, 0.84), drag(0.84, 0.25)],
   "resizable-rail": [drag(0.5, 0.47), tap(0), tap(0)],

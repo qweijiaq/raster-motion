@@ -34,6 +34,16 @@ import { GaugeMeterDemo } from "./GaugeMeterDemo";
 import { EnvelopeSealDemo } from "./EnvelopeSealDemo";
 import { KeycapPressDemo } from "./KeycapPressDemo";
 import { OrbitLoaderDemo } from "./OrbitLoaderDemo";
+import { TactileSelectDemo } from "./TactileSelectDemo";
+import { CurtainCompareDemo } from "./CurtainCompareDemo";
+import { WaveformScrubDemo } from "./WaveformScrubDemo";
+import { AvatarFanDemo } from "./AvatarFanDemo";
+import { BookCoverOpenDemo } from "./BookCoverOpenDemo";
+import { TagOverflowDemo } from "./TagOverflowDemo";
+import { PasswordShutterDemo } from "./PasswordShutterDemo";
+import { FloatingConfirmDemo } from "./FloatingConfirmDemo";
+import { MetricBarsDemo } from "./MetricBarsDemo";
+import { SplitPaneDragDemo } from "./SplitPaneDragDemo";
 import React, { Suspense } from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -339,6 +349,86 @@ export function DemoRenderer({
           {...{ lang, sceneId, speedScale, reducedMotion }}
           duration={params.duration}
           speed={params.speed}
+        />
+      );
+    case "tactile-select":
+      return (
+        <TactileSelectDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
+    case "curtain-compare":
+      return (
+        <CurtainCompareDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          snap={params.snap}
+        />
+      );
+    case "waveform-scrub":
+      return (
+        <WaveformScrubDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          amp={params.amp}
+        />
+      );
+    case "avatar-fan":
+      return (
+        <AvatarFanDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          spread={params.spread}
+        />
+      );
+    case "book-cover-open":
+      return (
+        <BookCoverOpenDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          depth={params.depth}
+        />
+      );
+    case "tag-overflow":
+      return (
+        <TagOverflowDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
+    case "password-shutter":
+      return (
+        <PasswordShutterDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
+    case "floating-confirm":
+      return (
+        <FloatingConfirmDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          blur={params.blur}
+        />
+      );
+    case "metric-bars":
+      return (
+        <MetricBarsDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
+    case "split-pane-drag":
+      return (
+        <SplitPaneDragDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          detent={params.detent}
         />
       );
     case "vinyl-sleeve":

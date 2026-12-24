@@ -75,7 +75,7 @@ function study(info: {
     buildCode: ({ source, lang, params, sceneId }) => {
       if (!source) throw new Error("Missing study source");
       return source.replace(
-        /(lang|sceneId|duration|spread|thickness|travel|depth|threshold|aperture|fold|recoil|boost|elastic|stagger|stretch|tilt|sweep|sheen|width|fine|shake|angle|pull|gap|lift|radius|scale|overshoot|rise|speed)\s*=\s*("[^"]+"|\d+)/g,
+        /(lang|sceneId|duration|spread|thickness|travel|depth|threshold|aperture|fold|recoil|boost|elastic|stagger|stretch|tilt|sweep|sheen|width|fine|shake|angle|pull|gap|lift|radius|scale|overshoot|rise|speed|snap|amp|blur|detent)\s*=\s*("[^"]+"|\d+)/g,
         (part, k) => {
           const x = ({ lang, sceneId, ...params } as Record<string, unknown>)[
             k
@@ -943,4 +943,234 @@ export const orbitLoaderCase = study({
   second: ["speed", "Orbit speed", "公转速度", "%", 50, 180, 100],
   use: text("Lightweight sync indicators and stateful progress badges.", "轻量同步状态与任务完成过渡。"),
   avoid: text("Long downloads where users need exact percentage ETAs.", "需要精确百分比与剩余时间的大文件下载。"),
+});
+export const tactileSelectCase = study({
+  id: "CRAFT-31",
+  slug: "tactile-select",
+  category: "control",
+  title: text("Gliding Select", "丝滑下拉框"),
+  hint: text("Open menu and glide across options", "展开菜单并划过选项感受高亮跟随"),
+  task: text(
+    "A tactile reimagining of the select menu with a gliding pill highlight, spring unfold, and staggered option arrival.",
+    "重塑经典下拉菜单：选项胶囊连续跟随光标，菜单弹性展开并逐项错峰落位。",
+  ),
+  how: text(
+    "Unfold the menu from its top edge while translating one shared highlight pill continuously between hovered rows.",
+    "菜单从顶边弹性展开，共享高亮底块在选项之间连续平移追踪，选中项保留红勾标记。",
+  ),
+  scenes: [
+    ["light", "Porcelain", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 320,
+  second: ["stagger", "Option stagger", "逐项错峰", "ms", 0, 60, 28],
+  use: text("Compact single-choice dropdowns and timezone/locale pickers.", "轻量单选菜单与城市/时区选择器。"),
+  avoid: text("Very long lists exceeding 20 items without search.", "超过 20 项且无搜索能力的长列表。"),
+});
+export const curtainCompareCase = study({
+  id: "CRAFT-32",
+  slug: "curtain-compare",
+  category: "media",
+  title: text("Poster Curtain", "同位擦看"),
+  hint: text("Drag the center handle or tap a preset", "拖动中线或点击预设百分比对比"),
+  task: text(
+    "Drag a frosted circular handle to wipe smoothly between aligned wireframe grid and finished Swiss composition.",
+    "拖动磨砂圆钮在完全对齐的网格线稿与成品海报间无缝擦看。",
+  ),
+  how: text(
+    "Clip the top aligned SVG layer via inset() matched to the hairline divider and floating circular handle.",
+    "通过 clip-path inset 与中线圆钮同步裁切前景图层，支持拖拽与预设平滑过渡。",
+  ),
+  scenes: [
+    ["blueprint", "Wireframe", "线稿对照"],
+    ["darkroom", "Darkroom", "暗房反相"],
+  ],
+  duration: 360,
+  second: ["snap", "Initial split", "初始位置", "%", 15, 85, 50],
+  use: text("Before/after design comparisons, photo retouching, and dark/light previews.", "前后对比、修图对照与线稿/成品展示。"),
+  avoid: text("Images with different aspect ratios or misaligned subjects.", "构图未对齐或尺寸比例不同的两张图。"),
+});
+export const waveformScrubCase = study({
+  id: "CRAFT-33",
+  slug: "waveform-scrub",
+  category: "media",
+  title: text("Gaussian Waveform", "高斯波形条"),
+  hint: text("Glide, drag, or press play", "划过波形放大、拖拽定位或点击播放"),
+  task: text(
+    "Audio bars gently swell along a Gaussian curve around the cursor while dragging smoothly seeks playback.",
+    "光标划过时周围音柱按高斯曲线柔和抬高，拖拽实时定位并同步播放进度。",
+  ),
+  how: text(
+    "Compute exp(-d²) proximity scale per bar on hover while mapping drag position directly to played highlight and vermilion playhead.",
+    "基于光标距离实时计算高斯缩放倍率，播放进度点亮已播音柱并以红线标出当前位置。",
+  ),
+  scenes: [
+    ["light", "Porcelain", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 280,
+  second: ["amp", "Wave lift", "悬停抬高", "%", 8, 48, 26],
+  use: text("Voice notes, podcasts, and compact media scrubbers.", "语音备忘录、播客与轻量音频播放器。"),
+  avoid: text("Silent static lists without time-based playback.", "不包含时间轴播放的静态条目。"),
+});
+export const avatarFanCase = study({
+  id: "CRAFT-34",
+  slug: "avatar-fan",
+  category: "control",
+  title: text("Parting Avatars", "叠层头像扇"),
+  hint: text("Hover or click any avatar to part the stack", "悬停或点击头像感受两侧让位"),
+  task: text(
+    "Overlapping white-ring monogram discs gracefully push neighbors aside and reveal the active member caption.",
+    "带白边叠加的多人头像组在悬停时自然向两侧让位，突出当前成员并浮现名片。",
+  ),
+  how: text(
+    "Translate siblings away from the active index while lifting the focused disc with a vermilion border and elevated shadow.",
+    "按相对当前选中项的方向将邻片侧移，焦点头像微抬放大并亮起红环与姓名标签。",
+  ),
+  scenes: [
+    ["light", "Porcelain", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 340,
+  second: ["spread", "Parting shift", "让位幅度", "%", 10, 44, 26],
+  use: text("Collaborator stacks, reviewers, and team credits.", "协作者头像组、评审成员与团队署名。"),
+  avoid: text("Large directories needing full names visible simultaneously.", "需要同时看清所有人全名的通讯录。"),
+});
+export const bookCoverOpenCase = study({
+  id: "CRAFT-35",
+  slug: "book-cover-open",
+  category: "media",
+  title: text("Cloth Monograph", "精装书封"),
+  hint: text("Hover to peek, click to open the spread", "悬停轻掀，点击翻开精装书封"),
+  task: text(
+    "A tactile 3D hardcover book that peeks on hover and swings open around its left spine hinge to stay centered.",
+    "带书脊转轴与正反面材质的 3D 精装书，悬停轻掀、点击翻开并自动居中呈现内页。",
+  ),
+  how: text(
+    "Hinge the cover at 0% 50% with rotateY(-156deg) and backface styling while shifting the book container right to center the open spread.",
+    "绕左侧书脊旋转封面并配合正反双面渲染，打开时整体微右移使跨页居中展示。",
+  ),
+  scenes: [
+    ["vermilion", "Vermilion Cloth", "朱红布面"],
+    ["obsidian", "Obsidian Linen", "黑布精装"],
+  ],
+  duration: 580,
+  second: ["depth", "Perspective", "景深强弱", "", 10, 30, 18],
+  use: text("Book previews, case studies, and digital publications.", "电子刊物、画册封面与作品集入口。"),
+  avoid: text("Utilitarian document lists where instant text scanning wins.", "追求极速扫码浏览的后台文档列表。"),
+});
+export const tagOverflowCase = study({
+  id: "CRAFT-36",
+  slug: "tag-overflow",
+  category: "nav",
+  title: text("Folding Tags", "折叠标签栏"),
+  hint: text("Tap +4 to expand hidden tags smoothly", "点击 +4 展开折叠标签"),
+  task: text(
+    "Keep tags on one neat row with a vermilion +4 pill that smoothly unfolds the remaining tags with gentle stagger.",
+    "默认仅留一行整洁标签与红色 +4 徽章，点击平滑撑开高度并错峰浮现隐藏标签。",
+  ),
+  how: text(
+    "Use grid-template-rows 0fr→1fr to grow card height seamlessly while staggering opacity and rise on hidden chips.",
+    "利用 grid-template-rows 实现顺滑高度展开，隐藏标签依次错峰淡入上浮。",
+  ),
+  scenes: [
+    ["light", "Porcelain", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 360,
+  second: ["stagger", "Chip stagger", "标签错峰", "ms", 0, 70, 32],
+  use: text("Card metadata rows and filter bars with variable tag counts.", "卡片元数据行与多标签筛选栏。"),
+  avoid: text("Critical status badges that must never be hidden.", "绝不能隐藏的关键状态告警标签。"),
+});
+export const passwordShutterCase = study({
+  id: "CRAFT-37",
+  slug: "password-shutter",
+  category: "control",
+  title: text("Shutter Token", "百叶密码显隐"),
+  hint: text("Toggle the eye button to sweep reveal", "点击眼睛按钮逐字百叶揭示"),
+  task: text(
+    "A 4-character grouped token field where toggling visibility sweeps across characters one by one with a crisp eyelid slash.",
+    "按每 4 位分组的令牌框，切换显隐时逐字波浪式翻转圆点与数字，眼睛斜线同步收合。",
+  ),
+  how: text(
+    "Stagger dot scale-out and character rise per slot while animating the SVG eyelid slash stroke-dashoffset.",
+    "逐位错峰切换圆点与等宽数字，同时用 stroke-dashoffset 绘制或收回眼睛斜杠。",
+  ),
+  scenes: [
+    ["light", "Porcelain", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 340,
+  second: ["stagger", "Sweep stagger", "逐字错峰", "ms", 0, 50, 22],
+  use: text("API keys, verification tokens, and password inputs.", "API 密钥、卡号令牌与密码输入框。"),
+  avoid: text("Non-sensitive text fields that are always visible.", "本身无需遮蔽的普通文本字段。"),
+});
+export const floatingConfirmCase = study({
+  id: "CRAFT-38",
+  slug: "floating-confirm",
+  category: "feedback",
+  title: text("Frosted Confirm", "毛玻璃确认框"),
+  hint: text("Trigger the dialog and try cancel or undo", "打开弹窗体验景深退让与撤销"),
+  task: text(
+    "Clicking an action softens the backdrop with blur while receding the card behind a crisp floating confirmation dialog.",
+    "触发时底层卡片微缩并柔化虚化，毛玻璃弹窗轻抬落定，确认后保留行内撤销入口。",
+  ),
+  how: text(
+    "Pair backdrop blur fade with subtle base-card scale(.955) and spring-settled dialog entrance.",
+    "同步触发背景高斯模糊、底卡微缩退让与前景弹窗轻抬落定。",
+  ),
+  scenes: [
+    ["archive", "Archive", "归档确认"],
+    ["danger", "Delete", "高危删除"],
+  ],
+  duration: 360,
+  second: ["blur", "Backdrop blur", "背景虚化", "px", 0, 14, 6],
+  use: text("Destructive or state-changing confirmations needing brief pause.", "归档、删除等需要短暂停顿确认的操作。"),
+  avoid: text("Routine saves or reversible lightweight toggles.", "日常高频保存或可瞬间撤回的轻量开关。"),
+});
+export const metricBarsCase = study({
+  id: "CRAFT-39",
+  slug: "metric-bars",
+  category: "media",
+  title: text("Staggered Bars", "韵律柱状图"),
+  hint: text("Switch weeks or hover individual bars", "切换周次或划过单柱高亮读数"),
+  task: text(
+    "Seven minimal capsule bars morph smoothly between weeks with column stagger and vermilion focus readout.",
+    "七根胶囊柱在切换周次时错峰弹性变形，划过或点击单柱亮起红标并在顶部同步读数。",
+  ),
+  how: text(
+    "Transition bar heights with index × stagger delay and update the header stat cleanly without overlapping labels.",
+    "按列索引叠加错峰延迟过渡柱高，选中态变红并更新顶部独立数字读数。",
+  ),
+  scenes: [
+    ["light", "Porcelain", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 420,
+  second: ["stagger", "Bar stagger", "柱间错峰", "ms", 0, 60, 28],
+  use: text("Weekly activity snapshots, reading stats, and compact dashboards.", "周活跃概览、阅读统计与轻量看板。"),
+  avoid: text("Dense multi-series financial charts requiring dual axes.", "需要双坐标轴与密集对比的专业金融图表。"),
+});
+export const splitPaneDragCase = study({
+  id: "CRAFT-40",
+  slug: "split-pane-drag",
+  category: "nav",
+  title: text("Magnetic Split", "磁吸分栏"),
+  hint: text("Drag the divider or collapse the rail", "拖动中缝感受磁吸档位或一键收起"),
+  task: text(
+    "A resizable editorial split-pane whose divider magnetically snaps to collapsed, 28%, and customizable detent widths.",
+    "可自由拖动的双栏布局，靠近收起、28% 或预设档位时自动柔和磁吸落定。",
+  ),
+  how: text(
+    "Track horizontal pointer capture along the window width and apply gentle magnetic detent snapping on release.",
+    "基于窗口宽度实时映射拖拽比例，松手时在收起与预设宽度附近触发磁吸吸附。",
+  ),
+  scenes: [
+    ["light", "Porcelain", "瓷白浅色"],
+    ["dark", "Obsidian", "曜黑深色"],
+  ],
+  duration: 340,
+  second: ["detent", "Snap detent", "磁吸档位", "%", 38, 56, 50],
+  use: text("Documentation sidebars, split editors, and inspector panels.", "文档侧栏、双栏编辑器与属性面板。"),
+  avoid: text("Narrow mobile viewports where stacked navigation fits better.", "更适合上下堆叠或抽屉导航的窄屏设备。"),
 });
