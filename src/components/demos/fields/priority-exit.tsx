@@ -36,7 +36,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.28,.08,.16,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -77,7 +77,7 @@ export default function Field({
       if (high && el === document.activeElement)
         trigger.current?.focus({ preventScroll: true });
       N((old) => old ^ (1 << i));
-    }, 520);
+    }, 260);
   }
   return (
     <div
@@ -153,10 +153,13 @@ export default function Field({
                     top: 0,
                     width: "100%",
                     height: "12cqw",
-                    opacity: visible(i) ? 1 : 0,
-                    transform: `translate(${visible(i) ? 0 : 9}cqw,${rank * 13}cqw)`,
+                    opacity: busy === i ? 0.58 : visible(i) ? 1 : 0,
+                    transform: `translate(${visible(i) ? 0 : 9}cqw,${rank * 13}cqw) scale(${visible(i) ? 1 : 0.97})`,
                     transition:
-                      "opacity " + ms * 0.55 + "ms,transform " + curve,
+                      "opacity " +
+                      ms * 0.5 +
+                      "ms ease-out, transform " +
+                      curve,
                   }}
                 >
                   <span style={{ fontSize: "4cqw" }}>{s}</span>

@@ -36,7 +36,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.36,.04,.16,1)",
+    "--flow": "cubic-bezier(.22,1,.36,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -70,10 +70,11 @@ export default function Field({
             height: "53cqw",
             background: "#fffdf5",
             color: "#222",
-            boxShadow:
-              "0 3cqw 4cqw -1cqw #20160766, .25cqw .6cqw .65cqw #20160745,.6cqw 0 #fff, .85cqw 0 #bbb",
+            boxShadow: n
+              ? "0 4.2cqw 5.5cqw -1.2cqw #20160770, .3cqw .8cqw 1cqw #20160740,.6cqw 0 #fff, .85cqw 0 #bbb"
+              : "0 3cqw 4cqw -1cqw #20160766, .25cqw .6cqw .65cqw #20160745,.6cqw 0 #fff, .85cqw 0 #bbb",
             transform: n ? "translateX(44%) rotate(0deg)" : "rotate(7deg)",
-            transition: "transform " + ease,
+            transition: "transform " + ease + ", box-shadow " + ease,
           }}
         >
           <div

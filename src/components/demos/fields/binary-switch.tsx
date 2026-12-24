@@ -60,7 +60,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.26,.08,.18,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": "2cqw",
   } as React.CSSProperties;
 
@@ -108,10 +108,10 @@ export default function Field({
                     "deg)",
                   transition:
                     "transform " +
-                    ms * 1.65 +
-                    "ms var(--flow) " +
-                    (n ? i : 20 - i) * ms * 0.034 +
-                    "ms,stroke " +
+                    ms * 1.45 +
+                    "ms cubic-bezier(.22,1,.36,1) " +
+                    (n ? i : 20 - i) * ms * 0.022 +
+                    "ms, stroke " +
                     flow,
                 }}
               />
@@ -152,7 +152,7 @@ export default function Field({
                   borderRadius: "50%",
                   transform: "translateX(" + 9 * n + "cqw)",
                   transition:
-                    "transform var(--dur) cubic-bezier(.2,.85,.32,1.12)",
+                    "transform var(--dur) cubic-bezier(.34,1.42,.64,1)",
                 }}
               />
             </span>

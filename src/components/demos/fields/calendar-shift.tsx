@@ -36,7 +36,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.18,.66,.22,1)",
+    "--flow": "cubic-bezier(.16,1,.3,1)",
     "--gap": (params.travel ?? 4) + "cqw",
     "--soft": "color-mix(in srgb,currentColor 10%,transparent)",
   } as React.CSSProperties;
@@ -121,7 +121,9 @@ export default function Field({
               display: "grid",
               gridTemplateColumns: "repeat(7,1fr)",
               gridAutoRows: "6.8cqw",
-              animation: (dir > 0 ? "rf-next" : "rf-prev") + " var(--dur) both",
+              animation:
+                (dir > 0 ? "rf-next" : "rf-prev") +
+                " var(--dur) cubic-bezier(.22,1,.36,1) both",
             }}
           >
             {arr(days).map((i) => (
@@ -135,6 +137,9 @@ export default function Field({
                   borderRadius: "1cqw",
                   background: day === i + 1 ? accent : "transparent",
                   color: day === i + 1 ? bg : ink,
+                  transform: day === i + 1 ? "scale(1.04)" : "none",
+                  transition:
+                    "background-color 180ms cubic-bezier(.22,1,.36,1), color 180ms cubic-bezier(.22,1,.36,1), transform 180ms cubic-bezier(.22,1,.36,1)",
                 }}
               >
                 {i + 1}
@@ -143,7 +148,7 @@ export default function Field({
           </div>
           <style>
             {
-              "@keyframes rf-next{from{opacity:0;transform:translateX(6cqw)}}@keyframes rf-prev{from{opacity:0;transform:translateX(-6cqw)}}"
+              "@keyframes rf-next{from{opacity:0;transform:translateX(5cqw) scale(.985)}}@keyframes rf-prev{from{opacity:0;transform:translateX(-5cqw) scale(.985)}}"
             }
           </style>
         </div>

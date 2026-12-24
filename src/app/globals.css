@@ -58,6 +58,9 @@
       background-color 260ms var(--ease-swiss),
       color 260ms var(--ease-swiss);
   }
+  html[data-lang-pending] body {
+    opacity: 0;
+  }
 
   :where(input, textarea, [contenteditable="true"]):focus {
     outline: none;

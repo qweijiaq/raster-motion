@@ -42,7 +42,7 @@ export function SwissRedRailDemo({
  .rm-sculpt nav{display:flex;justify-content:center;gap:2cqw}
  .rm-sculpt nav button{appearance:none;position:relative;cursor:pointer;padding:2cqw 3cqw;border:none;background:none;color:inherit;font:500 3.1cqw/1.4 "Helvetica Neue",sans-serif;transition:opacity .15s}
  .rm-sculpt button[data-lit=false]{opacity:.62}
- .rm-sculpt button::after{content:"";position:absolute;inset:auto 3cqw 0;height:1px;background:currentColor;transform:scaleX(0);transition:transform .2s}
+ .rm-sculpt button::after{content:"";position:absolute;inset:auto 3cqw 0;height:1px;background:currentColor;transform:scaleX(0);transition:transform 220ms cubic-bezier(.22,1,.36,1)}
  .rm-sculpt button[aria-pressed=true]::after{transform:scaleX(1)}
  @media(prefers-reduced-motion:reduce){.rm-sculpt *,.rm-sculpt button::after{transition:none!important}}
  `}</style>
@@ -80,8 +80,9 @@ export function SwissRedRailDemo({
               strokeWidth={thickness * 0.65}
               vectorEffect="non-scaling-stroke"
               style={{
+                opacity: (0.38 + 0.62 * Math.sin(t * Math.PI * 0.5 + 0.55)).toFixed(3),
                 transform: `translate(${x}px,${y}px) rotate(${rotate}deg) translateY(${current === 2 ? -49 : 0}px) scale(${sx},${sy})`,
-                transition: `transform ${ms * 0.92}ms cubic-bezier(.24,.54,.17,1) ${ms * 0.08 * t}ms`,
+                transition: `transform ${ms * 0.92}ms cubic-bezier(.22,1,.36,1) ${ms * 0.22 * t}ms, opacity ${ms * 0.6}ms ease-out`,
               }}
             />
           );

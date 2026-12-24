@@ -21,7 +21,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("raster-motion-theme");if(t==="dark"||t==="paper")document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("raster-motion-lang");if(l==="en")document.documentElement.lang="en";else if(l==="zh")document.documentElement.lang="zh-CN";}catch(e){}})();`,
+            __html: `(function(){try{var d=document.documentElement;var t=localStorage.getItem("raster-motion-theme");if(t==="dark"||t==="paper")d.setAttribute("data-theme",t);var l=localStorage.getItem("raster-motion-lang");if(l==="en"){d.lang="en";d.setAttribute("data-lang-pending","en");var p=location.pathname;if(p.indexOf("/topics/markdown")===0)document.title="Type & Space · Markdown — Raster Motion";else if(p.indexOf("/topics")===0)document.title="Deep-Dive Issues — Raster Motion";else document.title="Raster Motion — Interactive Motion Library";setTimeout(function(){d.removeAttribute("data-lang-pending");},1200);}else if(l==="zh"){d.lang="zh-CN";}}catch(e){}})();`,
           }}
         />
       </head>

@@ -4,9 +4,14 @@ import React, {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
+
+const useIsoLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export type Lang = "en" | "zh";
 export type Theme = "paper" | "dark";
@@ -48,10 +53,12 @@ export function PreferencesProvider({
       } catch {}
   }, [autoDemo, loaded]);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const langHydrated = useRef(false);
 
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
+    let savedLang: string | null = null;
     try {
-      const savedLang = window.localStorage.getItem(LANG_STORAGE_KEY);
+      savedLang = window.localStorage.getItem(LANG_STORAGE_KEY);
       if (savedLang === "en" || savedLang === "zh") {
         setLangState(savedLang);
       }
@@ -62,6 +69,10 @@ export function PreferencesProvider({
     } catch {
       // Ignore storage access errors
     }
+    if (savedLang !== "en") {
+      document.documentElement.removeAttribute("data-lang-pending");
+    }
+    langHydrated.current = true;
 
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReducedMotion(mq.matches);
@@ -72,32 +83,47 @@ export function PreferencesProvider({
     return () => mq.removeEventListener("change", handler);
   }, []);
 
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    if (document.title.includes("Raster Motion")) {
+    const applyTitle = () => {
+      if (!document.title.includes("Raster Motion")) return;
       const path = window.location.pathname;
-      if (path.startsWith("/topics/markdown")) {
-        document.title =
-          lang === "zh"
-            ? "字与留白 · Markdown — Raster Motion"
-            : "Type & Space · Markdown — Raster Motion";
-      } else if (path.startsWith("/topics")) {
-        document.title =
-          lang === "zh"
+      const target = path.startsWith("/topics/markdown")
+        ? lang === "zh"
+          ? "字与留白 · Markdown — Raster Motion"
+          : "Type & Space · Markdown — Raster Motion"
+        : path.startsWith("/topics")
+          ? lang === "zh"
             ? "专题合集 — Raster Motion"
-            : "Deep-Dive Issues — Raster Motion";
-      } else {
-        document.title =
-          lang === "zh"
+            : "Deep-Dive Issues — Raster Motion"
+          : lang === "zh"
             ? "Raster Motion — 交互动效组件库"
             : "Raster Motion — Interactive Motion Library";
-      }
+      if (document.title !== target) document.title = target;
+    };
+    applyTitle();
+    const raf = window.requestAnimationFrame(applyTitle);
+    const mo = new MutationObserver(applyTitle);
+    mo.observe(document.head, { childList: true, subtree: true, characterData: true });
+    if (!langHydrated.current) {
+      return () => {
+        window.cancelAnimationFrame(raf);
+        mo.disconnect();
+      };
     }
     try {
+      const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
+      if (stored !== "en" || lang === "en") {
+        document.documentElement.removeAttribute("data-lang-pending");
+      }
       window.localStorage.setItem(LANG_STORAGE_KEY, lang);
     } catch {
-      // Ignore
+      document.documentElement.removeAttribute("data-lang-pending");
     }
+    return () => {
+      window.cancelAnimationFrame(raf);
+      mo.disconnect();
+    };
   }, [lang]);
 
   useEffect(() => {

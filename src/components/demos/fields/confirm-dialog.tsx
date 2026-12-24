@@ -55,7 +55,7 @@ export default function Field({
     color: ink,
     "--ac": accent,
     "--dur": ms + "ms",
-    "--flow": "cubic-bezier(.26,.08,.18,1)",
+    "--flow": "cubic-bezier(.32,.72,0,1)",
     "--gap": "2cqw",
   } as React.CSSProperties;
 
@@ -161,9 +161,14 @@ export default function Field({
               display: "grid",
               placeItems: "center",
               background: "#0006",
+              backdropFilter: open ? "blur(2.5px)" : "blur(0px)",
               opacity: open ? 1 : 0,
               transition:
-                "opacity " + ms * (open ? 0.78 : 0.72) + "ms ease-out",
+                "opacity " +
+                ms * (open ? 0.78 : 0.62) +
+                "ms ease-out, backdrop-filter " +
+                ms * (open ? 0.78 : 0.62) +
+                "ms ease-out",
               pointerEvents: open ? "auto" : "none",
             }}
           >
@@ -204,12 +209,13 @@ export default function Field({
                 flexDirection: "column",
                 minHeight: 0,
                 padding: "6cqw",
-                borderRadius: "1cqw",
-                transform: open ? "none" : "translateY(3cqw) scale(.965)",
+                borderRadius: "1.2cqw",
+                boxShadow: "0 4cqw 8cqw -1.5cqw #00000038",
+                transform: open ? "none" : "translateY(2.6cqw) scale(.96)",
                 transformOrigin: "50% 65%",
                 transition: open
-                  ? "transform " + flow
-                  : "transform " + ms * 0.76 + "ms cubic-bezier(.36,0,.64,.45)",
+                  ? "transform var(--dur) cubic-bezier(.22,1,.36,1)"
+                  : "transform " + ms * 0.65 + "ms cubic-bezier(.32,.72,0,1)",
               }}
             >
               <b id={id} style={{ fontSize: "5cqw" }}>

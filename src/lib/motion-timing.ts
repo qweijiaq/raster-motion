@@ -1,6 +1,6 @@
 export const timing = {
-  settle: "cubic-bezier(.2,.78,.18,1)",
-  leave: "cubic-bezier(.32,0,.24,1)",
+  settle: "cubic-bezier(.22,1,.36,1)",
+  leave: "cubic-bezier(.32,.72,0,1)",
   layout: 340,
   enter: 460,
   exit: 320,
