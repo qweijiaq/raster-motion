@@ -309,6 +309,16 @@ import { MicroJoystickPadDemo } from "./MicroJoystickPadDemo";
 import { PianoKeyChordDemo } from "./PianoKeyChordDemo";
 import { ThermostatRingDialDemo } from "./ThermostatRingDialDemo";
 import { SafetyCoverSwitchDemo } from "./SafetyCoverSwitchDemo";
+import { CopyCodeMorphDemo } from "./CopyCodeMorphDemo";
+import { LikeHeartOrbitDemo } from "./LikeHeartOrbitDemo";
+import { PillCounterBadgeDemo } from "./PillCounterBadgeDemo";
+import { SearchShortcutBarDemo } from "./SearchShortcutBarDemo";
+import { AvatarPresenceRingDemo } from "./AvatarPresenceRingDemo";
+import { FileUploadRingDemo } from "./FileUploadRingDemo";
+import { PricingCycleFlipDemo } from "./PricingCycleFlipDemo";
+import { ThemeSunMoonMorphDemo } from "./ThemeSunMoonMorphDemo";
+import { NotificationBellRingDemo } from "./NotificationBellRingDemo";
+import { DownloadArrowTrayDemo } from "./DownloadArrowTrayDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -1203,6 +1213,26 @@ export function DemoRenderer({
       return <ThermostatRingDialDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
     case "safety-cover-switch":
       return <SafetyCoverSwitchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "copy-code-morph":
+      return <CopyCodeMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+    case "like-heart-orbit":
+      return <LikeHeartOrbitDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+    case "pill-counter-badge":
+      return <PillCounterBadgeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "search-shortcut-bar":
+      return <SearchShortcutBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
+    case "avatar-presence-ring":
+      return <AvatarPresenceRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+    case "file-upload-ring":
+      return <FileUploadRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "pricing-cycle-flip":
+      return <PricingCycleFlipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} depth={params.depth} />;
+    case "theme-sun-moon-morph":
+      return <ThemeSunMoonMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "notification-bell-ring":
+      return <NotificationBellRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "download-arrow-tray":
+      return <DownloadArrowTrayDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
     default:
       return null;
   }

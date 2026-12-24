@@ -1,0 +1,11 @@
+"use client";
+import React, { useState } from "react";
+export function PricingCycleFlipDemo({ lang="zh", duration=280, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; depth?: number; speedScale?: number; reducedMotion?: boolean; }) {
+  const [yr, setYr] = useState(true);
+  const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
+  return (<div className="rm-pcf" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
+    <style>{`.rm-pcf{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6cqw;user-select:none;font-family:-apple-system,sans-serif;font-variant-numeric:tabular-nums}[data-theme="dark"] .rm-pcf{background:#111112;color:#F4F4F5}.pcf-card{width:48cqw;background:#fff;border-radius:2.6cqw;padding:4cqw;text-align:center;box-shadow:0 2cqw 3.8cqw rgba(0,0,0,.1);color:#18181B}.pcf-p{font-size:10cqw;font-weight:780;letter-spacing:-.05em}.pcf-sw{display:flex;gap:.8cqw;background:rgba(128,128,128,.14);padding:.7cqw;border-radius:99px}.pcf-b{appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-size:2cqw;font-weight:620;padding:.8cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color var(--ms) ease}.pcf-b.on{background:#18181B;color:#fff}[data-theme="dark"] .pcf-b.on{background:#F4F4F5;color:#18181B}`}</style>
+    <div className="pcf-card"><div style={{ fontSize:"1.9cqw", color:"#E0311F", fontWeight:700 }}>{yr?(lang==="zh"?"省 20%":"SAVE 20%"):(lang==="zh"?"按月灵活":"FLEXIBLE")}</div><div className="pcf-p">${yr?19:24}</div><div style={{ fontSize:"2cqw", color:"#8E8E93" }}>{lang==="zh"?"/ 月":"/ month"}</div></div>
+    <div className="pcf-sw"><button type="button" className={`pcf-b ${!yr?"on":""}`} onClick={() => setYr(false)}>{lang==="zh"?"月付":"Monthly"}</button><button type="button" className={`pcf-b ${yr?"on":""}`} onClick={() => setYr(true)}>{lang==="zh"?"年付":"Annual"}</button></div>
+  </div>);
+}
