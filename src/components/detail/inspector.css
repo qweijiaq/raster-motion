@@ -166,7 +166,9 @@
 }
 @media (min-width: 1024px) {
   .sheet {
-    height: min(654px, 92dvh);
+    min-height: min(654px, 88dvh);
+    height: auto;
+    max-height: 92dvh;
   }
 }
 .comparison {

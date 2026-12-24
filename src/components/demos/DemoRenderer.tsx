@@ -4,7 +4,7 @@ import "./fields/field.css";
 import { fields } from "./fields";
 import { VinylDemo } from "./VinylDemo";
 import { PhotoFanDemo } from "./PhotoFanDemo";
-import React from "react";
+import React, { Suspense } from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
 import { SwissRedRailDemo } from "./SwissRedRailDemo";
@@ -52,10 +52,23 @@ export function DemoRenderer({
   const Field = fields[slug];
   if (Field)
     return (
-      <Field
-        key={slug + (sceneId === "stress" ? "-stress" : "")}
-        {...{ lang, sceneId, params, speedScale, reducedMotion }}
-      />
+      <Suspense
+        fallback={
+          <div
+            aria-hidden="true"
+            style={{
+              width: "100%",
+              aspectRatio: "4/3",
+              background: "var(--bg-stage)",
+            }}
+          />
+        }
+      >
+        <Field
+          key={slug + "-" + lang + (sceneId === "stress" ? "-stress" : "")}
+          {...{ lang, sceneId, params, speedScale, reducedMotion }}
+        />
+      </Suspense>
     );
   switch (slug) {
     case "vinyl-sleeve":

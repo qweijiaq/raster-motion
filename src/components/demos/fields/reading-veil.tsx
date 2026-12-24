@@ -80,8 +80,9 @@ export default function Field({
             className="rm-body"
             style={{
               overflowY: "auto",
-              height: "38cqw",
-              fontSize: "4.5cqw",
+              height: "42cqw",
+              fontSize: "4.1cqw",
+              lineHeight: 1.55,
               overscrollBehavior: "contain",
             }}
             onFocus={() => N(0)}

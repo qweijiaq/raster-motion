@@ -74,6 +74,12 @@ export function PreferencesProvider({
 
   useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    if (document.title.includes("Raster Motion")) {
+      document.title =
+        lang === "zh"
+          ? "Raster Motion — 交互动效组件库"
+          : "Raster Motion — Interactive Motion Library";
+    }
     try {
       window.localStorage.setItem(LANG_STORAGE_KEY, lang);
     } catch {

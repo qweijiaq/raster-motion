@@ -226,16 +226,17 @@ export default function Field({
                     <circle
                       cx="76"
                       cy={i ? 42 : 9 + j * 12}
-                      r="3.35"
-                      fill="none"
-                      stroke={muted}
-                      strokeWidth="1.35"
+                      r="3"
+                      fill={bg}
+                      stroke={hover === i ? accent : ink}
+                      strokeOpacity="0.45"
+                      strokeWidth="1.2"
                     />
                   </g>
                 ))}
                 <text
                   x="92"
-                  y={i ? 44 : 17}
+                  y={i ? 44.5 : 17.5}
                   fontWeight="bold"
                   fontSize="7"
                   fill={hover === i ? bg : ink}
@@ -245,7 +246,7 @@ export default function Field({
                 {ports.map((s, j) => (
                   <text
                     key={s}
-                    x="79"
+                    x="81"
                     y={i ? 44 : 11 + 12 * j}
                     fontSize="5"
                     fill={hover === i ? bg : ink}

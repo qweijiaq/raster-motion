@@ -907,7 +907,7 @@ export default function Reader({
         />
         <div className="reader-actions">
           {mode === "inspect" && (
-            <span className="phone-toc">{button("samples", "全部样张")}</span>
+            <span className="phone-toc">{button("samples", zh ? "全部样张" : "All studies")}</span>
           )}
           {mode !== "inspect" && (
             <span className="phone-toc">
@@ -918,7 +918,15 @@ export default function Reader({
             <button
               className="focus-reader"
               aria-pressed={immersive}
-              aria-label={immersive ? "退出沉浸阅读" : "沉浸阅读"}
+              aria-label={
+                zh
+                  ? immersive
+                    ? "退出沉浸阅读"
+                    : "沉浸阅读"
+                  : immersive
+                    ? "Exit focus mode"
+                    : "Focus reading"
+              }
               onClick={() => {
                 show("");
                 preserve(() => immerse(!immersive));
@@ -1148,10 +1156,24 @@ export default function Reader({
           <nav
             ref={sidebar}
             className="reader-nav"
-            aria-label={mode === "read" ? "文章目录" : "组件目录"}
+            aria-label={
+              zh
+                ? mode === "read"
+                  ? "文章目录"
+                  : "组件目录"
+                : mode === "read"
+                  ? "Contents"
+                  : "Studies"
+            }
           >
             <div>
-              {mode === "read" ? "文章目录" : "动效目录"}
+              {zh
+                ? mode === "read"
+                  ? "文章目录"
+                  : "动效目录"
+                : mode === "read"
+                  ? "Contents"
+                  : "Studies"}
               {mode === "read" ? (
                 <span ref={progress} className="reader-progress" />
               ) : (

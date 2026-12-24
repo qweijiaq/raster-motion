@@ -12,7 +12,7 @@ const notes: Record<string, string[]> = {
     "弹窗从下方轻抬。取消时焦点回到原按钮，确认后等遮罩淡出，归档状态再补上。",
     "The backdrop softens first. The dialog rises and exits faster, returning focus to its trigger.",
     "transform",
-    "translateY(3cqw) scale(.965)",
+    "translateY(12px) scale(.965)",
     "none",
     "50% 65%",
   ],
@@ -152,6 +152,21 @@ export function motionNote(slug: string, lang: string, duration: number) {
       : slug === "simple-select"
         ? "cubic-bezier(.18,.75,.2,1)"
         : "cubic-bezier(.26,.08,.18,1)";
+  if (slug === "vinyl-sleeve") {
+    const css = `/* ${hint} */
+.sleeve, .disc {
+  transition: transform ${duration}ms cubic-bezier(.22, .75, .25, 1);
+}
+/* Hover preview: disc peeks out right */
+.turntable[data-hover="true"] .disc { transform: translateX(18%) rotate(14deg); }
+/* Open state: opposing motion keeps visual center balanced */
+.turntable[data-active="true"] .sleeve { transform: translateX(-22%); }
+.turntable[data-active="true"] .disc   { transform: translateX(40%) rotate(42deg); }
+@media (prefers-reduced-motion: reduce) {
+  .sleeve, .disc { transition: none; }
+}`;
+    return { why: lang === "zh" ? zh : en, css };
+  }
   const css = `/* ${hint}${prop === "stroke-dashoffset" ? " · SVG pathLength=1" : ""} */
 .motion {
   ${grid ? "display: grid;\n  " : prop === "stroke-dashoffset" ? "stroke-dasharray: 1;\n  " : ""}${origin ? "transform-origin: " + origin + ";\n  " : ""}${prop}: ${from};

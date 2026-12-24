@@ -24,7 +24,32 @@ import {
   useGuides,
 } from "@/components/demos/GuidedStage";
 
-export function MotionDetailView({
+export function MotionDetailView(props: {
+  slug: string;
+  source?: string;
+  panel?: {
+    order: string[];
+    format: "code" | "prompt" | "css";
+    setFormat: (val: "code" | "prompt" | "css") => void;
+    expand: boolean;
+    onExpand: (open: boolean) => void;
+    close: () => void;
+    select: (slug: string) => void;
+  };
+}) {
+  const { lang } = usePreferences();
+  if (!getMotionBySlug(props.slug)) {
+    return (
+      <main className="frame detail pt-12 pb-16">
+        <p>{lang === "zh" ? "未找到该组件。" : "Pattern not found."}</p>
+        <Link href="/">{lang === "zh" ? "← 返回组件库" : "← Back to library"}</Link>
+      </main>
+    );
+  }
+  return <MotionDetailContent {...props} />;
+}
+
+function MotionDetailContent({
   slug,
   source,
   panel,
@@ -141,7 +166,7 @@ export function MotionDetailView({
     if (loading) return "";
     const code = motionCase.buildCode({
       lang,
-      scope: "swiss-style",
+      scope,
       params,
       source: remote,
       sceneId,

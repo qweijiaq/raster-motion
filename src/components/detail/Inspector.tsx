@@ -7,10 +7,15 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { MotionDetailView } from "./MotionDetailView";
+import dynamic from "next/dynamic";
 import { usePreferences } from "@/lib/preferences";
 import "./inspector.css";
 import { getMotionBySlug } from "@/lib/motion-registry";
+
+const MotionDetailView = dynamic(
+  () => import("./MotionDetailView").then((m) => m.MotionDetailView),
+  { ssr: false },
+);
 type Entry = {
   code: boolean;
   original: string;
@@ -68,7 +73,8 @@ export function InspectorProvider({ children }: { children: React.ReactNode }) {
         order = links.map((a) => a.pathname.split("/").pop()!);
       const trigger =
         links.find((a) => a.pathname.endsWith("/" + slug)) ||
-        document.querySelector<HTMLElement>(".brand")!;
+        document.querySelector<HTMLElement>(".brand") ||
+        document.body;
       last.current = trigger;
       set({
         slug,
@@ -127,13 +133,20 @@ function Sheet({ entry, dismiss }: { entry: Entry; dismiss: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const opening = useRef<Animation | null>(null);
   const closing = useRef(false);
+  const closeRef = useRef<() => void>(() => {});
   const { reducedMotion } = usePreferences();
   useLayoutEffect(() => {
     const html = document.documentElement;
-    const old = html.style.overflow;
+    const oldOverflow = html.style.overflow;
+    const oldPaddingRight = html.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - html.clientWidth;
     html.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      html.style.paddingRight = `${scrollbarWidth}px`;
+    }
     return () => {
-      html.style.overflow = old;
+      html.style.overflow = oldOverflow;
+      html.style.paddingRight = oldPaddingRight;
     };
   }, []);
   useLayoutEffect(() => {
@@ -177,7 +190,7 @@ function Sheet({ entry, dismiss }: { entry: Entry; dismiss: () => void }) {
       if (e.key === "Escape") {
         e.preventDefault();
         e.stopPropagation();
-        close();
+        closeRef.current();
       }
       if (e.key !== "Tab") return;
       const stops = Array.from(
@@ -203,7 +216,7 @@ function Sheet({ entry, dismiss }: { entry: Entry; dismiss: () => void }) {
     }
     document.addEventListener("keydown", key);
     return () => document.removeEventListener("keydown", key);
-  });
+  }, []);
   function close() {
     if (closing.current) return;
     closing.current = true;
@@ -249,6 +262,7 @@ function Sheet({ entry, dismiss }: { entry: Entry; dismiss: () => void }) {
     });
     a.finished.then(dismiss, dismiss);
   }
+  closeRef.current = close;
   return (
     <div
       className="sheet-backdrop"

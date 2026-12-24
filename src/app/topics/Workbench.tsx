@@ -51,27 +51,35 @@ export default function Workbench({
   const from = fileData.source.indexOf(begin),
     inclusive = end.startsWith("+"),
     marker = inclusive ? end.slice(1) : end,
-    to = fileData.source.indexOf(marker, from + begin.length);
-  if (from < 0 || to < 0) throw new Error("Missing study source " + title);
-  const lines = fileData.source
-    .slice(
-      fileData.source.lastIndexOf("\n", from) + 1,
-      to + (inclusive ? marker.length : 0),
-    )
-    .trimEnd()
-    .split("\n");
+    to = from >= 0 ? fileData.source.indexOf(marker, from + begin.length) : -1;
+  const snippetLines =
+    from >= 0 && to >= 0
+      ? fileData.source
+          .slice(
+            fileData.source.lastIndexOf("\n", from) + 1,
+            to + (inclusive ? marker.length : 0),
+          )
+          .trimEnd()
+          .split("\n")
+      : [
+          `// Snippet marker not found for "${title}" in ${fileData.name}.`,
+          `// Open the full file tab to inspect the current implementation.`,
+        ];
   const indent = Math.min(
-    ...lines.filter((line) => line.trim()).map((line) => line.search(/\S/)),
+    ...snippetLines
+      .filter((line) => line.trim())
+      .map((line) => line.search(/\S/)),
   );
   const score = parts.findIndex((p) => p[5] === "Score.tsx");
   const prelude =
-    target === "Score.tsx"
+    target === "Score.tsx" && from >= 0 && to >= 0
       ? fileData.source.slice(
           fileData.source.indexOf("type Cue"),
           fileData.source.indexOf("function develop"),
         )
       : "";
-  const snippet = prelude + lines.map((line) => line.slice(indent)).join("\n");
+  const snippet =
+    prelude + snippetLines.map((line) => line.slice(indent)).join("\n");
   useLayoutEffect(() => {
     const el = rail.current,
       a = el?.querySelector<HTMLElement>("[aria-pressed=true]");

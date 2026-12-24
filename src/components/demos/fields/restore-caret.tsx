@@ -77,6 +77,11 @@ export default function Field({
             <b>{t("样稿", "Draft")}</b>
             <button
               className="rf-action"
+              style={{
+                background: "var(--bg-surface, var(--rm-panel))",
+                color: "var(--ink-primary, var(--rm-ink))",
+                border: "1px solid var(--line-strong, currentColor)",
+              }}
               onClick={() => {
                 if (n !== 1) pos.current = input.current?.selectionStart ?? 0;
                 N(n === 1 ? 2 : 1);
