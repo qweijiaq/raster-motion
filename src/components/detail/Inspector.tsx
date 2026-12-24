@@ -12,8 +12,13 @@ import { usePreferences } from "@/lib/preferences";
 import "./inspector.css";
 import { getMotionBySlug } from "@/lib/motion-registry";
 
+let inspectorPromise: Promise<typeof import("./MotionDetailView")> | undefined;
+export function preloadInspector() {
+  return (inspectorPromise ??= import("./MotionDetailView"));
+}
+
 const MotionDetailView = dynamic(
-  () => import("./MotionDetailView").then((m) => m.MotionDetailView),
+  () => preloadInspector().then((m) => m.MotionDetailView),
   { ssr: false },
 );
 type Entry = {

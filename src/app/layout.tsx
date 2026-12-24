@@ -18,6 +18,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="zh-CN" data-theme="paper" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("raster-motion-theme");if(t==="dark"||t==="paper")document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("raster-motion-lang");if(l==="en")document.documentElement.lang="en";else if(l==="zh")document.documentElement.lang="zh-CN";}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body>
         <PreferencesProvider>
           <LibraryProvider>

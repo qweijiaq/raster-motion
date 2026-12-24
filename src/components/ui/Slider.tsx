@@ -10,6 +10,7 @@ interface SliderProps {
   step: number;
   unit: string;
   onChange: (value: number) => void;
+  action?: React.ReactNode;
 }
 
 function clamp(v: number, min: number, max: number) {
@@ -24,6 +25,7 @@ export function Slider({
   step,
   unit,
   onChange,
+  action,
 }: SliderProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
@@ -42,8 +44,11 @@ export function Slider({
   return (
     <div className="space-y-1.5">
       <div className="flex items-baseline justify-between gap-2 text-[13px]">
-        <span className="text-[var(--ink-secondary)]">{label}</span>
-        <span className="font-mono-tabular font-semibold text-[var(--ink-primary)]">
+        <div className="flex items-baseline gap-2.5 min-w-0">
+          <span className="text-[var(--ink-secondary)]">{label}</span>
+          {action}
+        </div>
+        <span className="font-mono-tabular font-semibold text-[var(--ink-primary)] shrink-0">
           {value}
           {unit}
         </span>

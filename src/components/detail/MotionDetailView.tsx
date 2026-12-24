@@ -469,37 +469,37 @@ function MotionDetailContent({
             </div>
           )}
           {primaryParam && !reducedMotion && (
-            <div className="flex items-end gap-4 pt-3 border-t border-[var(--line-subtle)]">
-              <div className="flex-1 min-w-0">
-                <Slider
-                  label={primaryParam.label[lang]}
-                  value={primaryValue}
-                  min={primaryParam.min}
-                  max={primaryParam.max}
-                  step={primaryParam.step}
-                  unit={primaryParam.unit ?? ""}
-                  onChange={(value) =>
-                    setParams((prev) => ({
-                      ...prev,
-                      [primaryParam.key]: value,
-                    }))
-                  }
-                />
-              </div>
-              {primaryModified && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setParams((prev) => ({
-                      ...prev,
-                      [primaryParam.key]: primaryParam.defaultValue,
-                    }))
-                  }
-                  className="bg-transparent border-0 p-0 pb-1.5 text-[12px] text-[var(--ink-secondary)] hover:text-[var(--accent-swiss)] transition-colors whitespace-nowrap"
-                >
-                  {lang === "zh" ? "重置" : "Reset"}
-                </button>
-              )}
+            <div className="pt-3 border-t border-[var(--line-subtle)]">
+              <Slider
+                label={primaryParam.label[lang]}
+                value={primaryValue}
+                min={primaryParam.min}
+                max={primaryParam.max}
+                step={primaryParam.step}
+                unit={primaryParam.unit ?? ""}
+                onChange={(value) =>
+                  setParams((prev) => ({
+                    ...prev,
+                    [primaryParam.key]: value,
+                  }))
+                }
+                action={
+                  primaryModified ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setParams((prev) => ({
+                          ...prev,
+                          [primaryParam.key]: primaryParam.defaultValue,
+                        }))
+                      }
+                      className="bg-transparent border-0 p-0 text-[12px] text-[var(--ink-secondary)] hover:text-[var(--accent-swiss)] transition-colors whitespace-nowrap"
+                    >
+                      {lang === "zh" ? "重置" : "Reset"}
+                    </button>
+                  ) : null
+                }
+              />
             </div>
           )}
           {note && (

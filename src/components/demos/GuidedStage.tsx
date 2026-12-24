@@ -293,33 +293,13 @@ export function GuidedStage(props: Props) {
 
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   const [borrowed, setBorrowed] = useState<Props | null>(null);
-  const [visible, setVisible] = useState(!compact);
   const dock =
     !compact && typeof window !== "undefined" ? docks.get(slug) : undefined;
   const frame = useStageSchedule(
     slug,
     control,
-    props.reducedMotion || !!dock || !!borrowed || !visible,
+    props.reducedMotion || !!dock || !!borrowed,
   );
-  useEffect(() => {
-    if (!compact || visible) return;
-    const node = frame.current;
-    if (!node || typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setVisible(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "420px 0px" },
-    );
-    io.observe(node);
-    return () => io.disconnect();
-  }, [compact, visible, frame]);
   React.useLayoutEffect(() => {
     const home = frame.current!;
     if (!compact) return;
@@ -349,7 +329,7 @@ export function GuidedStage(props: Props) {
   return (
     <div ref={frame} className="stage" data-case={slug}>
       {compact
-        ? host && visible && createPortal(<Live {...current} />, host)
+        ? host && createPortal(<Live {...current} />, host)
         : !dock && <Live {...props} />}
     </div>
   );
