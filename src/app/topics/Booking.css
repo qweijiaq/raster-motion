@@ -248,3 +248,72 @@
     display: inline-block;
   }
 }
+
+/* === Topic 06 Polish (feat/topics-polish) === */
+.box-office {
+  border-radius: 12px;
+  perspective: 900px;
+}
+.admission {
+  position: relative;
+  border-radius: 4px;
+  transform: rotate(-6deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+.phase-1 .admission {
+  transform: rotate(-3deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.phase-2 .admission {
+  transform: rotate(0deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.phase-3 .admission {
+  transform: rotate(4deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.ticket-stamp {
+  position: absolute;
+  right: 8%;
+  top: 16%;
+  padding: 2cqw 4.5cqw;
+  border: 0.7cqw solid #d92d20;
+  border-radius: 99px;
+  color: #d92d20;
+  font-size: 5cqw;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  opacity: 0;
+  transform: rotate(-12deg) scale(1.3);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.38s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.ticket-stamp.is-on {
+  opacity: 0.92;
+  transform: rotate(-8deg) scale(1);
+}
+.booking-progress {
+  height: 3px;
+  width: 100%;
+  background: var(--mist);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.booking-progress i {
+  display: block;
+  height: 100%;
+  background: var(--hot);
+  border-radius: 99px;
+  transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.booking input[aria-invalid="true"] {
+  border-color: var(--hot);
+  animation: shake-x 0.26s ease;
+}
+.booking label small[role="status"] {
+  min-height: 18px;
+  display: block;
+}

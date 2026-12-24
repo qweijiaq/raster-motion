@@ -4,7 +4,8 @@ import { usePreferences } from "@/lib/preferences";
 import Link from "next/link";
 import { TabLine } from "@/components/ui/TabLine";
 
-import { issues, recipes } from "./issues";
+import { issues, recipes, relatedSlugs } from "./issues";
+import { useInspector } from "@/components/detail/Inspector";
 import { CopySource, type ExampleProps } from "./Controls";
 import Photography from "./Photography";
 import Music from "./Music";
@@ -27,6 +28,7 @@ export default function Workbench({
   files: { name: string; source: string }[];
 }) {
   const { lang, autoDemo, reducedMotion } = usePreferences();
+  const inspect = useInspector();
   const cn = lang === "zh",
     playback = { autoDemo, reducedMotion };
   const rail = useRef<HTMLDivElement>(null);
@@ -265,7 +267,18 @@ export default function Workbench({
               {target === "Score.tsx" && <Score slug={slug} {...playback} />}
               <View lesson={part} {...playback} />
             </div>
-            <footer>{why}</footer>
+            <footer className="study-footer">
+              <span>{why}</span>
+              {relatedSlugs[slug]?.[part] && (
+                <button
+                  type="button"
+                  className="study-related"
+                  onClick={(e) => inspect(relatedSlugs[slug][part], e.currentTarget)}
+                >
+                  {cn ? "在组件库中打开对应动效 ↗" : "Open in library ↗"}
+                </button>
+              )}
+            </footer>
           </article>
         </section>
       )}

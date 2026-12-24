@@ -2385,3 +2385,64 @@ body:has(.reader.immersive) header.site {
   overflow-x: hidden;
   overscroll-behavior: contain;
 }
+
+/* === Topic 01 Polish (feat/topics-polish) === */
+.issue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.issue-back {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+.issue-back:hover {
+  color: var(--red);
+}
+.issue-sep {
+  margin-right: 2px;
+}
+.next-issue-link {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 7px 0;
+  transition: color 0.18s ease;
+}
+.next-issue-link:hover {
+  color: var(--red);
+}
+.reader-nav a,
+.reader-nav button {
+  position: relative;
+  transition: color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reader-nav [aria-current="true"],
+.reader-nav [aria-current="location"] {
+  font-weight: 600;
+}
+.reader-nav [aria-current="true"]::before,
+.reader-nav [aria-current="location"]::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 2px;
+  height: 12px;
+  border-radius: 99px;
+  background: var(--red);
+  transform: translateY(-50%);
+}
+[data-theme="dark"] .reader-cover {
+  background: #1c1c1e;
+  color: #f4f4f5;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.reader .study-card,
+.reader .catalog-card {
+  border-radius: 10px;
+}

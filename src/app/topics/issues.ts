@@ -48,6 +48,43 @@ export const issues = [
     intro: "从选场次到拿到一张展览票。",
   },
 ] as const;
+export const relatedSlugs: Record<string, Record<number, string>> = {
+  photography: {
+    0: "film-strip-advance",
+    2: "loop-lightbox",
+    3: "curtain-compare",
+    4: "loupe-magnifier",
+    5: "print-grid-select",
+    7: "polaroid-develop",
+  },
+  music: {
+    0: "turntable-tonearm",
+    1: "waveform-scrub",
+    4: "mini-player-morph",
+    6: "vinyl-sleeve-pull",
+    7: "sort-order-reorder",
+  },
+  anatomy: {
+    0: "bounded-meter-step",
+    2: "floating-confirm",
+    3: "rubber-toggle",
+    5: "accordion-lift-rows",
+  },
+  data: {
+    0: "odometer-counter",
+    1: "metric-bars",
+    2: "trend-sparkline",
+    5: "daily-ring-arc",
+  },
+  forms: {
+    0: "yearbook-calendar",
+    1: "spatial-pill-tabs",
+    2: "stepper-roller",
+    5: "ticket-tear",
+    6: "wax-seal-press",
+  },
+};
+
 export const recipes: Record<
   string,
   [string, string, string, string, string, string?][]

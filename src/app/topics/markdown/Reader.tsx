@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import React, {
   useCallback,
   useEffect,
@@ -911,7 +912,10 @@ export default function Reader({
     >
       <div className="reader-tools" ref={topbar}>
         <div className="issue">
-          <span>01</span> Markdown
+          <Link href="/topics" className="issue-back" prefetch={false}>
+            ← {zh ? "专题" : "Topics"}
+          </Link>
+          <span className="issue-sep">01</span> Markdown
         </div>
         <TabLine<Mode>
           size="md"
@@ -1000,6 +1004,9 @@ export default function Reader({
           <button onClick={() => file.current?.click()}>
             {zh ? "导入" : "Import"} ↑
           </button>
+          <Link href="/topics/photography" className="next-issue-link" prefetch={false}>
+            {zh ? "光与影" : "Photo"} →
+          </Link>
           <input
             ref={file}
             type="file"

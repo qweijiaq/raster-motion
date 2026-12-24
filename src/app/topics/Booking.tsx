@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useAnimatedNumber } from "@/components/demos/AnimatedValue";
 import { TicketArt, pad } from "./Art";
 import { Segments, type ExampleProps } from "./Controls";
 import "./Booking.css";
@@ -18,7 +19,8 @@ function dates() {
   });
 }
 export default function Booking({ lesson = -1, onStudy }: ExampleProps) {
-  const [days, fill] = useState<ReturnType<typeof dates>>([]),
+  const [days, fill] = useState<ReturnType<typeof dates>>(() => dates()),
+    [tilt, setTilt] = useState({ rx: 0, ry: 0 }),
     [day, choose] = useState(0),
     [slot, time] = useState(lesson === 1 ? 2 : 0),
     [num, count] = useState(lesson === 2 ? 4 : lesson >= 4 ? 2 : 1),
@@ -41,6 +43,7 @@ export default function Booking({ lesson = -1, onStudy }: ExampleProps) {
   const remaining = spaces(day),
     limit = remaining[slot],
     total = 80 * num;
+  const animTotal = Math.round(useAnimatedNumber(total, 260));
   const errors = [
     name.trim() ? "" : "请填写称呼",
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
@@ -120,8 +123,23 @@ export default function Booking({ lesson = -1, onStudy }: ExampleProps) {
   }
   return (
     <section className={"booking phase-" + step}>
-      <div className="box-office">
-        <article className="admission">
+      <div
+        className="box-office"
+        onPointerMove={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          setTilt({ rx: -py * 8, ry: px * 10 });
+        }}
+        onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
+      >
+        <article
+          className="admission"
+          style={{
+            "--rx": tilt.rx + "deg",
+            "--ry": tilt.ry + "deg",
+          } as React.CSSProperties}
+        >
           <div className="issue-row">
             <b>Raster Gallery</b>
             <span>06</span>
@@ -132,17 +150,23 @@ export default function Booking({ lesson = -1, onStudy }: ExampleProps) {
             <strong key={day}>
               {days[day]?.label}　{times[slot]}
             </strong>
-            <span key={num}>{num} 位</span>
+            <span>{num} 位</span>
           </div>
           <div className="issue-row">
             <small>
               {step === 3 ? "演示样票 · 不可入场" : "建筑与平面设计展"}
             </small>
-            <b key={num}>¥ {total}</b>
+            <b>¥ {animTotal}</b>
           </div>
+          <span className={"ticket-stamp" + (step === 3 ? " is-on" : "")} aria-hidden>
+            已出票
+          </span>
         </article>
       </div>
       <form noValidate onSubmit={submit}>
+        <div className="booking-progress" aria-hidden>
+          <i style={{ width: ((step + 1) / 4) * 100 + "%" }} />
+        </div>
         <div className="issue-row">
           <span>0{step + 1} / 04</span>
           <small>预约演示 · 不发送信息</small>

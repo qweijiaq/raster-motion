@@ -202,3 +202,36 @@
 .cascade i:nth-child(4) {
   width: 55%;
 }
+
+/* === Topic 04 Polish (feat/topics-polish) === */
+.anatomy-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.lanes button {
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 7%, transparent);
+  transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, transform 0.24s var(--glide);
+}
+.lanes button[aria-pressed="true"] {
+  border-color: transparent;
+}
+.curve-scrub {
+  cursor: ew-resize;
+  touch-action: none;
+}
+.timeline-ticks {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 68px 0 118px;
+  font: 11px var(--font-mono);
+  color: var(--quiet);
+  opacity: 0.72;
+}
+@media (max-width: 720px) {
+  .timeline-ticks {
+    padding: 4px 0 0;
+  }
+}

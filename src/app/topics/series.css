@@ -890,3 +890,106 @@
 .source-back:focus-visible {
   color: var(--hot);
 }
+
+/* === Topics Polish (feat/topics-polish) === */
+.issue-grid,
+.issue-print,
+.edition-bar,
+.issue-heading,
+.issue-track,
+.edition-options,
+.photo-lab,
+.listening,
+.motion-desk,
+.annual,
+.booking {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.source-desk pre,
+.series input,
+.series textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.issue-grid a {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.36s var(--glide);
+}
+.issue-grid a:hover {
+  transform: translateY(-4px);
+}
+.issue-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 0 6px;
+}
+.issue-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.issue-card-head span {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.issue-card-intro {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--quiet);
+  padding-left: 26px;
+}
+.issue-print {
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 7%, transparent);
+  box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.22);
+  transition: box-shadow 0.36s var(--glide), border-color 0.25s ease;
+}
+.issue-grid a:is(:hover, :focus-visible) .issue-print {
+  box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.3);
+  border-color: color-mix(in srgb, var(--ink-primary) 15%, transparent);
+}
+[data-theme="dark"] .issue-print.markdown {
+  background: #232220;
+}
+[data-theme="dark"] .issue-print.forms,
+[data-theme="dark"] .box-office {
+  background: #1f1f21;
+}
+[data-theme="dark"] .issue-print.music,
+[data-theme="dark"] .turntable {
+  background: #222625;
+}
+.issue-track:hover > span {
+  transform: scaleY(1.65);
+}
+.issue-track > span {
+  transition: transform 0.18s ease;
+}
+.study-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.study-related {
+  appearance: none;
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 16%, transparent);
+  background: color-mix(in srgb, var(--ink-primary) 4%, transparent);
+  color: var(--ink-primary);
+  font: 500 13px var(--font-sans);
+  padding: 7px 14px;
+  border-radius: 99px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.study-related:hover {
+  border-color: var(--hot);
+  color: var(--hot);
+  background: color-mix(in srgb, var(--hot) 8%, transparent);
+}

@@ -188,6 +188,7 @@ export default function Music({ lesson = -1, onStudy }: ExampleProps) {
         onError={() => warn("音频无法读取，请换一首。")}
       />
       <div className="turntable">
+        <span className={"strobe-led" + (playing ? " on" : "")} aria-hidden />
         <Groove playing={playing} hue={at} />
         <div
           className="arm"
@@ -235,11 +236,14 @@ export default function Music({ lesson = -1, onStudy }: ExampleProps) {
           onPointerLeave={() => mark(null)}
         >
           {cue !== null && duration > 0 && (
-            <output style={{ left: 100 * cue + "%" }}>
-              <span style={{ transform: "translateX(-" + cue * 100 + "%)" }}>
-                {clock(duration * cue)}.{Math.floor(duration * cue * 10) % 10}
-              </span>
-            </output>
+            <>
+              <span className="cue-line" style={{ left: 100 * cue + "%" }} aria-hidden />
+              <output style={{ left: 100 * cue + "%" }}>
+                <span style={{ transform: "translateX(-" + cue * 100 + "%)" }}>
+                  {clock(duration * cue)}.{Math.floor(duration * cue * 10) % 10}
+                </span>
+              </output>
+            </>
           )}
           <Track
             label="播放进度"
