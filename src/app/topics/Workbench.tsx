@@ -7,6 +7,7 @@ import { TabLine } from "@/components/ui/TabLine";
 import { issues, recipes, relatedSlugs } from "./issues";
 import { useInspector } from "@/components/detail/Inspector";
 import { CopySource, type ExampleProps } from "./Controls";
+import { TopicStudioDeck } from "./TopicStudioDeck";
 import Photography from "./Photography";
 import Music from "./Music";
 import Report from "./Report";
@@ -51,7 +52,8 @@ export default function Workbench({
   const fileRail = useRef<HTMLDivElement>(null);
   const nav = useRef<HTMLDivElement>(null);
   const [code, reveal] = useState(false),
-    [attempt, reset] = useState(0);
+    [attempt, reset] = useState(0),
+    [slowPreview, setSlowPreview] = useState(false);
   const View = views[slug],
     parts = recipes[slug];
   const [title, action, why, begin, end, target] = parts[part];
@@ -360,8 +362,20 @@ export default function Workbench({
           </pre>
         </section>
       )}
-      <div className="live-edition" lang="zh-CN" hidden={mode !== "view"}>
+      <div
+        className={"live-edition" + (slowPreview ? " is-slow-preview" : "")}
+        lang="zh-CN"
+        hidden={mode !== "view"}
+      >
         <View {...playback} onStudy={follow} />
+        {hasKit.has(slug) && (
+          <TopicStudioDeck
+            slug={slug as "photography" | "music" | "data" | "forms"}
+            slowMo={slowPreview}
+            onToggleSlow={() => setSlowPreview((v) => !v)}
+            onOpenStudy={() => switchMode("study")}
+          />
+        )}
       </div>
     </main>
   );
