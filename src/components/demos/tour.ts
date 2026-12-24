@@ -406,6 +406,16 @@ export const tours: Record<string, Stop[]> = {
   "origami-card-unfold": [{"selector":".ocu-btn","index":2,"action":"click","hold":740},{"selector":".ocu-btn","index":0,"action":"click","hold":640}],
   "paper-shredder-confirm": [{"selector":".psc-btn","action":"click","hold":900},{"selector":".psc-btn","action":"click","hold":680}],
   "bookmark-ribbon-pull": [{"selector":".brp-ribbon","action":"click","hold":720},{"selector":".brp-ribbon","action":"click","hold":620}],
+  "vernier-caliper-measure": [{"selector":".vcm-slider","action":"click","x":0.72,"hold":660}],
+  "metronome-pendulum": [{"selector":".mtp-btn","action":"click","hold":600},{"selector":".mtp-btn","action":"click","hold":700}],
+  "combination-lock-dial": [{"selector":".cld-wheel","index":2,"action":"click","hold":780},{"selector":".cld-wheel","index":2,"action":"click","hold":640}],
+  "camera-aperture-iris": [{"selector":".cai-btn","index":4,"action":"click","hold":700},{"selector":".cai-btn","index":0,"action":"click","hold":660}],
+  "chronograph-stopwatch": [{"selector":".chs-btn","index":0,"action":"click","hold":700},{"selector":".chs-btn","index":1,"action":"click","hold":660}],
+  "spirit-level-bubble": [{"selector":".slb-snap","action":"click","hold":680}],
+  "compass-needle-orient": [{"selector":".cno-dial","action":"click","hold":700},{"selector":".cno-dial","action":"click","hold":680}],
+  "spring-scale-weigh": [{"selector":".ssw-btn","index":3,"action":"click","hold":760},{"selector":".ssw-btn","index":0,"action":"click","hold":640}],
+  "slide-rule-calc": [{"selector":".src-range","action":"click","x":0.8,"hold":680}],
+  "barometer-needle-tap": [{"selector":".bnt-btn","index":2,"action":"click","hold":620},{"selector":".bnt-tap","action":"click","hold":740}],
 };
 
 export function runTour(

@@ -1,5 +1,7 @@
 // Editorial order is independent of permanent case IDs.
 export const editorialOrder = [
+  "vernier-caliper-measure",
+  "combination-lock-dial",
   "spiral-notebook-flip",
   "wax-seal-press",
   "polaroid-develop",

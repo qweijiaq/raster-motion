@@ -20,6 +20,16 @@ export const identity = (d: (typeof entries)[number]) =>
   d.slug + "/" + d.legacy;
 
 const terms: Record<string, string> = {
+  "vernier-caliper-measure": "游标卡尺 测量 标尺 caliper measure",
+  "metronome-pendulum": "节拍器 摆锤 节奏 metronome bpm",
+  "combination-lock-dial": "密码锁 拨轮 解锁 combination lock dial",
+  "camera-aperture-iris": "光圈 相机 叶片 aperture iris",
+  "chronograph-stopwatch": "秒表 计时器 飞返 chronograph stopwatch",
+  "spirit-level-bubble": "水平仪 气泡 校准 spirit level",
+  "compass-needle-orient": "罗盘 指南针 磁针 compass",
+  "spring-scale-weigh": "弹簧秤 砝码 重量 spring scale weight",
+  "slide-rule-calc": "滑尺 计算尺 倍率 slide rule calculator",
+  "barometer-needle-tap": "气压表 轻敲 校准 barometer",
   "spiral-notebook-flip": "笔记本 线圈 翻页 notebook spiral flip",
   "wax-seal-press": "火漆 印章 封缄 确认 wax seal stamp",
   "polaroid-develop": "拍立得 相片 显影 出片 polaroid instant photo",

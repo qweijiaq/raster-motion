@@ -1,5 +1,15 @@
 {
   "selection": {
+    "vernier-caliper-measure": "components",
+    "metronome-pendulum": "experiments",
+    "combination-lock-dial": "components",
+    "camera-aperture-iris": "experiments",
+    "chronograph-stopwatch": "experiments",
+    "spirit-level-bubble": "patterns",
+    "compass-needle-orient": "experiments",
+    "spring-scale-weigh": "experiments",
+    "slide-rule-calc": "components",
+    "barometer-needle-tap": "patterns",
     "spiral-notebook-flip": "experiments",
     "wax-seal-press": "experiments",
     "polaroid-develop": "experiments",
@@ -297,6 +307,16 @@
     "rubber-stamp-ink": "日期章 印章 滚轮 rubber stamp date",
     "origami-card-unfold": "折纸 展开 卡片 origami unfold",
     "paper-shredder-confirm": "碎纸机 删除 销毁 确认 shredder delete",
-    "bookmark-ribbon-pull": "丝带 书签 收藏 ribbon bookmark"
+    "bookmark-ribbon-pull": "丝带 书签 收藏 ribbon bookmark",
+    "vernier-caliper-measure": "游标卡尺 测量 标尺 caliper measure",
+    "metronome-pendulum": "节拍器 摆锤 节奏 metronome bpm",
+    "combination-lock-dial": "密码锁 拨轮 解锁 combination lock dial",
+    "camera-aperture-iris": "光圈 相机 叶片 aperture iris",
+    "chronograph-stopwatch": "秒表 计时器 飞返 chronograph stopwatch",
+    "spirit-level-bubble": "水平仪 气泡 校准 spirit level",
+    "compass-needle-orient": "罗盘 指南针 磁针 compass",
+    "spring-scale-weigh": "弹簧秤 砝码 重量 spring scale weight",
+    "slide-rule-calc": "滑尺 计算尺 倍率 slide rule calculator",
+    "barometer-needle-tap": "气压表 轻敲 校准 barometer"
   }
 }

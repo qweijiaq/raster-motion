@@ -249,6 +249,16 @@ import {
   origamiCardUnfoldCase,
   paperShredderConfirmCase,
   bookmarkRibbonPullCase,
+  vernierCaliperMeasureCase,
+  metronomePendulumCase,
+  combinationLockDialCase,
+  cameraApertureIrisCase,
+  chronographStopwatchCase,
+  spiritLevelBubbleCase,
+  compassNeedleOrientCase,
+  springScaleWeighCase,
+  slideRuleCalcCase,
+  barometerNeedleTapCase,
 } from "./studies";
 import type { MotionCase } from "./types";
 
@@ -502,6 +512,16 @@ export const MOTION_CASES: MotionCase[] = [
   origamiCardUnfoldCase,
   paperShredderConfirmCase,
   bookmarkRibbonPullCase,
+  vernierCaliperMeasureCase,
+  metronomePendulumCase,
+  combinationLockDialCase,
+  cameraApertureIrisCase,
+  chronographStopwatchCase,
+  spiritLevelBubbleCase,
+  compassNeedleOrientCase,
+  springScaleWeighCase,
+  slideRuleCalcCase,
+  barometerNeedleTapCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {

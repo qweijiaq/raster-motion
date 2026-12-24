@@ -501,6 +501,16 @@ const notes: Record<string, string[]> = {
   "origami-card-unfold": ["两段折痕依次绕左缘与上缘旋转展开。","Two staged creases unfold right then down.","transform","rotateX(76deg)","none","50% 0%"],
   "paper-shredder-confirm": ["文档向碎纸口压缩进入，纸条错峰滑出。","Document feeds into the slot as strips drop with stagger.","transform","translateY(-110%)","translateY(0)"],
   "bookmark-ribbon-pull": ["丝带从顶部锚点弹性拉长下落。","Ribbon stretches downward from its top anchor with overshoot.","transform","none","translateY(9.9cqw) scaleY(1.12)","50% 0%"],
+  "vernier-caliper-measure": ["卡口间隙与活动钳口同步平移并更新等宽读数。","Caliper gap and jaw move together with tabular readout.","width","20cqw","40cqw"],
+  "metronome-pendulum": ["摆臂围绕底部支点对称往复摆动。","Pendulum arm swings symmetrically from its base pivot.","transform","rotate(-26deg)","rotate(26deg)","50% 100%"],
+  "combination-lock-dial": ["密码匹配时锁梁带弹性过冲向上弹出。","Shackle springs upward with overshoot when digits align.","transform","translateY(0)","translateY(-6.2cqw)"],
+  "camera-aperture-iris": ["叶片组随光圈档位同步旋转收拢。","Blade ring rotates and contracts across f-stops.","transform","rotate(0deg)","rotate(56deg)","50% 50%"],
+  "chronograph-stopwatch": ["归零时秒针切换弹性曲线飞返十二点。","Reset switches from linear sweep to spring flyback.","transform","rotate(120deg)","rotate(0deg)","50% 50%"],
+  "spirit-level-bubble": ["管体倾斜时气泡沿反方向阻尼移动。","Bubble glides counter to the vial tilt with damping.","transform","translateX(0)","translateX(12cqw)"],
+  "compass-needle-orient": ["磁针以欠阻尼弹簧曲线跟随指针角度。","Needle tracks pointer angle with spring overshoot.","transform","rotate(0deg)","rotate(90deg)","50% 50%"],
+  "spring-scale-weigh": ["弹簧高度按砝码克重比例伸长并弹性定格。","Coil stretches proportionally to mass with bounce.","height","11cqw","25cqw"],
+  "slide-rule-calc": ["中尺沿固定红线游标平滑平移对照。","Middle bar glides beneath the fixed vermilion cursor.","transform","translateX(8cqw)","translateX(-8cqw)"],
+  "barometer-needle-tap": ["轻敲表镜后红针带过冲弹性追平参考针。","Main needle springs forward to match the reference hand.","transform","rotate(-12deg)","rotate(0deg)","60px 62px"],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

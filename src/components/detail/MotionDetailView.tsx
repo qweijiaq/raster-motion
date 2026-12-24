@@ -385,6 +385,16 @@ function MotionDetailContent({
         "origami-card-unfold": "OrigamiCardUnfoldDemo",
         "paper-shredder-confirm": "PaperShredderConfirmDemo",
         "bookmark-ribbon-pull": "BookmarkRibbonPullDemo",
+        "vernier-caliper-measure": "VernierCaliperMeasureDemo",
+        "metronome-pendulum": "MetronomePendulumDemo",
+        "combination-lock-dial": "CombinationLockDialDemo",
+        "camera-aperture-iris": "CameraApertureIrisDemo",
+        "chronograph-stopwatch": "ChronographStopwatchDemo",
+        "spirit-level-bubble": "SpiritLevelBubbleDemo",
+        "compass-needle-orient": "CompassNeedleOrientDemo",
+        "spring-scale-weigh": "SpringScaleWeighDemo",
+        "slide-rule-calc": "SlideRuleCalcDemo",
+        "barometer-needle-tap": "BarometerNeedleTapDemo",
       } as Record<string, string>
     )[slug] ?? "Field";
   async function link() {

@@ -249,6 +249,16 @@ import { RubberStampInkDemo } from "./RubberStampInkDemo";
 import { OrigamiCardUnfoldDemo } from "./OrigamiCardUnfoldDemo";
 import { PaperShredderConfirmDemo } from "./PaperShredderConfirmDemo";
 import { BookmarkRibbonPullDemo } from "./BookmarkRibbonPullDemo";
+import { VernierCaliperMeasureDemo } from "./VernierCaliperMeasureDemo";
+import { MetronomePendulumDemo } from "./MetronomePendulumDemo";
+import { CombinationLockDialDemo } from "./CombinationLockDialDemo";
+import { CameraApertureIrisDemo } from "./CameraApertureIrisDemo";
+import { ChronographStopwatchDemo } from "./ChronographStopwatchDemo";
+import { SpiritLevelBubbleDemo } from "./SpiritLevelBubbleDemo";
+import { CompassNeedleOrientDemo } from "./CompassNeedleOrientDemo";
+import { SpringScaleWeighDemo } from "./SpringScaleWeighDemo";
+import { SlideRuleCalcDemo } from "./SlideRuleCalcDemo";
+import { BarometerNeedleTapDemo } from "./BarometerNeedleTapDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -1023,6 +1033,26 @@ export function DemoRenderer({
       return <PaperShredderConfirmDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
     case "bookmark-ribbon-pull":
       return <BookmarkRibbonPullDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
+    case "vernier-caliper-measure":
+      return <VernierCaliperMeasureDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
+    case "metronome-pendulum":
+      return <MetronomePendulumDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "combination-lock-dial":
+      return <CombinationLockDialDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} detent={params.detent} />;
+    case "camera-aperture-iris":
+      return <CameraApertureIrisDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} aperture={params.aperture} />;
+    case "chronograph-stopwatch":
+      return <ChronographStopwatchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} recoil={params.recoil} />;
+    case "spirit-level-bubble":
+      return <SpiritLevelBubbleDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} tilt={params.tilt} />;
+    case "compass-needle-orient":
+      return <CompassNeedleOrientDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+    case "spring-scale-weigh":
+      return <SpringScaleWeighDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stretch={params.stretch} />;
+    case "slide-rule-calc":
+      return <SlideRuleCalcDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "barometer-needle-tap":
+      return <BarometerNeedleTapDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
     default:
       return null;
   }
