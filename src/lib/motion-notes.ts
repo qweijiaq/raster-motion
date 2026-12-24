@@ -198,6 +198,49 @@ const notes: Record<string, string[]> = {
     "scale(0.96, 1.1)",
     "50% 100%",
   ],
+  "flip-clock-tile": [
+    "留意十位与个位之间的微错峰，旧上半瓣下落压暗后下半瓣才弹性扣合。",
+    "Watch the slight column stagger as top drops and bottom snaps flat.",
+    "transform",
+    "rotateX(0deg)",
+    "rotateX(-90deg)",
+    "50% 100%",
+  ],
+  "pull-to-refresh": [
+    "下拉距离越大阻尼越重，12 根棘轮刻度依次点亮直到触发刷新。",
+    "Resistance builds toward the threshold while 12 spokes light up sequentially.",
+    "transform",
+    "translateY(0)",
+    "translateY(10.5cqw)",
+  ],
+  "spatial-pill-tabs": [
+    "胶囊滑行途中短暂横向拉长，落位瞬间回弹收敛。",
+    "The floating pill elongates briefly mid-flight before settling with a spring.",
+    "transform",
+    "translateX(0) scale(1)",
+    "translateX(100%) scale(1.14, 0.95)",
+  ],
+  "card-deck-swipe": [
+    "拖拽顶层画片时留意底层卡片同步上浮放大，松手未过阈值会弹回。",
+    "Watch the rear card rise synchronously as the top print pulls away.",
+    "transform",
+    "translate(0, 2.8cqw) scale(0.945)",
+    "none",
+  ],
+  "rotary-knob": [
+    "旋钮底座受光高光保持固定，仅盖帽红标旋转并逐格点亮外圈刻度。",
+    "Overhead shading stays fixed while only the cap rotates and lights ticks.",
+    "transform",
+    "rotate(-135deg)",
+    "rotate(135deg)",
+  ],
+  "peel-sticker": [
+    "悬停扫光轻掀，向上拖拽实时揭开圆标露出隐藏印记。",
+    "Hover to glint and lift; drag upward to peel back and reveal the mark underneath.",
+    "clip-path",
+    "inset(0 0 0% 0 round 50%)",
+    "inset(0 0 100% 0 round 50%)",
+  ],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

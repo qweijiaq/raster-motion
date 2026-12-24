@@ -73,6 +73,33 @@ export const tours: Record<string, Stop[]> = {
     { selector: ".pd-stops button", index: 0, action: "click", hold: 740 },
     { selector: ".pd-stops button", index: 1, action: "click", hold: 620 },
   ],
+  "flip-clock-tile": [
+    { selector: ".fc-preset", index: 2, action: "click", hold: 760 },
+    { selector: ".fc-preset", index: 0, action: "click", hold: 760 },
+    { selector: ".fc-preset", index: 1, action: "click", hold: 680 },
+  ],
+  "pull-to-refresh": [
+    { selector: ".ptr-btn", action: "click", hold: 1100 },
+  ],
+  "spatial-pill-tabs": [
+    { selector: ".spt-tab", index: 1, action: "click", hold: 620 },
+    { selector: ".spt-tab", index: 3, action: "click", hold: 700 },
+    { selector: ".spt-tab", index: 0, action: "click", hold: 620 },
+  ],
+  "card-deck-swipe": [
+    { selector: ".cds-btn", index: 1, action: "click", hold: 720 },
+    { selector: ".cds-btn", index: 1, action: "click", hold: 720 },
+  ],
+  "rotary-knob": [
+    { selector: ".rk-stops button", index: 2, action: "click", hold: 700 },
+    { selector: ".rk-stops button", index: 0, action: "click", hold: 700 },
+    { selector: ".rk-stops button", index: 1, action: "click", hold: 620 },
+  ],
+  "peel-sticker": [
+    { selector: ".ps-sticker", action: "hover", hold: 600 },
+    { selector: ".ps-sticker", action: "click", hold: 900 },
+    { selector: ".ps-sticker", action: "click", hold: 620 },
+  ],
   "wave-scrub": [drag(38 / 184, 0.77), drag(0.77, 0.34)],
   "precision-dial": [drag(8 / 36, 0.84), drag(0.84, 0.25)],
   "resizable-rail": [drag(0.5, 0.47), tap(0), tap(0)],

@@ -12,6 +12,12 @@ import { DogEarBookmarkDemo } from "./DogEarBookmarkDemo";
 import { HoldToSealDemo } from "./HoldToSealDemo";
 import { MagneticDockDemo } from "./MagneticDockDemo";
 import { PrismDimmerDemo } from "./PrismDimmerDemo";
+import { FlipClockTileDemo } from "./FlipClockTileDemo";
+import { PullToRefreshDemo } from "./PullToRefreshDemo";
+import { SpatialPillTabsDemo } from "./SpatialPillTabsDemo";
+import { CardDeckSwipeDemo } from "./CardDeckSwipeDemo";
+import { RotaryKnobDemo } from "./RotaryKnobDemo";
+import { PeelStickerDemo } from "./PeelStickerDemo";
 import React, { Suspense } from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -141,6 +147,54 @@ export function DemoRenderer({
           {...{ lang, sceneId, speedScale, reducedMotion }}
           duration={params.duration}
           elastic={params.elastic}
+        />
+      );
+    case "flip-clock-tile":
+      return (
+        <FlipClockTileDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
+    case "pull-to-refresh":
+      return (
+        <PullToRefreshDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          threshold={params.threshold}
+        />
+      );
+    case "spatial-pill-tabs":
+      return (
+        <SpatialPillTabsDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stretch={params.stretch}
+        />
+      );
+    case "card-deck-swipe":
+      return (
+        <CardDeckSwipeDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          tilt={params.tilt}
+        />
+      );
+    case "rotary-knob":
+      return (
+        <RotaryKnobDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          sweep={params.sweep}
+        />
+      );
+    case "peel-sticker":
+      return (
+        <PeelStickerDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          sheen={params.sheen}
         />
       );
     case "vinyl-sleeve":

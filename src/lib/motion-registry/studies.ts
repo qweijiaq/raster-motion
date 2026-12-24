@@ -75,7 +75,7 @@ function study(info: {
     buildCode: ({ source, lang, params, sceneId }) => {
       if (!source) throw new Error("Missing study source");
       return source.replace(
-        /(lang|sceneId|duration|spread|thickness|travel|depth|threshold|aperture|fold|recoil|boost|elastic)\s*=\s*("[^"]+"|\d+)/g,
+        /(lang|sceneId|duration|spread|thickness|travel|depth|threshold|aperture|fold|recoil|boost|elastic|stagger|stretch|tilt|sweep|sheen)\s*=\s*("[^"]+"|\d+)/g,
         (part, k) => {
           const x = ({ lang, sceneId, ...params } as Record<string, unknown>)[
             k
@@ -400,5 +400,179 @@ export const prismDimmerCase = study({
   avoid: text(
     "Ultra-precise engineering values needing decimal typing.",
     "需要键盘输入多位小数的精确参数框。",
+  ),
+});
+export const flipClockTileCase = study({
+  id: "CRAFT-09",
+  slug: "flip-clock-tile",
+  category: "control",
+  title: text("Split-Flap Counter", "机械翻牌数"),
+  hint: text("Step or jump to flip both halves", "增减或跳转，感受机械双瓣翻牌"),
+  task: text(
+    "Two ceramic numeral tiles with hinged center pins that drop and snap like a Zürich station clock.",
+    "两枚带中轴销钉的极简翻牌数字，切换时上半瓣下落遮暗、下半瓣弹性扣合。",
+  ),
+  how: text(
+    "Split each digit into top and bottom 50% halves. On change, drop the old top flap 0 to -90deg with subtle shading, then swing the new bottom flap from 90deg to 0. Stagger tens and ones columns cleanly.",
+    "将每位数字拆成上下两半，变化时旧上半瓣下翻至 -90° 并压暗，新下半瓣从 90° 弹性落平；十位与个位错峰起动。",
+  ),
+  scenes: [
+    ["ivory", "Porcelain", "瓷白浅色"],
+    ["graphite", "Graphite", "石墨暗色"],
+  ],
+  duration: 420,
+  second: ["stagger", "Column stagger", "位间错峰", "ms", 0, 100, 45],
+  use: text(
+    "Hero counters, timers, seats left, and departure boards.",
+    "倒计时、余票数、核心指标牌与时刻表。",
+  ),
+  avoid: text(
+    "High-frequency telemetry updating dozens of times per second.",
+    "每秒刷新几十次的实时监控数字。",
+  ),
+});
+export const pullToRefreshCase = study({
+  id: "CRAFT-10",
+  slug: "pull-to-refresh",
+  category: "feedback",
+  title: text("Spoke Pull Refresh", "阻尼下拉刷新"),
+  hint: text("Drag the list down or click refresh", "下拉列表点亮棘轮或点刷新"),
+  task: text(
+    "Nonlinear rubber-band pull reveals a 12-spoke Swiss spinner whose ticks illuminate one by one until committing.",
+    "非线性阻尼下拉露出 12 齿极简棘轮，随拉动距离逐格点亮，达阈值松手悬停旋转并插入新条目。",
+  ),
+  how: text(
+    "Map downward drag through exponential resistance so pull feels heavier near the threshold. Light each of the 12 spokes progressively, spin while fetching, then smoothly slide a fresh entry into the feed.",
+    "使用指数阻尼曲线让下拉越接近阈值越沉稳。按进度逐格点亮 12 根刻度，触发后悬停旋转并柔和插入新条目。",
+  ),
+  scenes: [
+    ["feed", "Journal", "设计日志"],
+    ["inbox", "Inbox", "收件箱"],
+  ],
+  duration: 420,
+  second: ["threshold", "Trigger pull", "触发阈值", "%", 36, 80, 56],
+  use: text(
+    "Mobile feeds, timelines, and message lists.",
+    "移动端信息流、时间线与消息列表。",
+  ),
+  avoid: text(
+    "Fixed dashboards where manual refresh buttons are faster.",
+    "固定桌面仪表盘中的高频刷新。",
+  ),
+});
+export const spatialPillTabsCase = study({
+  id: "CRAFT-11",
+  slug: "spatial-pill-tabs",
+  category: "nav",
+  title: text("Liquid Pill Tabs", "液态胶囊切换"),
+  hint: text("Switch tabs to feel subtle stretch", "切换标签感受胶囊拉伸落定"),
+  task: text(
+    "A floating porcelain pill glides across segments with a brief horizontal stretch mid-flight and a gentle spring settle.",
+    "悬浮瓷白胶囊在轨道内横向滑行，途中轻微拉长产生液态张力，落位时阻尼收束。",
+  ),
+  how: text(
+    "Translate the shared pill indicator by index × 100%, pulse subtle scaleX elongation and scaleY thinning during transit, and settle with a damped spring curve while cross-fading the detail card.",
+    "指示胶囊按索引横向平移，切换瞬间施加短暂横向拉伸与纵向微收，以弹簧曲线落位并淡入下方内容。",
+  ),
+  scenes: [
+    ["glass", "Porcelain", "瓷白浅色"],
+    ["night", "Obsidian", "暗色玻璃"],
+  ],
+  duration: 360,
+  second: ["stretch", "Liquid stretch", "拉伸幅度", "%", 0, 28, 14],
+  use: text(
+    "Clean 3–5 option view switchers and segmented controls.",
+    "3–5 项的分段控件与视图切换。",
+  ),
+  avoid: text(
+    "Multi-row or scrolling tab bars with variable widths.",
+    "宽度不一、需要换行或长距离滚动的标签栏。",
+  ),
+});
+export const cardDeckSwipeCase = study({
+  id: "CRAFT-12",
+  slug: "card-deck-swipe",
+  category: "media",
+  title: text("Print Deck Swipe", "画片叠层甩卡"),
+  hint: text("Drag the top card left or right", "左右拖动或点击箭头切卡"),
+  task: text(
+    "Swipe the top print away around a low pivot while the card underneath rises and scales forward synchronously.",
+    "围绕底部支点左右甩出顶层画片，底层下一张随拖拽进度实时上浮放大补位。",
+  ),
+  how: text(
+    "Bind drag offset to top-card translateX and rotation, while mapping |dx| progress to lift and scale up the rear stack. Past threshold, fling off-stage and cycle the card smoothly to the back.",
+    "将水平位移绑定至顶卡平移与倾角，同时实时驱动后排卡片缩放上提。过阈值飞离并循环归入栈底。",
+  ),
+  scenes: [
+    ["prints", "Photo prints", "摄影画片"],
+    ["minimal", "Swiss plates", "纯色版式"],
+  ],
+  duration: 420,
+  second: ["tilt", "Drag tilt", "拖拽倾角", "°", 6, 24, 14],
+  use: text(
+    "Curated decks, photo stacks, and flashcard review.",
+    "精选图组浏览、闪卡复习与推荐卡片栈。",
+  ),
+  avoid: text(
+    "Lists where users need to compare many items simultaneously.",
+    "需要同时横向对比多条信息的表格视图。",
+  ),
+});
+export const rotaryKnobCase = study({
+  id: "CRAFT-13",
+  slug: "rotary-knob",
+  category: "control",
+  title: text("Machined Knob", "精密旋钮"),
+  hint: text("Drag vertically, scroll, or pick a stop", "上下拖动、滚轮或点击档位"),
+  task: text(
+    "A Braun-inspired tactile dial with fixed overhead specular shading and progressive vermilion tick illumination.",
+    "致敬博朗工业设计的精密旋钮，顶部光影恒定不动，旋转时外圈 25 道刻度逐格点亮红标。",
+  ),
+  how: text(
+    "Keep the subtle machined highlight stationary on the knob base while rotating only the inner cap and red index dot. Illuminate radial ticks progressively up to the current percentage.",
+    "保留旋钮底座的固定受光高光，仅旋转内部指针盖帽与红标；外圈刻度随当前数值逐格亮起。",
+  ),
+  scenes: [
+    ["braun", "Aluminum", "瓷白铝感"],
+    ["studio", "Console dark", "暗色控制台"],
+  ],
+  duration: 360,
+  second: ["sweep", "Sweep angle", "旋转行程", "°", 180, 300, 270],
+  use: text(
+    "Audio gain, intensity dials, temperature, and studio tools.",
+    "音频增益、强度、色温与创意参数调节。",
+  ),
+  avoid: text(
+    "Long linear timelines or multi-thumb range selection.",
+    "长距离时间轴或双滑块区间选择。",
+  ),
+});
+export const peelStickerCase = study({
+  id: "CRAFT-14",
+  slug: "peel-sticker",
+  category: "media",
+  title: text("Collector Badge", "可揭徽章"),
+  hint: text("Hover for sheen, drag up to peel off", "悬停扫光，上拖揭开看底标"),
+  task: text(
+    "Peel back a matte collector badge with shifting foil sheen and underside roll to uncover a hidden vermilion stamp.",
+    "悬停触发金属扫光与轻掀，向上拖拽实时揭开徽章并露出底下的隐藏印记，点击可随时贴回。",
+  ),
+  how: text(
+    "Clip the circular badge bottom-up along a soft roll bar proportional to drag progress, shifting an angled sheen band across the surface. Release early to snap flat; cross 42% to peel completely aside.",
+    "按拖拽进度从下往上裁切圆标并同步呈现卷边阴影与扫光，未过 42% 松手贴回，揭开后露出底层印记。",
+  ),
+  scenes: [
+    ["foil", "Matte black", "哑黑徽章"],
+    ["paper", "Porcelain", "瓷白徽章"],
+  ],
+  duration: 460,
+  second: ["sheen", "Sheen strength", "光泽强度", "%", 20, 100, 70],
+  use: text(
+    "Easter eggs, reveal badges, passes, and playful confirmations.",
+    "彩蛋揭晓、限量徽章、凭证核验与趣味交互。",
+  ),
+  avoid: text(
+    "Critical controls whose action must always be visible at rest.",
+    "默认态就必须一眼看清操作结果的關鍵表单控件。",
   ),
 });

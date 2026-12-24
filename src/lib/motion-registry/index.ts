@@ -12,6 +12,12 @@ import {
   holdToSealCase,
   magneticDockCase,
   prismDimmerCase,
+  flipClockTileCase,
+  pullToRefreshCase,
+  spatialPillTabsCase,
+  cardDeckSwipeCase,
+  rotaryKnobCase,
+  peelStickerCase,
 } from "./studies";
 import { baselineRevealCase } from "./baseline-reveal";
 import { typographicInversionCase } from "./typographic-inversion";
@@ -34,6 +40,12 @@ export const MOTION_CASES: MotionCase[] = [
   holdToSealCase,
   magneticDockCase,
   prismDimmerCase,
+  flipClockTileCase,
+  pullToRefreshCase,
+  spatialPillTabsCase,
+  cardDeckSwipeCase,
+  rotaryKnobCase,
+  peelStickerCase,
   vinylCase,
   swissRedRailCase,
   fanCase,

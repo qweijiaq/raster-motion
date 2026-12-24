@@ -137,29 +137,27 @@ function MotionDetailContent({
   const isSelect = slug === "simple-select";
   const isPhoto = slug === "photo-fan";
   const label =
-    slug === "yearbook-calendar"
-      ? "YearbookCalendarDemo"
-      : slug === "ticket-tear"
-        ? "TicketTearDemo"
-        : slug === "index-cards"
-          ? "IndexCardsDemo"
-          : slug === "focus-ring"
-            ? "FocusRingDemo"
-            : slug === "dog-ear-bookmark"
-              ? "DogEarBookmarkDemo"
-              : slug === "hold-to-seal"
-                ? "HoldToSealDemo"
-                : slug === "magnetic-dock"
-                  ? "MagneticDockDemo"
-                  : slug === "prism-dimmer"
-                    ? "PrismDimmerDemo"
-                    : slug === "vinyl-sleeve"
-              ? "VinylDemo"
-              : isPhoto
-                ? "PhotoFanDemo"
-                : slug === "swiss-red-rail"
-                  ? "SwissRedRailDemo"
-                  : "Field";
+    (
+      {
+        "yearbook-calendar": "YearbookCalendarDemo",
+        "ticket-tear": "TicketTearDemo",
+        "index-cards": "IndexCardsDemo",
+        "focus-ring": "FocusRingDemo",
+        "dog-ear-bookmark": "DogEarBookmarkDemo",
+        "hold-to-seal": "HoldToSealDemo",
+        "magnetic-dock": "MagneticDockDemo",
+        "prism-dimmer": "PrismDimmerDemo",
+        "flip-clock-tile": "FlipClockTileDemo",
+        "pull-to-refresh": "PullToRefreshDemo",
+        "spatial-pill-tabs": "SpatialPillTabsDemo",
+        "card-deck-swipe": "CardDeckSwipeDemo",
+        "rotary-knob": "RotaryKnobDemo",
+        "peel-sticker": "PeelStickerDemo",
+        "vinyl-sleeve": "VinylDemo",
+        "photo-fan": "PhotoFanDemo",
+        "swiss-red-rail": "SwissRedRailDemo",
+      } as Record<string, string>
+    )[slug] ?? "Field";
   async function link() {
     const url = sceneUrl(new URL("/motion/" + slug, location.origin), sceneId);
     try {
