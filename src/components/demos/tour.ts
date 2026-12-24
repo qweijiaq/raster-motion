@@ -486,6 +486,16 @@ export const tours: Record<string, Stop[]> = {
   "masonry-filter-reflow": [{"selector":"button","index":0,"action":"click","hold":620}],
   "carousel-dot-morph": [{"selector":"button","index":0,"action":"click","hold":620}],
   "tooltip-arrow-slide": [{"selector":"button","index":0,"action":"click","hold":620}],
+  "pendulum-cradle-balls": [{"selector":"button","index":0,"action":"click","hold":680}],
+  "water-ripple-ring": [{"selector":"button","index":0,"action":"click","hold":680}],
+  "elevator-floor-roll": [{"selector":"button","index":0,"action":"click","hold":680}],
+  "traffic-signal-cycle": [{"selector":"button","index":0,"action":"click","hold":680}],
+  "compass-rose-tilt": [{"selector":"button","index":0,"action":"click","hold":680}],
+  "magnet-paperclips-pull": [{"selector":"button","index":0,"action":"click","hold":680}],
+  "domino-chain-fall": [{"selector":"button","index":0,"action":"click","hold":680}],
+  "abacus-bead-slide": [{"selector":"button","index":0,"action":"click","hold":680}],
+  "prism-beam-split": [{"selector":"button","index":0,"action":"click","hold":680}],
+  "paper-plane-launch": [{"selector":"button","index":0,"action":"click","hold":680}],
 };
 
 export function runTour(

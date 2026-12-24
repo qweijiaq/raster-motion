@@ -20,6 +20,16 @@ export const identity = (d: (typeof entries)[number]) =>
   d.slug + "/" + d.legacy;
 
 const terms: Record<string, string> = {
+  "pendulum-cradle-balls": "牛顿摆 动量 物理 pendulum cradle",
+  "water-ripple-ring": "水波 涟漪 扩散 water ripple",
+  "elevator-floor-roll": "电梯 楼层 滚数字 elevator floor",
+  "traffic-signal-cycle": "信号灯 红绿灯 状态 traffic signal",
+  "compass-rose-tilt": "罗盘 倾斜 3d compass rose",
+  "magnet-paperclips-pull": "磁铁 吸附 物理 magnet pull",
+  "domino-chain-fall": "多米诺 骨牌 连锁 domino chain",
+  "abacus-bead-slide": "算盘 算珠 计数 abacus beads",
+  "prism-beam-split": "棱镜 光谱 折射 prism beam",
+  "paper-plane-launch": "纸飞机 发送 提交 paper plane send",
   "card-peek-fan": "卡组 扇形 预览 card peek fan",
   "drawer-sheet-detent": "抽屉 停靠 吸附 sheet detent",
   "sparkline-hover-dot": "折线 探点 迷你图 sparkline",
