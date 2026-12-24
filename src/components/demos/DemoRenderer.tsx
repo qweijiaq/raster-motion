@@ -125,6 +125,124 @@ import { ChapterDaysStripDemo } from "./ChapterDaysStripDemo";
 import { CharacterChainLinkDemo } from "./CharacterChainLinkDemo";
 import { ChatDockCornerDemo } from "./ChatDockCornerDemo";
 import { ClearFieldSweepDemo } from "./ClearFieldSweepDemo";
+import { CloneNodeWireDemo } from "./CloneNodeWireDemo";
+import { ConceptMergeOrbDemo } from "./ConceptMergeOrbDemo";
+import { ThreadContinueBarDemo } from "./ThreadContinueBarDemo";
+import { ResendCountdownRingDemo } from "./ResendCountdownRingDemo";
+import { CrossLibraryBridgeDemo } from "./CrossLibraryBridgeDemo";
+import { DateHoverPreviewDemo } from "./DateHoverPreviewDemo";
+import { DensityToggleGridDemo } from "./DensityToggleGridDemo";
+import { RelationOrbitCardDemo } from "./RelationOrbitCardDemo";
+import { DiffContextFoldDemo } from "./DiffContextFoldDemo";
+import { DraftAutosavePillDemo } from "./DraftAutosavePillDemo";
+import { DraftLinkChipsDemo } from "./DraftLinkChipsDemo";
+import { DraftSavedToastDemo } from "./DraftSavedToastDemo";
+import { DualRunCompareDemo } from "./DualRunCompareDemo";
+import { DuplicateCardForkDemo } from "./DuplicateCardForkDemo";
+import { WaitEtaMeterDemo } from "./WaitEtaMeterDemo";
+import { EvidenceFoldCardDemo } from "./EvidenceFoldCardDemo";
+import { EvidenceSplitViewDemo } from "./EvidenceSplitViewDemo";
+import { FeedCheckPulseDemo } from "./FeedCheckPulseDemo";
+import { FilterChipSlideDemo } from "./FilterChipSlideDemo";
+import { FirstLineLeadDemo } from "./FirstLineLeadDemo";
+import { GraphIslandClusterDemo } from "./GraphIslandClusterDemo";
+import { GuidePausePillDemo } from "./GuidePausePillDemo";
+import { HistoryScopeBarDemo } from "./HistoryScopeBarDemo";
+import { ImageBatchStackDemo } from "./ImageBatchStackDemo";
+import { ImageInlineInsertDemo } from "./ImageInlineInsertDemo";
+import { ImageUsageMeterDemo } from "./ImageUsageMeterDemo";
+import { ImpactConfirmCardDemo } from "./ImpactConfirmCardDemo";
+import { EyedropperSampleLensDemo } from "./EyedropperSampleLensDemo";
+import { InlineEvidencePopDemo } from "./InlineEvidencePopDemo";
+import { IntakeQueueLineDemo } from "./IntakeQueueLineDemo";
+import { JacketTitleLinkDemo } from "./JacketTitleLinkDemo";
+import { LeadStoryFocusDemo } from "./LeadStoryFocusDemo";
+import { LinePlayerBarDemo } from "./LinePlayerBarDemo";
+import { ListFillHydrateDemo } from "./ListFillHydrateDemo";
+import { MarginNoteDodgeDemo } from "./MarginNoteDodgeDemo";
+import { MarginLinkBeamDemo } from "./MarginLinkBeamDemo";
+import { MarginMinimapPeekDemo } from "./MarginMinimapPeekDemo";
+import { MarginShelfSlideDemo } from "./MarginShelfSlideDemo";
+import { SearchHitMarksDemo } from "./SearchHitMarksDemo";
+import { StorageSplitBarDemo } from "./StorageSplitBarDemo";
+import { MergeNodesSnapDemo } from "./MergeNodesSnapDemo";
+import { ModelScopeSwitchDemo } from "./ModelScopeSwitchDemo";
+import { NextPickCarouselDemo } from "./NextPickCarouselDemo";
+import { GraphNodeZoomDemo } from "./GraphNodeZoomDemo";
+import { NoteComposePadDemo } from "./NoteComposePadDemo";
+import { NoteImportTrayDemo } from "./NoteImportTrayDemo";
+import { FootnoteJumpReturnDemo } from "./FootnoteJumpReturnDemo";
+import { OrbitNeighborRingDemo } from "./OrbitNeighborRingDemo";
+import { OrphanNoteAdoptDemo } from "./OrphanNoteAdoptDemo";
+import { OutlineFillSyncDemo } from "./OutlineFillSyncDemo";
+import { PageOverlaySheetDemo } from "./PageOverlaySheetDemo";
+import { PageSeekScrubberDemo } from "./PageSeekScrubberDemo";
+import { PageWindowShiftDemo } from "./PageWindowShiftDemo";
+import { PairGlyphKernDemo } from "./PairGlyphKernDemo";
+import { PairedPaperCompareDemo } from "./PairedPaperCompareDemo";
+import { PaperToneSwatchDemo } from "./PaperToneSwatchDemo";
+import { ParagraphRewriteDiffDemo } from "./ParagraphRewriteDiffDemo";
+import { ParallelClaimCardsDemo } from "./ParallelClaimCardsDemo";
+import { ParallelDraftSwapDemo } from "./ParallelDraftSwapDemo";
+import { ParsePagesStreamDemo } from "./ParsePagesStreamDemo";
+import { PathDrillStepsDemo } from "./PathDrillStepsDemo";
+import { PathReverseFlowDemo } from "./PathReverseFlowDemo";
+import { PauseBatchQueueDemo } from "./PauseBatchQueueDemo";
+import { PopupOriginSpringDemo } from "./PopupOriginSpringDemo";
+import { PortCableMatchDemo } from "./PortCableMatchDemo";
+import { PosterFormatRatioDemo } from "./PosterFormatRatioDemo";
+import { PosterStatusStampDemo } from "./PosterStatusStampDemo";
+import { PreviewExpandTileDemo } from "./PreviewExpandTileDemo";
+import { ProjectActionStripDemo } from "./ProjectActionStripDemo";
+import { PromptJoinMergeDemo } from "./PromptJoinMergeDemo";
+import { ProofFocusDimDemo } from "./ProofFocusDimDemo";
+import { QueryRangeBrushDemo } from "./QueryRangeBrushDemo";
+import { QuietPageVeilDemo } from "./QuietPageVeilDemo";
+import { QuizAnswerRevealDemo } from "./QuizAnswerRevealDemo";
+import { QuoteBookPullDemo } from "./QuoteBookPullDemo";
+import { QuoteQuestionFlipDemo } from "./QuoteQuestionFlipDemo";
+import { ReadingDepthTrackDemo } from "./ReadingDepthTrackDemo";
+import { ReadingDeskSpreadDemo } from "./ReadingDeskSpreadDemo";
+import { ReadingVeilBarDemo } from "./ReadingVeilBarDemo";
+import { FlashcardRecallFlipDemo } from "./FlashcardRecallFlipDemo";
+import { ClozeRecallGapsDemo } from "./ClozeRecallGapsDemo";
+import { ReferenceCopyChipDemo } from "./ReferenceCopyChipDemo";
+import { RefreshProofStampDemo } from "./RefreshProofStampDemo";
+import { ReplyInlineAttachDemo } from "./ReplyInlineAttachDemo";
+import { ReportRefreshPulseDemo } from "./ReportRefreshPulseDemo";
+import { ReportRowRevealDemo } from "./ReportRowRevealDemo";
+import { DiffResolveMergeDemo } from "./DiffResolveMergeDemo";
+import { CaretDraftRestoreDemo } from "./CaretDraftRestoreDemo";
+import { RestoreLockSealDemo } from "./RestoreLockSealDemo";
+import { ResultReturnBackDemo } from "./ResultReturnBackDemo";
+import { ReturnMarkAnchorDemo } from "./ReturnMarkAnchorDemo";
+import { ReviewReturnCardDemo } from "./ReviewReturnCardDemo";
+import { RevisionTrackBarDemo } from "./RevisionTrackBarDemo";
+import { SentencePairAlignDemo } from "./SentencePairAlignDemo";
+import { SerialReadChapterDemo } from "./SerialReadChapterDemo";
+import { ShelfFlowRowDemo } from "./ShelfFlowRowDemo";
+import { SnapshotRollFilmDemo } from "./SnapshotRollFilmDemo";
+import { SortExitGlideDemo } from "./SortExitGlideDemo";
+import { SourceStitchJoinDemo } from "./SourceStitchJoinDemo";
+import { SplitSpineHingeDemo } from "./SplitSpineHingeDemo";
+import { SuggestJoinPillDemo } from "./SuggestJoinPillDemo";
+import { SummaryCancelStopDemo } from "./SummaryCancelStopDemo";
+import { TabContourGlideDemo } from "./TabContourGlideDemo";
+import { TagRemainderPillDemo } from "./TagRemainderPillDemo";
+import { TaskDockMinimizeDemo } from "./TaskDockMinimizeDemo";
+import { ThenNowToggleDemo } from "./ThenNowToggleDemo";
+import { ThoughtCardRiseDemo } from "./ThoughtCardRiseDemo";
+import { ThreadSwitchSlideDemo } from "./ThreadSwitchSlideDemo";
+import { TocAnchorRailDemo } from "./TocAnchorRailDemo";
+import { TocDedupeCollapseDemo } from "./TocDedupeCollapseDemo";
+import { TopicLandingCardDemo } from "./TopicLandingCardDemo";
+import { TracePathDrawDemo } from "./TracePathDrawDemo";
+import { TypeHistoryUndoDemo } from "./TypeHistoryUndoDemo";
+import { TypeResetSpringDemo } from "./TypeResetSpringDemo";
+import { VersionRestoreScrubDemo } from "./VersionRestoreScrubDemo";
+import { WeekRecapCardDemo } from "./WeekRecapCardDemo";
+import { WordWrapBreatheDemo } from "./WordWrapBreatheDemo";
+import { YearBridgeSpanDemo } from "./YearBridgeSpanDemo";
 import React, { Suspense } from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -674,6 +792,242 @@ export function DemoRenderer({
       return <ChatDockCornerDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
     case "clear-field-sweep":
       return <ClearFieldSweepDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "clone-node-wire":
+      return <CloneNodeWireDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "concept-merge-orb":
+      return <ConceptMergeOrbDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+    case "thread-continue-bar":
+      return <ThreadContinueBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "resend-countdown-ring":
+      return <ResendCountdownRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "cross-library-bridge":
+      return <CrossLibraryBridgeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "date-hover-preview":
+      return <DateHoverPreviewDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "density-toggle-grid":
+      return <DensityToggleGridDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+    case "relation-orbit-card":
+      return <RelationOrbitCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "diff-context-fold":
+      return <DiffContextFoldDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "draft-autosave-pill":
+      return <DraftAutosavePillDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "draft-link-chips":
+      return <DraftLinkChipsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "draft-saved-toast":
+      return <DraftSavedToastDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "dual-run-compare":
+      return <DualRunCompareDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "duplicate-card-fork":
+      return <DuplicateCardForkDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "wait-eta-meter":
+      return <WaitEtaMeterDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "evidence-fold-card":
+      return <EvidenceFoldCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "evidence-split-view":
+      return <EvidenceSplitViewDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "feed-check-pulse":
+      return <FeedCheckPulseDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "filter-chip-slide":
+      return <FilterChipSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "first-line-lead":
+      return <FirstLineLeadDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "graph-island-cluster":
+      return <GraphIslandClusterDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "guide-pause-pill":
+      return <GuidePausePillDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "history-scope-bar":
+      return <HistoryScopeBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "image-batch-stack":
+      return <ImageBatchStackDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "image-inline-insert":
+      return <ImageInlineInsertDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "image-usage-meter":
+      return <ImageUsageMeterDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} threshold={params.threshold} />;
+    case "impact-confirm-card":
+      return <ImpactConfirmCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} shake={params.shake} />;
+    case "eyedropper-sample-lens":
+      return <EyedropperSampleLensDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} radius={params.radius} />;
+    case "inline-evidence-pop":
+      return <InlineEvidencePopDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "intake-queue-line":
+      return <IntakeQueueLineDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "jacket-title-link":
+      return <JacketTitleLinkDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "lead-story-focus":
+      return <LeadStoryFocusDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+    case "line-player-bar":
+      return <LinePlayerBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "list-fill-hydrate":
+      return <ListFillHydrateDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "margin-note-dodge":
+      return <MarginNoteDodgeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "margin-link-beam":
+      return <MarginLinkBeamDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+    case "margin-minimap-peek":
+      return <MarginMinimapPeekDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "margin-shelf-slide":
+      return <MarginShelfSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "search-hit-marks":
+      return <SearchHitMarksDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "storage-split-bar":
+      return <StorageSplitBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "merge-nodes-snap":
+      return <MergeNodesSnapDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+    case "model-scope-switch":
+      return <ModelScopeSwitchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stretch={params.stretch} />;
+    case "next-pick-carousel":
+      return <NextPickCarouselDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "graph-node-zoom":
+      return <GraphNodeZoomDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} zoom={params.zoom} />;
+    case "note-compose-pad":
+      return <NoteComposePadDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "note-import-tray":
+      return <NoteImportTrayDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "footnote-jump-return":
+      return <FootnoteJumpReturnDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "orbit-neighbor-ring":
+      return <OrbitNeighborRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "orphan-note-adopt":
+      return <OrphanNoteAdoptDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "outline-fill-sync":
+      return <OutlineFillSyncDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "page-overlay-sheet":
+      return <PageOverlaySheetDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+    case "page-seek-scrubber":
+      return <PageSeekScrubberDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "page-window-shift":
+      return <PageWindowShiftDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "pair-glyph-kern":
+      return <PairGlyphKernDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "paired-paper-compare":
+      return <PairedPaperCompareDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "paper-tone-swatch":
+      return <PaperToneSwatchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "paragraph-rewrite-diff":
+      return <ParagraphRewriteDiffDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "parallel-claim-cards":
+      return <ParallelClaimCardsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "parallel-draft-swap":
+      return <ParallelDraftSwapDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "parse-pages-stream":
+      return <ParsePagesStreamDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "path-drill-steps":
+      return <PathDrillStepsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "path-reverse-flow":
+      return <PathReverseFlowDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+    case "pause-batch-queue":
+      return <PauseBatchQueueDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "popup-origin-spring":
+      return <PopupOriginSpringDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+    case "port-cable-match":
+      return <PortCableMatchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+    case "poster-format-ratio":
+      return <PosterFormatRatioDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "poster-status-stamp":
+      return <PosterStatusStampDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+    case "preview-expand-tile":
+      return <PreviewExpandTileDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+    case "project-action-strip":
+      return <ProjectActionStripDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "prompt-join-merge":
+      return <PromptJoinMergeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+    case "proof-focus-dim":
+      return <ProofFocusDimDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+    case "query-range-brush":
+      return <QueryRangeBrushDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "quiet-page-veil":
+      return <QuietPageVeilDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+    case "quiz-answer-reveal":
+      return <QuizAnswerRevealDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "quote-book-pull":
+      return <QuoteBookPullDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "quote-question-flip":
+      return <QuoteQuestionFlipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} depth={params.depth} />;
+    case "reading-depth-track":
+      return <ReadingDepthTrackDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+    case "reading-desk-spread":
+      return <ReadingDeskSpreadDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "reading-veil-bar":
+      return <ReadingVeilBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "flashcard-recall-flip":
+      return <FlashcardRecallFlipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} depth={params.depth} />;
+    case "cloze-recall-gaps":
+      return <ClozeRecallGapsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "reference-copy-chip":
+      return <ReferenceCopyChipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "refresh-proof-stamp":
+      return <RefreshProofStampDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "reply-inline-attach":
+      return <ReplyInlineAttachDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "report-refresh-pulse":
+      return <ReportRefreshPulseDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "report-row-reveal":
+      return <ReportRowRevealDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "diff-resolve-merge":
+      return <DiffResolveMergeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "caret-draft-restore":
+      return <CaretDraftRestoreDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "restore-lock-seal":
+      return <RestoreLockSealDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "result-return-back":
+      return <ResultReturnBackDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "return-mark-anchor":
+      return <ReturnMarkAnchorDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "review-return-card":
+      return <ReviewReturnCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "revision-track-bar":
+      return <RevisionTrackBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "sentence-pair-align":
+      return <SentencePairAlignDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "serial-read-chapter":
+      return <SerialReadChapterDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "shelf-flow-row":
+      return <ShelfFlowRowDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "snapshot-roll-film":
+      return <SnapshotRollFilmDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+    case "sort-exit-glide":
+      return <SortExitGlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "source-stitch-join":
+      return <SourceStitchJoinDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+    case "split-spine-hinge":
+      return <SplitSpineHingeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+    case "suggest-join-pill":
+      return <SuggestJoinPillDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "summary-cancel-stop":
+      return <SummaryCancelStopDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+    case "tab-contour-glide":
+      return <TabContourGlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stretch={params.stretch} />;
+    case "tag-remainder-pill":
+      return <TagRemainderPillDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "task-dock-minimize":
+      return <TaskDockMinimizeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+    case "then-now-toggle":
+      return <ThenNowToggleDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "thought-card-rise":
+      return <ThoughtCardRiseDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+    case "thread-switch-slide":
+      return <ThreadSwitchSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "toc-anchor-rail":
+      return <TocAnchorRailDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "toc-dedupe-collapse":
+      return <TocDedupeCollapseDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "topic-landing-card":
+      return <TopicLandingCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "trace-path-draw":
+      return <TracePathDrawDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+    case "type-history-undo":
+      return <TypeHistoryUndoDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "type-reset-spring":
+      return <TypeResetSpringDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+    case "version-restore-scrub":
+      return <VersionRestoreScrubDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+    case "week-recap-card":
+      return <WeekRecapCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "word-wrap-breathe":
+      return <WordWrapBreatheDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
+    case "year-bridge-span":
+      return <YearBridgeSpanDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
     case "vinyl-sleeve":
       return (
         <VinylDemo
