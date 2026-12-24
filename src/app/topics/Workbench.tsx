@@ -9,53 +9,25 @@ import { useInspector } from "@/components/detail/Inspector";
 import { CopySource, type ExampleProps } from "./Controls";
 import Photography from "./Photography";
 import Music from "./Music";
-import Anatomy from "./Anatomy";
 import Report from "./Report";
 import { Score } from "./Score";
 import Booking from "./Booking";
 import GridLab from "./GridLab";
 import ColorLab from "./ColorLab";
 import TimeLab from "./TimeLab";
-import DepthLab from "./DepthLab";
 import GestureLab from "./GestureLab";
 import FeedbackLab from "./FeedbackLab";
-import ScrollLab from "./ScrollLab";
-import CardsLab from "./CardsLab";
-import NavLab from "./NavLab";
-import LoadingLab from "./LoadingLab";
-import SpringLab from "./SpringLab";
-import TypeLab from "./TypeLab";
-import IconsLab from "./IconsLab";
-import OverlaysLab from "./OverlaysLab";
-import ListsLab from "./ListsLab";
-import SearchLab from "./SearchLab";
-import ChartsLab from "./ChartsLab";
-import A11yLab from "./A11yLab";
-const hasKit = new Set(["photography", "music", "anatomy", "data", "forms"]);
+const hasKit = new Set(["photography", "music", "data", "forms"]);
 const views: Record<string, React.ComponentType<ExampleProps>> = {
+  gesture: GestureLab,
   photography: Photography,
   music: Music,
-  anatomy: Anatomy,
   data: Report,
   forms: Booking,
   grid: GridLab,
   color: ColorLab,
   time: TimeLab,
-  depth: DepthLab,
-  gesture: GestureLab,
   feedback: FeedbackLab,
-  scroll: ScrollLab,
-  cards: CardsLab,
-  navigation: NavLab,
-  loading: LoadingLab,
-  spring: SpringLab,
-  typography: TypeLab,
-  icons: IconsLab,
-  overlays: OverlaysLab,
-  lists: ListsLab,
-  search: SearchLab,
-  charts: ChartsLab,
-  a11y: A11yLab,
 };
 export default function Workbench({
   slug,
@@ -293,9 +265,11 @@ export default function Workbench({
                   {target === "Score.tsx"
                     ? "由 Score 的 cue 函数绑定时间轴与画面。"
                     : "片段依赖所在组件的状态和样式。"}
-                  <a href={"/kits/" + slug + ".zip"} download>
-                    下载完整项目 ↓
-                  </a>
+                  {hasKit.has(slug) && (
+                    <a href={"/kits/" + slug + ".zip"} download>
+                      下载完整项目 ↓
+                    </a>
+                  )}
                 </p>
                 <pre tabIndex={0}>{snippet}</pre>
               </div>

@@ -4,29 +4,15 @@ import { issues } from "../issues";
 import Workbench from "../Workbench";
 import "../series.css";
 const files: Record<string, string> = {
+  gesture: "GestureLab",
   photography: "Photography",
   music: "Music",
-  anatomy: "Anatomy",
   data: "Report",
   forms: "Booking",
   grid: "GridLab",
   color: "ColorLab",
   time: "TimeLab",
-  depth: "DepthLab",
-  gesture: "GestureLab",
   feedback: "FeedbackLab",
-  scroll: "ScrollLab",
-  cards: "CardsLab",
-  navigation: "NavLab",
-  loading: "LoadingLab",
-  spring: "SpringLab",
-  typography: "TypeLab",
-  icons: "IconsLab",
-  overlays: "OverlaysLab",
-  lists: "ListsLab",
-  search: "SearchLab",
-  charts: "ChartsLab",
-  a11y: "A11yLab",
 };
 const withScore = new Set(["photography", "music", "data", "forms"]);
 export const dynamicParams = false;
@@ -45,6 +31,7 @@ export default async function Issue({ params }: Props) {
   if (!Object.hasOwn(files, issue)) notFound();
   const names = [
     files[issue] + ".tsx",
+    ...(issue === "gesture" ? ["gesture-physics.ts"] : []),
     "Art.tsx",
     "Controls.tsx",
     ...(withScore.has(issue) ? ["Score.tsx"] : []),

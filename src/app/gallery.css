@@ -1265,7 +1265,7 @@ html[lang="en"] .poster h1 {
 
 .topic-strip {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   column-gap: clamp(14px, 2vw, 36px);
   margin: 18px 0 6px;
   user-select: none;

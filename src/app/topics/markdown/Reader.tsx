@@ -1004,8 +1004,8 @@ export default function Reader({
           <button onClick={() => file.current?.click()}>
             {zh ? "导入" : "Import"} ↑
           </button>
-          <Link href="/topics/photography" className="next-issue-link" prefetch={false}>
-            {zh ? "光与影" : "Photo"} →
+          <Link href="/topics/gesture" className="next-issue-link" prefetch={false}>
+            {zh ? "手势与物理" : "Gesture"} →
           </Link>
           <input
             ref={file}
