@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { useAnimatedNumber } from "../AnimatedValue";
 export type Props = {
   lang?: "en" | "zh";
   sceneId?: string;
@@ -41,6 +42,7 @@ export default function Field({
   } as React.CSSProperties;
   const arr = (l: number) => Array.from({ length: l }, (_, i) => i);
   const pad = (i: number) => String(i).padStart(2, "0");
+  const pageShown = Math.round(useAnimatedNumber(12 + n * 9, ms));
   const [over, H] = useState(-1),
     quotes = cn
       ? [
@@ -75,7 +77,7 @@ export default function Field({
 
         <div className="rf-page rm-row">
           <div style={{ width: "75%", position: "relative" }}>
-            <div className="rf-title">{pad(12 + n * 9)}</div>
+            <div className="rf-title">{String(pageShown).padStart(2, "0")}</div>
             <div
               key={n}
               className="rm-body rm-reveal"

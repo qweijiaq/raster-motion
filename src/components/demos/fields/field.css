@@ -34,6 +34,30 @@
   letter-spacing: -0.015em;
   font-variant-numeric: tabular-nums;
   isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rm-field :is(input, textarea, [contenteditable="true"]) {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.rm-field[data-study="image-insert"],
+.rm-field[data-study="ink-selection"],
+.rm-field[data-study="margin-link"],
+.rm-field[data-study="orphan-note"],
+.rm-field[data-study="reference-copy"],
+.rm-field[data-study="thought-card"] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.rm-field[data-study="image-insert"] button,
+.rm-field[data-study="ink-selection"] button,
+.rm-field[data-study="margin-link"] button,
+.rm-field[data-study="orphan-note"] button,
+.rm-field[data-study="reference-copy"] button,
+.rm-field[data-study="thought-card"] button {
+  user-select: none;
+  -webkit-user-select: none;
 }
 .rm-field * {
   box-sizing: border-box;

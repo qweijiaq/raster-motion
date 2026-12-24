@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { useAnimatedNumber } from "../AnimatedValue";
 export type Props = {
   lang?: "en" | "zh";
   sceneId?: string;
@@ -97,6 +98,7 @@ export default function Field({
   }
   const arr = (l: number) => Array.from({ length: l }, (_, i) => i);
   const val = 20 + n;
+  const valShown = Math.round(useAnimatedNumber(val, ms, dragging));
 
   return (
     <div
@@ -119,8 +121,17 @@ export default function Field({
 
         <div className="rf-page">
           <div className="rf-bar">
-            <b className="rf-title">{val} pt</b>
-            <span style={{ fontSize: val * 0.24 + "cqw", lineHeight: 1 }}>
+            <b className="rf-title">{valShown} pt</b>
+            <span
+              style={{
+                fontSize: "6.72cqw",
+                lineHeight: 1,
+                display: "inline-block",
+                transformOrigin: "right center",
+                transform: "scale(" + val / 28 + ")",
+                transition: dragging ? "none" : "transform var(--dur) var(--flow)",
+              }}
+            >
               Aa
             </span>
           </div>
@@ -156,7 +167,7 @@ export default function Field({
                 height: "18cqw",
                 background: accent,
                 transform: "translateX(-50%)",
-                transition: dragging ? "none" : "left " + ms / 4 + "ms",
+                transition: dragging ? "none" : "left var(--dur) var(--flow)",
               }}
             />
           </div>

@@ -31,6 +31,8 @@
   justify-content: space-between;
   background: var(--bg-canvas);
   padding: 15px 0;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .sheet-nav div {
   display: flex;
@@ -219,6 +221,10 @@
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+}
+.delivery-nav {
+  user-select: none;
+  -webkit-user-select: none;
 }
 .share-row,
 .delivery-help,

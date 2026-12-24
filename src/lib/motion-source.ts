@@ -122,6 +122,21 @@ export async function motionSource(item: MotionCase) {
           .slice(print.indexOf("export function PrintPlate"))
           .replace("export function", "function");
     }
+    if (source.includes('from "../AnimatedValue"')) {
+      const anim = await readFile(
+        process.cwd() + "/src/components/demos/AnimatedValue.tsx",
+        "utf8",
+      );
+      source =
+        source.replace(
+          /import\s*\{[^}]*\}\s*from\s*"\.\.\/AnimatedValue";/,
+          "",
+        ) +
+        "\n" +
+        anim
+          .slice(anim.indexOf("export function useAnimatedNumber"))
+          .replace(/export\s+function/g, "function");
+    }
     const fullSkin = await readFile(
       process.cwd() + "/src/components/demos/fields/field.css",
       "utf8",

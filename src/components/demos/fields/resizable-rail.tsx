@@ -139,7 +139,7 @@ export default function Field({
               width: n ? 0 : width + "%",
               background: ink,
               color: bg,
-              transition: dragging ? "none" : "width " + ms / 2 + "ms",
+              transition: dragging ? "none" : "width var(--dur) var(--flow)",
               whiteSpace: "nowrap",
               overflow: "hidden",
             }}

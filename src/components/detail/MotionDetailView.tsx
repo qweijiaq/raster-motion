@@ -16,6 +16,7 @@ import {
 import { getDefaultParams } from "@/lib/url-state";
 import type { MotionParams } from "@/lib/motion-registry/types";
 import { Slider } from "@/components/ui/Slider";
+import { useAnimatedNumber } from "@/components/demos/AnimatedValue";
 import { usePreferences } from "@/lib/preferences";
 
 import { TabLine } from "@/components/ui/TabLine";
@@ -104,6 +105,9 @@ function MotionDetailContent({
     "design",
   );
   const duration = Number(params.duration) || 360;
+  const shownDuration = Math.round(
+    useAnimatedNumber(duration, reducedMotion ? 0 : 180),
+  );
   const note = motionNote(slug, lang, duration);
   const canCompare =
     (!!note || editorialOrder.includes(slug)) && !reducedMotion;
@@ -504,7 +508,7 @@ function MotionDetailContent({
           )}
           {note && (
             <p className="watch-note">
-              <span>{duration} ms</span>
+              <span>{shownDuration} ms</span>
               {note.why}
             </p>
           )}

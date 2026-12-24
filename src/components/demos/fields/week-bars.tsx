@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { AnimatedNumber, useAnimatedNumber } from "../AnimatedValue";
 export type Props = {
   lang?: "en" | "zh";
   sceneId?: string;
@@ -46,6 +47,12 @@ export default function Field({
     [40, 14, 28, 35, 20, 15, 36],
     [30, 18, 58, 19, 23, 42, 51],
   ][n];
+  const totalShown = Math.round(
+    useAnimatedNumber(
+      stats.reduce((a, b) => a + b),
+      ms,
+    ),
+  );
 
   return (
     <div
@@ -69,7 +76,7 @@ export default function Field({
         <div className="rf-page">
           <div className="rm-row">
             <b className="rf-title">
-              {stats.reduce((a, b) => a + b)} <span className="rm-k">min</span>
+              {totalShown} <span className="rm-k">min</span>
             </b>
             {[0, 1, 2].map((i) => (
               <button
@@ -98,7 +105,7 @@ export default function Field({
                   textAlign: "center",
                 }}
               >
-                {v}
+                <AnimatedNumber value={v} duration={ms} />
                 <div
                   style={{
                     height: v * 1.18 + "%",

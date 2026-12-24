@@ -77,6 +77,8 @@ footer button:hover {
 }
 .catalog {
   margin: 25px 0 22px;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .catalog [role="tablist"] {
   gap: clamp(19px, 2.2vw, 44px);
@@ -128,6 +130,12 @@ footer button:hover {
   border-radius: 6px;
   background: var(--bg-stage);
   isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage :is(input, textarea, [contenteditable="true"]) {
+  user-select: text;
+  -webkit-user-select: text;
 }
 .stage :focus-visible:not(:where(input, textarea, [contenteditable="true"])) {
   outline: 2px solid var(--ink-primary);
@@ -531,6 +539,8 @@ footer button:hover {
 }
 .case-info {
   position: relative;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .case-info .guide-button {
   position: absolute;
@@ -1259,6 +1269,8 @@ html[lang="en"] .poster h1 {
   border-top: 1px solid var(--line-subtle);
   border-bottom: 1px solid var(--line-subtle);
   margin: 18px 0 6px;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .topic-strip a {
   display: flex;

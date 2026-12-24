@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { useAnimatedNumber } from "../AnimatedValue";
 export type Props = {
   lang?: "en" | "zh";
   sceneId?: string;
@@ -72,6 +73,8 @@ export default function Field({
   }
   const [x, y, w, h] = rect,
     k = n ? Math.min(1 / w, 1 / h, 5) : 1;
+  const wShown = Math.round(useAnimatedNumber(w * 336, ms, drawing));
+  const hShown = Math.round(useAnimatedNumber(h * 188, ms, drawing));
   return (
     <div
       style={{
@@ -247,7 +250,7 @@ export default function Field({
               {n ? t("返回全图", "Fit page") : t("放大选区", "Zoom in")}
             </button>
             <span>
-              {Math.round(w * 336)} × {Math.round(h * 188)}
+              {wShown} × {hShown}
             </span>
             <button
               disabled={!!n}
