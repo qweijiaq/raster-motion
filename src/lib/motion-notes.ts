@@ -561,6 +561,16 @@ const notes: Record<string, string[]> = {
   "piano-key-chord": ["点按琴键或一键奏响和弦。","Play keys or trigger triad.","transform","none","scale(1.06)"],
   "thermostat-ring-dial": ["调节目标室温与暖冷色温。","Adjust target room temperature.","transform","none","scale(1.06)"],
   "safety-cover-switch": ["掀开红盖后再拨动触发。","Lift red guard then flip toggle.","transform","none","scale(1.06)"],
+  "copy-code-morph": ["点击复制图标平滑变形为对勾。","Copy button morphs into check.","transform","none","scale(1.08)"],
+  "like-heart-orbit": ["点击红心绽放克制环形光点。","Burst subtle Swiss orbit dots.","transform","none","scale(1.08)"],
+  "pill-counter-badge": ["点击递增并弹出消息计数角标。","Increment live red pill badge.","transform","none","scale(1.08)"],
+  "search-shortcut-bar": ["点击展开为带 ⌘K 提示搜索栏。","Expand pill into ⌘K bar.","transform","none","scale(1.08)"],
+  "avatar-presence-ring": ["悬停或点击展开叠加头像组。","Spread overlapping avatar stack.","transform","none","scale(1.08)"],
+  "file-upload-ring": ["点击模拟文件上传圆环进度。","Fill ring from 0 to 100%.","transform","none","scale(1.08)"],
+  "pricing-cycle-flip": ["切换月付年付平滑滚动价格。","Switch monthly/annual with savings.","transform","none","scale(1.08)"],
+  "theme-sun-moon-morph": ["点击将太阳平滑过渡为弯月。","Morph sun rays into crescent moon.","transform","none","scale(1.08)"],
+  "notification-bell-ring": ["点击触发铃铛钟摆轻摇提醒。","Swing bell on new notification.","transform","none","scale(1.08)"],
+  "download-arrow-tray": ["点击箭头落入托盘并亮起完成态。","Drop arrow into tray to confirm.","transform","none","scale(1.08)"],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

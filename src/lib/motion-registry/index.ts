@@ -309,6 +309,16 @@ import {
   pianoKeyChordCase,
   thermostatRingDialCase,
   safetyCoverSwitchCase,
+  copyCodeMorphCase,
+  likeHeartOrbitCase,
+  pillCounterBadgeCase,
+  searchShortcutBarCase,
+  avatarPresenceRingCase,
+  fileUploadRingCase,
+  pricingCycleFlipCase,
+  themeSunMoonMorphCase,
+  notificationBellRingCase,
+  downloadArrowTrayCase,
 } from "./studies";
 import type { MotionCase } from "./types";
 
@@ -622,6 +632,16 @@ export const MOTION_CASES: MotionCase[] = [
   pianoKeyChordCase,
   thermostatRingDialCase,
   safetyCoverSwitchCase,
+  copyCodeMorphCase,
+  likeHeartOrbitCase,
+  pillCounterBadgeCase,
+  searchShortcutBarCase,
+  avatarPresenceRingCase,
+  fileUploadRingCase,
+  pricingCycleFlipCase,
+  themeSunMoonMorphCase,
+  notificationBellRingCase,
+  downloadArrowTrayCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {

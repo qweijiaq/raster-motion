@@ -466,6 +466,16 @@ export const tours: Record<string, Stop[]> = {
   "piano-key-chord": [{"selector":"button","index":0,"action":"click","hold":640}],
   "thermostat-ring-dial": [{"selector":"button","index":0,"action":"click","hold":640}],
   "safety-cover-switch": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "copy-code-morph": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "like-heart-orbit": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "pill-counter-badge": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "search-shortcut-bar": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "avatar-presence-ring": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "file-upload-ring": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "pricing-cycle-flip": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "theme-sun-moon-morph": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "notification-bell-ring": [{"selector":"button","index":0,"action":"click","hold":640}],
+  "download-arrow-tray": [{"selector":"button","index":0,"action":"click","hold":640}],
 };
 
 export function runTour(

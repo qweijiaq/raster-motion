@@ -1,5 +1,15 @@
 {
   "selection": {
+    "copy-code-morph": "components",
+    "like-heart-orbit": "components",
+    "pill-counter-badge": "components",
+    "search-shortcut-bar": "patterns",
+    "avatar-presence-ring": "patterns",
+    "file-upload-ring": "patterns",
+    "pricing-cycle-flip": "components",
+    "theme-sun-moon-morph": "components",
+    "notification-bell-ring": "patterns",
+    "download-arrow-tray": "patterns",
     "toggle-rocker-switch": "components",
     "dip-switch-bank": "components",
     "detent-gear-wheel": "components",
@@ -417,6 +427,16 @@
     "micro-joystick-pad": "摇杆 方向 控杆 joystick",
     "piano-key-chord": "钢琴 琴键 和弦 piano chord",
     "thermostat-ring-dial": "温控 空调 旋钮 thermostat dial",
-    "safety-cover-switch": "防误触 翻盖 开关 safety switch"
+    "safety-cover-switch": "防误触 翻盖 开关 safety switch",
+    "copy-code-morph": "复制 徽章 变形 copy morph check",
+    "like-heart-orbit": "点赞 红心 粒子 like heart",
+    "pill-counter-badge": "角标 计数 通知 badge counter",
+    "search-shortcut-bar": "搜索 快捷键 command k search",
+    "avatar-presence-ring": "头像 叠加 在线 avatar stack",
+    "file-upload-ring": "上传 进度 圆环 upload ring",
+    "pricing-cycle-flip": "定价 月付 年付 pricing toggle",
+    "theme-sun-moon-morph": "昼夜 主题 深浅 theme sun moon",
+    "notification-bell-ring": "铃铛 提醒 通知 bell ring",
+    "download-arrow-tray": "下载 托盘 完成 download tray"
   }
 }
