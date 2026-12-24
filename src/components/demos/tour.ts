@@ -446,6 +446,16 @@ export const tours: Record<string, Stop[]> = {
   "battery-charge-liquid": [{"selector":".bcl-btn","index":2,"action":"click","hold":720},{"selector":".bcl-btn","index":0,"action":"click","hold":680}],
   "weather-sky-window": [{"selector":".wsw-btn","index":1,"action":"click","hold":660},{"selector":".wsw-btn","index":2,"action":"click","hold":660}],
   "checkout-bag-seal": [{"selector":".cbs-btn","action":"click","hold":780},{"selector":".cbs-btn","action":"click","hold":640}],
+  "architect-blueprint-fold": [{"selector":".abf-btn","action":"click","hold":700},{"selector":".abf-btn","action":"click","hold":700}],
+  "letterpress-block-press": [{"selector":".lbp-btn","action":"click","hold":660},{"selector":".lbp-btn","action":"click","hold":660}],
+  "pantone-fan-spread": [{"selector":".pfs-btn","action":"click","hold":640},{"selector":".pfs-btn","action":"click","hold":680}],
+  "drafting-compass-arc": [{"selector":".dca-btn","action":"click","hold":660},{"selector":".dca-btn","action":"click","hold":760}],
+  "paper-guillotine-trim": [{"selector":".pgt-btn","action":"click","hold":680},{"selector":".pgt-btn","action":"click","hold":640}],
+  "registration-mark-align": [{"selector":".rma-btn","action":"click","hold":700},{"selector":".rma-btn","action":"click","hold":640}],
+  "book-spine-shelf": [{"selector":".bss-book","index":3,"action":"click","hold":620},{"selector":".bss-book","index":1,"action":"click","hold":620}],
+  "louvre-blinds-tilt": [{"selector":".lbt-range","action":"click","x":0.8,"hold":680}],
+  "drafting-scale-zoom": [{"selector":".dsz-btn","index":2,"action":"click","hold":660},{"selector":".dsz-btn","index":0,"action":"click","hold":660}],
+  "stamp-perforation-sheet": [{"selector":".sps-stamp","index":0,"action":"click","hold":540},{"selector":".sps-stamp","index":4,"action":"click","hold":620}],
 };
 
 export function runTour(

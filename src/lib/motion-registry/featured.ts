@@ -1,5 +1,7 @@
 // Editorial order is independent of permanent case IDs.
 export const editorialOrder = [
+  "architect-blueprint-fold",
+  "pantone-fan-spread",
   "dynamic-island-morph",
   "radial-pie-menu",
   "split-flap-board",
