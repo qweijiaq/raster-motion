@@ -94,6 +94,10 @@ function extractFieldCss(fullCss: string, slug: string, source: string): string 
 
 export async function motionSource(item: MotionCase) {
   const components: Record<string, string> = {
+    "yearbook-calendar": "YearbookCalendarDemo",
+    "ticket-tear": "TicketTearDemo",
+    "index-cards": "IndexCardsDemo",
+    "focus-ring": "FocusRingDemo",
     "vinyl-sleeve": "VinylDemo",
     "photo-fan": "PhotoFanDemo",
     "swiss-red-rail": "SwissRedRailDemo",

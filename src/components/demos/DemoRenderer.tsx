@@ -4,6 +4,10 @@ import "./fields/field.css";
 import { fields } from "./fields";
 import { VinylDemo } from "./VinylDemo";
 import { PhotoFanDemo } from "./PhotoFanDemo";
+import { YearbookCalendarDemo } from "./YearbookCalendarDemo";
+import { TicketTearDemo } from "./TicketTearDemo";
+import { IndexCardsDemo } from "./IndexCardsDemo";
+import { FocusRingDemo } from "./FocusRingDemo";
 import React, { Suspense } from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -71,6 +75,38 @@ export function DemoRenderer({
       </Suspense>
     );
   switch (slug) {
+    case "yearbook-calendar":
+      return (
+        <YearbookCalendarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          depth={params.depth}
+        />
+      );
+    case "ticket-tear":
+      return (
+        <TicketTearDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          threshold={params.threshold}
+        />
+      );
+    case "index-cards":
+      return (
+        <IndexCardsDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          spread={params.spread}
+        />
+      );
+    case "focus-ring":
+      return (
+        <FocusRingDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          aperture={params.aperture}
+        />
+      );
     case "vinyl-sleeve":
       return (
         <VinylDemo

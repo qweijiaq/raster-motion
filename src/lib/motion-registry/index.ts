@@ -1,6 +1,14 @@
 import { editionOrder, isPublished } from "./edition";
 import { fieldCases } from "./fields";
-import { swissRedRailCase, vinylCase, fanCase } from "./studies";
+import {
+  swissRedRailCase,
+  vinylCase,
+  fanCase,
+  yearbookCalendarCase,
+  ticketTearCase,
+  indexCardsCase,
+  focusRingCase,
+} from "./studies";
 import { baselineRevealCase } from "./baseline-reveal";
 import { typographicInversionCase } from "./typographic-inversion";
 import { modularExpansionCase } from "./modular-expansion";
@@ -14,6 +22,10 @@ import type { MotionCase } from "./types";
 
 export const MOTION_CASES: MotionCase[] = [
   ...fieldCases,
+  yearbookCalendarCase,
+  ticketTearCase,
+  indexCardsCase,
+  focusRingCase,
   vinylCase,
   swissRedRailCase,
   fanCase,

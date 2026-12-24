@@ -137,13 +137,21 @@ function MotionDetailContent({
   const isSelect = slug === "simple-select";
   const isPhoto = slug === "photo-fan";
   const label =
-    slug === "vinyl-sleeve"
-      ? "VinylDemo"
-      : isPhoto
-        ? "PhotoFanDemo"
-        : slug === "swiss-red-rail"
-          ? "SwissRedRailDemo"
-          : "Field";
+    slug === "yearbook-calendar"
+      ? "YearbookCalendarDemo"
+      : slug === "ticket-tear"
+        ? "TicketTearDemo"
+        : slug === "index-cards"
+          ? "IndexCardsDemo"
+          : slug === "focus-ring"
+            ? "FocusRingDemo"
+            : slug === "vinyl-sleeve"
+              ? "VinylDemo"
+              : isPhoto
+                ? "PhotoFanDemo"
+                : slug === "swiss-red-rail"
+                  ? "SwissRedRailDemo"
+                  : "Field";
   async function link() {
     const url = sceneUrl(new URL("/motion/" + slug, location.origin), sceneId);
     try {

@@ -1,5 +1,9 @@
 {
   "selection": {
+    "yearbook-calendar": "experiments",
+    "ticket-tear": "experiments",
+    "index-cards": "experiments",
+    "focus-ring": "experiments",
     "swiss-red-rail": "experiments",
     "simple-select": "components",
     "vinyl-sleeve": "experiments",

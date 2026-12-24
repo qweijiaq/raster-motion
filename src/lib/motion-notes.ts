@@ -136,6 +136,37 @@ const notes: Record<string, string[]> = {
     "inset(0 100% 0 0)",
     "inset(0)",
   ],
+  "yearbook-calendar": [
+    "注意两个动作的重量差：切年是整本年册滑出换入，切月才是单页纸绕装订环翻过。",
+    "Notice the weight contrast: years swap entire volumes while months flip single ring-bound sheets.",
+    "transform",
+    "rotateX(0deg)",
+    "rotateX(-168deg)",
+    "50% 0%",
+  ],
+  "ticket-tear": [
+    "未过阈值松手会弹性弹回；过阈值后副联飞离，主联同时压下验票章。",
+    "Release before the threshold to snap back. Past it, the stub detaches and the ticket is stamped.",
+    "transform",
+    "translateX(0) rotate(0deg)",
+    "translateX(26%) rotate(19deg)",
+    "0% 0%",
+  ],
+  "index-cards": [
+    "先悬停后排标签看轻探反馈，再点击感受前卡拉近与后卡逐层退缩的景深。",
+    "Hover rear tabs to peek, then pull a card forward as neighbors recede in depth.",
+    "transform",
+    "translateY(-6%) scale(0.958)",
+    "none",
+    "50% 100%",
+  ],
+  "focus-ring": [
+    "拖动底部滚花环时前景与远景虚化相反变化，合焦瞬间中央准星锁红。",
+    "Drag the knurled ring to rack blur between planes; the reticle locks crimson on sharp focus.",
+    "filter",
+    "blur(7px)",
+    "blur(0px)",
+  ],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];
