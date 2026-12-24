@@ -39,9 +39,9 @@ export function FolderTabDrawerDemo({
         .rm-ftd[data-dark="true"],[data-theme="dark"] .rm-ftd{background:#111112;color:#F4F4F5}
         .rm-ftd *{box-sizing:border-box}
         .ftd-cab{position:relative;width:62cqw;height:44cqw;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;perspective:70cqw}
-        .ftd-stack{position:relative;width:54cqw;height:30cqw;margin-bottom:2cqw;transform:translateY(4cqw);transition:transform var(--ftd-ms) cubic-bezier(.22,1,.36,1)}
-        .ftd-stack.is-open{transform:translateY(calc(var(--ftd-pull) * -0.55))}
-        .ftd-tab{appearance:none;text-align:left;position:absolute;left:0;right:0;height:20cqw;border-radius:1.8cqw 1.8cqw 0 0;border:1px solid rgba(0,0,0,.07);padding:2.4cqw 3.4cqw;cursor:pointer;box-shadow:0 -.4cqw 1.4cqw rgba(0,0,0,.08);transition:transform var(--ftd-ms) cubic-bezier(.22,1,.36,1),background-color 200ms ease}
+        .ftd-stack{position:relative;width:54cqw;height:32cqw;margin-bottom:1.5cqw;transform:translateY(3cqw);transition:transform var(--ftd-ms) cubic-bezier(.22,1,.36,1)}
+        .ftd-stack.is-open{transform:translateY(calc(var(--ftd-pull) * -0.4))}
+        .ftd-tab{appearance:none;text-align:left;position:absolute;left:0;right:0;height:18cqw;border-radius:1.8cqw 1.8cqw 0 0;border:1px solid rgba(0,0,0,.07);padding:1.8cqw 3cqw;cursor:pointer;box-shadow:0 -.4cqw 1.4cqw rgba(0,0,0,.08);transition:transform var(--ftd-ms) cubic-bezier(.22,1,.36,1),background-color 200ms ease}
         .ftd-tab span{font-size:1.85cqw;font-weight:700;letter-spacing:.08em;color:#E0311F;margin-right:1.4cqw}
         .ftd-tab b{font-size:2.6cqw;font-weight:620;color:#18181B}
         .ftd-front{position:relative;width:62cqw;height:14cqw;background:#FFFFFF;border-radius:2cqw;border:1px solid rgba(0,0,0,.07);box-shadow:0 2cqw 3.6cqw rgba(0,0,0,.11);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;transition:transform var(--ftd-ms) cubic-bezier(.22,1,.36,1)}
@@ -64,10 +64,10 @@ export function FolderTabDrawerDemo({
                 className="ftd-tab"
                 onClick={() => { setOpen(true); setActive(i); }}
                 style={{
-                  top: `${i * 5.6}cqw`,
+                  top: `${i * 7.8}cqw`,
                   background: bg,
                   zIndex: i + 1,
-                  transform: picked ? "translateY(-4.4cqw)" : "translateY(0)",
+                  transform: picked ? "translateY(-2.4cqw)" : "translateY(0)",
                 }}
               >
                 <span>{f.id}</span>
