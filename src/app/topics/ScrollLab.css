@@ -1,0 +1,14 @@
+.scroll-lab{display:grid;gap:18px;user-select:none}
+.scroll-viewport{background:var(--mist);border:1px solid color-mix(in srgb,var(--ink-primary) 7%,transparent);border-radius:12px;overflow:hidden;min-height:330px;display:flex;flex-direction:column}
+.scroll-sticky{position:relative;background:var(--bg-surface,var(--bg-canvas));padding:0 26px;display:flex;align-items:center;justify-content:space-between;transition:height .14s linear;border-bottom:1px solid color-mix(in srgb,var(--ink-primary) 8%,transparent);flex-shrink:0}
+.scroll-sticky strong{font-weight:680;letter-spacing:-.03em}
+.scroll-sticky span{font:600 13px var(--font-mono);color:var(--hot)}
+.scroll-sticky i{position:absolute;left:0;bottom:0;height:2px;background:var(--hot)}
+.scroll-body{padding:26px;display:grid;gap:16px;transition:transform .16s linear}
+.scroll-body article{background:var(--bg-surface,var(--bg-canvas));border-radius:10px;padding:18px 22px;display:grid;gap:4px;box-shadow:0 8px 22px -16px rgba(0,0,0,.18)}
+.scroll-body small{font:600 11px var(--font-mono);color:var(--hot)}
+.scroll-body h3{margin:0;font-size:17px}
+.scroll-body p{margin:0;font-size:13px;color:var(--quiet)}
+.scroll-bar{display:flex;align-items:center;gap:18px;font-size:14px}
+.scroll-bar .issue-track{flex:1;color:var(--hot)}
+.scroll-bar output{font:600 13px var(--font-mono);width:5ch;text-align:right}

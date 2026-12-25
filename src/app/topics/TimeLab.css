@@ -1,0 +1,357 @@
+.time-studio {
+  display: grid;
+  gap: 20px;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tm-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tm-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--mist);
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.tm-pill small {
+  font: 600 11px var(--font-mono);
+  color: var(--quiet);
+}
+
+.tm-pill[aria-pressed="true"] {
+  background: var(--ink-primary);
+  color: var(--bg-canvas);
+}
+
+.tm-pill[aria-pressed="true"] small {
+  color: var(--hot);
+}
+
+.tm-body {
+  display: grid;
+  gap: 18px;
+}
+
+.tm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.tm-btn-group {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.tm-btn {
+  appearance: none;
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 12%, transparent);
+  background: var(--mist);
+  color: var(--ink-primary);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tm-btn.is-hot,
+.tm-btn[aria-pressed="true"] {
+  background: var(--hot);
+  color: #fff;
+  border-color: transparent;
+}
+
+.tm-clock-grid,
+.tm-slider-pair,
+.tm-rel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tm-clock-card,
+.tm-card {
+  background: var(--mist);
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 8%, transparent);
+  border-radius: 14px;
+  padding: 22px;
+  display: grid;
+  gap: 16px;
+}
+
+.tm-clock-card {
+  justify-items: center;
+}
+
+.tm-clock-svg {
+  width: 190px;
+  height: 190px;
+}
+
+.tm-card-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tm-card-head small,
+.tm-mono {
+  font: 500 12px var(--font-mono);
+  color: var(--quiet);
+}
+
+.tm-svg {
+  width: 100%;
+  height: auto;
+}
+
+.tm-axis {
+  stroke: color-mix(in srgb, var(--ink-primary) 18%, transparent);
+}
+
+.tm-bound {
+  stroke: color-mix(in srgb, var(--hot) 45%, transparent);
+  stroke-dasharray: 4 4;
+}
+
+.tm-curve {
+  stroke: var(--hot);
+  stroke-width: 2.6;
+}
+
+.tm-note {
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--quiet);
+}
+
+/* Ch2 Calendar */
+.tm-cal-title {
+  font-size: 24px;
+  font-weight: 680;
+}
+
+.tm-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  transform-origin: 50% 0%;
+  transition: transform 220ms var(--glide), opacity 180ms ease;
+}
+
+.tm-cal-grid.is-flip {
+  transform: perspective(600px) rotateX(-16deg) scale(0.98);
+  opacity: 0.35;
+}
+
+.tm-cal-grid button {
+  appearance: none;
+  border: 0;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font: 600 13px var(--font-mono);
+  cursor: pointer;
+}
+
+.tm-cal-grid button[aria-pressed="true"] {
+  background: var(--hot);
+  color: #fff;
+}
+
+.tm-cal-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--ink-primary) 8%, transparent);
+}
+
+/* Ch3 Gantt */
+.tm-gantt {
+  display: grid;
+  gap: 10px;
+}
+
+.tm-gantt-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 12px;
+  font: 600 12px var(--font-mono);
+}
+
+.tm-gantt-track {
+  height: 20px;
+  border-radius: 6px;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.tm-gantt-track i {
+  display: block;
+  height: 12px;
+  border-radius: 99px;
+  background: var(--hot);
+}
+
+.tm-gantt-row output {
+  text-align: right;
+  color: var(--quiet);
+}
+
+.tm-slider-row {
+  background: var(--mist);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.tm-slider-row output {
+  font: 600 13px var(--font-mono);
+  text-align: right;
+}
+
+/* Ch4 Race */
+.tm-race {
+  display: grid;
+  gap: 14px;
+}
+
+.tm-race-row {
+  display: grid;
+  gap: 6px;
+}
+
+.tm-race-row small {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.tm-race-rail {
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bg-canvas);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  overflow: hidden;
+}
+
+.tm-race-rail span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+
+.tm-race-rail .is-bad {
+  background: color-mix(in srgb, var(--ink-primary) 36%, transparent);
+}
+
+.tm-race-rail .is-good {
+  background: var(--hot);
+}
+
+/* Ch5 Bands & Export */
+.tm-bands {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tm-bands > div {
+  background: var(--mist);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 4px;
+}
+
+.tm-bands small {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.tm-bands b {
+  font: 700 18px var(--font-mono);
+}
+
+.tm-bands span {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.tm-pre {
+  margin: 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--bg-canvas);
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 8%, transparent);
+  font: 500 12.5px / 1.6 var(--font-mono);
+  overflow-x: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.tm-telemetry {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tm-telemetry > div {
+  background: var(--mist);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tm-telemetry small {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.tm-telemetry b {
+  font: 600 13px var(--font-mono);
+}
+
+@media (max-width: 820px) {
+  .tm-clock-grid,
+  .tm-slider-pair,
+  .tm-rel-grid,
+  .tm-bands {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tm-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

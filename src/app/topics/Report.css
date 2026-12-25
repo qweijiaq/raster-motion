@@ -210,3 +210,47 @@
 .year.line button span:after {
   animation: issue-in 0.45s var(--glide);
 }
+
+/* === Topic 05 Polish (feat/topics-polish) === */
+.annual-print {
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 7%, transparent);
+}
+.year span {
+  border-radius: 4px 4px 0 0;
+}
+.year-avg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed color-mix(in srgb, var(--ink-primary) 26%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+.year-avg i {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  font: 11px var(--font-mono);
+  color: var(--quiet);
+  font-style: normal;
+  background: var(--mist);
+  padding: 0 4px;
+}
+.proportions {
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 99px;
+}
+.proportions button {
+  transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, opacity 200ms ease;
+}
+.month-reading button.issue-row {
+  border-radius: 6px;
+  padding: 10px 8px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.month-reading button.issue-row:hover {
+  background: var(--mist);
+}

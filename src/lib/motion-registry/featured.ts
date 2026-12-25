@@ -1,5 +1,11 @@
 // Editorial order is independent of permanent case IDs.
 export const editorialOrder = [
+  "vernier-zero-slide",
+  "metronome-arm-tick",
+  "type-kerning-pair",
+  "metro-map-pin",
+  "envelope-wax-lift",
+  "color-chip-fan",
   "pendulum-cradle-balls",
   "domino-chain-fall",
   "paper-plane-launch",

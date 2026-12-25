@@ -4,12 +4,17 @@ import { issues } from "../issues";
 import Workbench from "../Workbench";
 import "../series.css";
 const files: Record<string, string> = {
+  gesture: "GestureLab",
   photography: "Photography",
   music: "Music",
-  anatomy: "Anatomy",
   data: "Report",
   forms: "Booking",
+  grid: "GridLab",
+  color: "ColorLab",
+  time: "TimeLab",
+  feedback: "FeedbackLab",
 };
+const withScore = new Set(["photography", "music", "data", "forms"]);
 export const dynamicParams = false;
 export function generateStaticParams() {
   return Object.keys(files).map((issue) => ({ issue }));
@@ -26,9 +31,14 @@ export default async function Issue({ params }: Props) {
   if (!Object.hasOwn(files, issue)) notFound();
   const names = [
     files[issue] + ".tsx",
+    ...(issue === "gesture" ? ["gesture-physics.ts"] : []),
+    ...(issue === "grid" ? ["grid-math.ts"] : []),
+    ...(issue === "color" ? ["color-science.ts"] : []),
+    ...(issue === "time" ? ["time-rhythm.ts"] : []),
+    ...(issue === "feedback" ? ["feedback-machine.ts"] : []),
     "Art.tsx",
     "Controls.tsx",
-    ...(issue === "anatomy" ? [] : ["Score.tsx"]),
+    ...(withScore.has(issue) ? ["Score.tsx"] : []),
     "series.css",
     files[issue] + ".css",
     ...(issue === "photography" ? ["markdown/Lightbox.tsx"] : []),

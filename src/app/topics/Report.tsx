@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useLayoutEffect, useState } from "react";
+import { useAnimatedNumber } from "@/components/demos/AnimatedValue";
 import { hours, pad } from "./Art";
 import { Segments, type ExampleProps } from "./Controls";
 import "./Report.css";
@@ -36,6 +37,10 @@ export default function Report({ lesson = -1, onStudy }: ExampleProps) {
     unit = units[metric],
     v = series[month];
   const diff = v - series[(month + 11) % 12];
+  const animSum = Math.round(useAnimatedNumber(sum, 380));
+  const animV = Math.round(useAnimatedNumber(v, 280));
+  const animDiff = Math.round(useAnimatedNumber(Math.abs(diff), 260));
+  const avgHeight = ((sum / 12) / max) * 87;
   const first = Math.round(v * (0.42 + 0.06 * (month % 4))),
     second = Math.round(v * (0.27 + 0.04 * (month % 3))),
     parts = [first, second, v - first - second];
@@ -72,12 +77,12 @@ export default function Report({ lesson = -1, onStudy }: ExampleProps) {
         </div>
         <div className="year-head">
           <div className="annual-total">
-            <b key={metric}>{sum.toLocaleString("en-US")}</b>
+            <b>{animSum.toLocaleString("en-US")}</b>
             {unit}
           </div>
-          <div className="reading-delta" key={month + "-" + metric}>
+          <div className="reading-delta">
             <b>
-              {month + 1} 月　{v} {unit}
+              {month + 1} 月　{animV} {unit}
             </b>
             <span>
               {month === 0
@@ -86,7 +91,7 @@ export default function Report({ lesson = -1, onStudy }: ExampleProps) {
                   ? "与上月持平"
                   : "比上月" +
                     (diff > 0 ? "多 " : "少 ") +
-                    Math.abs(diff) +
+                    animDiff +
                     " " +
                     unit}
             </span>
@@ -97,8 +102,36 @@ export default function Report({ lesson = -1, onStudy }: ExampleProps) {
           role="group"
           aria-label="逐月查看"
         >
+          <div
+            className="year-avg"
+            style={{ bottom: avgHeight + "%" }}
+            aria-hidden
+          >
+            <i>均值 {Math.round(sum / 12)}</i>
+          </div>
           {chart === 1 && (
             <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden>
+              <line
+                x1={50 + 100 * month}
+                y1="0"
+                x2={50 + 100 * month}
+                y2="300"
+                stroke="var(--hot)"
+                strokeOpacity="0.35"
+                strokeDasharray="4 4"
+                vectorEffect="non-scaling-stroke"
+              />
+              <polygon
+                points={
+                  `50,300 ` +
+                  heights
+                    .map((h, i) => 50 + 100 * i + "," + (300 - 3 * h))
+                    .join(" ") +
+                  ` 1150,300`
+                }
+                fill="var(--hot)"
+                fillOpacity="0.08"
+              />
               <polyline
                 pathLength={1}
                 vectorEffect="non-scaling-stroke"

@@ -9,15 +9,30 @@ const descriptions = [
   "前半程快速靠近目标，末尾逐渐停稳。",
   "越过终点再回落，能看出物体的惯性。",
 ];
+const springProfiles: [string, number, number][] = [
+  ["利落", 8.5, 11],
+  ["标准", 6, 11],
+  ["弹跳", 3.8, 13],
+];
+const evalSpring = (t: number, d: number, w: number) =>
+  1 - Math.exp(-d * t) * (Math.cos(w * t) + (d / w) * Math.sin(w * t));
 const functions = [
   (t: number) => t,
   (t: number) => 1 - (1 - t) ** 3,
-  (t: number) =>
-    1 - Math.exp(-6 * t) * (Math.cos(11 * t) + (6 / 11) * Math.sin(11 * t)),
+  (t: number) => evalSpring(t, 6, 11),
 ];
-const position = (i: number, t: number) => (t === 1 ? 1 : functions[i](t));
-const sample = (i: number) =>
-  Array.from({ length: 61 }, (_, n) => Number(position(i, n / 60).toFixed(4)));
+const position = (i: number, t: number, springIdx = 1) => {
+  if (t === 1) return 1;
+  if (i === 2) {
+    const [, d, w] = springProfiles[springIdx];
+    return evalSpring(t, d, w);
+  }
+  return functions[i](t);
+};
+const sample = (i: number, springIdx = 1) =>
+  Array.from({ length: 61 }, (_, n) =>
+    Number(position(i, n / 60, springIdx).toFixed(4)),
+  );
 export default function Anatomy({
   lesson = -1,
   autoDemo = false,
@@ -31,6 +46,7 @@ export default function Anatomy({
       lesson === 4 ? 1 : lesson === 2 ? 0.12 : lesson === 3 ? 0.24 : 22 / 60,
     ),
     [speed, rate] = useState(lesson === 3 ? 2 : 1),
+    [springIdx, setSpringIdx] = useState(1),
     [direction, run] = useState(0),
     [focus, select] = useState(lesson === 1 || lesson === 3 ? 2 : 1);
   const [trail, trace] = useState(lesson === 1);
@@ -68,7 +84,7 @@ export default function Anatomy({
       jump(d === 1 ? 0 : 1);
     run(d);
   }
-  const samples = sample(focus);
+  const samples = sample(focus, springIdx);
   const root = useRef<HTMLElement>(null);
 
   const started = useRef(false);
@@ -101,7 +117,7 @@ export default function Anatomy({
   }, [autoDemo, reducedMotion, lesson]);
   function stagger(curve: number, t: number, row: number) {
     const progress = Math.max(0, Math.min(1, (t - row * 0.12) / 0.64));
-    return position(curve, progress);
+    return position(curve, progress, springIdx);
   }
   const staggerCSS =
     "@keyframes arrive {from {opacity:0;transform:translateY(18px)} to {opacity:1;transform:translateY(0)}}\n.motion { animation: arrive 640ms linear(" +
@@ -128,7 +144,22 @@ export default function Anatomy({
     samples.join(", ") +
     ") both; }\n@media (prefers-reduced-motion: reduce) { .motion {animation:none} }";
   return (
-    <section className="motion-desk" ref={root}>
+    <section
+      className="motion-desk"
+      ref={root}
+      tabIndex={-1}
+      onKeyDown={(e) => {
+        if (
+          e.code === "Space" &&
+          !(e.target instanceof HTMLButtonElement) &&
+          !(e.target instanceof HTMLInputElement)
+        ) {
+          e.preventDefault();
+          if (direction) run(0);
+          else play(1);
+        }
+      }}
+    >
       <div className="issue-row">
         <Segments
           label="动作"
@@ -141,16 +172,40 @@ export default function Anatomy({
           }}
           options={["平移", "弹窗", "开关", "错峰"]}
         />
-        <Segments
-          label="播放速度"
-          value={speed}
-          set={rate}
-          options={["1×", "0.5×", "0.25×"]}
-        />
+        <div className="anatomy-right-controls">
+          <Segments
+            label="弹簧性格"
+            value={springIdx}
+            set={(i) => {
+              setSpringIdx(i);
+              select(2);
+            }}
+            options={springProfiles.map((p) => p[0])}
+          />
+          <Segments
+            label="播放速度"
+            value={speed}
+            set={rate}
+            options={["1×", "0.5×", "0.25×"]}
+          />
+        </div>
       </div>
       <div className="lanes">
         {names.map((name, i) => {
-          const x = position(i, time);
+          const x = position(i, time, springIdx);
+          const pts = sample(i, springIdx);
+          const polyPoints = pts
+            .map((v, j) => 4 + j * 4.2 + "," + (92 - 68 * v))
+            .join(" ");
+          const scrubSvg = (e: React.PointerEvent<SVGSVGElement>) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.max(
+              0,
+              Math.min(1, (e.clientX - r.left - 4) / (r.width - 8)),
+            );
+            run(0);
+            jump(Math.round(ratio * 60) / 60);
+          };
           return (
             <button
               key={i}
@@ -173,7 +228,7 @@ export default function Anatomy({
                           className="ghost"
                           key={j}
                           style={{
-                            left: 100 * position(i, j / 10) + "%",
+                            left: 100 * position(i, j / 10, springIdx) + "%",
                             opacity: j / 10 <= time ? 0.4 : 0.12,
                           }}
                         />
@@ -216,25 +271,52 @@ export default function Anatomy({
                   </div>
                 )}
               </div>
-              <svg viewBox="0 0 260 100" aria-hidden>
+              <svg
+                viewBox="0 0 260 100"
+                className="curve-scrub"
+                aria-hidden
+                onPointerDown={(e) => {
+                  e.stopPropagation();
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  select(i);
+                  scrubSvg(e);
+                }}
+                onPointerMove={(e) => {
+                  if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                    e.stopPropagation();
+                    scrubSvg(e);
+                  }
+                }}
+              >
                 <path
                   d="M4 24H256"
                   stroke="currentColor"
                   opacity=".2"
                   strokeDasharray="3 4"
                 />
+                <polygon
+                  points={`4,92 ${polyPoints} 256,92`}
+                  fill="currentColor"
+                  opacity={focus === i ? ".12" : ".06"}
+                />
                 <polyline
-                  points={sample(i)
-                    .map((v, j) => 4 + j * 4.2 + "," + (92 - 68 * v))
-                    .join(" ")}
+                  points={polyPoints}
                   stroke="currentColor"
-                  strokeWidth="1.6"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
                   fill="none"
                 />
                 <circle
                   cx={4 + 252 * time}
                   cy={92 - 68 * x}
-                  r="5"
+                  r="9"
+                  fill="currentColor"
+                  opacity=".18"
+                />
+                <circle
+                  cx={4 + 252 * time}
+                  cy={92 - 68 * x}
+                  r="4.5"
                   fill="currentColor"
                 />
               </svg>
@@ -288,6 +370,13 @@ export default function Anatomy({
           ›
         </button>
         <output>{Math.round(time * 1000)} ms</output>
+      </div>
+      <div className="timeline-ticks" aria-hidden>
+        <span>0</span>
+        <span>250</span>
+        <span>500</span>
+        <span>750</span>
+        <span>1000 ms</span>
       </div>
       <div className="analysis-note" key={focus}>
         <h2>{names[focus]}</h2>

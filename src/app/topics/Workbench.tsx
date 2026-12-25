@@ -4,20 +4,31 @@ import { usePreferences } from "@/lib/preferences";
 import Link from "next/link";
 import { TabLine } from "@/components/ui/TabLine";
 
-import { issues, recipes } from "./issues";
+import { issues, recipes, relatedSlugs } from "./issues";
+import { useInspector } from "@/components/detail/Inspector";
 import { CopySource, type ExampleProps } from "./Controls";
+import { TopicStudioDeck } from "./TopicStudioDeck";
 import Photography from "./Photography";
 import Music from "./Music";
-import Anatomy from "./Anatomy";
 import Report from "./Report";
 import { Score } from "./Score";
 import Booking from "./Booking";
+import GridLab from "./GridLab";
+import ColorLab from "./ColorLab";
+import TimeLab from "./TimeLab";
+import GestureLab from "./GestureLab";
+import FeedbackLab from "./FeedbackLab";
+const hasKit = new Set(["photography", "music", "data", "forms"]);
 const views: Record<string, React.ComponentType<ExampleProps>> = {
+  gesture: GestureLab,
   photography: Photography,
   music: Music,
-  anatomy: Anatomy,
   data: Report,
   forms: Booking,
+  grid: GridLab,
+  color: ColorLab,
+  time: TimeLab,
+  feedback: FeedbackLab,
 };
 export default function Workbench({
   slug,
@@ -27,6 +38,7 @@ export default function Workbench({
   files: { name: string; source: string }[];
 }) {
   const { lang, autoDemo, reducedMotion } = usePreferences();
+  const inspect = useInspector();
   const cn = lang === "zh",
     playback = { autoDemo, reducedMotion };
   const rail = useRef<HTMLDivElement>(null);
@@ -40,7 +52,8 @@ export default function Workbench({
   const fileRail = useRef<HTMLDivElement>(null);
   const nav = useRef<HTMLDivElement>(null);
   const [code, reveal] = useState(false),
-    [attempt, reset] = useState(0);
+    [attempt, reset] = useState(0),
+    [slowPreview, setSlowPreview] = useState(false);
   const View = views[slug],
     parts = recipes[slug];
   const [title, action, why, begin, end, target] = parts[part];
@@ -193,9 +206,13 @@ export default function Workbench({
             </button>
           </div>
         ) : mode === "source" ? (
-          <a className="kit-download" href={"/kits/" + slug + ".zip"} download>
-            {cn ? "下载完整项目" : "Download project"} ↓
-          </a>
+          hasKit.has(slug) ? (
+            <a className="kit-download" href={"/kits/" + slug + ".zip"} download>
+              {cn ? "下载完整项目" : "Download project"} ↓
+            </a>
+          ) : (
+            <p>{cn ? "可直接复制完整组件源码" : "Copy full component source"}</p>
+          )
         ) : (
           <p>{cn ? item.intro : "Interactive example in Chinese"}</p>
         )}
@@ -250,9 +267,11 @@ export default function Workbench({
                   {target === "Score.tsx"
                     ? "由 Score 的 cue 函数绑定时间轴与画面。"
                     : "片段依赖所在组件的状态和样式。"}
-                  <a href={"/kits/" + slug + ".zip"} download>
-                    下载完整项目 ↓
-                  </a>
+                  {hasKit.has(slug) && (
+                    <a href={"/kits/" + slug + ".zip"} download>
+                      下载完整项目 ↓
+                    </a>
+                  )}
                 </p>
                 <pre tabIndex={0}>{snippet}</pre>
               </div>
@@ -265,7 +284,18 @@ export default function Workbench({
               {target === "Score.tsx" && <Score slug={slug} {...playback} />}
               <View lesson={part} {...playback} />
             </div>
-            <footer>{why}</footer>
+            <footer className="study-footer">
+              <span>{why}</span>
+              {relatedSlugs[slug]?.[part] && (
+                <button
+                  type="button"
+                  className="study-related"
+                  onClick={(e) => inspect(relatedSlugs[slug][part], e.currentTarget)}
+                >
+                  {cn ? "在组件库中打开对应动效 ↗" : "Open in library ↗"}
+                </button>
+              )}
+            </footer>
           </article>
         </section>
       )}
@@ -332,8 +362,20 @@ export default function Workbench({
           </pre>
         </section>
       )}
-      <div className="live-edition" lang="zh-CN" hidden={mode !== "view"}>
+      <div
+        className={"live-edition" + (slowPreview ? " is-slow-preview" : "")}
+        lang="zh-CN"
+        hidden={mode !== "view"}
+      >
         <View {...playback} onStudy={follow} />
+        {hasKit.has(slug) && (
+          <TopicStudioDeck
+            slug={slug as "photography" | "music" | "data" | "forms"}
+            slowMo={slowPreview}
+            onToggleSlow={() => setSlowPreview((v) => !v)}
+            onOpenStudy={() => switchMode("study")}
+          />
+        )}
       </div>
     </main>
   );

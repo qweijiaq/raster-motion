@@ -1,0 +1,12 @@
+.spring-lab{display:grid;gap:18px;user-select:none}
+.spring-stage{background:var(--mist);border:1px solid color-mix(in srgb,var(--ink-primary) 7%,transparent);border-radius:12px;padding:30px;display:grid;gap:22px}
+.spring-svg{width:100%;max-height:160px;overflow:visible}
+.spring-track{height:4px;background:color-mix(in srgb,var(--ink-primary) 16%,transparent);border-radius:99px;position:relative;max-width:260px}
+.spring-orb{position:absolute;top:-11px;left:0;width:26px;height:26px;border-radius:50%;background:var(--hot);box-shadow:0 8px 18px -6px rgba(224,49,31,.55)}
+.spring-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--quiet)}
+.spring-meta b{font:600 14px var(--font-mono);color:var(--ink-primary)}
+.spring-meta button{padding:7px 16px;border-radius:99px;background:var(--ink-primary);color:var(--bg-canvas);font-size:13px}
+.spring-controls{display:grid;gap:12px}
+.spring-row{display:flex;align-items:center;gap:18px;font-size:14px}
+.spring-row .issue-track{flex:1;color:var(--hot)}
+.spring-row output{font:600 13px var(--font-mono);width:5ch;text-align:right}

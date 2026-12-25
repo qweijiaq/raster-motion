@@ -206,7 +206,7 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
       {!complete && !compactHead && (
         <nav
           className="topic-strip"
-          aria-label={zh ? "六个专题" : "Six issues"}
+          aria-label={zh ? `${issues.length} 个专题` : `${issues.length} issues`}
         >
           {issues.map((issue) => (
             <Link

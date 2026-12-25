@@ -1,0 +1,99 @@
+.depth-lab {
+  display: grid;
+  gap: 20px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.depth-stage {
+  background: var(--mist);
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 7%, transparent);
+  border-radius: 12px;
+  min-height: 390px;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+  overflow: hidden;
+  padding: 40px;
+}
+.depth-stack {
+  position: relative;
+  width: min(320px, 82%);
+  height: 196px;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.depth-stack.is-3d {
+  transform: rotateX(54deg) rotateZ(-32deg) translateZ(-20px);
+}
+.depth-plane {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 12%, transparent);
+  background: var(--bg-surface, #fff);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.25s ease;
+}
+.depth-plane.p-0 {
+  background: color-mix(in srgb, var(--ink-primary) 6%, var(--bg-canvas));
+}
+.depth-plane.p-2 {
+  background: color-mix(in srgb, var(--bg-surface, #fff) 72%, transparent);
+}
+.depth-plane.p-3 {
+  inset: 24px 36px;
+}
+.depth-plane.is-on {
+  border-color: var(--hot);
+  border-width: 1.5px;
+}
+.depth-plane small {
+  font: 600 11px var(--font-mono);
+  color: var(--hot);
+}
+.depth-plane strong {
+  font-size: 16px;
+  font-weight: 640;
+}
+.depth-plane span {
+  font: 500 11px var(--font-mono);
+  color: var(--quiet);
+}
+.depth-controls {
+  display: grid;
+  gap: 16px;
+}
+.depth-spec {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+}
+.depth-spec span {
+  color: var(--quiet);
+}
+.depth-sliders {
+  display: grid;
+  gap: 12px;
+}
+.depth-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+.depth-row .issue-track {
+  flex: 1;
+  color: var(--hot);
+}
+.depth-row output {
+  font: 500 13px var(--font-mono);
+  width: 6ch;
+  text-align: right;
+}

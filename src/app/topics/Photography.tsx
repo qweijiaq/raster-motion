@@ -48,6 +48,7 @@ export default function Photography({ lesson = -1, onStudy }: ExampleProps) {
   const alive = useRef(true);
   const queued = useRef(Promise.resolve());
   const [point, pan] = useState([50, 50]);
+  const [zoom, setZoom] = useState(2.2);
   const startX = useRef<number | null>(null);
   const [light, view] = useState<Light | null>(null);
   const input = useRef<HTMLInputElement>(null),
@@ -309,6 +310,7 @@ export default function Photography({ lesson = -1, onStudy }: ExampleProps) {
             style={
               {
                 "--focus": point[0] + "% " + point[1] + "%",
+                "--zoom": String(zoom),
               } as React.CSSProperties
             }
             tabIndex={0}
@@ -394,16 +396,39 @@ export default function Photography({ lesson = -1, onStudy }: ExampleProps) {
                 <img src={current.src} alt="" />
                 <span
                   style={{
-                    left: point[0] * (1 - 1 / 2.2) + "%",
-                    top: point[1] * (1 - 1 / 2.2) + "%",
+                    width: 100 / zoom + "%",
+                    height: 100 / zoom + "%",
+                    left: point[0] * (1 - 1 / zoom) + "%",
+                    top: point[1] * (1 - 1 / zoom) + "%",
                   }}
                 />
               </aside>
             )}
+            {tool === 2 && (
+              <div className="zoom-pills" role="group" aria-label="放大倍率">
+                {[1.8, 2.2, 3].map((z) => (
+                  <button
+                    key={z}
+                    type="button"
+                    aria-pressed={zoom === z}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setZoom(z);
+                    }}
+                  >
+                    {z.toFixed(1)}×
+                  </button>
+                ))}
+              </div>
+            )}
             {tool === 1 && (
-              <output className="exposure">
-                原片 {split}%　黑白 {100 - split}%
-              </output>
+              <>
+                <span className="curtain-tag left" aria-hidden>原片</span>
+                <span className="curtain-tag right" aria-hidden>黑白</span>
+                <output className="exposure">
+                  原片 {split}%　黑白 {100 - split}%
+                </output>
+              </>
             )}
             {!tool && (
               <>

@@ -1,0 +1,12 @@
+.cards-lab{display:grid;gap:20px;user-select:none}
+.cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.cl-card{background:var(--mist);border:1px solid color-mix(in srgb,var(--ink-primary) 7%,transparent);border-radius:12px;display:flex;flex-direction:column;gap:10px;transition:padding .3s var(--glide)}
+.cl-card small{font:600 11px var(--font-mono);color:var(--hot)}
+.cl-card h3{margin:0;font-size:19px;font-weight:650}
+.cl-card p{margin:0;font-size:14px;line-height:1.65;color:var(--quiet)}
+.cl-card p.is-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cl-card button{margin-top:auto;padding-top:14px;font-size:13px;font-weight:600;color:var(--ink-primary);text-align:left}
+.cl-card button:hover{color:var(--hot)}
+.cl-toggle{padding:7px 16px;border-radius:99px;background:var(--mist);font-size:13px}
+.cl-toggle[aria-pressed="true"]{background:var(--ink-primary);color:var(--bg-canvas)}
+@media(max-width:780px){.cards-grid{grid-template-columns:1fr}}
