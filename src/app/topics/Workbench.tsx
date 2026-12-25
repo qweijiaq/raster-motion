@@ -53,7 +53,8 @@ export default function Workbench({
   const nav = useRef<HTMLDivElement>(null);
   const [code, reveal] = useState(false),
     [attempt, reset] = useState(0),
-    [slowPreview, setSlowPreview] = useState(false);
+    [slowPreview, setSlowPreview] = useState(false),
+    [liveVars, setLiveVars] = useState<Record<string, string>>({});
   const View = views[slug],
     parts = recipes[slug];
   const [title, action, why, begin, end, target] = parts[part];
@@ -360,6 +361,7 @@ export default function Workbench({
       )}
       <div
         className={"live-edition" + (slowPreview ? " is-slow-preview" : "")}
+        style={liveVars as React.CSSProperties}
         lang="zh-CN"
         hidden={mode !== "view"}
       >
@@ -370,6 +372,7 @@ export default function Workbench({
             slowMo={slowPreview}
             onToggleSlow={() => setSlowPreview((v) => !v)}
             onOpenStudy={() => switchMode("study")}
+            onLiveVars={setLiveVars}
           />
         )}
       </div>
