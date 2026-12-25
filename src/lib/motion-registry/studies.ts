@@ -8771,3 +8771,83 @@ export const graphCameraFrameCase = study({
   use: text("Knowledge graphs, timeline maps, and multi-node storytelling.", "知识图谱、历史星图与多节点叙事。"),
   avoid: text("Hard viewport snaps when switching focus clusters.", "切换群组时生硬瞬移视口。"),
 });
+export const readingTemperatureBarCase = study({
+  id: "CRAFT-374",
+  slug: "reading-temperature-bar",
+  category: "data",
+  title: text("Reading Temperature Bar", "阅读温度计"),
+  hint: text("Skim to 96% vs dwell to unlock level 4", "对比速览到底与久读满温（Lv.4）"),
+  task: text(
+    "Distilled from folio useReadingTemperature.js: scroll depth caps at tier 3; only staying past dwell threshold unlocks tier 4 warmth.",
+    "源自「folio」useReadingTemperature.js：滚动进度最多贡献 0–3 档基础热度，停留满阈值才晋升第 4 档满温，离开即冷却。"
+  ),
+  how: text(
+    "Combine Math.floor(progress * 3) (capped at 3 when >= 0.95) with a +1 dwell bonus into a 5-tier thermal scale.",
+    "将进度打底档位与停留阈值加成相加，驱动五档温度刻度与连续阅读细线。"
+  ),
+  scenes: [["studio", "Studio", "纸面"], ["dark", "Dark", "暗面"]],
+  duration: 360,
+  second: ["dwellTarget", "Dwell threshold", "停留阈值", "s", 4, 20, 8],
+  use: text("Long-form reading feedback and essay completion cues.", "长文精读反馈与深度阅读进度。"),
+  avoid: text("Gamified streaks that punish fast skimming.", "强迫打卡的焦虑进度条。"),
+});
+export const proceduralRainSynthCase = study({
+  id: "CRAFT-375",
+  slug: "procedural-rain-synth",
+  category: "media",
+  title: text("Procedural Rain Synth", "纯算法雨声合成"),
+  hint: text("Toggle Web Audio synth or drag cutoff line", "点击合成雨声，或左右拖低通截止频率"),
+  task: text(
+    "Distilled from moyu-desk audio/rain.ts: zero-asset Web Audio brown noise with HPF 260Hz, LPF 2200Hz (Q=0.6), 0.06Hz LFO, and exponential fade.",
+    "源自「摸鱼工作台」audio/rain.ts：零音频文件，Web Audio 棕噪声经高/低通滤波与 0.06Hz LFO 阵雨调制，指数包络淡入淡出。"
+  ),
+  how: text(
+    "Drag horizontally to sweep the lowpass cutoff across a live SVG spectrum while optional Web Audio synthesizes matching rain.",
+    "水平拖拽扫过低通截止频率，实时重绘频响包络曲线并同步 Web Audio 滤波参数。"
+  ),
+  scenes: [["dark", "Night", "夜雨"], ["studio", "Day", "纸面"]],
+  duration: 350,
+  second: ["lfoDepth", "LFO depth", "阵雨调制", "Hz", 100, 800, 420],
+  use: text("Ambient focus audio and procedural soundscapes.", "专注环境音与零资源程序化音效。"),
+  avoid: text("Auto-playing audio without explicit gesture.", "未经用户点击自动出声。"),
+});
+export const focusCapsuleMorphCase = study({
+  id: "CRAFT-376",
+  slug: "focus-capsule-morph",
+  category: "feedback",
+  title: text("Focus Capsule Morph", "专注进度悬浮舱"),
+  hint: text("Click articles while focusing, collapse or finish", "专注中点选条目实时计数，可折叠/结算"),
+  task: text(
+    "Distilled from Curio FocusDock.tsx (mini pill ↔ dock + visited tracking) and anatomy JobCapsule.tsx (non-blocking ETA + done state).",
+    "源自「Curio」FocusDock.tsx（药丸折叠与已读追踪）及「anatomy」JobCapsule.tsx（不阻塞阅读的 ETA 估算与完成态）。"
+  ),
+  how: text(
+    "Track opened items passively during focus, morph smoothly between pill/dock/done states, and compute live ETA from elapsed/done.",
+    "阅读不中断地向悬浮舱累计已读条数，平滑切换药丸、计时舱与绿边完成态。"
+  ),
+  scenes: [["studio", "Studio", "工作台"], ["dark", "Dark", "暗面"]],
+  duration: 320,
+  second: ["targetItems", "Target items", "目标条数", "条", 2, 6, 4],
+  use: text("Background jobs, reading sessions, and batch imports.", "后台任务、专注计时与批量导入。"),
+  avoid: text("Full-screen blocking loading spinners.", "锁死全屏的模态加载框。"),
+});
+export const hardGateTriageCase = study({
+  id: "CRAFT-377",
+  slug: "hard-gate-triage",
+  category: "control",
+  title: text("Hard Gate Triage", "硬软判据审阅台"),
+  hint: text("Toggle gates hard/soft & switch filters", "切换硬/软闸门释放卡片，筛选保持选中"),
+  task: text(
+    "Distilled from idea-radar triage.js: 5 hard/soft veto gates plus B3 switchFilter selection preservation across filter tabs.",
+    "源自「Idea Radar」triage.js：五关硬/软否决闸门实时控制候选池生死，且 B3 switchFilter 在筛选切换时严格保活当前选中卡。"
+  ),
+  how: text(
+    "Flip any gate between solid hard-veto and dashed soft-hint to live-release vetoed cards while preserving focus across filter changes.",
+    "点击顶部关卡即时切换硬否决/软提示，动态重算存活与否决队列且不丢失选中焦点。"
+  ),
+  scenes: [["studio", "Studio", "审阅台"], ["dark", "Dark", "暗面"]],
+  duration: 300,
+  second: ["strictness", "Hard gates", "硬闸门数", "关", 1, 5, 3],
+  use: text("Decision queues, candidate screening, and review desks.", "决策队列、筛选审阅台与门控流程。"),
+  avoid: text("Resetting scroll and selection on every tab click.", "每次切筛选都粗暴跳回第一条。"),
+});

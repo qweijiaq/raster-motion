@@ -373,6 +373,10 @@ import { ChameleonInkSamplerDemo } from "./ChameleonInkSamplerDemo";
 import { PrimeLampWallDemo } from "./PrimeLampWallDemo";
 import { DarkroomLoupeCompareDemo } from "./DarkroomLoupeCompareDemo";
 import { GraphCameraFrameDemo } from "./GraphCameraFrameDemo";
+import { ReadingTemperatureBarDemo } from "./ReadingTemperatureBarDemo";
+import { ProceduralRainSynthDemo } from "./ProceduralRainSynthDemo";
+import { FocusCapsuleMorphDemo } from "./FocusCapsuleMorphDemo";
+import { HardGateTriageDemo } from "./HardGateTriageDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -3302,6 +3306,14 @@ export function DemoRenderer({
       return <DarkroomLoupeCompareDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} zoom={params.zoom} />;
     case "graph-camera-frame":
       return <GraphCameraFrameDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pad={params.pad} />;
+    case "reading-temperature-bar":
+      return <ReadingTemperatureBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} dwellTarget={params.dwellTarget} />;
+    case "procedural-rain-synth":
+      return <ProceduralRainSynthDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lfoDepth={params.lfoDepth} />;
+    case "focus-capsule-morph":
+      return <FocusCapsuleMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} targetItems={params.targetItems} />;
+    case "hard-gate-triage":
+      return <HardGateTriageDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} strictness={params.strictness} />;
     default:
       return null;
   }

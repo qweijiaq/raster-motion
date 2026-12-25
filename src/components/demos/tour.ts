@@ -1862,6 +1862,10 @@ export const tours: Record<string, Stop[]> = {
   "prime-lamp-wall": [{"selector":".plw-seg button","index":1,"action":"click","hold":760},{"selector":".plw-seg button","index":0,"action":"click","hold":760},{"selector":".plw-dot","index":2,"action":"click","hold":720}],
   "darkroom-loupe-compare": [{"selector":".dlc-seg button","index":1,"action":"click","hold":720},{"selector":".dlc-tag","index":0,"action":"click","hold":680},{"selector":".dlc-tag","index":0,"action":"click","hold":680},{"selector":".dlc-seg button","index":0,"action":"click","hold":640}],
   "graph-camera-frame": [{"selector":".gcf-clues button","index":0,"action":"click","hold":820},{"selector":".gcf-clues button","index":1,"action":"click","hold":820},{"selector":".gcf-fit","index":0,"action":"click","hold":720}],
+  "reading-temperature-bar": [{"selector":".rtb-actions button","index":0,"action":"click","hold":720},{"selector":".rtb-actions button","index":1,"action":"click","hold":620},{"selector":".rtb-actions button","index":1,"action":"click","hold":760},{"selector":".rtb-actions button","index":2,"action":"click","hold":620}],
+  "procedural-rain-synth": [{"selector":".prs-presets button","index":0,"action":"click","hold":720},{"selector":".prs-presets button","index":2,"action":"click","hold":760},{"selector":".prs-presets button","index":1,"action":"click","hold":680}],
+  "focus-capsule-morph": [{"selector":".fcm-item","index":2,"action":"click","hold":680},{"selector":".fcm-icon-btn","index":0,"action":"click","hold":720},{"selector":".fcm-dock","index":0,"action":"click","hold":680}],
+  "hard-gate-triage": [{"selector":".hgt-gate","index":1,"action":"click","hold":720},{"selector":".hgt-tabs button","index":3,"action":"click","hold":720},{"selector":".hgt-tabs button","index":0,"action":"click","hold":680}],
 };
 
 export function runTour(

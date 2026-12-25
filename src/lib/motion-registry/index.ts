@@ -373,6 +373,10 @@ import {
   primeLampWallCase,
   darkroomLoupeCompareCase,
   graphCameraFrameCase,
+  readingTemperatureBarCase,
+  proceduralRainSynthCase,
+  focusCapsuleMorphCase,
+  hardGateTriageCase,
 } from "./studies";
 import type { MotionCase } from "./types";
 
@@ -750,6 +754,10 @@ export const MOTION_CASES: MotionCase[] = [
   primeLampWallCase,
   darkroomLoupeCompareCase,
   graphCameraFrameCase,
+  readingTemperatureBarCase,
+  proceduralRainSynthCase,
+  focusCapsuleMorphCase,
+  hardGateTriageCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {

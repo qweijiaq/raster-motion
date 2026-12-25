@@ -20,6 +20,10 @@ export const identity = (d: (typeof entries)[number]) =>
   d.slug + "/" + d.legacy;
 
 const terms: Record<string, string> = {
+  "reading-temperature-bar": "阅读 温度计 进度 停留 沉浸 folio reading temperature dwell",
+  "procedural-rain-synth": "雨声 合成 棕噪声 滤波 白噪音 moyu desk procedural rain synth",
+  "focus-capsule-morph": "专注 胶囊 进度 后台 任务 curio anatomy focus capsule eta",
+  "hard-gate-triage": "硬软 判据 审阅台 筛选 保活 idea radar hard gate triage",
   "chameleon-ink-sampler": "变色 墨水 取色 对比度 潜伏 摸鱼 moyu desk wcag ink sampler anchor bar",
   "prime-lamp-wall": "质数 错相 灯墙 呼吸 涟漪 灯火 东野圭吾 denghuo prime lamp wall",
   "darkroom-loupe-compare": "暗房 放大镜 拉帘 原图 对比 修复 revive darkroom loupe slider compare",

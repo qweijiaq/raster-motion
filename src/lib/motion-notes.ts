@@ -2572,6 +2572,34 @@ const notes: Record<string, string[]> = {
     "translate(-48px, -18px) scale(1.42)",
     "0 0",
   ],
+  "reading-temperature-bar": [
+    "滚动进度最多拿到基础 3 档热度，唯有停留满阈值才会点亮第 4 档满温。",
+    "Scroll depth caps at tier 3; staying past the dwell threshold unlocks tier 4 warmth.",
+    "background-color",
+    "#DC5A2C",
+    "#E0311F",
+  ],
+  "procedural-rain-synth": [
+    "棕噪声经 260Hz 高通与动态低通滤波形成呼吸包络；左右拖拽扫频可实时塑形雨势。",
+    "Brown noise passes through 260Hz HPF and LFO-modulated LPF; drag horizontally to shape rain.",
+    "opacity",
+    "0.14",
+    "0.48",
+  ],
+  "focus-capsule-morph": [
+    "专注期间点选条目不阻塞阅读流；进度条与 ETA 实时联动，结束平滑切为绿边完成态。",
+    "Reading stays non-blocking while the corner capsule updates ETA and morphs to done state.",
+    "width",
+    "auto",
+    "36cqw",
+  ],
+  "hard-gate-triage": [
+    "切换顶部硬/软判据即时释放或拦下卡片；筛选切换时严格保持当前选中项不跳焦。",
+    "Flipping hard/soft gates live-releases vetoed cards while preserving selection across filters.",
+    "border-color",
+    "rgba(24,24,27,.16)",
+    "#E0311F",
+  ],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

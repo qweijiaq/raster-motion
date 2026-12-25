@@ -30,7 +30,7 @@ async function run() {
       () =>
         document.querySelectorAll(
           ".collection article .stage-content>[data-craft]",
-        ).length === 373,
+        ).length === 377,
       null,
       { timeout: 30000 },
     );
