@@ -2,6 +2,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CopySource, Segments, Track, type ExampleProps } from "./Controls";
 import {
+  TopicChapterLead,
+  scrollToTopicChapter,
+  useChapterScrollSpy,
+} from "./TopicFlow";
+import {
   PHYSICS_PRESETS,
   VelocityTracker,
   computeZeta,
@@ -34,12 +39,36 @@ type ChapterProps = {
 };
 
 const CHAPTERS = [
-  { no: "01", label: "橡皮筋阻尼" },
-  { no: "02", label: "抛投投影" },
-  { no: "03", label: "底部抽屉" },
-  { no: "04", label: "方向锁定与归档" },
-  { no: "05", label: "画中画与缩放" },
-  { no: "06", label: "参数与交付" },
+  {
+    no: "01",
+    label: "橡皮筋阻尼",
+    summary: "超过安全边界后用 iOS 渐近公式衰减增益，越拉越沉而不生硬卡死，松手后自然回弹。",
+  },
+  {
+    no: "02",
+    label: "抛投投影",
+    summary: "根据松手瞬时速度与摩擦系数预测自然停靠点，让快速甩动一次跨越多个挡位。",
+  },
+  {
+    no: "03",
+    label: "底部抽屉",
+    summary: "背景卡片缩放与遮罩透明度完全由抽屉实时高度驱动，杜绝硬切和状态脱节。",
+  },
+  {
+    no: "04",
+    label: "方向锁定与归档",
+    summary: "移动超过 8px 按主轴锁定横向操作或纵向滚动，斜向滑动不再误触发列表归档。",
+  },
+  {
+    no: "05",
+    label: "画中画与缩放",
+    summary: "X/Y 双轴共享速度投影与弹簧积分，飞行中途可随时重新抓取改道，零跳变接管。",
+  },
+  {
+    no: "06",
+    label: "参数与交付",
+    summary: "实时调节刚度、阻尼与质量，对比真弹簧与线性缓动的响应曲线，一键复制参数。",
+  },
 ] as const;
 
 const LESSON_TO_CHAPTER = [0, 0, 1, 1, 2, 3, 4, 5];
@@ -1507,6 +1536,9 @@ export default function GestureLab({
 
   const zeta = computeZeta(cfg.stiffness, cfg.damping, cfg.mass ?? 1);
 
+  const isAllFlow = lesson < 0;
+  useChapterScrollSpy(isAllFlow, "gl", CHAPTERS.length, setChapter);
+
   const chapterProps: ChapterProps = {
     cfg,
     decel,
@@ -1528,6 +1560,7 @@ export default function GestureLab({
             onClick={() => {
               setChapter(i);
               setTelemetry({ offset: "0 px", velocity: 0, state: "已就绪" });
+              if (isAllFlow) scrollToTopicChapter("gl", i, reducedMotion);
             }}
           >
             <small>{c.no}</small>
@@ -1558,17 +1591,52 @@ export default function GestureLab({
         </button>
       </div>
 
-      {chapter === 0 && <RubberBandChapter {...chapterProps} />}
-      {chapter === 1 && <FlingDetentChapter {...chapterProps} />}
-      {chapter === 2 && <BottomSheetChapter {...chapterProps} />}
-      {chapter === 3 && <SwipeLockChapter {...chapterProps} />}
-      {chapter === 4 && <PipCanvasChapter {...chapterProps} />}
-      {chapter === 5 && (
-        <RecipesExportChapter
-          {...chapterProps}
-          onCfgChange={setCfg}
-          onDecelChange={setDecel}
-        />
+      {isAllFlow ? (
+        <div className="topic-flow-list">
+          <section id="gl-ch-0" data-chapter={0} className="topic-flow-chapter">
+            <TopicChapterLead no={CHAPTERS[0].no} title={CHAPTERS[0].label} summary={CHAPTERS[0].summary} />
+            <RubberBandChapter {...chapterProps} />
+          </section>
+          <section id="gl-ch-1" data-chapter={1} className="topic-flow-chapter">
+            <TopicChapterLead no={CHAPTERS[1].no} title={CHAPTERS[1].label} summary={CHAPTERS[1].summary} />
+            <FlingDetentChapter {...chapterProps} />
+          </section>
+          <section id="gl-ch-2" data-chapter={2} className="topic-flow-chapter">
+            <TopicChapterLead no={CHAPTERS[2].no} title={CHAPTERS[2].label} summary={CHAPTERS[2].summary} />
+            <BottomSheetChapter {...chapterProps} />
+          </section>
+          <section id="gl-ch-3" data-chapter={3} className="topic-flow-chapter">
+            <TopicChapterLead no={CHAPTERS[3].no} title={CHAPTERS[3].label} summary={CHAPTERS[3].summary} />
+            <SwipeLockChapter {...chapterProps} />
+          </section>
+          <section id="gl-ch-4" data-chapter={4} className="topic-flow-chapter">
+            <TopicChapterLead no={CHAPTERS[4].no} title={CHAPTERS[4].label} summary={CHAPTERS[4].summary} />
+            <PipCanvasChapter {...chapterProps} />
+          </section>
+          <section id="gl-ch-5" data-chapter={5} className="topic-flow-chapter">
+            <TopicChapterLead no={CHAPTERS[5].no} title={CHAPTERS[5].label} summary={CHAPTERS[5].summary} />
+            <RecipesExportChapter
+              {...chapterProps}
+              onCfgChange={setCfg}
+              onDecelChange={setDecel}
+            />
+          </section>
+        </div>
+      ) : (
+        <>
+          {chapter === 0 && <RubberBandChapter {...chapterProps} />}
+          {chapter === 1 && <FlingDetentChapter {...chapterProps} />}
+          {chapter === 2 && <BottomSheetChapter {...chapterProps} />}
+          {chapter === 3 && <SwipeLockChapter {...chapterProps} />}
+          {chapter === 4 && <PipCanvasChapter {...chapterProps} />}
+          {chapter === 5 && (
+            <RecipesExportChapter
+              {...chapterProps}
+              onCfgChange={setCfg}
+              onDecelChange={setDecel}
+            />
+          )}
+        </>
       )}
 
       <div className="gl-telemetry">

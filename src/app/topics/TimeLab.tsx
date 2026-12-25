@@ -3,6 +3,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useAnimatedNumber } from "@/components/demos/AnimatedValue";
 import { CopySource, Segments, Track, type ExampleProps } from "./Controls";
 import {
+  TopicChapterLead,
+  scrollToTopicChapter,
+  useChapterScrollSpy,
+} from "./TopicFlow";
+import {
   DURATION_BANDS,
   computeStaggerDelays,
   formatRelativeTime,
@@ -14,11 +19,31 @@ import {
 import "./TimeLab.css";
 
 const CHAPTERS = [
-  { no: "01", label: "瑞士车站钟" },
-  { no: "02", label: "翻页月历" },
-  { no: "03", label: "错峰编排" },
-  { no: "04", label: "时长阶梯" },
-  { no: "05", label: "节律交付" },
+  {
+    no: "01",
+    label: "瑞士车站钟",
+    summary: "SBB 秒针在 58.5 秒走完一圈并驻留 1.5 秒等待整分脉冲，用停顿制造机械确定感。",
+  },
+  {
+    no: "02",
+    label: "翻页月历",
+    summary: "切换月份触发透视翻页，点击日期盖红章并联动汇总专注时长。",
+  },
+  {
+    no: "03",
+    label: "错峰编排",
+    summary: "给列表入场延迟设置 maxTotalMs 封顶上限，避免长列表让用户等得焦躁。",
+  },
+  {
+    no: "04",
+    label: "时长阶梯",
+    summary: "同一起点对比 60ms 闪切、260ms 利落与 900ms 拖沓，并演示相对时间排版。",
+  },
+  {
+    no: "05",
+    label: "节律交付",
+    summary: "统一微反馈、常规切换、展开转场与宏观叙事四档时长常量，一键导出。",
+  },
 ] as const;
 
 const LESSON_TO_CHAPTER = [0, 0, 1, 2, 3, 4];
@@ -160,6 +185,9 @@ export default function TimeLab({
 3. 车站钟驻留节奏：运动完成后给予短暂停顿确认，再触发下一步状态跳转；
 4. 列表时间文案统一使用相对时间（如「4 分钟前」），完整时间戳放入 title 提示。`;
 
+  const isAllFlow = lesson < 0;
+  useChapterScrollSpy(isAllFlow, "tm", CHAPTERS.length, setChapter);
+
   return (
     <section className="time-studio">
       <nav className="tm-chapters" aria-label="时间章节">
@@ -169,7 +197,10 @@ export default function TimeLab({
             type="button"
             className="tm-pill"
             aria-pressed={chapter === i}
-            onClick={() => setChapter(i)}
+            onClick={() => {
+              setChapter(i);
+              if (isAllFlow) scrollToTopicChapter("tm", i);
+            }}
           >
             <small>{c.no}</small>
             <span>{c.label}</span>
@@ -184,7 +215,7 @@ export default function TimeLab({
           set={setSpeedIdx}
           options={["0.25× 慢放", "1× 实时", "4× 快进"]}
         />
-        {chapter === 0 && (
+        {(isAllFlow || chapter === 0) && (
           <button
             type="button"
             className="tm-btn is-hot"
@@ -199,8 +230,10 @@ export default function TimeLab({
         )}
       </div>
 
-      {chapter === 0 && (
-        <div className="tm-body tm-clock-grid">
+      {(isAllFlow || chapter === 0) && (
+        <section id={isAllFlow ? "tm-ch-0" : undefined} data-chapter={0} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[0].no} title={CHAPTERS[0].label} summary={CHAPTERS[0].summary} />}
+          <div className="tm-body tm-clock-grid">
           <div className="tm-clock-card">
             <svg viewBox="0 0 120 120" className="tm-clock-svg" aria-label="瑞士车站钟">
               <circle cx="60" cy="60" r="56" fill="var(--bg-canvas)" stroke="currentColor" strokeWidth="3.5" />
@@ -267,11 +300,14 @@ export default function TimeLab({
               瑞士铁路钟（SBB）秒针在 58.5 秒走完一圈，顶部驻留 1.5 秒待整分脉冲抵达后再驱动分针轻弹一格。
             </p>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 1 && (
-        <div className="tm-body">
+      {(isAllFlow || chapter === 1) && (
+        <section id={isAllFlow ? "tm-ch-1" : undefined} data-chapter={1} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[1].no} title={CHAPTERS[1].label} summary={CHAPTERS[1].summary} />}
+          <div className="tm-body">
           <div className="tm-card">
             <div className="tm-row">
               <div>
@@ -310,11 +346,14 @@ export default function TimeLab({
               <strong>{animHours.toFixed(1)} 小时专注</strong>
             </div>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 2 && (
-        <div className="tm-body">
+      {(isAllFlow || chapter === 2) && (
+        <section id={isAllFlow ? "tm-ch-2" : undefined} data-chapter={2} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[2].no} title={CHAPTERS[2].label} summary={CHAPTERS[2].summary} />}
+          <div className="tm-body">
           <div className="tm-card">
             <div className="tm-row">
               <span>错峰甘特时间轴（总延迟封顶 {capMs}ms）</span>
@@ -359,11 +398,14 @@ export default function TimeLab({
               <output>{capMs}ms</output>
             </div>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 3 && (
-        <div className="tm-body">
+      {(isAllFlow || chapter === 3) && (
+        <section id={isAllFlow ? "tm-ch-3" : undefined} data-chapter={3} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[3].no} title={CHAPTERS[3].label} summary={CHAPTERS[3].summary} />}
+          <div className="tm-body">
           <div className="tm-card">
             <div className="tm-row">
               <span>三轨时长对照赛</span>
@@ -405,11 +447,14 @@ export default function TimeLab({
               <p title="2026-12-24 23:14:09">{formatRelativeTime(14400)}</p>
             </div>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 4 && (
-        <div className="tm-body">
+      {(isAllFlow || chapter === 4) && (
+        <section id={isAllFlow ? "tm-ch-4" : undefined} data-chapter={4} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[4].no} title={CHAPTERS[4].label} summary={CHAPTERS[4].summary} />}
+          <div className="tm-body">
           <div className="tm-card">
             <div className="tm-row">
               <Segments
@@ -436,7 +481,8 @@ export default function TimeLab({
               </div>
             ))}
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
       <div className="tm-telemetry">

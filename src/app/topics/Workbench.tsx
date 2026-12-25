@@ -217,6 +217,16 @@ export default function Workbench({
       {!cn && mode === "view" && (
         <p className="study-context">Interactive example in Chinese</p>
       )}
+      {cn && mode === "view" && (
+        <div className="topic-overview-lead">
+          <p>{item.intro}</p>
+          <small>
+            {["gesture", "grid", "color", "time", "feedback"].includes(slug)
+              ? "全章已纵向展开 · 向下滚动阅读并随时动手试玩"
+              : "直接操作画布 · 切换「拆解」查看局部原理"}
+          </small>
+        </div>
+      )}
       {mode === "study" && (
         <section className="issue-study" lang="zh-CN">
           <div ref={rail} aria-label="组件目录">

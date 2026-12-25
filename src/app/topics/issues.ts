@@ -643,7 +643,7 @@ export const recipes: Record<
       "对比「01 按钮四态机」左右两个按钮切换文案时的表现。",
       "min-width 锁定按钮尺寸，避免邻近元素在状态切换时跳动。",
       'className="fb-cmp-grid"',
-      "{chapter === 1 && (",
+      "{(isAllFlow || chapter === 1) && (",
       "FeedbackLab.tsx",
     ],
     [

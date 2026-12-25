@@ -2,6 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { CopySource, Segments, type ExampleProps } from "./Controls";
 import {
+  TopicChapterLead,
+  scrollToTopicChapter,
+  useChapterScrollSpy,
+} from "./TopicFlow";
+import {
   HOLD_DURATION_MS,
   SUBMIT_STATES,
   nextSubmitPhase,
@@ -12,11 +17,31 @@ import {
 import "./FeedbackLab.css";
 
 const CHAPTERS = [
-  { no: "01", label: "按钮四态机" },
-  { no: "02", label: "通知栈与乐观更新" },
-  { no: "03", label: "长按环形确认" },
-  { no: "04", label: "图标变形与骨架" },
-  { no: "05", label: "无障碍与交付" },
+  {
+    no: "01",
+    label: "按钮四态机",
+    summary: "集中管理 idle / loading / success / error 转移，并锁定最小宽度杜绝文案变化时的抖动。",
+  },
+  {
+    no: "02",
+    label: "通知栈与乐观更新",
+    summary: "用户操作瞬间给出乐观反馈，遇网络异常时平滑回滚并弹出可关闭的状态通知。",
+  },
+  {
+    no: "03",
+    label: "长按环形确认",
+    summary: "高危或仪式感操作用 900ms 环形充能防误触，中途松手以 2.4× 速度平滑回退。",
+  },
+  {
+    no: "04",
+    label: "图标变形与骨架",
+    summary: "SVG 笔画旋转与 stroke-dashoffset 承接状态语义，等高骨架屏交接杜绝 CLS 跳动。",
+  },
+  {
+    no: "05",
+    label: "无障碍与交付",
+    summary: "在 Reduced Motion 下自动收起大位移，保留 ≤120ms 的柔化透明度与状态色反馈。",
+  },
 ] as const;
 
 const LESSON_TO_CHAPTER = [0, 1, 3, 2, 0, 4];
@@ -124,6 +149,9 @@ export const HOLD_DURATION_MS = ${HOLD_DURATION_MS};`;
 
   const curMeta = SUBMIT_STATES.find((s) => s.id === phase)!;
 
+  const isAllFlow = lesson < 0;
+  useChapterScrollSpy(isAllFlow, "fb", CHAPTERS.length, setChapter);
+
   return (
     <section
       className="feedback-studio"
@@ -136,7 +164,10 @@ export const HOLD_DURATION_MS = ${HOLD_DURATION_MS};`;
             type="button"
             className="fb-pill"
             aria-pressed={chapter === i}
-            onClick={() => setChapter(i)}
+            onClick={() => {
+              setChapter(i);
+              if (isAllFlow) scrollToTopicChapter("fb", i, effectiveReduced);
+            }}
           >
             <small>{c.no}</small>
             <span>{c.label}</span>
@@ -166,8 +197,10 @@ export const HOLD_DURATION_MS = ${HOLD_DURATION_MS};`;
         </button>
       </div>
 
-      {chapter === 0 && (
-        <div className="fb-body">
+      {(isAllFlow || chapter === 0) && (
+        <section id={isAllFlow ? "fb-ch-0" : undefined} data-chapter={0} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[0].no} title={CHAPTERS[0].label} summary={CHAPTERS[0].summary} />}
+          <div className="fb-body">
           <div className="fb-fsm-card">
             <div className="fb-card-head">
               <span>按钮有限状态机拓扑图</span>
@@ -234,11 +267,14 @@ export const HOLD_DURATION_MS = ${HOLD_DURATION_MS};`;
               </div>
             </div>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 1 && (
-        <div className="fb-body">
+      {(isAllFlow || chapter === 1) && (
+        <section id={isAllFlow ? "fb-ch-1" : undefined} data-chapter={1} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[1].no} title={CHAPTERS[1].label} summary={CHAPTERS[1].summary} />}
+          <div className="fb-body">
           <div className="fb-card">
             <div className="fb-row">
               <span>乐观更新任务列表</span>
@@ -272,11 +308,14 @@ export const HOLD_DURATION_MS = ${HOLD_DURATION_MS};`;
               ))
             )}
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 2 && (
-        <div className="fb-body">
+      {(isAllFlow || chapter === 2) && (
+        <section id={isAllFlow ? "fb-ch-2" : undefined} data-chapter={2} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[2].no} title={CHAPTERS[2].label} summary={CHAPTERS[2].summary} />}
+          <div className="fb-body">
           <div className="fb-hold-stage">
             <button
               type="button"
@@ -322,11 +361,14 @@ export const HOLD_DURATION_MS = ${HOLD_DURATION_MS};`;
               支持指针按住或键盘 <code>Space / Enter</code> 长按 900ms 确认；中途松手会平滑快速回退，点击已完成圆环可重置。
             </p>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 3 && (
-        <div className="fb-body">
+      {(isAllFlow || chapter === 3) && (
+        <section id={isAllFlow ? "fb-ch-3" : undefined} data-chapter={3} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[3].no} title={CHAPTERS[3].label} summary={CHAPTERS[3].summary} />}
+          <div className="fb-body">
           <div className="fb-icons-grid">
             <button type="button" className="fb-ic" onClick={() => { setMenu((v) => !v); onStudy?.(2); }}>
               <svg viewBox="0 0 40 40" width="44" height="44">
@@ -407,11 +449,14 @@ export const HOLD_DURATION_MS = ${HOLD_DURATION_MS};`;
               )}
             </div>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 4 && (
-        <div className="fb-body">
+      {(isAllFlow || chapter === 4) && (
+        <section id={isAllFlow ? "fb-ch-4" : undefined} data-chapter={4} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[4].no} title={CHAPTERS[4].label} summary={CHAPTERS[4].summary} />}
+          <div className="fb-body">
           <div className="fb-cmp-grid">
             <div className="fb-card">
               <small>常规动态（位移 + 弹性）</small>
@@ -451,7 +496,8 @@ export const HOLD_DURATION_MS = ${HOLD_DURATION_MS};`;
               {exportTab === 0 ? tsToken : promptText}
             </pre>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
       <div className="fb-telemetry">

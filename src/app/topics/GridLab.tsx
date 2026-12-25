@@ -3,6 +3,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useAnimatedNumber } from "@/components/demos/AnimatedValue";
 import { CopySource, Segments, Track, type ExampleProps } from "./Controls";
 import {
+  TopicChapterLead,
+  scrollToTopicChapter,
+  useChapterScrollSpy,
+} from "./TopicFlow";
+import {
   GRID_PRESETS,
   TYPE_SCALES,
   computeColumnMetrics,
@@ -12,11 +17,31 @@ import {
 import "./GridLab.css";
 
 const CHAPTERS = [
-  { no: "01", label: "模块网格画布" },
-  { no: "02", label: "字阶与基线" },
-  { no: "03", label: "行宽与黄金比" },
-  { no: "04", label: "Z 轴空间层次" },
-  { no: "05", label: "对比与交付" },
+  {
+    no: "01",
+    label: "模块网格画布",
+    summary: "点击任意色块循环跨栏比例，叠加 8pt 基线与栏线观察瑞士秩序如何支撑信息层次。",
+  },
+  {
+    no: "02",
+    label: "字阶与基线",
+    summary: "模块化指数倍率比线性增量更利落，行高自动对齐 4px/8px 栅格形成稳定垂直韵律。",
+  },
+  {
+    no: "03",
+    label: "行宽与黄金比",
+    summary: "拖动右侧手柄感受 45–75 ch 的舒适阅读带，过宽会迷失行首、过窄会打断语义。",
+  },
+  {
+    no: "04",
+    label: "Z 轴空间层次",
+    summary: "四层界面平面按 Z 轴间距线性放大投影与背景模糊，清楚交代谁浮在谁之上。",
+  },
+  {
+    no: "05",
+    label: "对比与交付",
+    summary: "同屏对比随意像素拼凑与 8pt 秩序排版，一键导出实时调校的 CSS Token 与 Prompt。",
+  },
 ] as const;
 
 const LESSON_TO_CHAPTER = [0, 1, 2, 3, 0, 4];
@@ -139,6 +164,9 @@ export default function GridLab({ lesson = -1, onStudy }: ExampleProps) {
 3. 正文行宽锁定约 ${measureW}px（≈ ${charsPerLine} ch），严格落在 45–75 ch 舒适区间；
 4. 四层 Z 轴层级间距 ${zGap}px，环境阴影强度 ${elevation}%，上层浮层使用毛玻璃分离背景。`;
 
+  const isAllFlow = lesson < 0;
+  useChapterScrollSpy(isAllFlow, "gr", CHAPTERS.length, setChapter);
+
   return (
     <section className="grid-studio">
       <nav className="gr-chapters" aria-label="网格章节">
@@ -148,7 +176,10 @@ export default function GridLab({ lesson = -1, onStudy }: ExampleProps) {
             type="button"
             className="gr-pill"
             aria-pressed={chapter === i}
-            onClick={() => setChapter(i)}
+            onClick={() => {
+              setChapter(i);
+              if (isAllFlow) scrollToTopicChapter("gr", i);
+            }}
           >
             <small>{c.no}</small>
             <span>{c.label}</span>
@@ -156,8 +187,10 @@ export default function GridLab({ lesson = -1, onStudy }: ExampleProps) {
         ))}
       </nav>
 
-      {chapter === 0 && (
-        <div className="gr-body">
+      {(isAllFlow || chapter === 0) && (
+        <section id={isAllFlow ? "gr-ch-0" : undefined} data-chapter={0} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[0].no} title={CHAPTERS[0].label} summary={CHAPTERS[0].summary} />}
+          <div className="gr-body">
           <div className="gr-poster-stage" style={{ padding: `${margin}px` }}>
             {showBaseline && <div className="gr-baseline-overlay" aria-hidden />}
             {showCols && (
@@ -238,11 +271,14 @@ export default function GridLab({ lesson = -1, onStudy }: ExampleProps) {
               <output>{margin} px</output>
             </div>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 1 && (
-        <div className="gr-body">
+      {(isAllFlow || chapter === 1) && (
+        <section id={isAllFlow ? "gr-ch-1" : undefined} data-chapter={1} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[1].no} title={CHAPTERS[1].label} summary={CHAPTERS[1].summary} />}
+          <div className="gr-body">
           <div className="gr-type-grid">
             <div className="gr-specimen-card">
               <div className="gr-baseline-overlay is-subtle" aria-hidden />
@@ -297,11 +333,14 @@ export default function GridLab({ lesson = -1, onStudy }: ExampleProps) {
               <output>{basePx} px</output>
             </div>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 2 && (
-        <div className="gr-body">
+      {(isAllFlow || chapter === 2) && (
+        <section id={isAllFlow ? "gr-ch-2" : undefined} data-chapter={2} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[2].no} title={CHAPTERS[2].label} summary={CHAPTERS[2].summary} />}
+          <div className="gr-body">
           <div className="gr-measure-stage">
             <div className="gr-measure-box" style={{ width: `${measureW}px` }}>
               <small className={"gr-badge is-" + measureEval.status}>
@@ -333,11 +372,14 @@ export default function GridLab({ lesson = -1, onStudy }: ExampleProps) {
               <div className="is-hot" style={{ flex: 1.618 }}>61.8% · {Math.round(measureW * 0.618)}px</div>
             </div>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 3 && (
-        <div className="gr-body">
+      {(isAllFlow || chapter === 3) && (
+        <section id={isAllFlow ? "gr-ch-3" : undefined} data-chapter={3} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[3].no} title={CHAPTERS[3].label} summary={CHAPTERS[3].summary} />}
+          <div className="gr-body">
           <div className="gr-depth-stage">
             <div className={"gr-depth-stack" + (exploded ? " is-3d" : "")}>
               {DEPTH_PLANES.map((p, i) => {
@@ -391,11 +433,14 @@ export default function GridLab({ lesson = -1, onStudy }: ExampleProps) {
               <output>{elevation}%</output>
             </div>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 4 && (
-        <div className="gr-body">
+      {(isAllFlow || chapter === 4) && (
+        <section id={isAllFlow ? "gr-ch-4" : undefined} data-chapter={4} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[4].no} title={CHAPTERS[4].label} summary={CHAPTERS[4].summary} />}
+          <div className="gr-body">
           <div className="gr-cmp-grid">
             <div className="gr-cmp-card is-bad">
               <small>✕ 随意像素拼凑</small>
@@ -428,7 +473,8 @@ export default function GridLab({ lesson = -1, onStudy }: ExampleProps) {
               {exportTab === 0 ? cssToken : promptText}
             </pre>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
       <div className="gr-telemetry">

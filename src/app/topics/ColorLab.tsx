@@ -3,6 +3,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useAnimatedNumber } from "@/components/demos/AnimatedValue";
 import { CopySource, Segments, Track, type ExampleProps } from "./Controls";
 import {
+  TopicChapterLead,
+  scrollToTopicChapter,
+  useChapterScrollSpy,
+} from "./TopicFlow";
+import {
   CVD_MODES,
   SWISS_INKS,
   apcaContrast,
@@ -15,11 +20,31 @@ import {
 import "./ColorLab.css";
 
 const CHAPTERS = [
-  { no: "01", label: "纸面色温与套印" },
-  { no: "02", label: "WCAG × APCA 矩阵" },
-  { no: "03", label: "色觉无障碍模拟" },
-  { no: "04", label: "色阶与感知插值" },
-  { no: "05", label: "Token 与交付" },
+  {
+    no: "01",
+    label: "纸面色温与套印",
+    summary: "拖动红墨圆片模拟印刷机套印偏移，调节色温实时计算 WCAG 与 APCA 对比度。",
+  },
+  {
+    no: "02",
+    label: "WCAG × APCA 矩阵",
+    summary: "点击任意色票 × 底色组合检验从 12px 注脚到 26px 展板标题的真实可读性。",
+  },
+  {
+    no: "03",
+    label: "色觉无障碍模拟",
+    summary: "在红绿/蓝黄色盲及单色灰度下对比「仅靠颜色」与「色 + 形 + 文」三重编码。",
+  },
+  {
+    no: "04",
+    label: "色阶与感知插值",
+    summary: "由主墨色自动派生 50–950 色阶，对比 sRGB 线性发灰与 OKLCH 感知均匀过渡。",
+  },
+  {
+    no: "05",
+    label: "Token 与交付",
+    summary: "一键导出附带实测对比度注释的 CSS 色票变量与 AI 复刻 Prompt。",
+  },
 ] as const;
 
 const LESSON_TO_CHAPTER = [0, 0, 1, 2, 3, 4];
@@ -99,6 +124,9 @@ export default function ColorLab({ lesson = -1, onStudy }: ExampleProps) {
 3. 严禁仅靠红绿颜色区分状态，所有错误/成功/警告提示必须同时具备形状图标与清晰文案；
 4. 渐变过渡优先使用 oklch 插值避免 sRGB 中段发灰。`;
 
+  const isAllFlow = lesson < 0;
+  useChapterScrollSpy(isAllFlow, "co", CHAPTERS.length, setChapter);
+
   return (
     <section className="color-studio">
       <nav className="co-chapters" aria-label="色彩章节">
@@ -108,7 +136,10 @@ export default function ColorLab({ lesson = -1, onStudy }: ExampleProps) {
             type="button"
             className="co-pill"
             aria-pressed={chapter === i}
-            onClick={() => setChapter(i)}
+            onClick={() => {
+              setChapter(i);
+              if (isAllFlow) scrollToTopicChapter("co", i);
+            }}
           >
             <small>{c.no}</small>
             <span>{c.label}</span>
@@ -116,8 +147,10 @@ export default function ColorLab({ lesson = -1, onStudy }: ExampleProps) {
         ))}
       </nav>
 
-      {chapter === 0 && (
-        <div className="co-body">
+      {(isAllFlow || chapter === 0) && (
+        <section id={isAllFlow ? "co-ch-0" : undefined} data-chapter={0} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[0].no} title={CHAPTERS[0].label} summary={CHAPTERS[0].summary} />}
+          <div className="co-body">
           <div
             className="co-overprint-stage"
             style={{ background: paper, color: inverted ? "#F4F4F5" : "#18181B" }}
@@ -189,11 +222,14 @@ export default function ColorLab({ lesson = -1, onStudy }: ExampleProps) {
             <Track label="纸面色温" min={2700} max={7500} step={100} value={temp} set={(v) => setTemp(v)} />
             <output>{animTemp}K</output>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 1 && (
-        <div className="co-body">
+      {(isAllFlow || chapter === 1) && (
+        <section id={isAllFlow ? "co-ch-1" : undefined} data-chapter={1} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[1].no} title={CHAPTERS[1].label} summary={CHAPTERS[1].summary} />}
+          <div className="co-body">
           <div className="co-matrix-wrap">
             <table className="co-matrix">
               <thead>
@@ -250,11 +286,14 @@ export default function ColorLab({ lesson = -1, onStudy }: ExampleProps) {
               <span style={{ fontSize: "26px", fontWeight: 700 }}>26px 展板标题</span>
             </div>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 2 && (
-        <div className="co-body">
+      {(isAllFlow || chapter === 2) && (
+        <section id={isAllFlow ? "co-ch-2" : undefined} data-chapter={2} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[2].no} title={CHAPTERS[2].label} summary={CHAPTERS[2].summary} />}
+          <div className="co-body">
           <div className="co-row">
             <Segments
               label="色觉模拟"
@@ -297,11 +336,14 @@ export default function ColorLab({ lesson = -1, onStudy }: ExampleProps) {
               <p className="co-note">即使在单色灰度下，依然能零犹豫识别每项状态。</p>
             </div>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 3 && (
-        <div className="co-body">
+      {(isAllFlow || chapter === 3) && (
+        <section id={isAllFlow ? "co-ch-3" : undefined} data-chapter={3} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[3].no} title={CHAPTERS[3].label} summary={CHAPTERS[3].summary} />}
+          <div className="co-body">
           <div className="co-ramp">
             {ramp.map((r) => (
               <div
@@ -332,11 +374,14 @@ export default function ColorLab({ lesson = -1, onStudy }: ExampleProps) {
               <div className="co-grad" style={{ background: `linear-gradient(in oklch to right, ${ink.hex}, #1D4ED8)` }} />
             </div>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
-      {chapter === 4 && (
-        <div className="co-body">
+      {(isAllFlow || chapter === 4) && (
+        <section id={isAllFlow ? "co-ch-4" : undefined} data-chapter={4} className={isAllFlow ? "topic-flow-chapter" : undefined}>
+          {isAllFlow && <TopicChapterLead no={CHAPTERS[4].no} title={CHAPTERS[4].label} summary={CHAPTERS[4].summary} />}
+          <div className="co-body">
           <div className="co-card">
             <div className="co-row">
               <Segments
@@ -354,7 +399,8 @@ export default function ColorLab({ lesson = -1, onStudy }: ExampleProps) {
               {exportTab === 0 ? cssToken : promptText}
             </pre>
           </div>
-        </div>
+          </div>
+        </section>
       )}
 
       <div className="co-telemetry">
