@@ -1,18 +1,51 @@
 import { MOTION_CASES, categories, type MotionCase } from "./motion-registry";
 import { isPublished, keywords } from "./motion-registry/edition";
 
-export const entries = MOTION_CASES.map((motion) => ({
-  id: motion.id.replace(/^CRAFT-/, ""),
-  slug: motion.slug,
-  route: motion.slug,
-  motion,
-  kind: motion.category,
-  legacy: motion.title.zh,
-  title: motion.title.zh,
-  archived: !isPublished(motion.slug),
-  idea: motion.homeTriggerHint.zh,
-  state: "已演示",
-}));
+const LAB_PROJECT_BY_SLUG: Record<string, string> = {
+  // moyu-desk
+  "moyu-boss-veil": "moyu-desk",
+  "chameleon-ink-sampler": "moyu-desk",
+  "procedural-rain-synth": "moyu-desk",
+  "reading-veil-bar": "moyu-desk",
+  // denghuo
+  "denghuo-lamp-pull": "denghuo",
+  "prime-lamp-wall": "denghuo",
+  "dimmer-lamp-pull": "denghuo",
+  // english-penpal
+  "penpal-inline-polish": "english-penpal",
+  "sentence-pair-align": "english-penpal",
+  "paragraph-rewrite-diff": "english-penpal",
+  // folio
+  "reading-temperature-bar": "folio",
+  "toc-anchor-rail": "folio",
+  "reading-depth-track": "folio",
+  // reading-notes
+  "priority-filter-exit": "reading-notes",
+  "readingshelf-epub-shelve": "reading-notes",
+  "book-spine-shelf": "reading-notes",
+  // knowledge-graph
+  "inline-evidence-pop": "knowledge-graph",
+  "evidence-cascade-withdraw": "knowledge-graph",
+  "graph-camera-frame": "knowledge-graph",
+  "lineage-path-trace": "knowledge-graph",
+};
+
+export const entries = MOTION_CASES.map((motion) => {
+  const labProject = LAB_PROJECT_BY_SLUG[motion.slug] ?? null;
+  return {
+    id: motion.id.replace(/^CRAFT-/, ""),
+    slug: motion.slug,
+    route: motion.slug,
+    motion,
+    kind: motion.category,
+    legacy: motion.title.zh,
+    title: motion.title.zh,
+    archived: !isPublished(motion.slug),
+    idea: motion.homeTriggerHint.zh,
+    labProject,
+    state: labProject ? "已演示" : "组件演示",
+  };
+});
 export const sorted = entries
   .slice()
   .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));

@@ -16,6 +16,57 @@ import {
   type MotionCategory,
 } from "@/lib/motion-registry/types";
 
+const REDESIGN_LABS = [
+  {
+    no: "01",
+    slug: "reading-notes",
+    zh: "书架筛选",
+    en: "Shelf",
+    descZh: "A 直接换位闪入 → B 同书沿途滑动、其余淡出",
+    descEn: "A jumps in place → B glides retained covers across slots",
+  },
+  {
+    no: "02",
+    slug: "knowledge-graph",
+    zh: "引文核对",
+    en: "Citations",
+    descZh: "A 遮挡抽屉 → B 正文下方同屏展开对照原句",
+    descEn: "A blurs claim with drawer → B opens excerpt inline below",
+  },
+  {
+    no: "03",
+    slug: "folio",
+    zh: "目录跳转",
+    en: "Contents",
+    descZh: "A 平滑滚到标题 → B 目标标题浮出一笔浅墨落点",
+    descEn: "A scrolls blindly → B washes destination heading briefly",
+  },
+  {
+    no: "04",
+    slug: "moyu-desk",
+    zh: "摸鱼浮窗",
+    en: "Stealth",
+    descZh: "A 黑幕硬切丢位置 → B 柔雾遮罩锁定原阅读行",
+    descEn: "A blackouts page → B softens text and preserves line anchor",
+  },
+  {
+    no: "05",
+    slug: "english-penpal",
+    zh: "笔友润色",
+    en: "Polish",
+    descZh: "A 弹窗遮住整封信 → B 句内划线修订保留上下文",
+    descEn: "A blocks letter with modal → B edits inline in context",
+  },
+  {
+    no: "06",
+    slug: "denghuo",
+    zh: "灯火抽书",
+    en: "Lamp shelf",
+    descZh: "A 书脊挤歪整排 → B 单书轻倾点亮暖光不惊动邻书",
+    descEn: "A jostles every neighbor → B lifts and warms one spine",
+  },
+] as const;
+
 export default function Index() {
   const inspect = useInspector();
   const zh = usePreferences().lang === "zh";
@@ -23,6 +74,7 @@ export default function Index() {
     [view, V] = useState(""),
     [query, Q] = useState("");
   const { saved, toggle } = useLibrary();
+  const redesignCount = entries.filter((d) => d.labProject).length;
   useEffect(() => {
     const id = location.hash.slice(1);
     if (entries.some((d) => d.id === id)) Q(id);
@@ -74,24 +126,37 @@ export default function Index() {
           ? "存档保留原有演示和代码。"
           : "Archived demos still include source code."}
       </p>
-      <nav
-        className="lab-redesign-strip"
+      <section
+        className="lab-redesign-section"
         aria-label={zh ? "真实项目 A/B 改版实验" : "Project redesign labs"}
       >
-        <small>{zh ? "项目改版 A/B 实验：" : "A/B Redesigns:"}</small>
-        {[
-          ["reading-notes", "书架筛选", "Shelf"],
-          ["knowledge-graph", "引文核对", "Citations"],
-          ["folio", "目录跳转", "Contents"],
-          ["moyu-desk", "摸鱼浮窗", "Stealth"],
-          ["english-penpal", "笔友润色", "Polish"],
-          ["denghuo", "灯火抽书", "Lamp shelf"],
-        ].map(([slug, labelZh, labelEn]) => (
-          <Link key={slug} href={"/lab/" + slug} prefetch={false}>
-            {zh ? labelZh : labelEn} ↗
-          </Link>
-        ))}
-      </nav>
+        <div className="lab-redesign-head">
+          <h2>{zh ? "真实项目 A/B 改版实验" : "Project A/B Redesign Labs"}</h2>
+          <small>
+            {zh
+              ? "6 组完整对比 · 点击直接体验改动前后差异"
+              : "6 live comparisons · click to compare before & after"}
+          </small>
+        </div>
+        <div className="lab-redesign-grid">
+          {REDESIGN_LABS.map((lab) => (
+            <Link
+              key={lab.slug}
+              className="lab-redesign-card"
+              href={"/lab/" + lab.slug}
+              prefetch={false}
+            >
+              <div className="lab-redesign-card-top">
+                <small>{lab.no}</small>
+                <span>{lab.slug}</span>
+                <b aria-hidden>↗</b>
+              </div>
+              <strong>{zh ? lab.zh : lab.en}</strong>
+              <p>{zh ? lab.descZh : lab.descEn}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
       <section className="chooser">
         {tabs(
           "类型",
@@ -141,7 +206,7 @@ export default function Index() {
           "进度",
           [
             ["", (zh ? "全部 " : "All ") + entries.length],
-            ["已演示", zh ? "项目改版" : "Redesigns"],
+            ["已演示", (zh ? "项目改版 " : "Redesigns ") + redesignCount],
             ["archive", zh ? "存档" : "Archive"],
 
             ["saved", (zh ? "收藏 " : "Saved ") + saved.length],
@@ -173,8 +238,8 @@ export default function Index() {
               </div>
               <p>{d.motion.homeTriggerHint[zh ? "zh" : "en"]}</p>
               <div className="decision">
-                {d.state === "已演示" ? (
-                  <Link href={"/lab/" + d.slug}>
+                {d.labProject ? (
+                  <Link href={"/lab/" + d.labProject} prefetch={false}>
                     {zh ? "项目改版 ↗" : "Redesign ↗"}
                   </Link>
                 ) : null}
