@@ -1,6 +1,13 @@
 import { notFound } from "next/navigation";
 import { Lab } from "@/components/lab/Lab";
-const projects = ["reading-notes", "knowledge-graph", "folio"];
+const projects = [
+  "reading-notes",
+  "knowledge-graph",
+  "folio",
+  "moyu-desk",
+  "english-penpal",
+  "denghuo",
+];
 export function generateStaticParams() {
   return projects.map((project) => ({ project }));
 }

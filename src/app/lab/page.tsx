@@ -74,6 +74,24 @@ export default function Index() {
           ? "存档保留原有演示和代码。"
           : "Archived demos still include source code."}
       </p>
+      <nav
+        className="lab-redesign-strip"
+        aria-label={zh ? "真实项目 A/B 改版实验" : "Project redesign labs"}
+      >
+        <small>{zh ? "项目改版 A/B 实验：" : "A/B Redesigns:"}</small>
+        {[
+          ["reading-notes", "书架筛选", "Shelf"],
+          ["knowledge-graph", "引文核对", "Citations"],
+          ["folio", "目录跳转", "Contents"],
+          ["moyu-desk", "摸鱼浮窗", "Stealth"],
+          ["english-penpal", "笔友润色", "Polish"],
+          ["denghuo", "灯火抽书", "Lamp shelf"],
+        ].map(([slug, labelZh, labelEn]) => (
+          <Link key={slug} href={"/lab/" + slug} prefetch={false}>
+            {zh ? labelZh : labelEn} ↗
+          </Link>
+        ))}
+      </nav>
       <section className="chooser">
         {tabs(
           "类型",

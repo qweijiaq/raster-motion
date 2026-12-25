@@ -2,7 +2,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePreferences } from "@/lib/preferences";
-import { Shelf, Answer, Article } from "./Scenes";
+import {
+  Shelf,
+  Answer,
+  Article,
+  MoyuScene,
+  PenpalScene,
+  DenghuoScene,
+} from "./Scenes";
 import "./lab.css";
 const studies = [
   {
@@ -62,6 +69,63 @@ const studies = [
     steps: ["menu", "s2", "menu", "s0"],
     View: Article,
   },
+  {
+    slug: "moyu-desk",
+    name: ["Stealth", "摸鱼浮窗"],
+    title: ["Hide softly, return to the exact line", "隐藏之后，还能找回刚才那一行吗？"],
+    hint: [
+      "Toggle the boss key, then return to reading.",
+      "点击「老板键」隐藏正文，再点击恢复阅读。",
+    ],
+    a: [
+      "A solid blackout cover hides the page and drops the reading line anchor.",
+      "实心黑幕硬切遮挡，恢复后失去刚才读到的位置。",
+    ],
+    b: [
+      "A frosted veil softens the text while preserving the active line highlight.",
+      "柔化遮罩轻淡退隐并记住阅读锚点，恢复瞬间回到原句。",
+    ],
+    steps: ["veil", "read", "veil", "read"],
+    View: MoyuScene,
+  },
+  {
+    slug: "english-penpal",
+    name: ["Polish", "笔友润色"],
+    title: ["Polish without blocking the letter", "润色建议，不该遮住整封信"],
+    hint: [
+      "Open the polish suggestion and compare the surrounding sentence.",
+      "点击「润色建议」，对比能否同时读到上下文。",
+    ],
+    a: [
+      "A modal covers the letter so you cannot compare the phrase in context.",
+      "居中弹窗遮住正文，必须关掉弹窗才能核对上下文。",
+    ],
+    b: [
+      "Strike-through edits appear inline right inside the sentence.",
+      "划线修订直接落在句子原位，前后文始终留在视野内。",
+    ],
+    steps: ["polish", "orig", "polish", "orig"],
+    View: PenpalScene,
+  },
+  {
+    slug: "denghuo",
+    name: ["Shelf lamp", "灯火抽书"],
+    title: ["Lift one spine without jostling the shelf", "抽出一本书时，别惊动整排书"],
+    hint: [
+      "Click between spines 02 and 03.",
+      "在「02 嫌疑人」与「03 解忧店」之间切换点选。",
+    ],
+    a: [
+      "Selecting a spine widens it and pushes every neighbor sideways.",
+      "选中书脊突然变宽，把整排邻书横向挤开跳动。",
+    ],
+    b: [
+      "Only the selected spine lifts and warms in place; neighbors stay calm.",
+      "仅当前书脊轻倾抬出并点亮暖光，其余书稳留在原位。",
+    ],
+    steps: ["s2", "s0", "s3", "s1"],
+    View: DenghuoScene,
+  },
 ];
 export type SceneProps = {
   value: string;
@@ -77,7 +141,17 @@ export function Lab({ project }: { project: string }) {
   const item = studies.find((x) => x.slug === project)!;
   const { View } = item;
   const initial =
-    project === "reading-notes" ? "all" : project === "folio" ? "s0" : "close";
+    project === "reading-notes"
+      ? "all"
+      : project === "folio"
+        ? "s0"
+        : project === "moyu-desk"
+          ? "read"
+          : project === "english-penpal"
+            ? "orig"
+            : project === "denghuo"
+              ? "s1"
+              : "close";
   const [value, setValue] = useState(initial);
   const [slow, setSlow] = useState(false);
   const [playing, setPlaying] = useState(autoDemo);

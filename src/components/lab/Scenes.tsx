@@ -350,3 +350,106 @@ export function Article({
     </div>
   );
 }
+
+export function MoyuScene({ value, experiment, act }: SceneProps) {
+  const veiled = value === "veil";
+  return (
+    <div className="moyu-sim">
+      <header>
+        <span>摸鱼阅读 · 隐身浮窗</span>
+        <button
+          type="button"
+          data-act={veiled ? "read" : "veil"}
+          onClick={() => act(veiled ? "read" : "veil")}
+        >
+          {veiled ? "恢复阅读" : "老板键"}
+        </button>
+      </header>
+      <div className={"moyu-body" + (veiled ? " is-veiled" : "") + (experiment ? " is-exp" : "")}>
+        <p>第一段：清晨的列车停在站台。</p>
+        <p className={experiment || !veiled ? "is-anchor" : ""}>
+          第二段：报纸刚好摊开在长椅上（阅读锚点）。
+        </p>
+        <p>第三段：日光穿过玻璃落在页边。</p>
+        {veiled && (
+          <div className={"moyu-cover" + (experiment ? " is-soft" : " is-hard")}>
+            {experiment ? "已柔化隐藏 · 记住第 2 行" : "屏保模式"}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function PenpalScene({ value, experiment, act }: SceneProps) {
+  const polished = value === "polish";
+  return (
+    <div className="penpal-sim">
+      <header>
+        <span>Penpal · 伦敦来信</span>
+        <button
+          type="button"
+          data-act={polished ? "orig" : "polish"}
+          onClick={() => act(polished ? "orig" : "polish")}
+        >
+          {polished ? "查看原文" : "润色建议"}
+        </button>
+      </header>
+      <div className="penpal-body">
+        <p>
+          Hi! I watched the morning fog drift past the bridge. The train was{" "}
+          {polished && experiment ? (
+            <>
+              <del>very good</del> <em>spot on time</em>
+            </>
+          ) : (
+            "very good"
+          )}{" "}
+          today.
+        </p>
+        <p className="penpal-sub">Write back when you have a quiet evening.</p>
+        {polished && !experiment && (
+          <div className="penpal-modal">
+            <strong>润色建议</strong>
+            <p>把 very good 改成 spot on time。</p>
+            <button type="button" data-act="orig" onClick={() => act("orig")}>
+              关闭弹窗
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function DenghuoScene({ value, experiment, act }: SceneProps) {
+  const books = [
+    ["s0", "01", "白夜行"],
+    ["s1", "02", "嫌疑人"],
+    ["s2", "03", "解忧店"],
+    ["s3", "04", "秘密"],
+  ];
+  return (
+    <div className="denghuo-sim">
+      <header>灯火书架 · 106 个谜</header>
+      <div className={"denghuo-row" + (experiment ? " is-exp" : "")}>
+        {books.map(([k, no, title]) => {
+          const on = value === k;
+          return (
+            <button
+              key={k}
+              type="button"
+              data-act={k}
+              aria-pressed={on}
+              className={"denghuo-spine" + (on ? " is-on" : "")}
+              onClick={() => act(k)}
+            >
+              <small>{no}</small>
+              <span>{title}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
