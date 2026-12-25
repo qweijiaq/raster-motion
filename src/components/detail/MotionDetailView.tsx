@@ -720,7 +720,8 @@ function MotionDetailContent({
           {/* Concise When / Avoid */}
           <div className="usage grid grid-cols-2 gap-5 pt-3 text-[12.5px] leading-[1.55]">
             <div className="space-y-2">
-              <div className="text-[14px] font-semibold text-[var(--ink-primary)]">
+              <div className="usage-head text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                <span className="usage-dot is-ok" aria-hidden="true" />
                 {lang === "zh" ? "适合用" : "When to use"}
               </div>
               <ul className="m-0 p-0 list-none space-y-1.5 text-[var(--ink-secondary)]">
@@ -733,7 +734,8 @@ function MotionDetailContent({
             </div>
 
             <div className="space-y-2">
-              <div className="text-[14px] font-semibold text-[var(--ink-muted)]">
+              <div className="usage-head text-[13.5px] font-semibold text-[var(--ink-muted)]">
+                <span className="usage-dot is-avoid" aria-hidden="true" />
                 {lang === "zh" ? "避免用" : "When to avoid"}
               </div>
               <ul className="m-0 p-0 list-none space-y-1.5 text-[var(--ink-secondary)]">
