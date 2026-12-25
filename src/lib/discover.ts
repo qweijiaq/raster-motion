@@ -20,6 +20,10 @@ export const identity = (d: (typeof entries)[number]) =>
   d.slug + "/" + d.legacy;
 
 const terms: Record<string, string> = {
+  "chameleon-ink-sampler": "变色 墨水 取色 对比度 潜伏 摸鱼 moyu desk wcag ink sampler anchor bar",
+  "prime-lamp-wall": "质数 错相 灯墙 呼吸 涟漪 灯火 东野圭吾 denghuo prime lamp wall",
+  "darkroom-loupe-compare": "暗房 放大镜 拉帘 原图 对比 修复 revive darkroom loupe slider compare",
+  "graph-camera-frame": "星图 包围盒 运镜 飞镜 线索 千年 关系 图谱 graph camera frame fitbox",
   "taste-verdict-stamp": "审美 裁决 印章 taste trainer verdict stamp like dislike markdown",
   "curio-cabinet-sort": "奇珍柜 收藏 卡片 筛选 curio cabinet sort bookmark filter",
   "longform-outline-unfold": "长文 工坊 大纲 展开 longform studio outline unfold structure",

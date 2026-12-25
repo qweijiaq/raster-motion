@@ -1858,6 +1858,10 @@ export const tours: Record<string, Stop[]> = {
   "idea-radar-funnel": [{"selector":".irf-row button","index":2,"action":"click","hold":650},{"selector":".irf-row button","index":0,"action":"click","hold":650}],
   "readingshelf-epub-shelve": [{"selector":".res-btn","index":0,"action":"click","hold":680},{"selector":".res-btn","index":0,"action":"click","hold":680}],
   "lineage-path-trace": [{"selector":".lpt-row button","index":1,"action":"click","hold":680},{"selector":".lpt-row button","index":2,"action":"click","hold":680}],
+  "chameleon-ink-sampler": [{"selector":".cis-presets button","index":1,"action":"click","hold":720},{"selector":".cis-presets button","index":2,"action":"click","hold":720},{"selector":".cis-hide-btn","index":0,"action":"click","hold":760},{"selector":".cis-anchor","index":0,"action":"click","hold":620}],
+  "prime-lamp-wall": [{"selector":".plw-seg button","index":1,"action":"click","hold":760},{"selector":".plw-seg button","index":0,"action":"click","hold":760},{"selector":".plw-dot","index":2,"action":"click","hold":720}],
+  "darkroom-loupe-compare": [{"selector":".dlc-seg button","index":1,"action":"click","hold":720},{"selector":".dlc-tag","index":0,"action":"click","hold":680},{"selector":".dlc-tag","index":0,"action":"click","hold":680},{"selector":".dlc-seg button","index":0,"action":"click","hold":640}],
+  "graph-camera-frame": [{"selector":".gcf-clues button","index":0,"action":"click","hold":820},{"selector":".gcf-clues button","index":1,"action":"click","hold":820},{"selector":".gcf-fit","index":0,"action":"click","hold":720}],
 };
 
 export function runTour(

@@ -369,6 +369,10 @@ import {
   ideaRadarFunnelCase,
   readingshelfEpubShelveCase,
   lineagePathTraceCase,
+  chameleonInkSamplerCase,
+  primeLampWallCase,
+  darkroomLoupeCompareCase,
+  graphCameraFrameCase,
 } from "./studies";
 import type { MotionCase } from "./types";
 
@@ -742,6 +746,10 @@ export const MOTION_CASES: MotionCase[] = [
   ideaRadarFunnelCase,
   readingshelfEpubShelveCase,
   lineagePathTraceCase,
+  chameleonInkSamplerCase,
+  primeLampWallCase,
+  darkroomLoupeCompareCase,
+  graphCameraFrameCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {

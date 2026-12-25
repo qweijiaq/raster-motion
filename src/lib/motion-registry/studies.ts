@@ -8691,3 +8691,83 @@ export const lineagePathTraceCase = study({
   use: text("Knowledge graphs and citation paths.", "知识图谱与引文寻路。"),
   avoid: text("Linear breadcrumbs.", "单层线性面包屑。"),
 });
+export const chameleonInkSamplerCase = study({
+  id: "CRAFT-370",
+  slug: "chameleon-ink-sampler",
+  category: "control",
+  title: text("Chameleon Ink Sampler", "变色墨水采样"),
+  hint: text("Drag reticle across host zones or dock left", "拖动准星采样宿主底色，或贴边潜伏"),
+  task: text(
+    "Distilled from moyu-desk ColorPanel.vue, colors.ts (20-step WCAG ink convergence), and AnchorBar.vue edge docking.",
+    "源自「摸鱼工作台」ColorPanel.vue、colors.ts（20 步 WCAG 对比度线性收敛算法）与 AnchorBar.vue 左缘耳标潜伏。"
+  ),
+  how: text(
+    "Sample host background with pointer drag, converge ink toward black/white in 20 steps until contrast >= floor, and dock card to a 5px edge ear.",
+    "指针拖拽采样宿主底色，用 20 步线性插值收敛文字墨水至目标对比度，并支持收进左缘半圆耳标。"
+  ),
+  scenes: [["studio", "Studio", "工作台"], ["dark", "Dark", "暗面"]],
+  duration: 360,
+  second: ["contrastFloor", "Contrast floor", "对比度下限", ":1", 4.5, 12, 7],
+  use: text("Floating readers, HUD overlays, and adaptive tooltips.", "悬浮阅读窗、桌面 HUD 与自适应气泡。"),
+  avoid: text("Static fixed-color overlays on busy wallpapers.", "固定死色的半透明遮罩层。"),
+});
+export const primeLampWallCase = study({
+  id: "CRAFT-371",
+  slug: "prime-lamp-wall",
+  category: "feedback",
+  title: text("Prime Lamp Wall", "质数错相灯墙"),
+  hint: text("Compare prime 37/53 phase vs sync flash, tap lamps", "对比质数错相与齐闪，点击点亮书灯"),
+  task: text(
+    "Distilled from denghuo tribute/wall.ts prime-modulo breathing cadence (dur 3.2+(i*37)%spread/10, delay -(i*53)%40/10) and city.ts caption link.",
+    "源自「灯火」tribute/wall.ts 的质数取模错相呼吸算法（37/53 错开周期与负延迟相位）及 city.ts 夜窗题词联动。"
+  ),
+  how: text(
+    "Toggle prime-modulo phase against synchronized flashing, light unlit lamps with a spreading ring ripple, and reveal book inscriptions.",
+    "一键对比机械齐闪与质数错相呼吸；点亮未亮灯位释放扩散涟漪并联动底部夜窗题词。"
+  ),
+  scenes: [["dark", "Night", "夜窗"], ["studio", "Day", "纸面"]],
+  duration: 380,
+  second: ["spread", "Phase spread", "周期散布", "x", 1, 31, 23],
+  use: text("Memorial walls, activity grids, and ambient presence boards.", "纪念灯墙、活跃矩阵与环境状态板。"),
+  avoid: text("Synchronized blinking warning matrices.", "全屏同步闪烁的警告阵列。"),
+});
+export const darkroomLoupeCompareCase = study({
+  id: "CRAFT-372",
+  slug: "darkroom-loupe-compare",
+  category: "media",
+  title: text("Darkroom Loupe Compare", "暗房光学放大镜"),
+  hint: text("Hover 200% loupe, drag slider, or hold original", "移动 200% 放大镜、拉帘对比或按住看原图"),
+  task: text(
+    "Distilled from Revive Canvas.tsx: 200% cursor-tracking optical loupe, slider clip-path compare, hold-to-original, and diagnostic fix toggles.",
+    "源自「Revive」Canvas.tsx：200% 光标跟随光学放大镜、拉帘裁切对比、按住看原图与可勾选诊断修复标签。"
+  ),
+  how: text(
+    "Toggle restoration fixes to update the fidelity bar live; inspect details with a pure-vector optical loupe or drag the split curtain.",
+    "开关修复标签实时联动还原度条；用纯矢量同构放大镜或可拖动拉帘检视前后细节。"
+  ),
+  scenes: [["studio", "Studio", "暗房亮面"], ["dark", "Dark", "暗房深色"]],
+  duration: 300,
+  second: ["zoom", "Loupe zoom", "放大倍率", "×", 1.5, 3, 2],
+  use: text("Photo restoration, design QA, and before/after print reviews.", "老照片修复、视觉走查与前后对比。"),
+  avoid: text("Separate stacked thumbnails requiring eye-jumping.", "上下分离且来回跳眼的对比缩略图。"),
+});
+export const graphCameraFrameCase = study({
+  id: "CRAFT-373",
+  slug: "graph-camera-frame",
+  category: "nav",
+  title: text("Graph Camera Frame", "星图包围盒运镜"),
+  hint: text("Pick a clue to frame, drag canvas to interrupt", "点击线索框选飞镜，拖拽平移可随时打断"),
+  task: text(
+    "Distilled from 千年人物关系图谱 view.ts (fitBox, frameIndices, cubic-out animateTo with animId cancellation) and clues.ts bounding-box framing.",
+    "源自「千年人物关系图谱」view.ts（fitBox 包围盒缩放、440ms 三次缓出与 animId 竞态中断）及 clues.ts 线索运镜。"
+  ),
+  how: text(
+    "Compute the bounding box of active clue nodes, animate camera {k, tx, ty} with cubic-out easing, and cancel rAF immediately on pointer pan.",
+    "实时计算线索节点群包围盒并飞镜框选；拖拽画布瞬间自增 animId 中断旧动画。"
+  ),
+  scenes: [["studio", "Studio", "星图纸面"], ["dark", "Dark", "夜空图谱"]],
+  duration: 440,
+  second: ["pad", "Frame padding", "框选边距", "px", 14, 48, 28],
+  use: text("Knowledge graphs, timeline maps, and multi-node storytelling.", "知识图谱、历史星图与多节点叙事。"),
+  avoid: text("Hard viewport snaps when switching focus clusters.", "切换群组时生硬瞬移视口。"),
+});

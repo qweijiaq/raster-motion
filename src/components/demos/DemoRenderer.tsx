@@ -369,6 +369,10 @@ import { WordseedRootSproutDemo } from "./WordseedRootSproutDemo";
 import { IdeaRadarFunnelDemo } from "./IdeaRadarFunnelDemo";
 import { ReadingShelfEpubShelveDemo } from "./ReadingShelfEpubShelveDemo";
 import { LineagePathTraceDemo } from "./LineagePathTraceDemo";
+import { ChameleonInkSamplerDemo } from "./ChameleonInkSamplerDemo";
+import { PrimeLampWallDemo } from "./PrimeLampWallDemo";
+import { DarkroomLoupeCompareDemo } from "./DarkroomLoupeCompareDemo";
+import { GraphCameraFrameDemo } from "./GraphCameraFrameDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -3290,6 +3294,14 @@ export function DemoRenderer({
       return <ReadingShelfEpubShelveDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} drop={params.drop} />;
     case "lineage-path-trace":
       return <LineagePathTraceDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} glow={params.glow} />;
+    case "chameleon-ink-sampler":
+      return <ChameleonInkSamplerDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} contrastFloor={params.contrastFloor} />;
+    case "prime-lamp-wall":
+      return <PrimeLampWallDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+    case "darkroom-loupe-compare":
+      return <DarkroomLoupeCompareDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} zoom={params.zoom} />;
+    case "graph-camera-frame":
+      return <GraphCameraFrameDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pad={params.pad} />;
     default:
       return null;
   }

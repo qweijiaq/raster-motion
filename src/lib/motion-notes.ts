@@ -2541,6 +2541,37 @@ const notes: Record<string, string[]> = {
   "idea-radar-funnel": ["来源项目：Idea Radar（机会看板）","严苛阈值凸显决策克制","不合格卡片保留位置防跳眼"],
   "readingshelf-epub-shelve": ["来源项目：开卷（ReadingShelf）","虚线槽位提前交代落点","已有书籍保持原位静止"],
   "lineage-path-trace": ["来源项目：千年人物关系图谱","苏轼为起点恒定不变","无关节点柔化退居背景"],
+  "chameleon-ink-sampler": [
+    "拖过不同底色时，阅读窗在 20 步内收敛文字墨水以守住对比度下限；收起后退入左缘半圆耳标。",
+    "Sampling any host zone converges ink in 20 steps toward the contrast floor, then docks into a 5px left-edge ear.",
+    "transform",
+    "translateX(0)",
+    "translateX(-104%)",
+    "left center",
+  ],
+  "prime-lamp-wall": [
+    "对比同期齐闪与 37/53 质数取模错相呼吸；点击熄灭灯位会释放扩散涟漪并联动夜窗题词。",
+    "Compare synced flashing with 37/53 prime-modulo phase offsets; lighting a lamp emits a ring ripple.",
+    "transform",
+    "scale(1)",
+    "scale(2.7)",
+    "center",
+  ],
+  "darkroom-loupe-compare": [
+    "纯矢量同构放大镜精确对齐指针坐标；切到拉帘模式后以 clip-path 裁切原片与修复态。",
+    "Pure-vector optical loupe tracks the pointer; slider mode reveals the original layer via clip-path inset.",
+    "clip-path",
+    "inset(0 100% 0 0)",
+    "inset(0 54% 0 0)",
+  ],
+  "graph-camera-frame": [
+    "点击线索自动计算节点包围盒并三次缓出飞镜；拖拽画布会立刻自增 animId 打断进行中的动画。",
+    "Clue selection computes a node bounding box and eases the camera with cubic-out; dragging cancels the rAF loop.",
+    "transform",
+    "translate(0px, 0px) scale(1)",
+    "translate(-48px, -18px) scale(1.42)",
+    "0 0",
+  ],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

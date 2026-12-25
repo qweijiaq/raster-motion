@@ -367,5 +367,9 @@
   "wordseed-root-sprout": "WordseedRootSproutDemo",
   "idea-radar-funnel": "IdeaRadarFunnelDemo",
   "readingshelf-epub-shelve": "ReadingShelfEpubShelveDemo",
-  "lineage-path-trace": "LineagePathTraceDemo"
+  "lineage-path-trace": "LineagePathTraceDemo",
+  "chameleon-ink-sampler": "ChameleonInkSamplerDemo",
+  "prime-lamp-wall": "PrimeLampWallDemo",
+  "darkroom-loupe-compare": "DarkroomLoupeCompareDemo",
+  "graph-camera-frame": "GraphCameraFrameDemo"
 }

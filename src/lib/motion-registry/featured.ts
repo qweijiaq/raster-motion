@@ -1,5 +1,9 @@
 // Editorial order is independent of permanent case IDs.
 export const editorialOrder = [
+  "chameleon-ink-sampler",
+  "prime-lamp-wall",
+  "darkroom-loupe-compare",
+  "graph-camera-frame",
   "denghuo-lamp-pull",
   "penpal-inline-polish",
   "lineage-path-trace",
