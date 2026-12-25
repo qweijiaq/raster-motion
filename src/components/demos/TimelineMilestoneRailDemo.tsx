@@ -1,12 +1,72 @@
 "use client";
 import React, { useState } from "react";
-const STEPS = ["草案","评审","定稿","发布"];
-export function TimelineMilestoneRailDemo({ lang="zh", duration=340, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; travel?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [step, setStep] = useState(2);
-  const ms = reducedMotion ? 0 : Math.max(90, Math.round(duration / speedScale));
-  return (<div className="rm-tmr" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-tmr{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;padding:5cqw;user-select:none;font-family:-apple-system,sans-serif}[data-theme="dark"] .rm-tmr{background:#111112;color:#F4F4F5}.tmr-rail{position:relative;width:72cqw;height:.8cqw;background:rgba(128,128,128,.22);border-radius:99px}.tmr-fill{height:100%;background:#E0311F;border-radius:99px;transition:width var(--ms) cubic-bezier(.22,1,.36,1)}.tmr-dots{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center}.tmr-dot{appearance:none;border:.6cqw solid #F4F4F5;width:4.4cqw;height:4.4cqw;border-radius:50%;background:#A1A1AA;cursor:pointer;transition:transform var(--ms) cubic-bezier(.34,1.5,.64,1),background-color 200ms ease}[data-theme="dark"] .tmr-dot{border-color:#111112}.tmr-dot.on{background:#E0311F;transform:scale(1.25)}.tmr-lbls{display:flex;justify-content:space-between;width:72cqw;font-size:2.1cqw;font-weight:620}`}</style>
-    <div className="tmr-rail"><div className="tmr-fill" style={{ width:`${(step/3)*100}%` }} /><div className="tmr-dots">{STEPS.map((s,i) => <button key={s} type="button" className={`tmr-dot ${i<=step?"on":""}`} onClick={() => setStep(i)} aria-label={s} />)}</div></div>
-    <div className="tmr-lbls">{STEPS.map((s,i) => <span key={s} style={{ color: i===step?"#E0311F":"#8E8E93" }}>{lang==="zh"?s:["Draft","Review","Final","Ship"][i]}</span>)}</div>
-  </div>);
+
+export function TimelineMilestoneRailDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  travel = 20,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  travel?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const labels = cn
+    ? ["草案", "评审", "定稿", "发布"]
+    : ["Draft", "Review", "Final", "Publish"];
+  const [step, set] = useState(1);
+
+  return (
+    <div
+      data-craft="timeline-milestone-rail"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.milestones{display:flex;position:relative}.milestone-rail{position:absolute;left:10.5cqw;right:10.5cqw;top:4.6cqw;height:.8cqw;background:var(--surface)}.milestone-rail i{display:block;background:var(--ink);width:var(--start);height:100%;transition:width var(--tempo) var(--settle)}.milestones button{position:relative;width:21cqw;display:grid;place-items:center;gap:4cqw;padding-top:3cqw;color:var(--sub);font-size:3cqw}.milestones b{border-radius:50%;width:4cqw;height:4cqw;background:#aaaab2;transition:background var(--tempo),scale var(--tempo) var(--snap)}.milestones [data-past=true] b{background:var(--ink)}.milestones [aria-current] b{background:var(--accent);scale:1.45}.milestones [aria-current]{font-weight:660;color:var(--ink);animation:mark-step var(--tempo) var(--snap)}@keyframes mark-step{50%{translate:0 var(--lift)}}`}</style>
+
+      <output className="readout">
+        <span key={step} className="wave-step">
+          {labels[step]}
+        </span>
+        　<span className="engraved">0{step + 1} / 04</span>
+      </output>
+      <div
+        className="milestones"
+        style={
+          {
+            "--start": step * 21 + "cqw",
+            "--lift": -travel / 12 + "cqw",
+          } as React.CSSProperties
+        }
+      >
+        <div className="milestone-rail">
+          <i />
+        </div>
+        {labels.map((s, i) => (
+          <button
+            key={s}
+            type="button"
+            aria-current={i === step ? "step" : undefined}
+            data-past={i <= step}
+            onClick={() => set(i)}
+          >
+            <b />
+            {s}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }

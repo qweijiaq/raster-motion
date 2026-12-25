@@ -61,7 +61,9 @@ export function IndexCardsDemo({
 }) {
   const cn = lang === "zh";
   const dark = sceneId === "monolith";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(120, Math.round(duration / speedScale));
 
   const [active, setActive] = useState(0);
   const [peek, setPeek] = useState<number | null>(null);
@@ -69,6 +71,8 @@ export function IndexCardsDemo({
   return (
     <div
       className="rm-ic2"
+      data-craft="index-cards"
+      data-still={reducedMotion}
       data-dark={dark}
       style={{ "--ic2-ms": ms + "ms" } as React.CSSProperties}
       onPointerLeave={() => setPeek(null)}
@@ -78,26 +82,34 @@ export function IndexCardsDemo({
         .rm-ic2[data-dark="true"]{background:#111112;color:#F4F4F5}
         .rm-ic2 *{box-sizing:border-box}
         .ic2-deck{position:relative;width:74cqw;height:52cqw}
-        .ic2-card{position:absolute;inset:auto 0 0 0;height:40cqw;border-radius:3cqw;display:flex;flex-direction:column;justify-content:space-between;padding:4.6cqw 5cqw 4.2cqw;transform-origin:50% 100%;border:1px solid rgba(0,0,0,.055);transition:transform var(--ic2-ms) cubic-bezier(.22,1,.36,1),box-shadow var(--ic2-ms) cubic-bezier(.22,1,.36,1),opacity var(--ic2-ms) ease}
+        .ic2-card{position:absolute;inset:auto 0 0 0;height:40cqw;border-radius:3cqw;display:flex;flex-direction:column;justify-content:space-between;padding:4.6cqw 5cqw 4.2cqw;transform-origin:50% 100%;transition:transform var(--ic2-ms) var(--settle),box-shadow var(--ic2-ms) var(--settle),opacity var(--ic2-ms) ease}
         .rm-ic2[data-dark="true"] .ic2-card{border-color:rgba(255,255,255,.08)}
-        .ic2-tab{appearance:none;position:absolute;top:-6cqw;height:6.6cqw;width:16.2cqw;border-radius:1.8cqw 1.8cqw 0 0;border:1px solid rgba(0,0,0,.055);border-bottom:0;font:inherit;font-size:2.25cqw;font-weight:560;display:flex;align-items:center;justify-content:center;gap:.9cqw;cursor:pointer;transition:color 180ms ease}
+        .ic2-tab{appearance:none;position:absolute;top:-7.6cqw;height:8.2cqw;width:16.2cqw;border-radius:1.8cqw 1.8cqw 0 0;border-bottom:0;font:inherit;font-size:2.84cqw;font-weight:560;display:flex;align-items:center;justify-content:center;gap:.9cqw;cursor:pointer;transition:color 180ms ease}
         .rm-ic2[data-dark="true"] .ic2-tab{border-color:rgba(255,255,255,.08)}
-        .ic2-tab span{font-size:1.85cqw;color:#8E8E93;font-weight:500}
-        .ic2-no{font-size:2.1cqw;font-weight:560;letter-spacing:.08em;color:#8E8E93}
+        .ic2-tab span{font-size:2.52cqw;color:var(--sub);font-weight:500}
+        .ic2-no{font-size:2.72cqw;font-weight:560;letter-spacing:.08em;color:#8E8E93}
         .ic2-title{font-size:4.9cqw;font-weight:650;letter-spacing:-.035em;line-height:1.1;margin-top:1cqw}
-        .ic2-body{font-size:2.6cqw;line-height:1.58;color:#71717A;max-width:52cqw}
+        .ic2-body{font-size:3.13cqw;line-height:1.58;color:#71717A;max-width:52cqw}
         .rm-ic2[data-dark="true"] .ic2-body{color:#A1A1AA}
         .ic2-rule{height:2px;width:6.4cqw;border-radius:99px;background:#18181B;opacity:.18}
         .rm-ic2[data-dark="true"] .ic2-rule{background:#FFFFFF;opacity:.22}
         @media(prefers-reduced-motion:reduce){.rm-ic2 *{transition:none!important}}
       `}</style>
 
-      <div className="ic2-deck" role="tablist" aria-label={cn ? "索引卡片" : "Index cards"}>
+      <div
+        className="ic2-deck"
+        role="tablist"
+        aria-label={cn ? "索引卡片" : "Index cards"}
+      >
         {CARDS.map((card, i) => {
           const isFront = i === active;
-          const depthRank = isFront ? 0 : (i - active + CARDS.length) % CARDS.length;
+          const depthRank = isFront
+            ? 0
+            : (i - active + CARDS.length) % CARDS.length;
           const isPeeked = peek === i && !isFront;
-          const y = isFront ? 0 : -depthRank * spread * 0.56 - (isPeeked ? 2.6 : 0);
+          const y = isFront
+            ? 0
+            : -depthRank * spread * 0.56 - (isPeeked ? 2.6 : 0);
           const scale = isFront ? 1 : Math.max(0.86, 1 - depthRank * 0.036);
           const cardBg = dark
             ? ["#1E1E20", "#222225", "#262629", "#2B2B2E"][i]

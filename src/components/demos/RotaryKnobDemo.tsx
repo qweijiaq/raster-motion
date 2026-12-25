@@ -17,7 +17,9 @@ export function RotaryKnobDemo({
   reducedMotion?: boolean;
 }) {
   const dark = sceneId === "studio";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(120, Math.round(duration / speedScale));
 
   const [value, setValue] = useState(50);
   const [dragging, setDragging] = useState(false);
@@ -27,7 +29,12 @@ export function RotaryKnobDemo({
   const ticks = 25;
 
   return (
-    <div className="rm-rk" data-dark={dark}>
+    <div
+      className="rm-rk"
+      data-craft="rotary-knob"
+      data-still={reducedMotion}
+      data-dark={dark}
+    >
       <style>{`
         .rm-rk{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.4cqw;padding:4cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
         .rm-rk[data-dark="true"],[data-theme="dark"] .rm-rk{background:#111112;color:#F4F4F5}
@@ -39,9 +46,9 @@ export function RotaryKnobDemo({
         .rk-cap{position:absolute;inset:0;border-radius:50%;pointer-events:none}
         .rk-marker{position:absolute;top:2.8cqw;left:50%;width:1.4cqw;height:4.4cqw;border-radius:99px;background:#E0311F;transform:translateX(-50%)}
         .rk-foot{display:flex;align-items:center;gap:2.6cqw}
-        .rk-read{font-size:3.2cqw;font-weight:650;min-width:7cqw;text-align:center}
+        .rk-read{font-size:3.36cqw;font-weight:650;min-width:7cqw;text-align:center}
         .rk-stops{display:flex;gap:.9cqw}
-        .rk-stops button{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:560;padding:.65cqw 1.8cqw;border-radius:99px;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,transform 140ms ease}
+        .rk-stops button{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.68cqw;font-weight:560;padding:1.48cqw 1.8cqw;border-radius:99px;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,transform 140ms ease}
         .rk-stops button[aria-pressed="true"]{background:#18181B;color:#FFFFFF}
         .rm-rk[data-dark="true"] .rk-stops button[aria-pressed="true"],[data-theme="dark"] .rm-rk .rk-stops button[aria-pressed="true"]{background:#F4F4F5;color:#111112}
         .rk-stops button:active{transform:scale(.94)}
@@ -67,7 +74,9 @@ export function RotaryKnobDemo({
                 strokeWidth={major ? "1.6" : "1.1"}
                 strokeLinecap="round"
                 transform={`rotate(${deg} 60 60)`}
-                style={{ transition: "stroke 120ms ease, stroke-opacity 120ms ease" }}
+                style={{
+                  transition: "stroke 120ms ease, stroke-opacity 120ms ease",
+                }}
               />
             );
           })}
@@ -82,14 +91,19 @@ export function RotaryKnobDemo({
           aria-valuenow={Math.round(value)}
           className="rk-knob"
           onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId);
+            if (e.button !== 0 || (!e.isPrimary && e.isTrusted)) return;
+            if (e.isTrusted && e.currentTarget.isConnected)
+              e.currentTarget.setPointerCapture(e.pointerId);
             startRef.current = { y: e.clientY, val: value };
             setDragging(true);
           }}
           onPointerMove={(e) => {
             const s = startRef.current;
             if (!s) return;
-            const next = Math.max(0, Math.min(100, s.val + (s.y - e.clientY) * 0.72));
+            const next = Math.max(
+              0,
+              Math.min(100, s.val + (s.y - e.clientY) * 0.72),
+            );
             setValue(next);
           }}
           onPointerUp={() => {
@@ -118,9 +132,7 @@ export function RotaryKnobDemo({
             className="rk-cap"
             style={{
               transform: `rotate(${angle.toFixed(2)}deg)`,
-              transition: dragging
-                ? "none"
-                : `transform ${ms}ms cubic-bezier(.22,1,.36,1)`,
+              transition: dragging ? "none" : `transform ${ms}ms var(--settle)`,
             }}
             aria-hidden
           >

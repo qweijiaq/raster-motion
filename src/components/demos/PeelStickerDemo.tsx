@@ -17,7 +17,9 @@ export function PeelStickerDemo({
   reducedMotion?: boolean;
 }) {
   const light = sceneId === "paper";
-  const ms = reducedMotion ? 0 : Math.max(140, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(140, Math.round(duration / speedScale));
 
   const [peeled, setPeeled] = useState(false);
   const [hover, setHover] = useState(false);
@@ -26,11 +28,16 @@ export function PeelStickerDemo({
 
   const p = dragP !== null ? dragP : peeled ? 1 : hover ? 0.16 : 0;
   const clipPct = Math.min(100, p * 100);
-  const trans = dragP !== null ? "none" : `clip-path ${ms}ms cubic-bezier(.22,1,.36,1), transform ${ms}ms cubic-bezier(.22,1,.36,1), opacity ${Math.round(ms * 0.7)}ms ease`;
+  const trans =
+    dragP !== null
+      ? "none"
+      : `clip-path ${ms}ms var(--settle), transform ${ms}ms var(--settle), opacity ${Math.round(ms * 0.7)}ms ease`;
 
   return (
     <div
       className="rm-ps"
+      data-craft="peel-sticker"
+      data-still={reducedMotion}
       data-light={light}
       style={{ "--ps-sheen": (sheen / 100).toFixed(2) } as React.CSSProperties}
     >
@@ -42,14 +49,14 @@ export function PeelStickerDemo({
         .ps-hidden{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(224,49,31,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8cqw;color:#E0311F;background:#FFFFFF;box-shadow:inset 0 .6cqw 1.8cqw rgba(0,0,0,.05)}
         [data-theme="dark"] .ps-hidden{background:#1A1A1C}
         .ps-hidden strong{font-size:4.4cqw;font-weight:700;letter-spacing:.08em}
-        .ps-hidden span{font-size:2cqw;letter-spacing:.12em;opacity:.75;font-weight:600}
+        .ps-hidden span{font-size:2.64cqw;letter-spacing:.12em;opacity:.75;font-weight:600}
         .ps-sticker{appearance:none;border:0;padding:0;position:absolute;inset:0;border-radius:50%;cursor:grab;touch-action:none;overflow:hidden;background:#18181B;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;box-shadow:0 2.2cqw 4.2cqw -1.4cqw rgba(0,0,0,.28),0 .4cqw 1cqw rgba(0,0,0,.1)}
         .rm-ps[data-light="true"] .ps-sticker{background:#FFFFFF;color:#18181B;border:1px solid rgba(0,0,0,.07);box-shadow:0 2.2cqw 4.2cqw -1.4cqw rgba(0,0,0,.16),0 .4cqw 1cqw rgba(0,0,0,.05)}
         .ps-sticker:active{cursor:grabbing}
         .ps-sticker svg{width:17cqw;height:17cqw;opacity:.85}
-        .ps-sticker strong{font-size:2.8cqw;font-weight:650;letter-spacing:.18em}
-        .ps-sticker small{font-size:1.8cqw;opacity:.55;letter-spacing:.12em}
-        .ps-sheen{position:absolute;inset:-20%;pointer-events:none;background:linear-gradient(125deg,transparent 35%,rgba(255,255,255,calc(var(--ps-sheen) * .35)) 50%,transparent 65%);transition:transform 420ms cubic-bezier(.22,1,.36,1)}
+        .ps-sticker strong{font-size:3.29cqw;font-weight:650;letter-spacing:.18em}
+        .ps-sticker small{font-size:2.48cqw;opacity:.7;letter-spacing:.12em}
+        .ps-sheen{position:absolute;inset:-20%;pointer-events:none;background:linear-gradient(125deg,transparent 35%,rgba(255,255,255,calc(var(--ps-sheen) * .35)) 50%,transparent 65%);transition:transform 420ms var(--settle)}
         .rm-ps[data-light="true"] .ps-sheen{background:linear-gradient(125deg,transparent 35%,rgba(0,0,0,calc(var(--ps-sheen) * .06)) 50%,transparent 65%)}
         .ps-curl{position:absolute;left:0;right:0;bottom:0;height:6cqw;border-radius:50%;pointer-events:none;background:linear-gradient(180deg,#E4E4E7,#FFFFFF 55%,#D4D4D8);box-shadow:0 1cqw 2cqw rgba(0,0,0,.22);opacity:0}
         @media(prefers-reduced-motion:reduce){.rm-ps *{transition:none!important}}
@@ -87,7 +94,9 @@ export function PeelStickerDemo({
             if (dragP === null) setHover(false);
           }}
           onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId);
+            if (e.button !== 0 || (!e.isPrimary && e.isTrusted)) return;
+            if (e.isTrusted && e.currentTarget.isConnected)
+              e.currentTarget.setPointerCapture(e.pointerId);
             startRef.current = { x: e.clientX, y: e.clientY, was: peeled };
           }}
           onPointerMove={(e) => {
@@ -121,7 +130,13 @@ export function PeelStickerDemo({
             if (!e.detail) setPeeled((v) => !v);
           }}
         >
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
+          <svg
+            viewBox="0 0 64 64"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            aria-hidden
+          >
             <circle cx="32" cy="32" r="24" />
             <circle cx="32" cy="32" r="16" strokeDasharray="3 3" />
             <circle cx="32" cy="32" r="5" fill="#E0311F" stroke="none" />

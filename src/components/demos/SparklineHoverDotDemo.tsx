@@ -1,13 +1,91 @@
 "use client";
 import React, { useState } from "react";
-const PTS = [24,52,38,68,46,84,62];
-export function SparklineHoverDotDemo({ lang="zh", duration=260, radius=5, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; radius?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [idx, setIdx] = useState(5);
-  const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
-  const poly = PTS.map((v,i) => `${12+i*16},${68-v*0.58}`).join(" ");
-  return (<div className="rm-shd" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-shd{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6cqw;user-select:none;font-family:-apple-system,sans-serif;font-variant-numeric:tabular-nums}[data-theme="dark"] .rm-shd{background:#111112;color:#F4F4F5}.shd-card{width:66cqw;background:#fff;border-radius:2.4cqw;padding:3cqw;box-shadow:0 2cqw 3.8cqw rgba(0,0,0,.09);color:#18181B}.shd-row{display:flex;gap:1cqw}.shd-b{appearance:none;border:0;background:rgba(128,128,128,.14);color:inherit;font:inherit;font-size:1.9cqw;font-weight:640;padding:.7cqw 1.5cqw;border-radius:99px;cursor:pointer}.shd-b.on{background:#E0311F;color:#fff}`}</style>
-    <div className="shd-card"><div style={{ fontSize:"2.6cqw", fontWeight:700 }}>{lang==="zh"?"本周数值 ":"VALUE "}<span style={{ color:"#E0311F" }}>{PTS[idx]}</span></div><svg viewBox="0 0 120 74" width="100%" height="100%"><polyline points={poly} fill="none" stroke="#18181B" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /><circle cx={12+idx*16} cy={68-PTS[idx]*0.58} r={radius} fill="#E0311F" style={{ transition:"all var(--ms) cubic-bezier(.34,1.4,.64,1)" }} /></svg></div>
-    <div className="shd-row">{PTS.map((_,i) => <button key={i} type="button" className={`shd-b ${idx===i?"on":""}`} onClick={() => setIdx(i)}>D{i+1}</button>)}</div>
-  </div>);
+import { surface, dragAxis } from "./wave-input";
+export function SparklineHoverDotDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  radius = 5,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  radius?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const values = [34, 62, 53, 79, 56, 84, 69];
+  const names = cn
+    ? ["一", "二", "三", "四", "五", "六", "日"]
+    : ["M", "T", "W", "T", "F", "S", "S"];
+  const [idx, set] = useState(5);
+  const x = (i: number) => 8 + i * 24;
+  const y = (i: number) => 88 - values[i] * 0.84;
+  const probe = dragAxis(cn ? "本周数据" : "Week", idx, 0, 6, set);
+
+  return (
+    <div
+      data-craft="sparkline-hover-dot"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.microline{width:73cqw;padding:4cqw 3cqw 2cqw}.microline .readout{padding-left:1.6cqw}.microline g,.microline circle{transition:transform calc(.58*var(--tempo)) var(--settle),cy calc(.58*var(--tempo)) var(--settle)}.dayrow{display:flex;justify-content:space-between}.dayrow button{width:8.4cqw;height:8.4cqw;font-size:3cqw;color:var(--sub);border-radius:50%}.dayrow [aria-pressed=true]{background:var(--ink);color:var(--paper)}`}</style>
+
+      <div className="plate microline">
+        <output className="readout">
+          {cn
+            ? "周" + names[idx]
+            : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][idx]}
+          　{values[idx]}
+        </output>
+        <div
+          className="probelayer"
+          {...probe}
+          {...surface(
+            (u) =>
+              set(Math.max(0, Math.min(6, Math.round((160 * u - 8) / 24)))),
+            undefined,
+            true,
+          )}
+          aria-valuetext={names[idx] + " " + values[idx]}
+        >
+          <svg viewBox="0 0 160 84" width="100%" aria-hidden>
+            <path
+              d={"M" + values.map((_, i) => x(i) + " " + y(i)).join("L")}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinejoin="round"
+            />
+            <g style={{ transform: `translateX(${x(idx)}px)` }}>
+              <path d="M0 10V79" stroke="currentColor" strokeOpacity=".25" />
+              <circle cy={y(idx)} r={radius} fill="var(--accent)" />
+            </g>
+          </svg>
+        </div>
+        <div className="dayrow">
+          {names.map((s, i) => (
+            <button
+              type="button"
+              key={i}
+              aria-label={(cn ? "周" : "Day " + (i + 1) + " ") + s}
+              aria-pressed={idx === i}
+              onClick={() => set(i)}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 }

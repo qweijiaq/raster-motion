@@ -4,37 +4,80 @@ import React, { useState } from "react";
 export function DensityToggleGridDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 340,
-  gap = 14,
+  duration = 370,
+  speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
-  gap?: number;
+  speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(false);
-  const [idx, setIdx] = useState(0);
-  const zh = lang === "zh";
-  const pVal = gap;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(1);
+
+  const rows = [
+    t("网格", "Grid"),
+    t("字距", "Tracking"),
+    t("节奏", "Rhythm"),
+    t("色彩", "Color"),
+  ];
+  const options = [
+    t("紧凑", "Tight"),
+    t("标准", "Regular"),
+    t("宽松", "Roomy"),
+  ];
   return (
-    <div className="rm-craft128" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft128{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft128[data-dark="true"],[data-theme="dark"] .rm-craft128{background:#111112;color:#F4F4F5}.rm-craft128 *{box-sizing:border-box}.rm-craft128-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft128[data-dark="true"] .rm-craft128-card,[data-theme="dark"] .rm-craft128 .rm-craft128-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft128-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft128-btn:active{transform:scale(.94)}.rm-craft128-on{background:#18181B;color:#FFFFFF}.rm-craft128[data-dark="true"] .rm-craft128-on,[data-theme="dark"] .rm-craft128 .rm-craft128-on{background:#E0311F;color:#FFFFFF}.rm-craft128-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft128 *{transition:none!important;animation:none!important}}.rm-craft128-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.8cqw}.rm-craft128-head strong{font-size:2.6cqw;font-weight:640}.rm-craft128-list{display:flex;flex-direction:column;gap:var(--g);transition:gap var(--ms) cubic-bezier(.22,1,.36,1)}.rm-craft128-r{padding:var(--pd) 2.2cqw;border-radius:1.6cqw;background:rgba(128,128,128,.08);font-size:2.2cqw;display:flex;justify-content:space-between;transition:padding var(--ms) cubic-bezier(.22,1,.36,1)}`}</style>
-      <div className="rm-craft128-card">
-        <div className="rm-craft128-head">
-          <strong>{zh ? "列表密度" : "List Density"}</strong>
-          <button type="button" className={`rm-craft128-btn ${on ? "rm-craft128-red" : "rm-craft128-on"}`} onClick={() => setOn(v => !v)}>{on ? (zh ? "舒展视图" : "Comfort") : (zh ? "紧凑视图" : "Compact")}</button>
-        </div>
-        <div className="rm-craft128-list" style={{ "--g": on ? "0.7cqw" : "2cqw", "--pd": on ? "1cqw" : "2.1cqw" } as React.CSSProperties}>
-          {(zh ? ["网格规范","弹簧曲线","字重层级","色彩约束"] : ["Grid spec","Spring curve","Weight scale","Color rules"]).map((r, i) => (
-            <div key={r} className="rm-craft128-r"><span>{r}</span><span style={{ opacity: .45 }}>0{i + 1}</span></div>
-          ))}
-        </div>
+    <div
+      data-craft="density-toggle-grid"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <section className="surface">
+        {rows.map((x, i) => (
+          <div
+            className="row"
+            key={x}
+            style={{
+              paddingBlock: n * 1.18 + "cqw",
+              transition: "padding var(--move)",
+            }}
+          >
+            <b>{x}</b>
+            <small>0{i + 1}</small>
+          </div>
+        ))}
+      </section>
+      <div
+        className="choose"
+        role="group"
+        aria-label={t("调整列表间距", "Change row spacing")}
+        style={
+          { "--count": options.length, "--index": n } as React.CSSProperties
+        }
+      >
+        <i aria-hidden />
+        {options.map((v, i) => (
+          <button
+            type="button"
+            key={v}
+            aria-pressed={n === i}
+            onClick={() => setN(i)}
+          >
+            {v}
+          </button>
+        ))}
       </div>
     </div>
   );

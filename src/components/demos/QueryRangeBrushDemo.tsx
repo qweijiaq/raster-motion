@@ -4,38 +4,87 @@ import React, { useState } from "react";
 export function QueryRangeBrushDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 320,
-  travel = 16,
+  duration = 370,
+  speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
-  travel?: number;
+  speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(false);
-  const [idx, setIdx] = useState(2);
-  const zh = lang === "zh";
-  const pVal = travel;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(2);
+
+  const values = ["01–03", "04–06", "01–12"];
+  const value = values[n];
+  const options = [t("第一季", "Q1"), t("第二季", "Q2"), t("全年", "Year")];
   return (
-    <div className="rm-craft193" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft193{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft193[data-dark="true"],[data-theme="dark"] .rm-craft193{background:#111112;color:#F4F4F5}.rm-craft193 *{box-sizing:border-box}.rm-craft193-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft193[data-dark="true"] .rm-craft193-card,[data-theme="dark"] .rm-craft193 .rm-craft193-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft193-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft193-btn:active{transform:scale(.94)}.rm-craft193-on{background:#18181B;color:#FFFFFF}.rm-craft193[data-dark="true"] .rm-craft193-on,[data-theme="dark"] .rm-craft193 .rm-craft193-on{background:#E0311F;color:#FFFFFF}.rm-craft193-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft193 *{transition:none!important;animation:none!important}}.rm-craft193-seg{position:relative;display:flex;padding:.6cqw;border-radius:99px;background:rgba(128,128,128,.12)}.rm-craft193-seg button{flex:1;white-space:nowrap;text-align:center;appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-size:2.05cqw;font-weight:580;padding:.8cqw 2.4cqw;border-radius:99px;cursor:pointer;position:relative;z-index:1;transition:color 180ms ease}.rm-craft193-seg button[aria-pressed="true"]{color:#FFFFFF}.rm-craft193-pill{position:absolute;top:.6cqw;bottom:.6cqw;left:.6cqw;width:calc((100% - 1.2cqw) / 3);border-radius:99px;background:#E0311F;transition:transform var(--ms) cubic-bezier(.22,1,.36,1)}.rm-craft193-val{text-align:center;margin-top:2.4cqw}.rm-craft193-val strong{display:block;font-size:4.4cqw;font-weight:680;letter-spacing:-.025em}.rm-craft193-val span{display:block;font-size:2cqw;opacity:.52;margin-top:.5cqw}`}</style>
-      <div className="rm-craft193-card">
-        <div className="rm-craft193-seg">
-          <span className="rm-craft193-pill" style={{ transform: `translateX(${idx * 100}%)` }} aria-hidden />
-          {(zh ? ["Q1","Q2","全年"] : ["Q1","Q2","Year"]).map((t, i) => (
-            <button key={t} type="button" aria-pressed={idx === i} onClick={() => setIdx(i)}>{t}</button>
+    <div
+      data-craft="query-range-brush"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <section className="surface">
+        <div className="row">
+          <strong key={n} className="digits appear">
+            {value}
+          </strong>
+          <small>{t("月份", "Months")}</small>
+        </div>
+        <div className="bars" aria-hidden>
+          {[32, 75, 52, 38, 74, 67, 49, 84, 60, 58, 98, 73].map((x, i) => (
+            <i
+              key={i}
+              style={{
+                opacity: n === 2 || Math.floor(i / 3) === n ? 1 : 0.14,
+                transition: "opacity var(--move)",
+                transform: "scaleY(" + x / 100 + ")",
+                transitionDelay: ms ? i * 14 + "ms" : "0ms",
+              }}
+            />
           ))}
         </div>
-        <div className="rm-craft193-val" aria-live="polite">
-          <strong>{(zh ? ["1–3 月","4–6 月","1–12 月"] : ["Jan–Mar","Apr–Jun","Jan–Dec"])[idx]}</strong>
-          <span>{zh ? "查询时间范围" : "Active date range"}</span>
-        </div>
+        <div
+          style={{
+            width: n === 2 ? "100%" : "25%",
+            transform: n === 1 ? "translateX(100%)" : "none",
+            height: ".95cqw",
+            background: "var(--ink)",
+            transition: "transform var(--move),width var(--move)",
+          }}
+        />
+      </section>
+      <div
+        className="choose"
+        role="group"
+        aria-label={t("缩小查询的日期范围", "Narrow the query range")}
+        style={
+          { "--count": options.length, "--index": n } as React.CSSProperties
+        }
+      >
+        <i aria-hidden />
+        {options.map((v, i) => (
+          <button
+            type="button"
+            key={v}
+            aria-pressed={n === i}
+            onClick={() => setN(i)}
+          >
+            {v}
+          </button>
+        ))}
       </div>
     </div>
   );

@@ -1,11 +1,59 @@
 "use client";
 import React, { useState } from "react";
-export function ToggleRockerSwitchDemo({ lang="zh", duration=300, tilt=12, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; tilt?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [on, setOn] = useState(true);
-  const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
-  return (<div className="rm-trs" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-trs{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;user-select:none;font-family:-apple-system,sans-serif}[data-theme="dark"] .rm-trs{background:#111112;color:#F4F4F5}.trs-frame{width:38cqw;height:26cqw;background:#27272A;border-radius:3cqw;padding:2.6cqw;perspective:40cqw;box-shadow:0 2cqw 4cqw rgba(0,0,0,.22)}.trs-rock{appearance:none;border:0;width:100%;height:100%;border-radius:1.8cqw;background:${on?"#E0311F":"#3F3F46"};color:#fff;font-size:3.8cqw;font-weight:750;letter-spacing:.1em;cursor:pointer;display:flex;justify-content:space-around;align-items:center;transition:transform var(--ms) cubic-bezier(.34,1.35,.64,1),background-color 200ms ease}`}</style>
-    <div className="trs-frame"><button type="button" className="trs-rock" style={{ transform: `rotateY(${on ? tilt : -tilt}deg)` }} onClick={() => setOn(v=>!v)}><span>I</span><span>O</span></button></div>
-    <div style={{ fontSize:"2.1cqw", color:"#8E8E93", fontWeight:600 }}>{on ? (lang==="zh"?"已接通 · ON":"ON") : (lang==="zh"?"已断开 · OFF":"OFF")}</div>
-  </div>);
+import { usePull } from "./wave-input";
+export function ToggleRockerSwitchDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  tilt = 12,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  tilt?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [on, set] = useState(true);
+  const flip = usePull(
+    (dx) => set(dx < 0),
+    () => set((v) => !v),
+  );
+  return (
+    <div
+      data-craft="toggle-rocker-switch"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.rockwell{width:45cqw;height:26cqw;padding:2.5cqw;background:#242427;border-radius:4cqw;box-shadow:var(--lift-shadow),inset 0 0 1.2cqw #0009;perspective:70cqw}
+.rockplate{width:100%;height:100%;display:flex;align-items:center;justify-content:space-around;background:linear-gradient(95deg,#e44329,#ca321c);color:white;font-size:5cqw;border-radius:2cqw;box-shadow:.9cqw .8cqw 1.4cqw #0007,inset 0 .6cqw .9cqw #fff3;transition:transform var(--tempo) var(--snap),box-shadow var(--tempo),background-color var(--tempo)}.rockplate[aria-checked=false]{background:#505056;box-shadow:-1cqw .8cqw 1.4cqw #0007,inset 0 .6cqw .9cqw #fff2}.rockplate[aria-checked=true] span:last-child,.rockplate[aria-checked=false] span:first-child{opacity:.48}`}</style>
+
+      <div className="rockwell">
+        <button
+          type="button"
+          className="rockplate"
+          role="switch"
+          aria-label={cn ? "电源" : "Power"}
+          aria-checked={on}
+          {...flip.handlers}
+          style={{ transform: `rotateY(${on ? -tilt : tilt}deg)` }}
+        >
+          <span>Ⅰ</span>
+          <span>○</span>
+        </button>
+      </div>
+      <output className="engraved">
+        {on ? (cn ? "已接通" : "Power on") : cn ? "已断开" : "Power off"}
+      </output>
+    </div>
+  );
 }

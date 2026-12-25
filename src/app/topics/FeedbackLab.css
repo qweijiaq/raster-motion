@@ -113,6 +113,7 @@
 
 .fb-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }
@@ -408,5 +409,11 @@
   .fb-icons-grid,
   .fb-telemetry {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .fb-cmp-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

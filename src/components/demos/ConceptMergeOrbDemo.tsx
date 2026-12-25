@@ -4,36 +4,49 @@ import React, { useState } from "react";
 export function ConceptMergeOrbDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 400,
-  gap = 14,
+  duration = 490,
+  speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
-  gap?: number;
+  speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(false);
-  const [idx, setIdx] = useState(0);
-  const zh = lang === "zh";
-  const pVal = gap;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+  const on = n === 1;
+
   return (
-    <div className="rm-craft123" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft123{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft123[data-dark="true"],[data-theme="dark"] .rm-craft123{background:#111112;color:#F4F4F5}.rm-craft123 *{box-sizing:border-box}.rm-craft123-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft123[data-dark="true"] .rm-craft123-card,[data-theme="dark"] .rm-craft123 .rm-craft123-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft123-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft123-btn:active{transform:scale(.94)}.rm-craft123-on{background:#18181B;color:#FFFFFF}.rm-craft123[data-dark="true"] .rm-craft123-on,[data-theme="dark"] .rm-craft123 .rm-craft123-on{background:#E0311F;color:#FFFFFF}.rm-craft123-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft123 *{transition:none!important;animation:none!important}}.rm-craft123-stage{position:relative;width:62cqw;height:24cqw;display:flex;align-items:center;justify-content:center;gap:var(--g)}.rm-craft123-n{position:relative;z-index:2;min-width:16cqw;padding:2.2cqw 3.2cqw;border-radius:99px;background:#FFFFFF;border:1.5px solid rgba(0,0,0,.08);text-align:center;font-size:2.25cqw;font-weight:620;box-shadow:0 1.4cqw 3cqw -1cqw rgba(0,0,0,.12);transition:all var(--ms) cubic-bezier(.22,1,.36,1)}.rm-craft123[data-dark="true"] .rm-craft123-n,[data-theme="dark"] .rm-craft123 .rm-craft123-n{background:#1E1E20;border-color:rgba(255,255,255,.1)}.rm-craft123-n[data-a="true"]{border-color:#E0311F;color:#E0311F;transform:scale(1.06)}.rm-craft123-wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}`}</style>
-      <div className="rm-craft123-stage" style={{ "--g": on ? "12cqw" : "20cqw" } as React.CSSProperties}>
-        <svg className="rm-craft123-wire" viewBox="0 0 300 120" aria-hidden>
-          <path d="M 75 60 C 125 22, 175 98, 225 60" fill="none" stroke="currentColor" strokeOpacity="0.12" strokeWidth="2" />
-          <path d="M 75 60 C 125 22, 175 98, 225 60" fill="none" stroke="#E0311F" strokeWidth="2.4" strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={on ? 0 : 1} style={{ transition: `stroke-dashoffset ${ms}ms cubic-bezier(.22,1,.36,1)` }} />
-        </svg>
-        <div className="rm-craft123-n" data-a={on}>{zh ? "排版" : "Type"}</div>
-        <div className="rm-craft123-n" data-a={on}>{zh ? "物理" : "Physics"}</div>
+    <div
+      data-craft="concept-merge-orb"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <style>
+        {
+          '[data-craft="concept-merge-orb"] .scene{position:relative;width:75cqw;height:32cqw;display:flex;align-items:center;justify-content:space-between} [data-craft="concept-merge-orb"] .node{z-index:1;min-width:20cqw;position:relative;padding:2.8cqw 2cqw;text-align:center;font-weight:560;background:var(--paper);border-radius:2.8cqw;box-shadow:var(--lift-shadow);transition:transform var(--move),opacity var(--move)} [data-craft="concept-merge-orb"] svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible} [data-craft="concept-merge-orb"] path{transition:stroke-dashoffset var(--move)}[data-craft="concept-merge-orb"] .float{left:50%;translate:-50% 0;white-space:nowrap;opacity:0;transform:scale(.8);z-index:2} [data-craft="concept-merge-orb"][data-state="1"] .node:first-child{transform:translateX(26cqw) scale(.8);opacity:0} [data-craft="concept-merge-orb"][data-state="1"] .node:nth-child(2){transform:translateX(-26cqw) scale(.8);opacity:0} [data-craft="concept-merge-orb"][data-state="1"] .float{opacity:1;transform:none;transition-delay:calc(var(--ms)*.32)}'
+        }
+      </style>
+      <div className="scene" aria-live="polite">
+        <b className="node">{t("字重", "Weight")}</b>
+        <b className="node">{t("字宽", "Width")}</b>
+        <b className="message float">{t("字体", "Type")}</b>
       </div>
-      <button type="button" className={`rm-craft123-btn ${on ? "rm-craft123-red" : "rm-craft123-on"}`} onClick={() => setOn(v => !v)}>{on ? (zh ? "拆分概念" : "Split") : (zh ? "合并概念" : "Merge")}</button>
+      <button type="button" className="action" onClick={() => setN(on ? 0 : 1)}>
+        {on ? t("拆开", "Split") : t("合并概念", "Combine")}
+      </button>
     </div>
   );
 }

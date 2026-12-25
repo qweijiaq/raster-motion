@@ -1,13 +1,91 @@
 "use client";
 import React, { useState } from "react";
-const FLOORS = ["B1","01","02","03","04","05"];
-export function ElevatorFloorRollDemo({ lang="zh", duration=360, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; lift?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [f, setF] = useState(2);
-  const ms = reducedMotion ? 0 : Math.max(90, Math.round(duration / speedScale));
-  return (<div className="rm-efr" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-efr{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;align-items:center;justify-content:center;gap:5cqw;user-select:none;font-family:-apple-system,sans-serif;font-variant-numeric:tabular-nums}[data-theme="dark"] .rm-efr{background:#111112;color:#F4F4F5}.efr-win{width:24cqw;height:18cqw;border-radius:3cqw;background:#09090B;overflow:hidden;box-shadow:0 2cqw 4cqw rgba(0,0,0,.22)}.efr-tr{transition:transform var(--ms) cubic-bezier(.22,1,.36,1)}.efr-num{height:18cqw;display:grid;place-items:center;color:#E0311F;font-size:9cqw;font-weight:760}.efr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4cqw}.efr-b{appearance:none;border:0;width:9cqw;height:9cqw;border-radius:50%;background:#fff;color:#18181B;font:inherit;font-size:2.2cqw;font-weight:700;cursor:pointer;box-shadow:0 .8cqw 1.8cqw rgba(0,0,0,.09)}.efr-b.on{background:#18181B;color:#fff}`}</style>
-    <div className="efr-win"><div className="efr-tr" style={{ transform:`translateY(${-f*18}cqw)` }}>{FLOORS.map(fl => <div key={fl} className="efr-num">{fl}</div>)}</div></div>
-    <div className="efr-grid">{FLOORS.map((fl,i) => <button key={fl} type="button" className={`efr-b ${f===i?"on":""}`} onClick={() => setF(i)}>{fl}</button>)}</div>
-    {void lang}
-  </div>);
+export function ElevatorFloorRollDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 360,
+  lift = 14,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  lift?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const floors = ["B1", "01", "02", "03", "04", "05"];
+  const [level, set] = useState(2);
+  const [target, go] = useState(2);
+  React.useEffect(() => {
+    if (target === level) return;
+    if (reducedMotion) {
+      set(target);
+      return;
+    }
+    const timer = window.setTimeout(
+      () => set(level + Math.sign(target - level)),
+      Math.max(ms * 0.85, 145),
+    );
+    return () => clearTimeout(timer);
+  }, [level, target, ms, reducedMotion]);
+  return (
+    <div
+      data-craft="elevator-floor-roll"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.floorpanel{display:grid;grid-template-columns:29cqw auto;align-items:center;gap:1.8cqw 6cqw;text-align:center}.floorwin{grid-column:1;align-self:end;background:#1d1d21;box-shadow:var(--relief);border-radius:2cqw;padding:0;color:#ff745b;font-size:8cqw;font-weight:630;overflow:hidden}.floorwin>div{height:14cqw;transition:transform calc(var(--tempo)*.83) var(--settle)}.floorwin>div>div{display:grid;place-items:center}.floorpanel output{grid-column:1;align-self:start}.floorpad{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:1fr 1fr;gap:1.65cqw}.floorpad button.wave-key{border-radius:50%;height:12cqw;width:12cqw;font-size:3.5cqw;padding:0}`}</style>
+
+      <div className="floorpanel">
+        <div className="floorwin" style={{ height: lift + "cqw" }}>
+          <div style={{ transform: `translateY(${(level - 5) * lift}cqw)` }}>
+            {[...floors].reverse().map((n) => (
+              <div
+                key={n}
+                aria-hidden={n !== floors[level]}
+                style={{ height: lift + "cqw" }}
+              >
+                {n}
+              </div>
+            ))}
+          </div>
+        </div>
+        <output aria-live="polite" className="engraved">
+          {level === target
+            ? cn
+              ? "已到达"
+              : "Arrived"
+            : target > level
+              ? cn
+                ? "上行 ↑"
+                : "Going up ↑"
+              : cn
+                ? "下行 ↓"
+                : "Going down ↓"}
+        </output>
+        <div className="floorpad">
+          {floors.map((s, i) => (
+            <button
+              className="wave-key"
+              type="button"
+              key={s}
+              aria-pressed={target === i}
+              onClick={() => go(i)}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 }

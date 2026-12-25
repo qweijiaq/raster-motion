@@ -1,12 +1,79 @@
 "use client";
 import React, { useState } from "react";
-export function TooltipArrowSlideDemo({ lang="zh", duration=280, travel=20, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; travel?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [i, setI] = useState(1);
-  const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
-  const L = ["复制","收藏","分享"];
-  return (<div className="rm-tas" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-tas{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;user-select:none;font-family:-apple-system,sans-serif}[data-theme="dark"] .rm-tas{background:#111112;color:#F4F4F5}.tas-tip{background:#18181B;color:#fff;font-size:2.1cqw;font-weight:620;padding:1cqw 2.4cqw;border-radius:1.2cqw;transition:transform var(--ms) cubic-bezier(.34,1.35,.64,1);box-shadow:0 1.2cqw 2.4cqw rgba(0,0,0,.18)}.tas-row{display:flex;gap:3cqw}.tas-b{appearance:none;border:0;width:15cqw;height:9cqw;border-radius:1.8cqw;background:#fff;color:#18181B;font:inherit;font-size:2.1cqw;font-weight:620;cursor:pointer;box-shadow:0 1cqw 2cqw rgba(0,0,0,.08)}`}</style>
-    <div className="tas-tip" style={{ transform: `translateX(${(i-1)*(travel*0.9)}cqw)` }}>{lang==="zh"?L[i]:["Copy","Save","Share"][i]}</div>
-    <div className="tas-row">{L.map((l,idx) => <button key={l} type="button" className="tas-b" onClick={() => setI(idx)}>{lang==="zh"?l:["Copy","Save","Share"][idx]}</button>)}</div>
-  </div>);
+export function TooltipArrowSlideDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  travel = 20,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  travel?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [idx, set] = useState<number | null>(1);
+  const id = React.useId();
+  const labels = cn ? ["复制", "收藏", "分享"] : ["Copy", "Save", "Share"];
+  const tips = cn
+    ? ["复制链接", "加入收藏", "分享给朋友"]
+    : ["Copy link", "Save item", "Share item"];
+  return (
+    <div
+      data-craft="tooltip-arrow-slide"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.tiptrack{position:relative;display:flex;padding-top:16cqw}.tiptrack span{position:absolute;top:0;white-space:nowrap;font-size:3.1cqw;background:var(--ink);color:var(--paper);border-radius:2cqw;padding:2.6cqw 3cqw;transition:left var(--tempo) var(--spring),translate var(--tempo),opacity .16s}.tiptrack span:after{content:"";position:absolute;bottom:-1cqw;left:50%;translate:-50% 0;rotate:45deg;background:inherit;width:2.6cqw;height:2.6cqw}.tiptrack button{width:21cqw;margin:0 1cqw;font-size:3.6cqw;font-weight:560;background:var(--paper);height:12cqw;border-radius:2.2cqw}`}</style>
+
+      <div
+        className="tiptrack"
+        onPointerLeave={() => set(null)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) set(null);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            e.stopPropagation();
+            set(null);
+          }
+        }}
+      >
+        <span
+          id={id}
+          role="tooltip"
+          aria-hidden={idx === null}
+          style={{
+            left: (idx ?? 1) * 23 + 11.5 + "cqw",
+            opacity: idx === null ? 0 : 1,
+            translate: `-50% ${idx === null ? travel / 6 : 0}cqw`,
+          }}
+        >
+          {tips[idx ?? 1]}
+        </span>
+        {labels.map((s, i) => (
+          <button
+            key={s}
+            type="button"
+            aria-describedby={idx === i ? id : undefined}
+            onFocus={() => set(i)}
+            onPointerEnter={() => set(i)}
+            onClick={() => set(i)}
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }

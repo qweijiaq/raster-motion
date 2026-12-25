@@ -17,7 +17,9 @@ export function OptionFilterBoxDemo({
   reducedMotion?: boolean;
 }) {
   const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(120, Math.round(duration / speedScale));
   const stg = reducedMotion ? 0 : Math.round(stagger / speedScale);
 
   const items =
@@ -36,11 +38,15 @@ export function OptionFilterBoxDemo({
         ];
 
   const [filter, setFilter] = useState<"all" | "type" | "motion">("all");
-  const count = items.filter((it) => filter === "all" || it.tag === filter).length;
+  const count = items.filter(
+    (it) => filter === "all" || it.tag === filter,
+  ).length;
 
   return (
     <div
       className="rm-ofb"
+      data-craft="option-filter-box"
+      data-still={reducedMotion}
       data-dark={dark}
       style={{ "--ofb-ms": `${ms}ms` } as React.CSSProperties}
     >
@@ -48,21 +54,21 @@ export function OptionFilterBoxDemo({
         .rm-ofb{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:grid;place-items:center;padding:5cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
         .rm-ofb[data-dark="true"],[data-theme="dark"] .rm-ofb{background:#111112;color:#F4F4F5}
         .rm-ofb *{box-sizing:border-box}
-        .ofb-card{width:62cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:3.8cqw 4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);display:flex;flex-direction:column;gap:2.4cqw}
+        .ofb-card{width:62cqw;background:#FFFFFF;border-radius:3.6cqw;padding:3.8cqw 4cqw;box-shadow:var(--lift-shadow);display:flex;flex-direction:column;gap:2.4cqw}
         .rm-ofb[data-dark="true"] .ofb-card,[data-theme="dark"] .rm-ofb .ofb-card{background:#1E1E20;border-color:rgba(255,255,255,.08)}
         .ofb-head{display:flex;align-items:center;justify-content:space-between;gap:1.5cqw}
         .ofb-tabs{display:flex;gap:.8cqw}
-        .ofb-tabs button{appearance:none;border:0;background:rgba(128,128,128,.1);color:inherit;font:inherit;font-size:2cqw;font-weight:580;padding:.7cqw 1.9cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease}
+        .ofb-tabs button{appearance:none;min-height:7.35cqw;border:0;background:rgba(128,128,128,.1);color:inherit;font:inherit;font-size:2.64cqw;font-weight:580;padding:1.48cqw 1.9cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease}
         .ofb-tabs button[aria-pressed="true"]{background:#18181B;color:#FFFFFF}
         .rm-ofb[data-dark="true"] .ofb-tabs button[aria-pressed="true"],[data-theme="dark"] .rm-ofb .ofb-tabs button[aria-pressed="true"]{background:#E0311F;color:#FFFFFF}
-        .ofb-count{font-size:2cqw;opacity:.48;font-weight:600}
+        .ofb-count{font-size:2.64cqw;opacity:.68;font-weight:600}
         .ofb-list{display:flex;flex-direction:column}
-        .ofb-row{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--ofb-ms) cubic-bezier(.22,1,.36,1),opacity calc(var(--ofb-ms) * .75) ease}
+        .ofb-row{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--ofb-ms) var(--settle),opacity calc(var(--ofb-ms) * .75) ease}
         .ofb-row[data-hide="true"]{grid-template-rows:0fr;opacity:0}
         .ofb-inner{overflow:hidden}
-        .ofb-item{height:7.6cqw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(128,128,128,.1);font-size:2.35cqw;font-weight:560}
+        .ofb-item{height:7.6cqw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(128,128,128,.1);font-size:2.92cqw;font-weight:560}
         .ofb-row:last-child .ofb-item{border-bottom:0}
-        .ofb-tag{font-size:1.75cqw;opacity:.45;letter-spacing:.08em;text-transform:uppercase}
+        .ofb-tag{font-size:2.44cqw;opacity:.45;letter-spacing:.08em;text-transform:uppercase}
         @media(prefers-reduced-motion:reduce){.rm-ofb *{transition:none!important}}
       `}</style>
 
@@ -86,7 +92,9 @@ export function OptionFilterBoxDemo({
               </button>
             ))}
           </div>
-          <span className="ofb-count" aria-live="polite">{count}</span>
+          <span className="ofb-count" aria-live="polite">
+            {count}
+          </span>
         </div>
 
         <div className="ofb-list">

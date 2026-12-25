@@ -17,7 +17,9 @@ export function ToolPaletteDemo({
   reducedMotion?: boolean;
 }) {
   const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(120, Math.round(duration / speedScale));
 
   const tools =
     lang === "zh"
@@ -47,6 +49,8 @@ export function ToolPaletteDemo({
   return (
     <div
       className="rm-tp"
+      data-craft="tool-palette"
+      data-still={reducedMotion}
       data-dark={dark}
       style={{ "--tp-ms": `${ms}ms` } as React.CSSProperties}
     >
@@ -54,14 +58,14 @@ export function ToolPaletteDemo({
         .rm-tp{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.6cqw;padding:5cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif}
         .rm-tp[data-dark="true"],[data-theme="dark"] .rm-tp{background:#111112;color:#F4F4F5}
         .rm-tp *{box-sizing:border-box}
-        .tp-bar{position:relative;display:flex;padding:1.4cqw;border-radius:3cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.12),0 .4cqw 1cqw rgba(0,0,0,.04)}
+        .tp-bar{position:relative;display:flex;padding:1.4cqw;border-radius:3cqw;background:#FFFFFF;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.12),0 .4cqw 1cqw rgba(0,0,0,.04)}
         .rm-tp[data-dark="true"] .tp-bar,[data-theme="dark"] .rm-tp .tp-bar{background:#1E1E20;border-color:rgba(255,255,255,.08)}
         .tp-inner{position:relative;display:flex}
-        .tp-pill{position:absolute;left:0;top:0;width:11.6cqw;height:11.6cqw;border-radius:2cqw;background:#18181B;pointer-events:none;transition:transform var(--tp-ms) cubic-bezier(.22,1,.36,1)}
+        .tp-pill{position:absolute;left:0;top:0;width:11.6cqw;height:11.6cqw;border-radius:2cqw;background:#18181B;pointer-events:none;transition:transform var(--tp-ms) var(--settle)}
         .rm-tp[data-dark="true"] .tp-pill,[data-theme="dark"] .rm-tp .tp-pill{background:#E0311F}
         .tp-btn{appearance:none;border:0;width:11.6cqw;height:11.6cqw;border-radius:2cqw;background:transparent;color:inherit;font-size:4.2cqw;cursor:pointer;position:relative;z-index:1;display:grid;place-items:center;transition:color 180ms ease}
         .tp-btn[aria-pressed="true"]{color:#FFFFFF}
-        .tp-cap{font-size:2.25cqw;font-weight:580;opacity:.58;letter-spacing:.04em}
+        .tp-cap{font-size:2.84cqw;font-weight:580;opacity:.58;letter-spacing:.04em}
         @media(prefers-reduced-motion:reduce){.rm-tp *{transition:none!important}}
       `}</style>
 

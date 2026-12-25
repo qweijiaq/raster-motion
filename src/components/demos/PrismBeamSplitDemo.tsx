@@ -1,17 +1,83 @@
 "use client";
 import React, { useState } from "react";
-export function PrismBeamSplitDemo({ lang="zh", duration=420, spread=18, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; spread?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [on, setOn] = useState(true);
-  const ms = reducedMotion ? 0 : Math.max(100, Math.round(duration / speedScale));
-  return (<div className="rm-pbs" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-pbs{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#111112;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6cqw;user-select:none;font-family:-apple-system,sans-serif;color:#fff}.pbs-b{appearance:none;border:0;background:#fff;color:#18181B;font:inherit;font-size:2cqw;font-weight:620;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer}`}</style>
-    <svg viewBox="0 0 180 90" width="84%">
-      <line x1="0" y1="45" x2="78" y2="45" stroke="#FFFFFF" strokeWidth="4" />
-      <g style={{ transformOrigin:"102px 45px", opacity:on?1:0.12, transition:"opacity var(--ms) ease" }}>
-        {["#E0311F","#F59E0B","#16A34A","#2563EB"].map((c,i) => <line key={c} x1="102" y1="45" x2="180" y2={45 + (i-1.5)*(on?spread:2)} stroke={c} strokeWidth="4" style={{ transition:"y2 var(--ms) cubic-bezier(.22,1,.36,1)" }} />)}
-      </g>
-      <polygon points="90,14 118,74 62,74" fill="rgba(255,255,255,.14)" stroke="#FFFFFF" strokeWidth="2.5" strokeLinejoin="round" />
-    </svg>
-    <button type="button" className="pbs-b" onClick={() => setOn(v=>!v)}>{on?(lang==="zh"?"合拢白光":"Collapse beam"):(lang==="zh"?"棱镜分光":"Split spectrum")}</button>
-  </div>);
+export function PrismBeamSplitDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 360,
+  spread = 18,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  spread?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [split, set] = useState(true);
+  const colors = [
+    "#f45842",
+    "#ffaa44",
+    "#f9d956",
+    "#61c58b",
+    "#6a96ff",
+    "#bd8dfe",
+  ];
+  return (
+    <div
+      data-craft="prism-beam-split"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.spectrum{width:77cqw;border-radius:2.5cqw;overflow:hidden;background:#1c1c20;box-shadow:var(--lift-shadow)}.spectrum path{transition:transform var(--tempo) var(--settle),stroke var(--tempo)}`}</style>
+
+      <button
+        type="button"
+        className="spectrum"
+        aria-pressed={split}
+        aria-label={cn ? "切换分光" : "Toggle dispersion"}
+        onClick={() => set(!split)}
+      >
+        <svg viewBox="0 0 170 90" width="100%" aria-hidden>
+          <path
+            d="M8 46H68L94 42"
+            stroke="#fafafa"
+            strokeWidth="2.2"
+            fill="none"
+          />
+          <path
+            d="M82 13L117 74H47Z"
+            fill="#fff1"
+            stroke="#f4f4f6"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          {colors.map((c, i) => (
+            <path
+              key={c}
+              d="M94 42H161"
+              stroke={split ? c : "#fff"}
+              strokeWidth="2.15"
+              style={{
+                transformOrigin: "94px 42px",
+                transform: `rotate(${split ? ((i - 2.5) * spread) / 2.5 : 0}deg)`,
+                transitionDelay: i * ms * 0.044 + "ms",
+              }}
+            />
+          ))}
+        </svg>
+      </button>
+      <button type="button" className="wave-key" onClick={() => set(!split)}>
+        {split ? (cn ? "合成白光" : "Combine") : cn ? "色散" : "Disperse"}
+      </button>
+    </div>
+  );
 }

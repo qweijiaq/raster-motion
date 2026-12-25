@@ -17,7 +17,9 @@ export function SplitPaneDragDemo({
   reducedMotion?: boolean;
 }) {
   const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(120, Math.round(duration / speedScale));
 
   const [pct, setPct] = useState(32);
   const [dragging, setDragging] = useState(false);
@@ -44,6 +46,8 @@ export function SplitPaneDragDemo({
   return (
     <div
       className="rm-spd"
+      data-craft="split-pane-drag"
+      data-still={reducedMotion}
       data-dark={dark}
       style={{ "--spd-ms": `${ms}ms` } as React.CSSProperties}
     >
@@ -51,11 +55,11 @@ export function SplitPaneDragDemo({
         .rm-spd{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:grid;place-items:center;padding:5cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
         .rm-spd[data-dark="true"],[data-theme="dark"] .rm-spd{background:#111112;color:#F4F4F5}
         .rm-spd *{box-sizing:border-box}
-        .spd-win{position:relative;width:70cqw;height:48cqw;border-radius:3.6cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);display:flex;overflow:hidden}
-        .rm-spd[data-dark="true"] .spd-win,[data-theme="dark"] .rm-spd .spd-win{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}
+        .spd-win{position:relative;width:70cqw;height:48cqw;border-radius:3.6cqw;background:#FFFFFF;box-shadow:var(--lift-shadow);display:flex;overflow:hidden}
+        .rm-spd[data-dark="true"] .spd-win,[data-theme="dark"] .rm-spd .spd-win{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:var(--lift-shadow)}
         .spd-left{height:100%;background:rgba(128,128,128,.06);overflow:hidden;flex:none;display:flex;flex-direction:column;gap:1.6cqw;padding:3.4cqw 0}
         .spd-left-inner{min-width:18cqw;padding:0 3cqw;display:flex;flex-direction:column;gap:1.5cqw}
-        .spd-left strong{font-size:2cqw;opacity:.45;letter-spacing:.08em;text-transform:uppercase}
+        .spd-left strong{font-size:2.64cqw;opacity:.45;letter-spacing:.08em;text-transform:uppercase}
         .spd-bar{height:2cqw;border-radius:99px;background:rgba(128,128,128,.16)}
         .spd-bar[data-act="true"]{background:#E0311F;width:74%}
         .spd-divider{position:relative;width:2.6cqw;margin:0 -1.3cqw;z-index:5;cursor:col-resize;touch-action:none;display:grid;place-items:center}
@@ -66,8 +70,8 @@ export function SplitPaneDragDemo({
         .spd-win[data-drag="true"] .spd-grip{background:#E0311F;transform:scaleY(1.22)}
         .spd-right{flex:1;padding:3.4cqw 3.8cqw;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
         .spd-rhead{display:flex;align-items:center;justify-content:space-between;gap:1.5cqw}
-        .spd-toggle{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:1.95cqw;font-weight:580;padding:.7cqw 1.8cqw;border-radius:99px;cursor:pointer;white-space:nowrap}
-        .spd-pct{font-size:2cqw;opacity:.5;font-weight:580}
+        .spd-toggle{appearance:none;min-height:7.35cqw;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.6cqw;font-weight:580;padding:1.48cqw 1.8cqw;border-radius:99px;cursor:pointer;white-space:nowrap}
+        .spd-pct{font-size:2.64cqw;opacity:.5;font-weight:580}
         .spd-lines{display:flex;flex-direction:column;gap:1.6cqw}
         .spd-lines i{height:2.1cqw;border-radius:99px;background:rgba(128,128,128,.12)}
         .spd-lines i:first-child{width:54%;background:rgba(128,128,128,.24)}
@@ -81,7 +85,9 @@ export function SplitPaneDragDemo({
           style={{
             width: `${pct.toFixed(1)}%`,
             opacity: pct < 4 ? 0 : 1,
-            transition: dragging ? "none" : `width var(--spd-ms) cubic-bezier(.22,1,.36,1), opacity 200ms ease`,
+            transition: dragging
+              ? "none"
+              : `width var(--spd-ms) var(--settle), opacity 200ms ease`,
           }}
           aria-hidden={pct < 4}
         >
@@ -103,7 +109,9 @@ export function SplitPaneDragDemo({
           aria-valuenow={Math.round(pct)}
           className="spd-divider"
           onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId);
+            if (e.button !== 0 || (!e.isPrimary && e.isTrusted)) return;
+            if (e.isTrusted && e.currentTarget.isConnected)
+              e.currentTarget.setPointerCapture(e.pointerId);
             setDragging(true);
             onMove(e.clientX);
           }}
@@ -133,7 +141,13 @@ export function SplitPaneDragDemo({
               className="spd-toggle"
               onClick={() => setPct((v) => (v < 8 ? 32 : 0))}
             >
-              {pct < 8 ? (lang === "zh" ? "展开侧栏" : "Show Rail") : lang === "zh" ? "收起侧栏" : "Collapse"}
+              {pct < 8
+                ? lang === "zh"
+                  ? "展开侧栏"
+                  : "Show Rail"
+                : lang === "zh"
+                  ? "收起侧栏"
+                  : "Collapse"}
             </button>
             <span className="spd-pct">{Math.round(pct)}%</span>
           </div>

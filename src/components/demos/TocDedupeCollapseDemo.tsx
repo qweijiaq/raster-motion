@@ -4,38 +4,79 @@ import React, { useState } from "react";
 export function TocDedupeCollapseDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 340,
-  stagger = 28,
+  duration = 370,
+  speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
-  stagger?: number;
+  speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(true);
-  const [idx, setIdx] = useState(0);
-  const zh = lang === "zh";
-  const pVal = stagger;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+  const on = n === 1;
+  const rows = [
+    t("网格　P.04", "Grid　P.04"),
+    t("网格　P.12", "Grid　P.12"),
+    t("导言　P.16", "Intro　P.16"),
+  ];
   return (
-    <div className="rm-craft231" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft231{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft231[data-dark="true"],[data-theme="dark"] .rm-craft231{background:#111112;color:#F4F4F5}.rm-craft231 *{box-sizing:border-box}.rm-craft231-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft231[data-dark="true"] .rm-craft231-card,[data-theme="dark"] .rm-craft231 .rm-craft231-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft231-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft231-btn:active{transform:scale(.94)}.rm-craft231-on{background:#18181B;color:#FFFFFF}.rm-craft231[data-dark="true"] .rm-craft231-on,[data-theme="dark"] .rm-craft231 .rm-craft231-on{background:#E0311F;color:#FFFFFF}.rm-craft231-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft231 *{transition:none!important;animation:none!important}}.rm-craft231-head{display:flex;justify-content:space-between;align-items:center;gap:2cqw}.rm-craft231-head strong{font-size:2.7cqw;font-weight:650}.rm-craft231-fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--ms) cubic-bezier(.22,1,.36,1)}.rm-craft231-card[data-o="true"] .rm-craft231-fold{grid-template-rows:1fr}.rm-craft231-inner{overflow:hidden}.rm-craft231-rows{padding-top:2.2cqw;display:flex;flex-direction:column;gap:1.2cqw}.rm-craft231-row{padding:1.3cqw 2cqw;border-radius:1.8cqw;background:rgba(128,128,128,.08);font-size:2.1cqw;display:flex;justify-content:space-between;transition:opacity var(--ms) ease,transform var(--ms) cubic-bezier(.22,1,.36,1)}.rm-craft231-card[data-o="false"] .rm-craft231-row{opacity:0;transform:translateY(6px)}`}</style>
-      <div className="rm-craft231-card" data-o={on}>
-        <div className="rm-craft231-head">
-          <strong>{zh ? "章节去重" : "Unique Headings"}</strong>
-          <button type="button" className={`rm-craft231-btn ${on ? "rm-craft231-red" : ""}`} onClick={() => setOn(v => !v)}>{on ? (zh ? "展开全部" : "Show All") : (zh ? "合并重复项" : "Dedupe")}</button>
+    <div
+      data-craft="toc-dedupe-collapse"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <style>
+        {
+          '[data-craft="toc-dedupe-collapse"] .line{padding-block:1.65cqw;color:var(--sub);transition:opacity var(--move),transform var(--move)}'
+        }
+      </style>
+      <section className="surface">
+        <button
+          type="button"
+          aria-label={t("合并目录中的重复条目", "Collapse duplicate entries")}
+          aria-expanded={on}
+          className="row"
+          style={{ background: "transparent", padding: 0 }}
+          onClick={() => setN(1 - n)}
+        >
+          <strong>{t("合并重复项", "Group duplicates")}</strong>
+          <span className="accent" style={{ fontSize: "4.8cqw" }}>
+            {on ? "↺" : "→"}
+          </span>
+        </button>
+        <div>
+          {rows.map((v, i) => {
+            const visible = !on || i !== 1;
+            return (
+              <div
+                key={i}
+                className="fold"
+                data-show={visible}
+                aria-hidden={!visible}
+              >
+                <div>
+                  <div className="line">
+                    {on && i === 0 ? t("网格 × 2", "Grid × 2") : v}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
-        <div className="rm-craft231-fold"><div className="rm-craft231-inner"><div className="rm-craft231-rows">
-          {(zh ? ["设计原则 (×2)","网格规范","动效物理"] : ["Principles (×2)","Grid Spec","Motion Physics"]).map((r, i) => (
-            <div key={r} className="rm-craft231-row" style={{ transitionDelay: on ? `${i * Math.min(40, pVal)}ms` : "0ms" }}><span>{r}</span><span style={{ opacity: .45 }}>0{i + 1}</span></div>
-          ))}
-        </div></div></div>
-      </div>
+      </section>
     </div>
   );
 }

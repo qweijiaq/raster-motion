@@ -17,7 +17,9 @@ export function SortOrderReorderDemo({
   reducedMotion?: boolean;
 }) {
   const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(140, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(140, Math.round(duration / speedScale));
   const stg = reducedMotion ? 0 : Math.round(stagger / speedScale);
   const rows =
     lang === "zh"
@@ -35,23 +37,33 @@ export function SortOrderReorderDemo({
         ];
   const [mode, setMode] = useState<"rank" | "score" | "name">("rank");
   const sorted = [...rows].sort((x, y) =>
-    mode === "rank" ? x.rank - y.rank : mode === "score" ? y.score - x.score : x.name.localeCompare(y.name),
+    mode === "rank"
+      ? x.rank - y.rank
+      : mode === "score"
+        ? y.score - x.score
+        : x.name.localeCompare(y.name),
   );
   const slotOf = (id: string) => sorted.findIndex((r) => r.id === id);
   return (
-    <div className="rm-sor" data-dark={dark} style={{ "--sor-ms": `${ms}ms` } as React.CSSProperties}>
+    <div
+      className="rm-sor"
+      data-craft="sort-order-reorder"
+      data-still={reducedMotion}
+      data-dark={dark}
+      style={{ "--sor-ms": `${ms}ms` } as React.CSSProperties}
+    >
       <style>{`
         .rm-sor{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.8cqw;padding:4cqw;overflow:hidden;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
         .rm-sor[data-dark="true"],[data-theme="dark"] .rm-sor{background:#111112;color:#F4F4F5}
         .rm-sor *{box-sizing:border-box}
         .sor-tabs{display:flex;gap:.8cqw;padding:.6cqw;border-radius:99px;background:rgba(128,128,128,.12)}
-        .sor-tabs button{appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-size:2cqw;font-weight:580;padding:.7cqw 2.1cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease}
+        .sor-tabs button{appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-size:2.64cqw;font-weight:580;padding:1.48cqw 2.1cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease}
         .sor-tabs button[aria-pressed="true"]{background:#18181B;color:#FFFFFF}
         .rm-sor[data-dark="true"] .sor-tabs button[aria-pressed="true"],[data-theme="dark"] .rm-sor .sor-tabs button[aria-pressed="true"]{background:#E0311F;color:#FFFFFF}
         .sor-box{position:relative;width:62cqw;height:34cqw}
-        .sor-row{position:absolute;left:0;right:0;top:0;height:7.2cqw;border-radius:2cqw;padding:0 3cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);box-shadow:0 .8cqw 2cqw -0.8cqw rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-between;font-size:2.3cqw;font-weight:580;transition:transform var(--sor-ms) cubic-bezier(.22,1,.36,1)}
+        .sor-row{position:absolute;left:0;right:0;top:0;height:7.2cqw;border-radius:2cqw;padding:0 3cqw;background:#FFFFFF;box-shadow:0 .8cqw 2cqw -0.8cqw rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-between;font-size:2.88cqw;font-weight:580;transition:transform var(--sor-ms) var(--settle)}
         .rm-sor[data-dark="true"] .sor-row,[data-theme="dark"] .rm-sor .sor-row{background:#1E1E20;border-color:rgba(255,255,255,.08)}
-        .sor-row span{opacity:.5;font-size:2cqw;font-weight:620}
+        .sor-row span{opacity:.5;font-size:2.64cqw;font-weight:620}
         @media(prefers-reduced-motion:reduce){.rm-sor *{transition:none!important}}
       `}</style>
       <div className="sor-tabs">
@@ -62,7 +74,14 @@ export function SortOrderReorderDemo({
             ["name", lang === "zh" ? "名称" : "Name"],
           ] as const
         ).map(([id, lbl]) => (
-          <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>{lbl}</button>
+          <button
+            key={id}
+            type="button"
+            aria-pressed={mode === id}
+            onClick={() => setMode(id)}
+          >
+            {lbl}
+          </button>
         ))}
       </div>
       <div className="sor-box">

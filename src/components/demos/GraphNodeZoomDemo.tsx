@@ -4,34 +4,97 @@ import React, { useState } from "react";
 export function GraphNodeZoomDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 400,
-  zoom = 18,
+  duration = 370,
+  speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
-  zoom?: number;
+  speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(false);
-  const [idx, setIdx] = useState(0);
-  const zh = lang === "zh";
-  const pVal = zoom;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+
+  const options = [t("总览", "All"), t("核心", "Focus"), t("邻域", "Nearby")];
   return (
-    <div className="rm-craft165" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft165{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft165[data-dark="true"],[data-theme="dark"] .rm-craft165{background:#111112;color:#F4F4F5}.rm-craft165 *{box-sizing:border-box}.rm-craft165-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft165[data-dark="true"] .rm-craft165-card,[data-theme="dark"] .rm-craft165 .rm-craft165-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft165-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft165-btn:active{transform:scale(.94)}.rm-craft165-on{background:#18181B;color:#FFFFFF}.rm-craft165[data-dark="true"] .rm-craft165-on,[data-theme="dark"] .rm-craft165 .rm-craft165-on{background:#E0311F;color:#FFFFFF}.rm-craft165-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft165 *{transition:none!important;animation:none!important}}.rm-craft165-frame{width:58cqw;aspect-ratio:var(--ar);border-radius:3cqw;background:#18181B;color:#FFFFFF;padding:3.8cqw;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.24);transition:aspect-ratio var(--ms) cubic-bezier(.22,1,.36,1),width var(--ms) cubic-bezier(.22,1,.36,1),background-color var(--ms) ease}.rm-craft165-frame strong{font-size:3.6cqw;font-weight:700;letter-spacing:-.025em}.rm-craft165-dot{width:7.2cqw;height:7.2cqw;border-radius:50%;background:#E0311F}.rm-craft165-row{display:flex;gap:1cqw}`}</style>
-      <div className="rm-craft165-frame" style={{ "--ar": ["1 / 1", "4 / 3", "16 / 9"][idx], width: ["34cqw", "48cqw", "60cqw"][idx], background: ["#18181B","#E0311F","#FFFFFF"][idx], color: ["#FFFFFF","#FFFFFF","#18181B"][idx] } as React.CSSProperties}>
-        <i className="rm-craft165-dot" style={{ background: idx === 1 ? "#FFFFFF" : "#E0311F" }} aria-hidden />
-        <strong>{(zh ? ["总览","核心","邻域"] : ["All","Core","Peers"])[idx]}</strong>
+    <div
+      data-craft="graph-node-zoom"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <style>
+        {
+          '[data-craft="graph-node-zoom"] .graph{height:31cqw;width:69cqw;overflow:hidden}'
+        }
+      </style>
+      <div className="graph">
+        <svg
+          viewBox="0 0 200 90"
+          height="100%"
+          style={{
+            transform: "scale(" + [1, 1.34, 1.19][n] + ")",
+            transition: "transform var(--move)",
+          }}
+        >
+          <path
+            d="M12 56L64 18L100 45L140 65L175 26M48 68L100 45L152 24"
+            fill="none"
+            stroke="var(--sub)"
+            strokeOpacity=".45"
+          />
+          {[
+            [12, 56],
+            [64, 18],
+            [140, 65],
+            [175, 26],
+            [48, 68],
+            [152, 24],
+            [100, 45],
+          ].map(([x, y], i) => (
+            <circle
+              key={i}
+              style={{
+                opacity: n && (i === 0 || i === 3) ? 0 : 1,
+                transition: "opacity var(--move)",
+              }}
+              cx={x}
+              cy={y}
+              r={i === 6 ? 8 : 5}
+              fill={i === 6 ? "#e0311f" : "var(--ink)"}
+            />
+          ))}
+        </svg>
       </div>
-      <div className="rm-craft165-row">
-        {(zh ? ["总览","核心","邻域"] : ["All","Core","Peers"]).map((t, i) => (
-          <button key={t} type="button" className={`rm-craft165-btn ${idx === i ? "rm-craft165-on" : ""}`} onClick={() => setIdx(i)}>{t}</button>
+      <div
+        className="choose"
+        role="group"
+        aria-label={t("放大关系图的中心", "Zoom into the graph")}
+        style={
+          { "--count": options.length, "--index": n } as React.CSSProperties
+        }
+      >
+        <i aria-hidden />
+        {options.map((v, i) => (
+          <button
+            type="button"
+            key={v}
+            aria-pressed={n === i}
+            onClick={() => setN(i)}
+          >
+            {v}
+          </button>
         ))}
       </div>
     </div>

@@ -4,39 +4,78 @@ import React, { useState } from "react";
 export function SummaryCancelStopDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 340,
+  duration = 370,
   speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
   speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(false);
-  const [idx, setIdx] = useState(0);
-  const zh = lang === "zh";
-  const pVal = speed;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+  const on = n === 1;
+  const [step, setStep] = useState(0);
+  React.useEffect(() => {
+    if (!on) return;
+    const timer = setInterval(() => setStep((v) => Math.min(60, v + 1)), 150);
+    return () => clearInterval(timer);
+  }, [on]);
+  React.useEffect(() => {
+    if (step === 60) setN(3);
+  }, [step]);
   return (
-    <div className="rm-craft223" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft223{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft223[data-dark="true"],[data-theme="dark"] .rm-craft223{background:#111112;color:#F4F4F5}.rm-craft223 *{box-sizing:border-box}.rm-craft223-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft223[data-dark="true"] .rm-craft223-card,[data-theme="dark"] .rm-craft223 .rm-craft223-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft223-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft223-btn:active{transform:scale(.94)}.rm-craft223-on{background:#18181B;color:#FFFFFF}.rm-craft223[data-dark="true"] .rm-craft223-on,[data-theme="dark"] .rm-craft223 .rm-craft223-on{background:#E0311F;color:#FFFFFF}.rm-craft223-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft223 *{transition:none!important;animation:none!important}}.rm-craft223-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2cqw}.rm-craft223-top strong{font-size:4.2cqw;font-weight:680}.rm-craft223-tag{font-size:1.85cqw;font-weight:620;padding:.45cqw 1.4cqw;border-radius:99px;background:rgba(128,128,128,.12)}.rm-craft223-tag[data-r="true"]{background:#E0311F;color:#FFFFFF}.rm-craft223-track{position:relative;height:2.2cqw;border-radius:99px;background:rgba(128,128,128,.14);overflow:hidden;margin-bottom:2.4cqw}.rm-craft223-fill{height:100%;border-radius:99px;background:#18181B;transition:width var(--ms) cubic-bezier(.22,1,.36,1),background-color 200ms ease}.rm-craft223[data-dark="true"] .rm-craft223-fill,[data-theme="dark"] .rm-craft223 .rm-craft223-fill{background:#F4F4F5}.rm-craft223-fill[data-r="true"]{background:#E0311F}.rm-craft223-row{display:flex;gap:1cqw}`}</style>
-      <div className="rm-craft223-card">
-        <div className="rm-craft223-top">
-          <strong aria-live="polite">{[42,74,100][idx]}%</strong>
-          <span className="rm-craft223-tag" data-r={idx === 2}>{(zh ? ["中止","生成中","完成"] : ["Stopped","Writing","Done"])[idx]}</span>
+    <div
+      data-craft="summary-cancel-stop"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <style>
+        {
+          '[data-craft="summary-cancel-stop"] .track i{transition-duration:min(var(--ms),150ms);transition-timing-function:linear}[data-craft="summary-cancel-stop"] .bars i:last-child{background:var(--ink)}'
+        }
+      </style>
+      <section className="surface">
+        <div className="row">
+          <strong>{t("生成摘要", "Summary")}</strong>
+          <span>{Math.floor((step * 100) / 60)}%</span>
         </div>
-        <div className="rm-craft223-track"><div className="rm-craft223-fill" data-r={idx === 2} style={{ width: `${[42,74,100][idx]}%` }} /></div>
-        <div className="rm-craft223-row">
-          {(zh ? ["中止","生成中","完成"] : ["Stopped","Writing","Done"]).map((t, i) => (
-            <button key={t} type="button" className={`rm-craft223-btn ${idx === i ? "rm-craft223-on" : ""}`} onClick={() => setIdx(i)}>{t}</button>
-          ))}
+        <div className="track">
+          <i style={{ transform: "scaleX(" + step / 60 + ")" }} />
         </div>
-      </div>
+      </section>
+      <button
+        className="action"
+        type="button"
+        onClick={() => {
+          if (on) {
+            setN(2);
+          } else {
+            if (n >= 2) setStep(0);
+            setN(1);
+          }
+        }}
+      >
+        {on
+          ? t("中止", "Stop")
+          : n >= 2
+            ? t("重新开始", "Restart")
+            : step
+              ? t("继续", "Resume")
+              : t("开始", "Start")}
+      </button>
     </div>
   );
 }

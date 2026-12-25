@@ -41,7 +41,9 @@ export function CardDeckSwipeDemo({
   reducedMotion?: boolean;
 }) {
   const minimal = sceneId === "minimal";
-  const ms = reducedMotion ? 0 : Math.max(150, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(150, Math.round(duration / speedScale));
 
   const [order, setOrder] = useState([0, 1, 2]);
   const [dx, setDx] = useState(0);
@@ -60,16 +62,21 @@ export function CardDeckSwipeDemo({
     }
     setFlying(dir);
     setDx(dir * 260);
-    window.setTimeout(() => {
-      setOrder((old) => [...old.slice(1), old[0]]);
-      setFlying(0);
-      setDx(0);
-    }, Math.round(ms * 0.72));
+    window.setTimeout(
+      () => {
+        setOrder((old) => [...old.slice(1), old[0]]);
+        setFlying(0);
+        setDx(0);
+      },
+      Math.round(ms * 0.72),
+    );
   }
 
   return (
     <div
       className="rm-cds"
+      data-craft="card-deck-swipe"
+      data-still={reducedMotion}
       style={{ "--cds-ms": ms + "ms" } as React.CSSProperties}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") cycle(1);
@@ -81,20 +88,20 @@ export function CardDeckSwipeDemo({
         [data-theme="dark"] .rm-cds{background:#111112;color:#F4F4F5}
         .rm-cds *{box-sizing:border-box}
         .cds-stack{position:relative;width:43cqw;height:46cqw}
-        .cds-card{position:absolute;inset:0;border-radius:3.2cqw;background:#FFFFFF;padding:1.8cqw 1.8cqw 2.4cqw;border:1px solid rgba(0,0,0,.055);box-shadow:0 2cqw 4cqw -1.4cqw rgba(0,0,0,.14),0 .3cqw .8cqw rgba(0,0,0,.05);display:flex;flex-direction:column;gap:1.8cqw;transform-origin:50% 92%}
+        .cds-card{position:absolute;inset:0;border-radius:3.2cqw;background:#FFFFFF;padding:1.8cqw 1.8cqw 2.4cqw;box-shadow:0 2cqw 4cqw -1.4cqw rgba(0,0,0,.14),0 .3cqw .8cqw rgba(0,0,0,.05);display:flex;flex-direction:column;gap:1.8cqw;transform-origin:50% 92%}
         [data-theme="dark"] .cds-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.2cqw 4.8cqw -1.4cqw rgba(0,0,0,.55)}
         .cds-card.is-top{cursor:grab;touch-action:none}
         .cds-card.is-top:active{cursor:grabbing}
         .cds-media{flex:1;border-radius:2cqw;overflow:hidden;position:relative;background:#E4E4E7}
         .cds-media img{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
         .cds-poster{width:100%;height:100%;display:flex;align-items:flex-end;padding:3cqw;color:#FFFFFF;font-size:11cqw;font-weight:700;letter-spacing:-.06em;line-height:.85}
-        .cds-meta{display:flex;justify-content:space-between;align-items:center;padding:0 .8cqw;font-size:2.3cqw;font-weight:560}
-        .cds-meta span{color:#8E8E93;font-size:2cqw}
+        .cds-meta{display:flex;justify-content:space-between;align-items:center;padding:0 .8cqw;font-size:2.88cqw;font-weight:560}
+        .cds-meta span{color:var(--sub);font-size:2.64cqw}
         .cds-nav{display:flex;align-items:center;gap:2.6cqw}
-        .cds-btn{appearance:none;border:1px solid rgba(0,0,0,.06);background:#FFFFFF;color:#18181B;width:6.6cqw;height:6.6cqw;border-radius:50%;display:grid;place-items:center;cursor:pointer;font:inherit;font-size:2.8cqw;box-shadow:0 .6cqw 1.4cqw rgba(0,0,0,.06);transition:transform 150ms cubic-bezier(.22,1,.36,1)}
+        .cds-btn{appearance:none;background:#FFFFFF;color:#18181B;width:6.6cqw;height:6.6cqw;border-radius:50%;display:grid;place-items:center;cursor:pointer;font:inherit;font-size:3.29cqw;box-shadow:0 .6cqw 1.4cqw rgba(0,0,0,.06);transition:transform 150ms var(--settle)}
         [data-theme="dark"] .cds-btn{background:#1E1E20;color:#F4F4F5;border-color:rgba(255,255,255,.08)}
         .cds-btn:active{transform:scale(.9)}
-        .cds-count{font-size:2.15cqw;color:#8E8E93;font-weight:560}
+        .cds-count{font-size:2.76cqw;color:var(--sub);font-weight:560}
         @media(prefers-reduced-motion:reduce){.rm-cds *{transition:none!important}}
       `}</style>
 
@@ -109,7 +116,8 @@ export function CardDeckSwipeDemo({
             const ty = isTop ? Math.abs(dx) * 0.02 : liftDepth * 2.8;
             const rot = isTop ? (dx / 120) * tilt : 0;
             const sc = isTop ? 1 : 1 - liftDepth * 0.055;
-            const op = isTop && flying ? 0 : Math.max(0.7, 1 - liftDepth * 0.14);
+            const op =
+              isTop && flying ? 0 : Math.max(0.7, 1 - liftDepth * 0.14);
 
             return (
               <div
@@ -123,13 +131,16 @@ export function CardDeckSwipeDemo({
                     ? "none"
                     : flying
                       ? `transform ${Math.round(ms * 0.72)}ms cubic-bezier(.32,.72,0,1), opacity ${Math.round(ms * 0.6)}ms ease-out`
-                      : `transform ${ms}ms cubic-bezier(.22,1,.36,1), opacity ${ms}ms ease`,
+                      : `transform ${ms}ms var(--settle), opacity ${ms}ms ease`,
                 }}
                 onPointerDown={
                   isTop
                     ? (e) => {
                         if (flying) return;
-                        e.currentTarget.setPointerCapture(e.pointerId);
+                        if (e.button !== 0 || (!e.isPrimary && e.isTrusted))
+                          return;
+                        if (e.isTrusted && e.currentTarget.isConnected)
+                          e.currentTarget.setPointerCapture(e.pointerId);
                         startX.current = e.clientX;
                         setDragging(true);
                       }
@@ -164,7 +175,10 @@ export function CardDeckSwipeDemo({
               >
                 <div className="cds-media">
                   {minimal ? (
-                    <div className="cds-poster" style={{ background: card.tone }}>
+                    <div
+                      className="cds-poster"
+                      style={{ background: card.tone }}
+                    >
                       {card.no}
                     </div>
                   ) : (
@@ -195,9 +209,7 @@ export function CardDeckSwipeDemo({
         >
           ←
         </button>
-        <span className="cds-count">
-          {DECK[order[0]].no} / 03
-        </span>
+        <span className="cds-count">{DECK[order[0]].no} / 03</span>
         <button
           type="button"
           className="cds-btn"

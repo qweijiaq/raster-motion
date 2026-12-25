@@ -1,11 +1,75 @@
 "use client";
 import React, { useState } from "react";
-export function PillCounterBadgeDemo({ lang="zh", duration=280, lift=14, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; lift?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [n, setN] = useState(3);
-  const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
-  return (<div className="rm-pcb" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-pcb{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;user-select:none;font-family:-apple-system,sans-serif;font-variant-numeric:tabular-nums}[data-theme="dark"] .rm-pcb{background:#111112;color:#F4F4F5}.pcb-card{position:relative;padding:4cqw 8cqw;background:#fff;border-radius:2.6cqw;box-shadow:0 2cqw 3.8cqw rgba(0,0,0,.1);font-size:3.2cqw;font-weight:660;color:#18181B}.pcb-badge{position:absolute;right:-2.6cqw;top:-2.6cqw;min-width:8.6cqw;height:8.6cqw;border-radius:99px;background:#E0311F;color:#fff;display:grid;place-items:center;font-size:3.6cqw;font-weight:750;padding:0 1.6cqw;box-shadow:0 1cqw 2cqw rgba(224,49,31,.4);transition:transform var(--ms) cubic-bezier(.34,1.5,.64,1)}.pcb-btn{appearance:none;border:0;background:#18181B;color:#fff;font:inherit;font-size:2cqw;font-weight:620;padding:.9cqw 2.4cqw;border-radius:99px;cursor:pointer}[data-theme="dark"] .pcb-btn{background:#F4F4F5;color:#18181B}`}</style>
-    <div className="pcb-card">{lang==="zh"?"收件箱":"Inbox"}<span className="pcb-badge" style={{ transform: `scale(${1 + (n%2)*lift*0.008})` }}>{n}</span></div>
-    <button type="button" className="pcb-btn" onClick={() => setN(v=>v+1)}>{lang==="zh"?"+1 新消息":"+1 Message"}</button>
-  </div>);
+export function PillCounterBadgeDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  lift = 14,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  lift?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [n, set] = useState(3);
+  return (
+    <div
+      data-craft="pill-counter-badge"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.inboxmark{display:flex;gap:2.4cqw;align-items:center;position:relative;padding:6cqw 9cqw;font-size:4cqw;font-weight:590;margin-bottom:3cqw}.inboxmark b{position:absolute;top:-4cqw;right:-4cqw;border-radius:10cqw;background:#c9301b;color:#fff;display:grid;place-items:center;font-size:3.8cqw;min-width:9cqw;padding:0 2cqw;height:9cqw;animation:inboxjump var(--tempo) var(--snap)}@keyframes inboxjump{0%{scale:.84}42%{translate:0 var(--up)}100%{scale:1;translate:0 0}}`}</style>
+
+      <div className="plate inboxmark">
+        <svg
+          viewBox="0 0 32 32"
+          width="7cqw"
+          aria-hidden
+          fill="none"
+          stroke="currentColor"
+          strokeLinejoin="round"
+          strokeWidth="2.4"
+        >
+          <path d="M3 15 9 6H23L29 15V26H3ZM3 15H11L13 19H19L21 15H29" />
+        </svg>
+        {cn ? "收件箱" : "Inbox"}
+        {n > 0 && (
+          <b
+            key={n}
+            style={{ "--up": -lift / 3 + "cqw" } as React.CSSProperties}
+          >
+            {n > 99 ? "99+" : n}
+          </b>
+        )}
+      </div>
+      <div className="wave-row">
+        <button
+          type="button"
+          className="wave-key"
+          disabled={!n}
+          onClick={() => set(0)}
+        >
+          {cn ? "全部已读" : "Mark read"}
+        </button>
+        <button
+          type="button"
+          className="wave-key primary"
+          onClick={() => set((v) => v + 1)}
+        >
+          {cn ? "新消息" : "Message"} +1
+        </button>
+      </div>
+    </div>
+  );
 }

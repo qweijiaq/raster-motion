@@ -1,12 +1,71 @@
 "use client";
 import React, { useState } from "react";
-export function DipSwitchBankDemo({ lang="zh", duration=240, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; snap?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [bits, setBits] = useState([true,false,true,true]);
-  const ms = reducedMotion ? 0 : Math.max(70, Math.round(duration / speedScale));
-  const val = bits.reduce((a,b,i) => a + (b ? (1 << (3-i)) : 0), 0);
-  return (<div className="rm-dsb" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-dsb{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;user-select:none;font-family:-apple-system,sans-serif;font-variant-numeric:tabular-nums}[data-theme="dark"] .rm-dsb{background:#111112;color:#F4F4F5}.dsb-box{background:#E0311F;padding:3cqw;border-radius:2cqw;display:flex;gap:2.4cqw;box-shadow:0 2cqw 3.8cqw rgba(224,49,31,.28)}.dsb-col{display:flex;flex-direction:column;align-items:center;gap:1cqw;color:#fff;font-size:1.8cqw;font-weight:700}.dsb-slot{appearance:none;border:0;width:6cqw;height:18cqw;background:#18181B;border-radius:1cqw;padding:.8cqw;display:flex;flex-direction:column;cursor:pointer}.dsb-nub{width:100%;height:7cqw;background:#fff;border-radius:.6cqw;transition:transform var(--ms) cubic-bezier(.34,1.4,.64,1)}`}</style>
-    <div className="dsb-box">{bits.map((b,i) => <div key={i} className="dsb-col"><button type="button" className="dsb-slot" onClick={() => setBits(p => p.map((x,j)=>j===i?!x:x))}><span className="dsb-nub" style={{ transform: b ? "translateY(0)" : "translateY(9.4cqw)" }} /></button><span>{i+1}</span></div>)}</div>
-    <div style={{ fontSize:"2.4cqw", fontWeight:700 }}>{lang==="zh"?"编码 ":"CODE "}0x{val.toString(16).toUpperCase()} ({val})</div>
-  </div>);
+export function DipSwitchBankDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  snap = 14,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  snap?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [code, set] = useState(10);
+  const bits = code.toString(2).padStart(4, "0");
+  return (
+    <div
+      data-craft="dip-switch-bank"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.dipcase{display:flex;background:#242427;padding:3cqw;gap:1.4cqw;border-radius:2.9cqw;box-shadow:var(--lift-shadow)}.dipslot{display:grid;place-items:center;gap:1.6cqw;font-size:3cqw;color:#bbb}.dipslot span{display:block;background:#0d0d10;padding:1cqw;width:9cqw;height:21cqw;border-radius:1.4cqw}.dipslot i{display:block;height:9cqw;border-radius:1cqw;transition:transform var(--tempo)}.dipslot[aria-checked=true] i{background:#f04a30;box-shadow:inset 0 .5cqw .8cqw #fff4}.dipslot[aria-checked=true]{color:white}`}</style>
+
+      <div className="dipcase">
+        {[8, 4, 2, 1].map((bit, i) => (
+          <button
+            key={bit}
+            type="button"
+            className="dipslot"
+            role="switch"
+            aria-label={cn ? "第 " + (i + 1) + " 位" : "Bit " + (i + 1)}
+            aria-checked={!!(code & bit)}
+            onClick={() => set((v) => v ^ bit)}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+                e.preventDefault();
+                set(e.key === "ArrowUp" ? code | bit : code & ~bit);
+              }
+            }}
+          >
+            <span>
+              <i
+                className="metal"
+                style={{
+                  transform: `translateY(${code & bit ? 0 : 10}cqw)`,
+                  transitionTimingFunction: `cubic-bezier(.22,.96,.34,${1 + snap / 100})`,
+                }}
+              />
+            </span>
+            {bit}
+          </button>
+        ))}
+      </div>
+      <output className="readout">
+        {bits}　<span className="engraved">=</span>　
+        {String(code).padStart(2, "0")}
+      </output>
+    </div>
+  );
 }

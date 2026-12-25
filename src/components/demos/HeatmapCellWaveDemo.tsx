@@ -1,11 +1,99 @@
 "use client";
 import React, { useState } from "react";
-export function HeatmapCellWaveDemo({ lang="zh", duration=340, stagger=28, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; stagger?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [on, setOn] = useState(true);
-  const ms = reducedMotion ? 0 : Math.max(90, Math.round(duration / speedScale));
-  return (<div className="rm-hcw" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-hcw{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6cqw;user-select:none;font-family:-apple-system,sans-serif}[data-theme="dark"] .rm-hcw{background:#111112;color:#F4F4F5}.hcw-g{display:grid;grid-template-columns:repeat(6,1fr);gap:1.4cqw;cursor:pointer}.hcw-c{width:6.4cqw;height:6.4cqw;border-radius:1.2cqw;transition:transform var(--ms) cubic-bezier(.34,1.4,.64,1),background-color var(--ms) ease}.hcw-b{appearance:none;border:0;background:#18181B;color:#fff;font:inherit;font-size:2cqw;font-weight:620;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer}[data-theme="dark"] .hcw-b{background:#F4F4F5;color:#18181B}`}</style>
-    <div className="hcw-g" onClick={() => setOn(v=>!v)}>{Array.from({length:24}).map((_,i) => { const r=Math.floor(i/6), c=i%6, lv=(r+c)%4; const cols = on ? ["#FEE2E2","#FCA5A5","#EF4444","#B91C1C"] : ["#E4E4E7","#D4D4D8","#A1A1AA","#71717A"]; return <span key={i} className="hcw-c" style={{ background: cols[lv], transform: on?"scale(1)":"scale(.82)", transitionDelay:`${(r+c)*stagger}ms` }} />; })}</div>
-    <button type="button" className="hcw-b" onClick={() => setOn(v=>!v)}>{on?(lang==="zh"?"收起热力波":"Reset wave"):(lang==="zh"?"释放热力波":"Pulse wave")}</button>
-  </div>);
+export function HeatmapCellWaveDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  stagger = 28,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  stagger?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [origin, set] = useState(10),
+    [beat, pulse] = useState(0);
+  function heat(i: number) {
+    set(i);
+    pulse((x) => x + 1);
+  }
+  const idx = (i: number) =>
+    [32, 68, 16, 94, 48, 78, 24, 65, 92, 51, 77, 34, 62][i % 13];
+
+  return (
+    <div
+      data-craft="heatmap-cell-wave"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.heatwave{display:grid;grid-template-columns:repeat(7,9.8cqw)}.heatwave button{width:9.8cqw;height:9.8cqw;padding:.65cqw}.heatwave i{display:block;width:100%;height:100%;border-radius:1.5cqw;animation-duration:var(--tempo);animation-timing-function:var(--spring)}.heatwave [aria-pressed=true] i{background:var(--ink)!important}@keyframes cell-lift{0%,100%{transform:none}46%{transform:translateY(-2cqw) scale(.83);border-radius:50%}}`}</style>
+
+      <div
+        className="heatwave"
+        role="group"
+        aria-label={cn ? "每周热度" : "Activity by week"}
+      >
+        {Array.from({ length: 28 }, (_, i) => {
+          const d = Math.hypot(
+            (i % 7) - (origin % 7),
+            Math.floor(i / 7) - Math.floor(origin / 7),
+          );
+          return (
+            <button
+              type="button"
+              key={i}
+              aria-label={
+                (cn ? "第 " + (i + 1) + " 天" : "Day " + (i + 1)) +
+                ", " +
+                idx(i) +
+                "%"
+              }
+              aria-pressed={origin === i}
+              tabIndex={origin === i ? 0 : -1}
+              onClick={() => heat(i)}
+              onKeyDown={(e) => {
+                const dx: Record<string, number> = {
+                  ArrowLeft: -1,
+                  ArrowRight: 1,
+                  ArrowUp: -7,
+                  ArrowDown: 7,
+                };
+                if (!Object.hasOwn(dx, e.key)) return;
+                e.preventDefault();
+                const k = Math.min(27, Math.max(0, i + dx[e.key]));
+                heat(k);
+                e.currentTarget.parentElement
+                  ?.querySelectorAll("button")
+                  [k].focus({ preventScroll: true });
+              }}
+            >
+              <i
+                key={beat}
+                style={{
+                  background: `color-mix(in srgb,var(--accent) ${idx(i)}%,var(--paper))`,
+                  animationDelay: d * stagger + "ms",
+                  animationName: beat ? "cell-lift" : "none",
+                }}
+              />
+            </button>
+          );
+        })}
+      </div>
+      <output className="readout">
+        {cn ? "第 " + (origin + 1) + " 天" : "Day " + (origin + 1)}　
+        {idx(origin)}%
+      </output>
+    </div>
+  );
 }

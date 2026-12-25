@@ -17,7 +17,9 @@ export function SpotlightCardDemo({
   reducedMotion?: boolean;
 }) {
   const light = sceneId === "light";
-  const ms = reducedMotion ? 0 : Math.max(100, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(100, Math.round(duration / speedScale));
 
   const [pos, setPos] = useState({ x: 50, y: 40 });
   const [hover, setHover] = useState(false);
@@ -26,6 +28,8 @@ export function SpotlightCardDemo({
   return (
     <div
       className="rm-sc"
+      data-craft="spotlight-card"
+      data-still={reducedMotion}
       data-light={light}
       style={{ "--sc-ms": `${ms}ms` } as React.CSSProperties}
     >
@@ -36,21 +40,51 @@ export function SpotlightCardDemo({
         .sc-card{position:relative;width:62cqw;height:40cqw;border-radius:3.6cqw;overflow:hidden;padding:4.6cqw;display:flex;flex-direction:column;justify-content:space-between;background:#1C1C1F;border:1px solid rgba(255,255,255,.1);box-shadow:0 2.8cqw 5.6cqw -1.8cqw rgba(0,0,0,.62);cursor:crosshair}
         .rm-sc[data-light="true"] .sc-card{background:#FFFFFF;border-color:rgba(0,0,0,.065);color:#18181B;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.14),0 .4cqw 1cqw rgba(0,0,0,.04)}
         .sc-glow{position:absolute;inset:0;pointer-events:none;transition:opacity var(--sc-ms) ease}
-        .sc-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;font-size:2cqw;letter-spacing:.12em;opacity:.55;font-weight:600}
+        .sc-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;font-size:2.64cqw;letter-spacing:.12em;opacity:.7;font-weight:600}
         .sc-dot{width:1.4cqw;height:1.4cqw;border-radius:50%;background:#E0311F}
         .sc-body{position:relative;z-index:2}
         .sc-body strong{display:block;font-size:5.2cqw;font-weight:680;letter-spacing:-.025em;line-height:1.05}
-        .sc-body span{display:block;margin-top:1.2cqw;font-size:2.3cqw;opacity:.58}
+        .sc-body span{display:block;margin-top:1.2cqw;font-size:2.88cqw;opacity:.58}
         @media(prefers-reduced-motion:reduce){.rm-sc *{transition:none!important}}
       `}</style>
 
       <div
         className="sc-card"
+        tabIndex={0}
+        role="group"
+        aria-label={
+          lang === "zh" ? "方向键移动光斑" : "Arrow keys move the light"
+        }
+        onFocus={() => setHover(true)}
+        onBlur={() => setHover(false)}
+        onKeyDown={(e) => {
+          if (!e.key.startsWith("Arrow")) return;
+          e.preventDefault();
+          setHover(true);
+          setPos((old) => ({
+            x: Math.max(
+              8,
+              Math.min(
+                92,
+                old.x +
+                  (e.key === "ArrowRight" ? 8 : e.key === "ArrowLeft" ? -8 : 0),
+              ),
+            ),
+            y: Math.max(
+              8,
+              Math.min(
+                92,
+                old.y +
+                  (e.key === "ArrowDown" ? 8 : e.key === "ArrowUp" ? -8 : 0),
+              ),
+            ),
+          }));
+        }}
         style={{
           transform: `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`,
           transition: hover
-            ? "transform 120ms cubic-bezier(.22,1,.36,1)"
-            : `transform ${ms + 140}ms cubic-bezier(.22,1,.36,1)`,
+            ? "transform 120ms var(--settle)"
+            : `transform ${ms + 140}ms var(--settle)`,
         }}
         onPointerEnter={() => setHover(true)}
         onPointerMove={(e) => {
@@ -87,7 +121,9 @@ export function SpotlightCardDemo({
         <div className="sc-body">
           <strong>{lang === "zh" ? "随光浮面" : "Specular Surface"}</strong>
           <span>
-            {lang === "zh" ? "移动光标感受光斑与微倾" : "Move cursor across the plane"}
+            {lang === "zh"
+              ? "移动光标感受光斑与微倾"
+              : "Move cursor across the plane"}
           </span>
         </div>
       </div>

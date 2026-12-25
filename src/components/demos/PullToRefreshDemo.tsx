@@ -2,9 +2,21 @@
 import React, { useEffect, useRef, useState } from "react";
 
 const SEED_FEED = [
-  { id: 1, title: { zh: "网格与呼吸感", en: "Grid & Breathing Room" }, meta: "09:41" },
-  { id: 2, title: { zh: "纸张折痕光影", en: "Paper Crease Shading" }, meta: "09:12" },
-  { id: 3, title: { zh: "阻尼回弹曲线", en: "Damped Spring Curves" }, meta: "08:50" },
+  {
+    id: 1,
+    title: { zh: "网格与呼吸感", en: "Grid & Breathing Room" },
+    meta: "09:41",
+  },
+  {
+    id: 2,
+    title: { zh: "纸张折痕光影", en: "Paper Crease Shading" },
+    meta: "09:12",
+  },
+  {
+    id: 3,
+    title: { zh: "阻尼回弹曲线", en: "Damped Spring Curves" },
+    meta: "08:50",
+  },
 ];
 const EXTRA_FEED = [
   { zh: "金属银环高光", en: "Metallic Ring Specular" },
@@ -30,7 +42,9 @@ export function PullToRefreshDemo({
 }) {
   const cn = lang === "zh";
   const inbox = sceneId === "inbox";
-  const ms = reducedMotion ? 0 : Math.max(150, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(150, Math.round(duration / speedScale));
 
   const [items, setItems] = useState(SEED_FEED);
   const [pull, setPull] = useState(0); // px in cqw-relative scale (0..18)
@@ -69,16 +83,21 @@ export function PullToRefreshDemo({
   }
 
   return (
-    <div className="rm-ptr" style={{ "--ptr-ms": ms + "ms" } as React.CSSProperties}>
+    <div
+      className="rm-ptr"
+      data-craft="pull-to-refresh"
+      data-still={reducedMotion}
+      style={{ "--ptr-ms": ms + "ms" } as React.CSSProperties}
+    >
       <style>{`
         .rm-ptr{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:grid;place-items:center;padding:5.5cqw 7.5cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
         [data-theme="dark"] .rm-ptr{background:#111112;color:#F4F4F5}
         .rm-ptr *{box-sizing:border-box}
-        .ptr-card{width:100%;height:100%;background:#FFFFFF;border-radius:3.6cqw;border:1px solid rgba(0,0,0,.055);box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.12),0 .4cqw 1cqw rgba(0,0,0,.04);overflow:hidden;position:relative;display:flex;flex-direction:column}
+        .ptr-card{width:100%;height:100%;background:#FFFFFF;border-radius:3.6cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.12),0 .4cqw 1cqw rgba(0,0,0,.04);overflow:hidden;position:relative;display:flex;flex-direction:column}
         [data-theme="dark"] .ptr-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.4cqw rgba(0,0,0,.55)}
         .ptr-head{display:flex;align-items:center;justify-content:space-between;padding:3cqw 4cqw 2.4cqw;border-bottom:1px solid rgba(128,128,128,.12);z-index:10;background:inherit}
         .ptr-title{font-size:3.1cqw;font-weight:650;letter-spacing:-.025em}
-        .ptr-btn{appearance:none;border:0;background:rgba(128,128,128,.1);color:inherit;width:5.4cqw;height:5.4cqw;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;transition:background-color 160ms ease,transform 150ms cubic-bezier(.22,1,.36,1)}
+        .ptr-btn{appearance:none;border:0;background:rgba(128,128,128,.1);color:inherit;width:7.4cqw;height:7.4cqw;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;transition:background-color 160ms ease,transform 150ms var(--settle)}
         .ptr-btn:hover{background:rgba(128,128,128,.18)}
         .ptr-btn:active{transform:scale(.9)}
         .ptr-btn svg{width:2.8cqw;height:2.8cqw}
@@ -90,11 +109,11 @@ export function PullToRefreshDemo({
         @keyframes ptr-rot{to{transform:rotate(360deg)}}
         .ptr-list{position:relative;background:#FFFFFF;min-height:100%;padding:1.6cqw 4cqw 2.6cqw;display:flex;flex-direction:column;gap:0}
         [data-theme="dark"] .ptr-list{background:#1E1E20}
-        .ptr-row{display:flex;align-items:center;justify-content:space-between;padding:3cqw 0;border-bottom:1px solid rgba(128,128,128,.12);animation:ptr-in 340ms cubic-bezier(.22,1,.36,1) both}
+        .ptr-row{display:flex;align-items:center;justify-content:space-between;padding:3cqw 0;border-bottom:1px solid rgba(128,128,128,.12);animation:ptr-in 340ms var(--settle) both}
         .ptr-row:last-child{border-bottom:0}
         @keyframes ptr-in{from{opacity:0;transform:translateY(-2cqw)}to{opacity:1;transform:none}}
-        .ptr-row strong{font-size:2.7cqw;font-weight:560;letter-spacing:-.01em}
-        .ptr-row span{font-size:2.1cqw;color:#8E8E93}
+        .ptr-row strong{font-size:3.07cqw;font-weight:560;letter-spacing:-.01em}
+        .ptr-row span{font-size:2.53cqw;color:#8E8E93}
         @media(prefers-reduced-motion:reduce){.rm-ptr *{animation:none!important;transition:none!important}}
       `}</style>
 
@@ -109,7 +128,14 @@ export function PullToRefreshDemo({
             aria-label={cn ? "刷新列表" : "Refresh list"}
             onClick={commitRefresh}
           >
-            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              viewBox="0 0 18 18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M14.5 9a5.5 5.5 0 1 1-1.6-3.9M14.5 3.5v3.2h-3.2" />
             </svg>
           </button>
@@ -119,7 +145,9 @@ export function PullToRefreshDemo({
           className="ptr-viewport"
           onPointerDown={(e) => {
             if (refreshing) return;
-            e.currentTarget.setPointerCapture(e.pointerId);
+            if (e.button !== 0 || (!e.isPrimary && e.isTrusted)) return;
+            if (e.isTrusted && e.currentTarget.isConnected)
+              e.currentTarget.setPointerCapture(e.pointerId);
             startY.current = e.clientY;
             setDragging(true);
           }}
@@ -127,7 +155,8 @@ export function PullToRefreshDemo({
             if (!dragging || refreshing) return;
             const dy = Math.max(0, e.clientY - startY.current);
             // Rubber-band resistance
-            const resisted = (dy / Math.max(120, e.currentTarget.offsetHeight)) * 34;
+            const resisted =
+              (dy / Math.max(120, e.currentTarget.offsetHeight)) * 34;
             const capped = 16 * (1 - Math.exp(-resisted / 11));
             setPull(capped);
           }}
@@ -148,7 +177,9 @@ export function PullToRefreshDemo({
               className={refreshing ? "ptr-spinner is-spin" : "ptr-spinner"}
               style={{
                 opacity: Math.max(0, Math.min(1, progress * 1.15)),
-                transform: refreshing ? undefined : `scale(${0.78 + progress * 0.22})`,
+                transform: refreshing
+                  ? undefined
+                  : `scale(${0.78 + progress * 0.22})`,
               }}
             >
               {Array.from({ length: 12 }, (_, i) => {
@@ -164,7 +195,11 @@ export function PullToRefreshDemo({
                     fill="currentColor"
                     transform={`rotate(${i * 30} 12 12)`}
                     style={{
-                      opacity: refreshing ? 0.2 + (i / 11) * 0.8 : lit ? 0.92 : 0.14,
+                      opacity: refreshing
+                        ? 0.2 + (i / 11) * 0.8
+                        : lit
+                          ? 0.92
+                          : 0.14,
                       transition: "opacity 120ms ease",
                     }}
                   />
@@ -177,9 +212,7 @@ export function PullToRefreshDemo({
             className="ptr-list"
             style={{
               transform: `translateY(${pull.toFixed(2)}cqw)`,
-              transition: dragging
-                ? "none"
-                : `transform ${ms}ms cubic-bezier(.22,1,.36,1)`,
+              transition: dragging ? "none" : `transform ${ms}ms var(--settle)`,
             }}
             aria-live="polite"
           >

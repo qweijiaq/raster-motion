@@ -1,11 +1,99 @@
 "use client";
 import React, { useState } from "react";
-export function CompassRoseTiltDemo({ lang="zh", duration=260, tilt=18, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; tilt?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [rot, setRot] = useState({ x: 8, y: -8 });
-  const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
-  return (<div className="rm-crt" style={{ "--ms": ms+"ms" } as React.CSSProperties} onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect(); setRot({x:-((e.clientY-r.top)/r.height-.5)*tilt*2, y:((e.clientX-r.left)/r.width-.5)*tilt*2});}} onPointerLeave={()=>setRot({x:0,y:0})}>
-    <style>{`.rm-crt{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw;perspective:60cqw;user-select:none;font-family:-apple-system,sans-serif}[data-theme="dark"] .rm-crt{background:#111112;color:#F4F4F5}.crt-disc{width:38cqw;height:38cqw;border-radius:50%;background:#18181B;display:grid;place-items:center;box-shadow:0 2.4cqw 4.4cqw rgba(0,0,0,.24);transition:transform var(--ms) cubic-bezier(.22,1,.36,1)}`}</style>
-    <div className="crt-disc" style={{ transform:`rotateX(${rot.x}deg) rotateY(${rot.y}deg)` }}><svg viewBox="0 0 100 100" width="76%" height="76%"><polygon points="50,8 60,40 92,50 60,60 50,92 40,60 8,50 40,40" fill="#fff" /><polygon points="50,8 55,45 50,50 45,45" fill="#E0311F" /></svg></div>
-    <div style={{ fontSize:"1.95cqw", color:"#8E8E93" }}>{lang==="zh"?"移动指针倾斜 3D 罗盘":"Tilt with pointer"}</div>
-  </div>);
+import { surface } from "./wave-input";
+export function CompassRoseTiltDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 360,
+  tilt = 18,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  tilt?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [[x, y], set] = useState<[number, number]>([0, 0]);
+  const reset = () => set([0, 0]);
+  function steer(u: number, v: number) {
+    set([u * 2 - 1, v * 2 - 1]);
+  }
+  return (
+    <div
+      data-craft="compass-rose-tilt"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.azpad{width:52cqw;height:52cqw;perspective:90cqw;display:grid;place-items:center}.azdisc{width:45cqw;border-radius:50%;background:linear-gradient(148deg,#38383e,#18181b);box-shadow:0 1cqw #47474a,0 2.8cqw 4cqw #0003;transition:transform calc(.55 * var(--tempo)) var(--settle);pointer-events:none}`}</style>
+
+      <div
+        className="azpad"
+        tabIndex={0}
+        role="group"
+        aria-label={
+          cn ? "用方向键倾斜，按回车回正" : "Tilt with arrows, Enter to center"
+        }
+        {...surface(steer, reset, true)}
+        onPointerLeave={(e) => {
+          if (!e.buttons) reset();
+        }}
+        onBlur={reset}
+        onKeyDown={(e) => {
+          const dir: Record<string, [number, number]> = {
+            ArrowLeft: [-1, 0],
+            ArrowRight: [1, 0],
+            ArrowUp: [0, -1],
+            ArrowDown: [0, 1],
+            Enter: [0, 0],
+            Home: [0, 0],
+          };
+          if (Object.hasOwn(dir, e.key)) {
+            e.preventDefault();
+            e.stopPropagation();
+            set(dir[e.key]);
+          }
+        }}
+      >
+        <div
+          className="azdisc"
+          style={{
+            transform: `rotateY(${x * tilt}deg) rotateX(${-y * tilt}deg)`,
+          }}
+        >
+          <svg width="100%" viewBox="-50 -50 100 100" aria-hidden>
+            {Array.from({ length: 32 }, (_, i) => (
+              <path
+                d={i % 4 ? "M0 -43v3" : "M0 -43v6"}
+                stroke="white"
+                strokeOpacity=".6"
+                strokeWidth="1"
+                key={i}
+                transform={`rotate(${i * 11.25})`}
+              />
+            ))}
+            <path d="M-32 0L-6 -6L0 -34L6 -6L32 0L6 6L0 34L-6 6Z" fill="#eee" />
+            <path d="M0 0L0 -34L6 -6Z M0 0L-6 -6L0 -34Z" fill="#ee4225" />
+            <circle r="3" fill="#242426" />
+          </svg>
+        </div>
+      </div>
+      <output className="engraved">
+        {x || y
+          ? `X　${Math.round(x * tilt)}°　Y　${Math.round(y * tilt)}°`
+          : cn
+            ? "移动指针或使用方向键"
+            : "Move pointer or use arrows"}
+      </output>
+    </div>
+  );
 }

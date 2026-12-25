@@ -4,33 +4,65 @@ import React, { useState } from "react";
 export function ResultReturnBackDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 340,
-  travel = 16,
+  duration = 465,
+  speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
-  travel?: number;
+  speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(false);
-  const [idx, setIdx] = useState(0);
-  const zh = lang === "zh";
-  const pVal = travel;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+  const on = n === 1;
+
   return (
-    <div className="rm-craft211" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft211{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft211[data-dark="true"],[data-theme="dark"] .rm-craft211{background:#111112;color:#F4F4F5}.rm-craft211 *{box-sizing:border-box}.rm-craft211-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft211[data-dark="true"] .rm-craft211-card,[data-theme="dark"] .rm-craft211 .rm-craft211-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft211-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft211-btn:active{transform:scale(.94)}.rm-craft211-on{background:#18181B;color:#FFFFFF}.rm-craft211[data-dark="true"] .rm-craft211-on,[data-theme="dark"] .rm-craft211 .rm-craft211-on{background:#E0311F;color:#FFFFFF}.rm-craft211-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft211 *{transition:none!important;animation:none!important}}.rm-craft211-scene{perspective:900px}.rm-craft211-flip{appearance:none;border:0;padding:0;width:54cqw;height:32cqw;position:relative;transform-style:preserve-3d;background:transparent;cursor:pointer;transition:transform var(--ms) cubic-bezier(.22,1,.36,1)}.rm-craft211-face{position:absolute;inset:0;border-radius:3.2cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:4cqw;display:flex;flex-direction:column;justify-content:space-between;text-align:left;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.18)}.rm-craft211-front{background:#18181B;color:#FFFFFF}.rm-craft211-back{background:#FFFFFF;color:#18181B;border:1px solid rgba(0,0,0,.07);transform:rotateY(180deg)}.rm-craft211-face small{font-size:1.85cqw;opacity:.55;letter-spacing:.12em}.rm-craft211-face strong{font-size:3.2cqw;font-weight:660;line-height:1.25}`}</style>
-      <div className="rm-craft211-scene">
-        <button type="button" className="rm-craft211-flip" style={{ transform: on ? "rotateY(180deg)" : "none" }} onClick={() => setOn(v => !v)}>
-          <span className="rm-craft211-face rm-craft211-front"><small>{zh ? "结果列表" : "RESULTS"}</small><strong>{zh ? "查看详情后点击返回" : "Open detail then go back"}</strong></span>
-          <span className="rm-craft211-face rm-craft211-back"><small style={{ color: "#E0311F", opacity: 1 }}>{zh ? "详情页" : "DETAIL"}</small><strong>{zh ? "返回并高亮原条目 ↩" : "Back highlights origin ↩"}</strong></span>
-        </button>
-      </div>
+    <div
+      data-craft="result-return-back"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <style>
+        {
+          '[data-craft="result-return-back"][data-state="0"] .reader:first-child{animation:back-result 1.1s ease-out}@keyframes back-result{40%{color:var(--signal-ink)}}'
+        }
+      </style>
+      <section className="surface" style={{ overflow: "hidden" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: "10cqw",
+            transform: on ? "translateX(calc(-100% - 10cqw))" : "none",
+            transition: "transform var(--move)",
+          }}
+        >
+          <div className="reader" aria-hidden={on} style={{ flex: "0 0 100%" }}>
+            {t("02　字重对比", "02　Font weight")}
+          </div>
+          <div
+            className="reader"
+            aria-hidden={!on}
+            style={{ flex: "0 0 100%" }}
+          >
+            {t("常规字重 400，粗体 700。", "Regular 400, bold 700.")}
+          </div>
+        </div>
+      </section>
+      <button type="button" className="action" onClick={() => setN(on ? 0 : 1)}>
+        {on ? t("返回列表", "Back") : t("打开结果", "Open")}
+      </button>
     </div>
   );
 }

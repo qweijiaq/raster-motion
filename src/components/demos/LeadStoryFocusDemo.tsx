@@ -4,34 +4,76 @@ import React, { useState } from "react";
 export function LeadStoryFocusDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 360,
-  scale = 96,
+  duration = 370,
+  speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
-  scale?: number;
+  speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(false);
-  const [idx, setIdx] = useState(1);
-  const zh = lang === "zh";
-  const pVal = scale;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+
+  const rows = [
+    t("空间的尺度", "Measuring space"),
+    t(
+      "行与行之间的距离，决定了阅读的速度。",
+      "The space between lines sets the pace.",
+    ),
+  ];
+  const options = [t("简讯", "Brief"), t("头条", "Lead"), t("专题", "Feature")];
   return (
-    <div className="rm-craft153" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft153{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft153[data-dark="true"],[data-theme="dark"] .rm-craft153{background:#111112;color:#F4F4F5}.rm-craft153 *{box-sizing:border-box}.rm-craft153-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft153[data-dark="true"] .rm-craft153-card,[data-theme="dark"] .rm-craft153 .rm-craft153-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft153-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft153-btn:active{transform:scale(.94)}.rm-craft153-on{background:#18181B;color:#FFFFFF}.rm-craft153[data-dark="true"] .rm-craft153-on,[data-theme="dark"] .rm-craft153 .rm-craft153-on{background:#E0311F;color:#FFFFFF}.rm-craft153-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft153 *{transition:none!important;animation:none!important}}.rm-craft153-frame{width:58cqw;aspect-ratio:var(--ar);border-radius:3cqw;background:#18181B;color:#FFFFFF;padding:3.8cqw;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.24);transition:aspect-ratio var(--ms) cubic-bezier(.22,1,.36,1),width var(--ms) cubic-bezier(.22,1,.36,1),background-color var(--ms) ease}.rm-craft153-frame strong{font-size:3.6cqw;font-weight:700;letter-spacing:-.025em}.rm-craft153-dot{width:7.2cqw;height:7.2cqw;border-radius:50%;background:#E0311F}.rm-craft153-row{display:flex;gap:1cqw}`}</style>
-      <div className="rm-craft153-frame" style={{ "--ar": ["1 / 1", "4 / 3", "16 / 9"][idx], width: ["34cqw", "48cqw", "60cqw"][idx], background: ["#FFFFFF","#18181B","#E0311F"][idx], color: ["#18181B","#FFFFFF","#FFFFFF"][idx] } as React.CSSProperties}>
-        <i className="rm-craft153-dot" style={{ background: idx === 1 ? "#FFFFFF" : "#E0311F" }} aria-hidden />
-        <strong>{(zh ? ["简讯","头条","专题"] : ["Brief","Lead","Feature"])[idx]}</strong>
-      </div>
-      <div className="rm-craft153-row">
-        {(zh ? ["简讯","头条","专题"] : ["Brief","Lead","Feature"]).map((t, i) => (
-          <button key={t} type="button" className={`rm-craft153-btn ${idx === i ? "rm-craft153-on" : ""}`} onClick={() => setIdx(i)}>{t}</button>
+    <div
+      data-craft="lead-story-focus"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <section className="surface">
+        <small>{t("排版笔记", "Type studies")}　12</small>
+        <strong
+          style={{
+            fontSize: [4.3, 6, 7.3][n] + "cqw",
+            lineHeight: 1.17,
+            letterSpacing: "-.045em",
+            fontWeight: [500, 600, 700][n],
+            transition: "font-size var(--move)",
+          }}
+        >
+          {rows[0]}
+        </strong>
+        <p className="quiet">{rows[1]}</p>
+      </section>
+      <div
+        className="choose"
+        role="group"
+        aria-label={t("修改标题的层级", "Change headline priority")}
+        style={
+          { "--count": options.length, "--index": n } as React.CSSProperties
+        }
+      >
+        <i aria-hidden />
+        {options.map((v, i) => (
+          <button
+            type="button"
+            key={v}
+            aria-pressed={n === i}
+            onClick={() => setN(i)}
+          >
+            {v}
+          </button>
         ))}
       </div>
     </div>

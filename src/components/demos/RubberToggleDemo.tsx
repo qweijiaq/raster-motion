@@ -17,7 +17,9 @@ export function RubberToggleDemo({
   reducedMotion?: boolean;
 }) {
   const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(120, Math.round(duration / speedScale));
 
   const [on, setOn] = useState(false);
   const [pressed, setPressed] = useState(false);
@@ -35,26 +37,31 @@ export function RubberToggleDemo({
 
   const trans =
     dragP !== null
-      ? "width 140ms cubic-bezier(.22,1,.36,1)"
-      : `transform ${ms}ms cubic-bezier(.34,1.28,.64,1), width ${Math.round(ms * 0.65)}ms cubic-bezier(.22,1,.36,1), background-color ${Math.round(ms * 0.8)}ms ease`;
+      ? "width 140ms var(--settle)"
+      : `transform ${ms}ms cubic-bezier(.34,1.28,.64,1), width ${Math.round(ms * 0.65)}ms var(--settle), background-color ${Math.round(ms * 0.8)}ms ease`;
 
   return (
-    <div className="rm-rt" data-dark={dark}>
+    <div
+      className="rm-rt"
+      data-craft="rubber-toggle"
+      data-still={reducedMotion}
+      data-dark={dark}
+    >
       <style>{`
         .rm-rt{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.2cqw;padding:5cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
         .rm-rt[data-dark="true"],[data-theme="dark"] .rm-rt{background:#111112;color:#F4F4F5}
         .rm-rt *{box-sizing:border-box}
-        .rt-card{background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:5.4cqw 7cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);display:flex;flex-direction:column;align-items:center;gap:4cqw}
-        .rm-rt[data-dark="true"] .rt-card,[data-theme="dark"] .rm-rt .rt-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}
+        .rt-card{background:#FFFFFF;border-radius:3.6cqw;padding:5.4cqw 7cqw;box-shadow:var(--lift-shadow);display:flex;flex-direction:column;align-items:center;gap:4cqw}
+        .rm-rt[data-dark="true"] .rt-card,[data-theme="dark"] .rm-rt .rt-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:var(--lift-shadow)}
         .rt-track{appearance:none;border:0;padding:0;width:40cqw;height:23.2cqw;border-radius:99px;position:relative;cursor:pointer;touch-action:none;background:#E4E4E7;box-shadow:inset 0 .45cqw 1.2cqw rgba(0,0,0,.09);transition:background-color 260ms ease}
         .rm-rt[data-dark="true"] .rt-track,[data-theme="dark"] .rm-rt .rt-track{background:#323236;box-shadow:inset 0 .5cqw 1.4cqw rgba(0,0,0,.4)}
         .rt-track[aria-checked="true"]{background:#18181B}
         .rm-rt[data-dark="true"] .rt-track[aria-checked="true"],[data-theme="dark"] .rm-rt .rt-track[aria-checked="true"]{background:#E0311F}
         .rt-knob{position:absolute;top:2.6cqw;left:0;height:18cqw;border-radius:99px;background:#FFFFFF;box-shadow:0 1.2cqw 2.4cqw -0.4cqw rgba(0,0,0,.22),0 .25cqw .6cqw rgba(0,0,0,.08);pointer-events:none;display:grid;place-items:center}
-        .rt-dot{width:2.2cqw;height:2.2cqw;border-radius:50%;background:#E0311F;transition:opacity 200ms ease,transform 260ms cubic-bezier(.22,1,.36,1)}
-        .rt-meta{width:40cqw;display:flex;align-items:center;justify-content:space-between;font-size:2.4cqw;letter-spacing:.02em}
+        .rt-dot{width:2.2cqw;height:2.2cqw;border-radius:50%;background:#E0311F;transition:opacity 200ms ease,transform 260ms var(--settle)}
+        .rt-meta{width:40cqw;display:flex;align-items:center;justify-content:space-between;font-size:2.96cqw;letter-spacing:.02em}
         .rt-meta strong{font-weight:620}
-        .rt-meta span{font-weight:520;opacity:.5;text-transform:uppercase;letter-spacing:.08em;font-size:2cqw}
+        .rt-meta span{font-weight:520;opacity:.5;text-transform:uppercase;letter-spacing:.08em;font-size:2.64cqw}
         @media(prefers-reduced-motion:reduce){.rm-rt *{transition:none!important}}
       `}</style>
 
@@ -66,7 +73,9 @@ export function RubberToggleDemo({
           aria-label={lang === "zh" ? "橡皮筋开关" : "Rubber toggle"}
           className="rt-track"
           onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId);
+            if (e.button !== 0 || (!e.isPrimary && e.isTrusted)) return;
+            if (e.isTrusted && e.currentTarget.isConnected)
+              e.currentTarget.setPointerCapture(e.pointerId);
             startRef.current = { x: e.clientX, was: on };
             setPressed(true);
           }}
@@ -74,7 +83,10 @@ export function RubberToggleDemo({
             const s = startRef.current;
             if (!s) return;
             const dx = e.clientX - s.x;
-            const span = Math.max(40, (e.currentTarget.offsetWidth * travel) / trackW);
+            const span = Math.max(
+              40,
+              (e.currentTarget.offsetWidth * travel) / trackW,
+            );
             if (Math.abs(dx) > 3) {
               const base = s.was ? 1 : 0;
               setDragP(Math.max(0, Math.min(1, base + dx / span)));
@@ -120,7 +132,15 @@ export function RubberToggleDemo({
 
         <div className="rt-meta">
           <strong>{lang === "zh" ? "触感静音" : "Haptic Mute"}</strong>
-          <span aria-live="polite">{on ? (lang === "zh" ? "开启" : "ON") : lang === "zh" ? "关闭" : "OFF"}</span>
+          <span aria-live="polite">
+            {on
+              ? lang === "zh"
+                ? "开启"
+                : "ON"
+              : lang === "zh"
+                ? "关闭"
+                : "OFF"}
+          </span>
         </div>
       </div>
     </div>

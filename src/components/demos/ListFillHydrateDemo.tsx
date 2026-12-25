@@ -4,38 +4,79 @@ import React, { useState } from "react";
 export function ListFillHydrateDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 360,
-  stagger = 28,
+  duration = 370,
+  speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
-  stagger?: number;
+  speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(true);
-  const [idx, setIdx] = useState(0);
-  const zh = lang === "zh";
-  const pVal = stagger;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+  const on = n === 1;
+  const rows = [
+    t("01　基线网格", "Baseline grid"),
+    t("02　色彩与层次", "Color and hierarchy"),
+    t("03　动效曲线", "Easing"),
+  ];
   return (
-    <div className="rm-craft155" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft155{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft155[data-dark="true"],[data-theme="dark"] .rm-craft155{background:#111112;color:#F4F4F5}.rm-craft155 *{box-sizing:border-box}.rm-craft155-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft155[data-dark="true"] .rm-craft155-card,[data-theme="dark"] .rm-craft155 .rm-craft155-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft155-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft155-btn:active{transform:scale(.94)}.rm-craft155-on{background:#18181B;color:#FFFFFF}.rm-craft155[data-dark="true"] .rm-craft155-on,[data-theme="dark"] .rm-craft155 .rm-craft155-on{background:#E0311F;color:#FFFFFF}.rm-craft155-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft155 *{transition:none!important;animation:none!important}}.rm-craft155-head{display:flex;justify-content:space-between;align-items:center;gap:2cqw}.rm-craft155-head strong{font-size:2.7cqw;font-weight:650}.rm-craft155-fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--ms) cubic-bezier(.22,1,.36,1)}.rm-craft155-card[data-o="true"] .rm-craft155-fold{grid-template-rows:1fr}.rm-craft155-inner{overflow:hidden}.rm-craft155-rows{padding-top:2.2cqw;display:flex;flex-direction:column;gap:1.2cqw}.rm-craft155-row{padding:1.3cqw 2cqw;border-radius:1.8cqw;background:rgba(128,128,128,.08);font-size:2.1cqw;display:flex;justify-content:space-between;transition:opacity var(--ms) ease,transform var(--ms) cubic-bezier(.22,1,.36,1)}.rm-craft155-card[data-o="false"] .rm-craft155-row{opacity:0;transform:translateY(6px)}`}</style>
-      <div className="rm-craft155-card" data-o={on}>
-        <div className="rm-craft155-head">
-          <strong>{zh ? "目录补齐" : "Hydrated Rows"}</strong>
-          <button type="button" className={`rm-craft155-btn ${on ? "rm-craft155-red" : ""}`} onClick={() => setOn(v => !v)}>{on ? (zh ? "重置占位" : "Reset") : (zh ? "载入条目" : "Load Rows")}</button>
-        </div>
-        <div className="rm-craft155-fold"><div className="rm-craft155-inner"><div className="rm-craft155-rows">
-          {(zh ? ["瑞士网格 · 01","弹簧曲线 · 02","等宽排版 · 03"] : ["Swiss Grid · 01","Spring Curve · 02","Tabular Type · 03"]).map((r, i) => (
-            <div key={r} className="rm-craft155-row" style={{ transitionDelay: on ? `${i * Math.min(40, pVal)}ms` : "0ms" }}><span>{r}</span><span style={{ opacity: .45 }}>0{i + 1}</span></div>
+    <div
+      data-craft="list-fill-hydrate"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <style>
+        {
+          '[data-craft="list-fill-hydrate"] .line{padding-block:1.65cqw;color:var(--sub);transition:opacity var(--move),transform var(--move)}[data-craft="list-fill-hydrate"] .line{position:relative}[data-craft="list-fill-hydrate"] .line:before{content:"";position:absolute;top:42%;height:1.6cqw;width:55%;background:var(--tone);border-radius:1cqw;transition:opacity var(--move);transition-delay:inherit}[data-craft="list-fill-hydrate"][data-state="1"] .line:before{opacity:0}[data-craft="list-fill-hydrate"] .line:nth-child(2):before{width:80%}'
+        }
+      </style>
+      <section className="surface">
+        <button
+          type="button"
+          aria-label={t("让目录填进占位行", "Fill the table of contents")}
+          aria-expanded={on}
+          className="row"
+          style={{ background: "transparent", padding: 0 }}
+          onClick={() => setN(1 - n)}
+        >
+          <strong>{t("目录", "Contents")}</strong>
+          <span className="accent" style={{ fontSize: "4.8cqw" }}>
+            {on ? "↺" : "→"}
+          </span>
+        </button>
+        <div>
+          {rows.map((v, i) => (
+            <div
+              key={i}
+              style={{ transitionDelay: i * ms * 0.18 + "ms" }}
+              className="line"
+            >
+              <span
+                style={{
+                  opacity: n,
+                  transition: "opacity var(--move)",
+                  transitionDelay: "inherit",
+                }}
+              >
+                {v}
+              </span>
+            </div>
           ))}
-        </div></div></div>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

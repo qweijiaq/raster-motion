@@ -1,0 +1,129 @@
+/* Working surfaces shared by studies 290–339. */
+[data-wave="3"] {
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 4/3;
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4cqw;
+  background: #f4f4f5;
+  color: var(--ink);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC",
+    sans-serif;
+  --beat: var(--tempo);
+  --surface: #e6e6e9;
+  --accent: #dc371f;
+  --relief: inset 0 0.5cqw 0.8cqw #0001, inset 0 0.14cqw 0.22cqw #0002;
+  --snap: cubic-bezier(0.25, 0.84, 0.32, 1.18);
+  user-select: none;
+  -webkit-user-select: none;
+}
+[data-theme="dark"] [data-wave="3"],
+[data-wave="3"][data-dark="true"] {
+  background: #111112;
+  --surface: #343438;
+  --accent: #ff614a;
+}
+[data-wave="3"] * {
+  box-sizing: border-box;
+}
+[data-wave="3"] :where(button) {
+  appearance: none;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+[data-wave="3"] :where(button, span) {
+  line-height: 1.28;
+}
+[data-wave="3"] .bare {
+  border: 0;
+  color: inherit;
+  padding: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+[data-wave="3"] .plate {
+  border-radius: 3cqw;
+  background: var(--paper);
+  box-shadow: var(--lift-shadow);
+}
+[data-wave="3"] .readout {
+  font-size: 4cqw;
+  line-height: 1.3;
+  font-weight: 630;
+  letter-spacing: -0.02em;
+}
+[data-wave="3"] .engraved {
+  font-size: 2.94cqw;
+  color: var(--sub);
+  letter-spacing: 0.025em;
+  font-weight: 530;
+  line-height: 1.35;
+}
+[data-wave="3"] .wave-key {
+  background: var(--paper);
+  min-height: 9.4cqw;
+  min-width: 10cqw;
+  white-space: nowrap;
+  padding-inline: 3.25cqw;
+  font-size: 3.16cqw;
+}
+[data-wave="3"] .wave-key.primary:enabled,
+[data-wave="3"] .wave-key[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+[data-wave="3"] .wave-row {
+  gap: 1.4cqw;
+}
+[data-wave="3"] .wave-key:disabled {
+  background: var(--surface);
+}
+[data-wave="3"] .wave-row > output {
+  min-width: 18cqw;
+  text-align: center;
+}
+[data-wave="3"] .metal {
+  background: linear-gradient(150deg, #fdfdfd, #d4d4d8);
+  box-shadow:
+    0 0.8cqw 1.4cqw #0002,
+    inset 0 0.25cqw 0.38cqw #fff,
+    inset 0 -0.42cqw 0.6cqw #0002;
+}
+[data-wave="3"] :is(button, [role="slider"], [tabindex]):focus-visible {
+  outline: 0;
+  text-decoration: none;
+  box-shadow: 0 0 0 0.85cqw color-mix(in srgb, var(--ink) 60%, transparent);
+}
+[data-wave="3"] button:disabled {
+  transform: none;
+  filter: none;
+}
+[data-wave="3"] svg {
+  display: block;
+}
+[data-wave="3"] .wave-hint {
+  font-size: 3.05cqw;
+}
+[data-wave="3"] [data-region]:not([role="slider"]) {
+  cursor: grab;
+}
+[data-wave="3"] [data-region][data-grab] {
+  cursor: grabbing;
+}
+@media (forced-colors: active) {
+  [data-wave="3"] :focus-visible {
+    outline: 2px solid Highlight !important;
+  }
+}

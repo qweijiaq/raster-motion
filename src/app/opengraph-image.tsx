@@ -81,7 +81,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.35,
             }}
           >
-            209 Interactive Motion Studies · 6 Deep-Dive Issues · Copy Code &amp;
+            359 Interactive Motion Studies · 10 Deep-Dive Issues · Copy Code &amp;
             AI Prompts
           </div>
         </div>

@@ -1,18 +1,79 @@
 "use client";
 import React, { useState } from "react";
-export function DetentGearWheelDemo({ lang="zh", duration=320, angle=45, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; angle?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [step, setStep] = useState(2);
-  const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
-  return (<div className="rm-dgw" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-dgw{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;user-select:none;font-family:-apple-system,sans-serif;font-variant-numeric:tabular-nums}[data-theme="dark"] .rm-dgw{background:#111112;color:#F4F4F5}.dgw-btn{appearance:none;border:0;background:#18181B;color:#fff;font:inherit;font-size:2cqw;font-weight:640;padding:.9cqw 2.4cqw;border-radius:99px;cursor:pointer}[data-theme="dark"] .dgw-btn{background:#F4F4F5;color:#18181B}`}</style>
-    <svg viewBox="0 0 120 120" width="38%" style={{ cursor:"pointer" }} onClick={() => setStep(s=>s+1)}>
-      <g style={{ transformOrigin:"60px 60px", transform:`rotate(${step * angle}deg)`, transition:"transform var(--ms) cubic-bezier(.34,1.5,.64,1)" }}>
-        <circle cx="60" cy="60" r="36" fill="#18181B" />
-        {[0,45,90,135,180,225,270,315].map(a => <rect key={a} x="55" y="12" width="10" height="16" rx="3" fill="#18181B" transform={`rotate(${a} 60 60)`} />)}
-        <circle cx="60" cy="36" r="5" fill="#E0311F" />
-        <circle cx="60" cy="60" r="14" fill="#F4F4F5" />
-      </g>
-    </svg>
-    <button type="button" className="dgw-btn" onClick={() => setStep(s=>s+1)}>{lang==="zh"?`步进 ${step * angle}° →`:`Step ${step * angle}° →`}</button>
-  </div>);
+import { usePull } from "./wave-input";
+export function DetentGearWheelDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  angle = 45,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  angle?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [pos, set] = useState(2);
+  const count = Math.round(360 / angle),
+    notch = 360 / count;
+  const jog = usePull(
+    (x) =>
+      set((s) => s + Math.sign(x) * Math.max(1, Math.round(Math.abs(x) / 7))),
+    () => set((s) => s + 1),
+  );
+  const shown = ((pos % count) + count) % count;
+  return (
+    <div
+      data-craft="detent-gear-wheel"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.toothwheel{width:44cqw;height:44cqw;position:relative;display:grid;place-items:center}.toothwheel span{position:absolute;width:34cqw;height:34cqw;background:var(--ink);border-radius:50%;transition:transform var(--tempo) var(--snap)}.toothwheel i{position:absolute;left:calc(50% - 2.5cqw);top:-4cqw;transform-origin:50% 21cqw;width:5cqw;height:7cqw;border-radius:.9cqw;background:var(--ink)}.toothwheel i:first-child{background:var(--accent)}.toothwheel b{position:relative;background:var(--paper);color:var(--ink);width:19cqw;height:19cqw;border-radius:50%;font-size:4.5cqw;display:grid;place-items:center}`}</style>
+
+      <button
+        className="toothwheel"
+        type="button"
+        {...jog.handlers}
+        aria-label={cn ? "棘轮" : "Ratchet"}
+        role="spinbutton"
+        aria-valuenow={shown}
+        aria-valuemin={0}
+        aria-valuemax={count - 1}
+        onKeyDown={(e) => {
+          if (e.key.startsWith("Arrow")) {
+            e.preventDefault();
+            set(pos + (/Left|Down/.test(e.key) ? -1 : 1));
+          }
+        }}
+      >
+        <span style={{ transform: `rotate(${pos * notch}deg)` }}>
+          {Array.from({ length: count }, (_, i) => (
+            <i key={i} style={{ transform: `rotate(${i * notch}deg)` }} />
+          ))}
+        </span>
+        <b>{Math.round(shown * notch)}°</b>
+      </button>
+      <div className="wave-row">
+        <button className="wave-key" type="button" onClick={() => set(pos - 1)}>
+          −
+        </button>
+        <output className="readout">
+          {shown + 1} / {count}
+        </output>
+        <button className="wave-key" type="button" onClick={() => set(pos + 1)}>
+          +
+        </button>
+      </div>
+    </div>
+  );
 }

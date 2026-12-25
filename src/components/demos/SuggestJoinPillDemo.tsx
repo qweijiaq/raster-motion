@@ -4,37 +4,66 @@ import React, { useState } from "react";
 export function SuggestJoinPillDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 320,
-  rise = 10,
+  duration = 420,
+  speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
-  rise?: number;
+  speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(true);
-  const [idx, setIdx] = useState(0);
-  const zh = lang === "zh";
-  const pVal = rise;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+  const on = n === 1;
+
   return (
-    <div className="rm-craft222" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft222{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft222[data-dark="true"],[data-theme="dark"] .rm-craft222{background:#111112;color:#F4F4F5}.rm-craft222 *{box-sizing:border-box}.rm-craft222-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft222[data-dark="true"] .rm-craft222-card,[data-theme="dark"] .rm-craft222 .rm-craft222-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft222-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft222-btn:active{transform:scale(.94)}.rm-craft222-on{background:#18181B;color:#FFFFFF}.rm-craft222[data-dark="true"] .rm-craft222-on,[data-theme="dark"] .rm-craft222 .rm-craft222-on{background:#E0311F;color:#FFFFFF}.rm-craft222-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft222 *{transition:none!important;animation:none!important}}.rm-craft222-top{display:flex;justify-content:space-between;align-items:center;gap:2cqw}.rm-craft222-top strong{font-size:2.8cqw;font-weight:650}.rm-craft222-top span{display:block;font-size:2cqw;opacity:.5;margin-top:.4cqw}.rm-craft222-toast{padding:1.4cqw 3cqw;border-radius:99px;background:#18181B;color:#FFFFFF;font-size:2.1cqw;font-weight:580;display:flex;align-items:center;gap:1.4cqw;box-shadow:0 1.4cqw 3cqw -0.8cqw rgba(0,0,0,.28);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft222[data-dark="true"] .rm-craft222-toast,[data-theme="dark"] .rm-craft222 .rm-craft222-toast{background:#F4F4F5;color:#111112}.rm-craft222-toast[data-s="false"]{opacity:0;transform:translateY(10px) scale(.94);pointer-events:none}.rm-craft222-dot{width:1.4cqw;height:1.4cqw;border-radius:50%;background:#E0311F}`}</style>
-      <div className="rm-craft222-card">
-        <div className="rm-craft222-top">
-          <div>
-            <strong>{zh ? "推荐标签 · #极简" : "Suggested · #calm"}</strong>
-            <span>{on ? (zh ? "已并入主题标签" : "Added to tags") : (zh ? "点击一键加入当前组" : "Tap to accept tag")}</span>
-          </div>
-          <button type="button" className={`rm-craft222-btn ${on ? "rm-craft222-red" : "rm-craft222-on"}`} onClick={() => setOn(v => !v)}>{on ? (zh ? "撤回" : "Undo") : (zh ? "采纳建议" : "Accept")}</button>
+    <div
+      data-craft="suggest-join-pill"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <section className="surface">
+        <small>{t("主题", "Topics")}</small>
+        <div
+          style={{
+            height: "18cqw",
+            display: "flex",
+            gap: "2cqw",
+            alignItems: "start",
+          }}
+        >
+          <b className="tag" style={{ width: "15cqw" }}>
+            {t("排版", "Type")}
+          </b>
+          <b
+            className="tag"
+            style={{
+              transform: on ? "none" : "translate(-17cqw,11cqw)",
+              transition:
+                "transform var(--move),background var(--move),color var(--move)",
+              background: on ? "var(--ink)" : "var(--tone)",
+              color: on ? "var(--paper)" : "var(--sub)",
+            }}
+          >
+            {t("极简", "Calm")}
+          </b>
         </div>
-      </div>
-      <div className="rm-craft222-toast" data-s={on} aria-live="polite"><i className="rm-craft222-dot" aria-hidden /><span>{zh ? "#极简 已加入" : "#calm added"}</span></div>
+      </section>
+      <button type="button" className="action" onClick={() => setN(on ? 0 : 1)}>
+        {on ? t("撤回", "Undo") : t("加入极简", "Add Calm")}
+      </button>
     </div>
   );
 }

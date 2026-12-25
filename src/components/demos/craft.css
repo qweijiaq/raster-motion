@@ -1,0 +1,347 @@
+/* Every control retains its local typography and pointer geometry. */
+[data-craft] {
+  --paper: #fff;
+  --tone: #f1f1f3;
+  --ink: #1a1a1d;
+  --sub: #626267;
+  --signal-ink: #bc2e19;
+  --lift-shadow:
+    0 0.35cqw 0.75cqw -0.18cqw #14141a0a, 0 2.4cqw 5cqw -1.8cqw #17171e20;
+  --settle: cubic-bezier(0.2, 0.82, 0.24, 1);
+  --press: cubic-bezier(0.25, 0.9, 0.3, 1.18);
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1.4;
+  text-size-adjust: 100%;
+  isolation: isolate;
+}
+[data-theme="dark"] [data-craft],
+[data-craft][data-dark="true"] {
+  --paper: #212124;
+  --tone: #303033;
+  --ink: #f6f6f6;
+  --sub: #b5b5ba;
+  --signal-ink: #ff826e;
+  --lift-shadow: 0 0.35cqw 0.75cqw #0001, 0 2.4cqw 5cqw -1.8cqw #0009;
+}
+[data-craft] :where(button, [role="slider"], [tabindex="0"]) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-craft] button {
+  margin: 0;
+}
+[data-craft] button:enabled:active {
+  scale: 0.966;
+}
+[data-craft] button:disabled {
+  cursor: default;
+  color: var(--sub);
+  background: var(--tone);
+  box-shadow: none;
+  opacity: 0.62;
+}
+[data-craft][data-craft]
+  :is(button, [tabindex], [role="slider"], input, textarea):focus-visible {
+  outline: none;
+  background-image: linear-gradient(
+    color-mix(in srgb, currentColor 12%, transparent) 0 100%
+  );
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+[data-craft][data-craft] :is(button, [tabindex]):focus-visible svg {
+  scale: 1.15;
+}
+[data-craft] :where(button, input, textarea) {
+  font-variant-numeric: tabular-nums;
+}
+[data-craft] :where(input, textarea) {
+  user-select: text;
+  -webkit-user-select: text;
+  appearance: none;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  min-width: 0;
+  outline: none;
+}
+[data-craft] :is([inert], [aria-hidden="true"][role="dialog"]) {
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-craft] button:enabled:hover {
+    filter: brightness(0.96);
+  }
+}
+@media (forced-colors: active) {
+  [data-craft] :focus-visible {
+    outline: 2px solid Highlight !important;
+  }
+}
+[data-craft][data-still="true"] *,
+[data-craft][data-still="true"] *::before,
+[data-craft][data-still="true"] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-craft] *,
+  [data-craft] *::before,
+  [data-craft] *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* Extended studies */
+[data-sample] {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: #f4f4f5;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4.8cqw;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC",
+    sans-serif;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+  user-select: none;
+  -webkit-user-select: none;
+  --move: var(--ms) var(--settle);
+}
+[data-sample][data-dark="true"],
+[data-theme="dark"] [data-sample] {
+  background: #111112;
+}
+[data-sample] * {
+  box-sizing: border-box;
+}
+[data-sample] :where(section, article, div, p, button, span) {
+  font-size: 3.25cqw;
+  line-height: 1.46;
+}
+[data-sample] :is(section, p, h3) {
+  margin: 0;
+}
+[data-sample] :where(section) {
+  width: 66cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 3cqw;
+}
+[data-sample] :where(.surface) {
+  background: var(--paper);
+  box-shadow: var(--lift-shadow);
+  border-radius: 3.5cqw;
+  padding: 4.4cqw;
+}
+[data-sample] :where(.row) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+[data-sample] :where(.stack) {
+  display: flex;
+  flex-direction: column;
+  gap: 2cqw;
+}
+[data-sample] :where(.quiet, small) {
+  font-size: 2.88cqw;
+  color: var(--sub);
+}
+[data-sample] :where(.digits) {
+  font-size: 9cqw;
+  font-weight: 550;
+  letter-spacing: -0.062em;
+  line-height: 1.1;
+}
+[data-sample] :where(b, strong, h3) {
+  font-weight: 600;
+}
+[data-sample] button {
+  appearance: none;
+  border: 0;
+  background: var(--tone);
+  color: var(--ink);
+  font:
+    600 3.02cqw/1.36 -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    Arial,
+    "PingFang SC",
+    sans-serif;
+  padding: 1.85cqw 3.55cqw;
+  border-radius: 2cqw;
+  min-height: 8.1cqw;
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    scale 0.16s var(--press),
+    transform var(--move);
+}
+[data-sample] button.action:enabled {
+  background: var(--ink);
+  color: var(--paper);
+  padding-inline: 4.4cqw;
+  border-radius: 2.45cqw;
+}
+[data-sample] button.link {
+  color: var(--signal-ink);
+  background: transparent;
+  padding-inline: 1cqw;
+}
+[data-sample] .choose {
+  width: 66cqw;
+  position: relative;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 3cqw;
+  padding: 1cqw;
+  display: flex;
+}
+[data-sample] .choose button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  color: var(--sub);
+  padding: 1.6cqw 0.7cqw;
+  background: transparent;
+  font-size: 3cqw;
+}
+[data-sample] .choose button[aria-pressed="true"] {
+  color: var(--ink);
+}
+[data-sample] .choose i {
+  position: absolute;
+  inset: 1cqw auto 1cqw 1cqw;
+  width: calc((100% - 2cqw) / var(--count));
+  transform: translateX(calc(var(--index) * 100%));
+  background: var(--paper);
+  border-radius: 2.1cqw;
+  box-shadow: 0 0.42cqw 1cqw #0001;
+  transition: transform var(--move);
+}
+[data-sample] .track {
+  height: 1.55cqw;
+  border-radius: 2cqw;
+  background: var(--tone);
+  overflow: hidden;
+}
+[data-sample] .track i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  border-radius: inherit;
+  transform-origin: left;
+  transition: transform var(--move);
+}
+[data-sample] .appear {
+  animation: craft-appear var(--move) both;
+}
+@keyframes craft-appear {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 1.7cqw);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+[data-sample] .fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--move),
+    opacity calc(0.7 * var(--ms)) ease;
+}
+[data-sample] .fold[data-show="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+[data-sample] .fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+/* A zero-height overflow clip can reset the caret on the first keystroke
+   in Chromium. Keep the editing surface measurable while it unfolds. */
+[data-sample] .fold > div:has(input) {
+  min-height: 1px;
+}
+[data-sample] .fold > div > div {
+  padding-block: 1.35cqw;
+}
+[data-sample] .float {
+  position: absolute;
+  transition:
+    transform var(--move),
+    opacity var(--move);
+}
+[data-sample] .accent {
+  color: var(--signal-ink);
+}
+[data-sample] .center {
+  text-align: center;
+}
+[data-sample] .message {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2.2cqw;
+  padding: 2.3cqw 3.4cqw;
+}
+[data-sample] .reader {
+  font-size: 3.72cqw;
+  line-height: 1.72;
+  letter-spacing: 0;
+  user-select: text;
+  -webkit-user-select: text;
+}
+[data-sample] input {
+  border-radius: 1.5cqw;
+  padding: 1.5cqw 2cqw;
+  background: var(--tone);
+  font-size: 3.5cqw;
+  width: 100%;
+  color: var(--ink);
+}
+[data-sample] .bars {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.8cqw;
+  height: 16cqw;
+}
+[data-sample] .bars i {
+  flex: 1;
+  height: 100%;
+  border-radius: 0.65cqw;
+  background: var(--ink);
+  transform-origin: center bottom;
+  transition:
+    transform var(--move),
+    background var(--move);
+}
+[data-sample] .bars i:last-child {
+  background: #e0311f;
+}
+[data-sample] .tag {
+  background: var(--tone);
+  border-radius: 1.5cqw;
+  padding: 0.9cqw 1.6cqw;
+  font-size: 2.95cqw;
+  display: inline-flex;
+  align-items: center;
+}

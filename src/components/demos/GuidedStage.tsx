@@ -368,7 +368,11 @@ function Live({ control, variant = "design", ...demo }: Props) {
       if (region) {
         region.removeAttribute("data-tour-drag");
         region.dispatchEvent(
-          new PointerEvent("lostpointercapture", { bubbles: true }),
+          new PointerEvent("pointercancel", {
+            bubbles: true,
+            pointerType: "mouse",
+            pointerId: 1,
+          }),
         );
       }
       serial.current++;

@@ -17,7 +17,9 @@ export function PrismDimmerDemo({
   reducedMotion?: boolean;
 }) {
   const warm = sceneId === "warm";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(120, Math.round(duration / speedScale));
 
   const [level, setLevel] = useState(66); // 0..100
   const [stretch, setStretch] = useState(0); // negative = pull down past 0, positive = pull up past 100
@@ -37,6 +39,8 @@ export function PrismDimmerDemo({
   return (
     <div
       className="rm-pd"
+      data-craft="prism-dimmer"
+      data-still={reducedMotion}
       data-warm={warm}
       style={{ "--pd-ms": ms + "ms" } as React.CSSProperties}
     >
@@ -53,9 +57,9 @@ export function PrismDimmerDemo({
         .rm-pd[data-warm="true"] .pd-sun,[data-theme="dark"] .rm-pd .pd-sun{color:#F4F4F5}
         .pd-side{display:flex;flex-direction:column;gap:2.6cqw;min-width:22cqw}
         .pd-val{font-size:10.5cqw;font-weight:650;letter-spacing:-.05em;line-height:.95}
-        .pd-val span{font-size:4.2cqw;font-weight:500;color:#8E8E93;margin-left:.6cqw}
+        .pd-val span{font-size:4.2cqw;font-weight:500;color:var(--sub);margin-left:.6cqw}
         .pd-stops{display:flex;gap:1.4cqw}
-        .pd-stops button{appearance:none;border:0;background:rgba(128,128,128,.14);color:inherit;font:inherit;font-size:2.1cqw;font-weight:560;padding:.75cqw 1.9cqw;border-radius:99px;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,transform 150ms cubic-bezier(.22,1,.36,1)}
+        .pd-stops button{appearance:none;border:0;background:rgba(128,128,128,.14);color:inherit;font:inherit;font-size:2.72cqw;font-weight:560;padding:1.48cqw 1.9cqw;border-radius:99px;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,transform 150ms var(--settle)}
         .pd-stops button[aria-pressed="true"]{background:#18181B;color:#FFFFFF}
         .rm-pd[data-warm="true"] .pd-stops button[aria-pressed="true"],[data-theme="dark"] .rm-pd .pd-stops button[aria-pressed="true"]{background:#F4F4F5;color:#111112}
         .pd-stops button:active{transform:scale(.93)}
@@ -84,7 +88,9 @@ export function PrismDimmerDemo({
               : `transform ${ms}ms cubic-bezier(.34,1.45,.64,1)`,
           }}
           onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId);
+            if (e.button !== 0 || (!e.isPrimary && e.isTrusted)) return;
+            if (e.isTrusted && e.currentTarget.isConnected)
+              e.currentTarget.setPointerCapture(e.pointerId);
             startRef.current = { y: e.clientY, level };
             setDragging(true);
           }}
@@ -95,10 +101,12 @@ export function PrismDimmerDemo({
             const raw = s.level + ((s.y - e.clientY) / h) * 100;
             if (raw > 100) {
               setLevel(100);
-              setStretch(Math.min(maxElastic, ((raw - 100) / 140) * maxElastic));
+              setStretch(
+                Math.min(maxElastic, ((raw - 100) / 140) * maxElastic),
+              );
             } else if (raw < 0) {
               setLevel(0);
-              setStretch(-Math.min(maxElastic, ((-raw) / 140) * maxElastic));
+              setStretch(-Math.min(maxElastic, (-raw / 140) * maxElastic));
             } else {
               setLevel(raw);
               setStretch(0);
@@ -129,9 +137,7 @@ export function PrismDimmerDemo({
             style={{
               height: `${level.toFixed(2)}%`,
               background: fillColor,
-              transition: dragging
-                ? "none"
-                : `height ${ms}ms cubic-bezier(.22,1,.36,1)`,
+              transition: dragging ? "none" : `height ${ms}ms var(--settle)`,
             }}
           />
           <svg
@@ -146,7 +152,7 @@ export function PrismDimmerDemo({
               transform: `translateX(-50%) scale(${(0.86 + (level / 100) * 0.2).toFixed(3)}) rotate(${(level * 0.6).toFixed(1)}deg)`,
               transition: dragging
                 ? "color 150ms ease"
-                : `transform ${ms}ms cubic-bezier(.22,1,.36,1), color 150ms ease`,
+                : `transform ${ms}ms var(--settle), color 150ms ease`,
             }}
             aria-hidden
           >

@@ -1,12 +1,58 @@
 "use client";
 import React, { useState } from "react";
-export function TrafficSignalCycleDemo({ lang="zh", duration=280, blur=18, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; blur?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [i, setI] = useState(2);
-  const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
-  const COLS = ["#E0311F","#F59E0B","#16A34A"];
-  return (<div className="rm-tsc" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-tsc{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6cqw;user-select:none;font-family:-apple-system,sans-serif}[data-theme="dark"] .rm-tsc{background:#111112;color:#F4F4F5}.tsc-box{background:#18181B;padding:2.8cqw;border-radius:4cqw;display:flex;flex-direction:column;gap:2.2cqw;box-shadow:0 2cqw 4cqw rgba(0,0,0,.22)}.tsc-lamp{appearance:none;border:0;width:10cqw;height:10cqw;border-radius:50%;cursor:pointer;transition:background-color var(--ms) ease,box-shadow var(--ms) ease}`}</style>
-    <div className="tsc-box">{COLS.map((c,idx) => <button key={c} type="button" className="tsc-lamp" style={{ background: i===idx?c:"#27272A", boxShadow: i===idx?`0 0 ${blur}px ${c}`:"none" }} onClick={() => setI(idx)} aria-label={`Light ${idx}`} />)}</div>
-    <div style={{ fontSize:"2cqw", color:"#8E8E93", fontWeight:600 }}>{lang==="zh"?["停止","准备","通行"][i]:["STOP","READY","GO"][i]}</div>
-  </div>);
+export function TrafficSignalCycleDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 360,
+  blur = 18,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  blur?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [signal, set] = useState(2);
+  const labels = cn ? ["停止", "注意", "通行"] : ["Stop", "Caution", "Go"];
+  return (
+    <div
+      data-craft="traffic-signal-cycle"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.lampbank{border-radius:3.8cqw;background:#1e1e21;padding:2cqw 3cqw;box-shadow:var(--lift-shadow)}.lampbank button{display:grid;place-items:center;width:13cqw;height:15cqw;border-radius:50%}.lampbank i{width:12cqw;height:12cqw;background:#353537;box-shadow:inset 0 1cqw 2cqw #0003;border-radius:50%;transition:background-color var(--tempo),box-shadow var(--tempo)}.lampbank [aria-pressed=true] i{background:var(--lamp);box-shadow:0 0 var(--glow) color-mix(in srgb,var(--lamp) 54%,transparent),inset 0 .55cqw .8cqw #fff3}`}</style>
+
+      <div className="lampbank">
+        {["#f0472d", "#ffb730", "#31bd75"].map((c, i) => (
+          <button
+            key={c}
+            type="button"
+            aria-label={labels[i]}
+            aria-pressed={signal === i}
+            onClick={() => set(i)}
+            style={
+              { "--lamp": c, "--glow": blur / 4 + "cqw" } as React.CSSProperties
+            }
+          >
+            <i />
+          </button>
+        ))}
+      </div>
+      <output className="readout" aria-live="polite">
+        <span key={signal} className="wave-step">
+          {labels[signal]}
+        </span>
+      </output>
+    </div>
+  );
 }

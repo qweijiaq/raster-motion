@@ -1,12 +1,91 @@
 "use client";
 import React, { useState } from "react";
-export function CarouselDotMorphDemo({ lang="zh", duration=320, width=16, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; width?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [i, setI] = useState(1);
-  const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
-  return (<div className="rm-cdm" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-cdm{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.6cqw;user-select:none;font-family:-apple-system,sans-serif}[data-theme="dark"] .rm-cdm{background:#111112;color:#F4F4F5}.cdm-card{width:62cqw;height:28cqw;border-radius:2.8cqw;background:${["#18181B","#E0311F","#1D4ED8","#16A34A"][i]};color:#fff;display:grid;place-items:center;font-size:6cqw;font-weight:760;transition:background-color var(--ms) ease;box-shadow:0 2cqw 3.8cqw rgba(0,0,0,.15)}.cdm-dots{display:flex;gap:1.8cqw;align-items:center}.cdm-d{appearance:none;border:0;height:3cqw;border-radius:99px;background:rgba(128,128,128,.35);cursor:pointer;transition:width var(--ms) cubic-bezier(.34,1.4,.64,1),background-color 200ms ease}`}</style>
-    <div className="cdm-card" onClick={() => setI(v=>(v+1)%4)}>0{i+1}</div>
-    <div className="cdm-dots">{[0,1,2,3].map(k => <button key={k} type="button" className="cdm-d" style={{ width: k===i ? width*0.7+"cqw" : "3cqw", background: k===i?"#E0311F":undefined }} onClick={() => setI(k)} aria-label={`Slide ${k+1}`} />)}</div>
-    {void lang}
-  </div>);
+import { usePull } from "./wave-input";
+export function CarouselDotMorphDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  width = 16,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  width?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [idx, set] = useState(0);
+  const [direction, dir] = useState(1);
+  const words = cn
+    ? ["圆", "方", "角", "弧"]
+    : ["Circle", "Square", "Angle", "Arc"];
+  function go(by: number) {
+    dir(Math.sign(by));
+    set((i) => (i + by + 4) % 4);
+  }
+  const swipe = usePull(
+    (dx) => {
+      if (Math.abs(dx) > 5) go(dx < 0 ? 1 : -1);
+    },
+    () => go(1),
+  );
+  return (
+    <div
+      data-craft="carousel-dot-morph"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.shapeview{width:62cqw;height:36cqw;display:grid;place-items:center;overflow:hidden}.shapeview span{display:grid;justify-items:center;gap:2.5cqw;font-size:3.4cqw;font-weight:580;animation:show-shape var(--tempo) var(--settle)}.shapeview i{width:14cqw;height:14cqw;background:var(--accent);border-radius:50%}.shapeview span[data-idx="1"] i{border-radius:.6cqw;background:var(--ink)}.shapeview span[data-idx="2"] i{border-radius:0;clip-path:polygon(50% 0%,100% 100%,0% 100%)}.shapeview span[data-idx="3"] i{border-radius:100% 0 0;background:var(--ink)}.shapeindex{display:flex}.shapeindex button{height:10cqw;display:grid;place-items:center;transition:width var(--tempo) var(--settle)}.shapeindex i{width:3cqw;height:3cqw;background:#96969b;border-radius:3cqw}.shapeindex [aria-pressed=true] i{width:80%;background:var(--accent)}@keyframes show-shape{from{opacity:.2;transform:translateX(var(--shift))}}`}</style>
+
+      <button
+        type="button"
+        aria-label={cn ? "切换图形" : "Change shape"}
+        className="plate shapeview"
+        {...swipe.handlers}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            go(e.key === "ArrowRight" ? 1 : -1);
+          }
+        }}
+      >
+        <span
+          key={idx}
+          data-idx={idx}
+          style={
+            {
+              "--shift": direction * 34 + "cqw",
+              translate: swipe.delta.x * 0.4 + "px 0",
+            } as React.CSSProperties
+          }
+        >
+          <i />
+          {words[idx]}
+        </span>
+      </button>
+      <div className="shapeindex">
+        {words.map((s, i) => (
+          <button
+            type="button"
+            aria-label={s}
+            key={s}
+            aria-pressed={idx === i}
+            onClick={() => go(i - idx)}
+            style={{ width: (idx === i ? width + 6 : 9) + "cqw" }}
+          >
+            <i />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }

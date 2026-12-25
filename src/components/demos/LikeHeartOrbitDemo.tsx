@@ -1,11 +1,62 @@
 "use client";
 import React, { useState } from "react";
-export function LikeHeartOrbitDemo({ lang="zh", duration=380, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; overshoot?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [on, setOn] = useState(true);
-  const ms = reducedMotion ? 0 : Math.max(90, Math.round(duration / speedScale));
-  return (<div className="rm-lho" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-lho{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw;user-select:none;font-family:-apple-system,sans-serif}[data-theme="dark"] .rm-lho{background:#111112;color:#F4F4F5}.lho-wrap{position:relative;width:28cqw;height:28cqw;display:grid;place-items:center}.lho-btn{appearance:none;border:0;width:18cqw;height:18cqw;border-radius:50%;background:#fff;box-shadow:0 1.8cqw 3.4cqw rgba(0,0,0,.12);font-size:8cqw;color:${on?"#E0311F":"#A1A1AA"};cursor:pointer;z-index:2;transition:color 200ms ease,transform var(--ms) cubic-bezier(.34,1.5,.64,1)}.lho-dot{position:absolute;width:2cqw;height:2cqw;border-radius:50%;background:#E0311F;transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}`}</style>
-    <div className="lho-wrap">{[0,60,120,180,240,300].map(a => <span key={a} className="lho-dot" style={{ opacity: on?1:0, transform: `rotate(${a}deg) translateY(${on?-12:0}cqw) scale(${on?1:.3})` }} />)}<button type="button" className="lho-btn" style={{ transform: on?"scale(1.08)":"scale(1)" }} onClick={() => setOn(v=>!v)}>♥</button></div>
-    <div style={{ fontSize:"2cqw", color:"#8E8E93" }}>{on?(lang==="zh"?"已赞 · 129":"Liked · 129"):(lang==="zh"?"点击点赞":"Like")}</div>
-  </div>);
+export function LikeHeartOrbitDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  overshoot = 22,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  overshoot?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [liked, set] = useState(false);
+  return (
+    <div
+      data-craft="like-heart-orbit"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.heartkey{position:relative;width:25cqw;height:25cqw;border-radius:50%;margin-block:4cqw}.heartkey[aria-pressed=true] svg{animation:heartstamp var(--tempo) var(--snap)}.heartkey i{position:absolute;left:49%;top:46%;width:.85cqw;height:2.8cqw;border-radius:1cqw;background:var(--accent);opacity:0;animation:heartray calc(1.4 * var(--tempo)) var(--settle) both}@keyframes heartray{0%{transform:translateY(-6cqw);opacity:0}25%{opacity:1}100%{transform:translateY(-19cqw) scaleY(.3);opacity:0}}@keyframes heartstamp{0%{scale:.74}52%{scale:var(--peak)}100%{scale:1}}`}</style>
+
+      <button
+        type="button"
+        className="bare plate heartkey"
+        aria-pressed={liked}
+        aria-label={cn ? "喜欢" : "Like"}
+        onClick={() => set((v) => !v)}
+        style={{ "--peak": 1 + overshoot / 100 } as React.CSSProperties}
+      >
+        <svg viewBox="0 0 32 32" width="12cqw" aria-hidden>
+          <path
+            d="M16 28C5 21 2 16 2 11C2 3 11 0 16 8C21 0 30 3 30 11C30 16 27 21 16 28Z"
+            fill={liked ? "#da321b" : "var(--ink)"}
+          />
+        </svg>
+        {liked && (
+          <span aria-hidden>
+            {Array.from({ length: 6 }, (_, i) => (
+              <i key={i} style={{ rotate: i * 60 + "deg" }} />
+            ))}
+          </span>
+        )}
+      </button>
+      <output className="engraved">
+        {liked ? (cn ? "已喜欢" : "Liked") : cn ? "喜欢" : "Like"}　
+        {liked ? 129 : 128}
+      </output>
+    </div>
+  );
 }

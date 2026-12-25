@@ -1,5 +1,6 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import { dragAxis } from "./wave-input";
+import React, { useState } from "react";
 
 export function MetronomePendulumDemo({
   lang = "zh",
@@ -19,21 +20,25 @@ export function MetronomePendulumDemo({
   const cn = lang === "zh";
   const dark = sceneId === "night";
   const [bpm, setBpm] = useState(108);
-  const [playing, setPlaying] = useState(true);
-  const [side, setSide] = useState(1);
-
-  useEffect(() => {
-    if (!playing || reducedMotion) return;
-    const interval = Math.max(240, Math.round((60000 / bpm) / speedScale));
-    const t = window.setInterval(() => setSide((s) => -s), interval);
-    return () => window.clearInterval(t);
-  }, [bpm, playing, speedScale, reducedMotion]);
-
-  const swingMs = reducedMotion ? 0 : Math.max(180, Math.round((60000 / bpm) / speedScale));
-  void duration;
+  const [playing, setPlaying] = useState(false);
+  const swingMs = Math.round(60000 / bpm / speedScale);
+  const ratio = bpm - 60;
 
   return (
-    <div className="rm-mtp" data-dark={dark ? "true" : undefined} style={{ "--mtp-ms": swingMs + "ms" } as React.CSSProperties}>
+    <div
+      className="rm-mtp"
+      data-craft="metronome-pendulum"
+      data-wave=""
+      data-still={reducedMotion}
+      data-dark={dark ? "true" : undefined}
+      style={
+        {
+          "--mtp-ms": swingMs + "ms",
+          "--swing": angle + "deg",
+          "--beat": duration / speedScale + "ms",
+        } as React.CSSProperties
+      }
+    >
       <style>{`
         .rm-mtp{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6cqw;padding:4cqw;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
         .rm-mtp[data-dark="true"],[data-theme="dark"] .rm-mtp{background:#111112;color:#F4F4F5}
@@ -45,28 +50,59 @@ export function MetronomePendulumDemo({
         .mtp-weight{position:absolute;left:50%;width:4.4cqw;height:3cqw;margin-left:-2.2cqw;background:#E0311F;border-radius:.7cqw;box-shadow:0 .4cqw 1cqw rgba(224,49,31,.4);transition:top 180ms ease}
         .mtp-pivot{width:4cqw;height:4cqw;border-radius:50%;background:#E0311F;z-index:3;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.22)}
         .mtp-row{display:flex;align-items:center;gap:2.2cqw}
-        .mtp-btn{appearance:none;border:0;background:#18181B;color:#FFFFFF;font:inherit;font-size:2.1cqw;font-weight:620;padding:.9cqw 2.4cqw;border-radius:99px;cursor:pointer}
+        .mtp-btn{min-height:8cqw;appearance:none;border:0;background:#18181B;color:#FFFFFF;font:inherit;font-size:2.76cqw;font-weight:620;padding:.9cqw 2.4cqw;border-radius:2.35cqw;cursor:pointer}
         .rm-mtp[data-dark="true"] .mtp-btn,[data-theme="dark"] .rm-mtp .mtp-btn{background:#F4F4F5;color:#18181B}
-        .mtp-bpm{font-size:2.8cqw;font-weight:720;min-width:14cqw;text-align:center}
+        .mtp-bpm{font-size:3.15cqw;font-weight:630;min-width:14cqw;text-align:center}
         .mtp-range{width:30cqw;accent-color:#E0311F;cursor:pointer}
         @media(prefers-reduced-motion:reduce){.rm-mtp *{transition:none!important}}
-      `}</style>
-      <div className="mtp-body">
-        <div
-          className="mtp-arm"
-          style={{ transform: `rotate(${playing ? side * angle : 0}deg)` }}
-        >
-          <span className="mtp-weight" style={{ top: `${Math.round(((bpm - 60) / 100) * 62)}%` }} />
+      .mtp-body{height:37cqw;overflow:visible;clip-path:none;background:transparent!important}
+.mtp-body:before{content:"";position:absolute;inset:0;background:var(--paper);clip-path:polygon(24% 0,76% 0,100% 100%,0 100%)}
+.mtp-arm{height:29cqw;animation:mtp-swing var(--mtp-ms) cubic-bezier(.4,0,.6,1) infinite alternate paused;animation-delay:calc(var(--mtp-ms)*-.5)}
+.mtp-body[data-running=true] .mtp-arm{animation-play-state:running}
+@keyframes mtp-swing{from{transform:rotate(calc(-1 * var(--swing)))}to{transform:rotate(var(--swing))}}
+.mtp-pivot{z-index:1}.rm-mtp{gap:2.6cqw}.mtp-weight{transition:top var(--beat) var(--spring)}.mtp-bpm{font-size:4.4cqw}.mtp-btn{min-width:15cqw}
+`}</style>
+      <div className="mtp-body" data-running={playing && !reducedMotion}>
+        <div className="mtp-arm">
+          <span
+            className="mtp-weight"
+            style={{ top: `${Math.round(((bpm - 60) / 100) * 62)}%` }}
+          />
         </div>
         <span className="mtp-pivot" />
       </div>
       <div className="mtp-row">
-        <button type="button" className="mtp-btn" onClick={() => setPlaying((p) => !p)}>
-          {playing ? (cn ? "暂停" : "Pause") : cn ? "摆动" : "Start"}
+        <button
+          type="button"
+          disabled={reducedMotion}
+          aria-pressed={playing}
+          className="mtp-btn"
+          onClick={() => setPlaying((p) => !p)}
+        >
+          {reducedMotion
+            ? cn
+              ? "静止"
+              : "Still"
+            : playing
+              ? cn
+                ? "暂停"
+                : "Pause"
+              : cn
+                ? "摆动"
+                : "Start"}
         </button>
-        <div className="mtp-bpm">{bpm} <span style={{ fontSize: "1.9cqw", color: "#8E8E93" }}>BPM</span></div>
+        <div className="mtp-bpm">
+          {bpm}{" "}
+          <span style={{ fontSize: "2.64cqw", color: "#8E8E93" }}>BPM</span>
+        </div>
       </div>
-      <input type="range" className="mtp-range" min={60} max={160} value={bpm} onChange={(e) => setBpm(Number(e.target.value))} aria-label="BPM" />
+      <div
+        className="wave-scale mtp-control"
+        {...dragAxis("BPM", bpm, 60, 160, setBpm)}
+      >
+        <i style={{ width: ratio + "%" }} />
+        <b style={{ left: ratio + "%" }} />
+      </div>
     </div>
   );
 }

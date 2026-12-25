@@ -1,0 +1,162 @@
+/* The object is the control. Keep its working area generous at gallery scale. */
+[data-wave] {
+  --signal: #df371f;
+  --spring: cubic-bezier(0.25, 0.88, 0.28, 1.13);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+[data-wave] button {
+  font-family: inherit;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+[data-wave] :is([data-region], [role="slider"]) {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+[data-wave] [role="slider"] {
+  cursor: ew-resize;
+}
+[data-wave] [aria-orientation="vertical"] {
+  cursor: ns-resize;
+}
+[data-wave] [data-grab] *,
+[data-wave] [data-grab] {
+  transition: none !important;
+}
+[data-wave] button:disabled {
+  color: var(--sub);
+  background: var(--tone);
+  box-shadow: none;
+  opacity: 0.68;
+  cursor: default;
+}
+[data-wave] :is(.wave-read, .wave-unit) {
+  font-variant-numeric: tabular-nums;
+}
+[data-wave] .wave-read {
+  font-size: 6cqw;
+  font-weight: 620;
+  letter-spacing: -0.05em;
+  line-height: 1.16;
+}
+[data-wave] .wave-unit {
+  font-size: 2.85cqw;
+  font-weight: 530;
+  letter-spacing: 0;
+  color: var(--sub);
+  margin-inline-start: 1cqw;
+}
+[data-wave] .wave-hint {
+  color: var(--sub);
+  font-size: 2.9cqw;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+[data-wave] .wave-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+}
+[data-wave] .wave-key {
+  appearance: none;
+  background: var(--tone);
+  border: none;
+  min-width: 9cqw;
+  min-height: 8.6cqw;
+  color: var(--ink);
+  padding: 1.65cqw 3cqw;
+  font-size: 3cqw;
+  font-weight: 600;
+  line-height: 1.42;
+  border-radius: 2.2cqw;
+  transition:
+    color 0.18s,
+    background 0.18s,
+    scale 0.18s var(--spring);
+}
+[data-wave] .wave-key:is([aria-pressed="true"], .primary):enabled {
+  color: var(--paper);
+  background: var(--ink);
+}
+[data-wave] .wave-step {
+  display: inline-block;
+  animation: wave-step var(--beat, 0.32s) var(--settle) both;
+}
+@keyframes wave-step {
+  from {
+    opacity: 0;
+    transform: translateY(0.48em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+[data-wave] .wave-scale {
+  position: relative;
+  height: 9cqw;
+  width: 63cqw;
+  display: flex;
+  align-items: center;
+}
+[data-wave] .wave-scale:before {
+  content: "";
+  position: absolute;
+  inset: auto 0;
+  background: color-mix(in srgb, var(--ink) 15%, transparent);
+  height: 1cqw;
+  border-radius: 1cqw;
+}
+[data-wave] .wave-scale i {
+  height: 1cqw;
+  background: var(--ink);
+  border-radius: 1cqw;
+  z-index: 1;
+}
+[data-wave] .wave-scale b {
+  position: absolute;
+  translate: -50% 0;
+  z-index: 2;
+  width: 5.3cqw;
+  height: 5.3cqw;
+  background: var(--paper);
+  border-radius: 50%;
+  box-shadow:
+    0 0.6cqw 1.7cqw #0003,
+    0 0 0.4cqw #0002;
+  transition: scale 0.22s var(--spring);
+}
+[data-wave] .wave-scale:is(:focus-visible, [data-grab]) b {
+  scale: 1.16;
+  background: var(--signal);
+}
+[data-wave] .wave-ink {
+  color: var(--signal-ink);
+}
+@media (forced-colors: active) {
+  [data-wave] [role="slider"] {
+    outline: 1px solid CanvasText;
+  }
+}
+
+[data-theme="dark"] [data-wave] .wave-scale b,
+[data-wave][data-dark="true"] .wave-scale b {
+  background: var(--ink);
+  box-shadow: 0 0.6cqw 1.6cqw #0005;
+}
+[data-wave] [role="slider"]:focus-visible {
+  background-color: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+[data-wave][data-wave] button:disabled:not([aria-hidden="true"]) {
+  color: var(--sub);
+  background: var(--tone);
+  box-shadow: none;
+  opacity: 0.7;
+  cursor: default;
+}

@@ -1,12 +1,81 @@
 "use client";
 import React, { useState } from "react";
-export function PianoKeyChordDemo({ lang="zh", duration=220, lift=10, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; lift?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [down, setDown] = useState<number[]>([0,2,4]);
-  const ms = reducedMotion ? 0 : Math.max(70, Math.round(duration / speedScale));
-  const toggle = (i: number) => setDown(p => p.includes(i) ? p.filter(x=>x!==i) : [...p, i]);
-  return (<div className="rm-pkc" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-pkc{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;user-select:none;font-family:-apple-system,sans-serif}[data-theme="dark"] .rm-pkc{background:#111112;color:#F4F4F5}.pkc-bed{display:flex;gap:.8cqw;background:#18181B;padding:1.6cqw;border-radius:1.8cqw;box-shadow:0 2cqw 4cqw rgba(0,0,0,.2)}.pkc-k{appearance:none;border:0;width:8.2cqw;height:28cqw;background:#fff;color:#18181B;border-radius:0 0 1.2cqw 1.2cqw;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2cqw;font-size:1.9cqw;font-weight:700;cursor:pointer;transition:transform var(--ms) ease,background-color 140ms ease}.pkc-k.on{background:#E0311F;color:#fff}.pkc-btn{appearance:none;border:0;background:#18181B;color:#fff;font:inherit;font-size:2cqw;font-weight:620;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer}[data-theme="dark"] .pkc-btn{background:#F4F4F5;color:#18181B}`}</style>
-    <div className="pkc-bed">{["C","D","E","F","G","A"].map((n,i) => <button key={n} type="button" className={`pkc-k ${down.includes(i)?"on":""}`} style={{ transform: down.includes(i) ? `translateY(${lift*0.18}cqw)` : "none" }} onClick={() => toggle(i)}>{n}</button>)}</div>
-    <button type="button" className="pkc-btn" onClick={() => setDown(down.length === 3 && down[0]===0 ? [1,3,5] : [0,2,4])}>{lang==="zh"?"切换和弦 C / Dm":"Swap chord"}</button>
-  </div>);
+export function PianoKeyChordDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  lift = 10,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  lift?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [down, set] = useState([0, 2, 4]);
+  const notes = ["C", "D", "E", "F", "G", "A", "B"];
+  function press(i: number) {
+    set((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i].sort()));
+  }
+  return (
+    <div
+      data-craft="piano-key-chord"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.chordbed{display:flex;padding:1.2cqw 1.2cqw 2.6cqw;position:relative;background:#161617;border-radius:1.8cqw;box-shadow:var(--lift-shadow);perspective:95cqw}.chordbed button{width:8.65cqw;height:31cqw;margin-right:.35cqw;display:flex;justify-content:center;align-items:flex-end;padding-bottom:2cqw;border-radius:.65cqw;background:#fff;color:#222;font-size:3.2cqw;font-weight:600;box-shadow:0 1.3cqw #bfbfc3;transform-origin:top;transition:transform var(--tempo) var(--snap),background var(--tempo),box-shadow var(--tempo)}.chordbed button[aria-pressed=true]{background:#dc371f;color:#fff;transform:translateY(var(--dip)) rotateX(9deg);box-shadow:0 .45cqw #a42511}.chordbed i{position:absolute;top:1.2cqw;width:5cqw;height:17cqw;background:linear-gradient(#0f0f10,#303035);border-radius:0 0 .85cqw .85cqw;box-shadow:0 .9cqw #111;translate:-50% 0;pointer-events:none}`}</style>
+
+      <div
+        className="chordbed"
+        style={{ "--dip": lift / 8 + "cqw" } as React.CSSProperties}
+      >
+        {notes.map((n, i) => (
+          <button
+            type="button"
+            key={n}
+            onClick={() => press(i)}
+            aria-pressed={down.includes(i)}
+          >
+            {n}
+          </button>
+        ))}
+        {[1, 2, 4, 5, 6].map((k) => (
+          <i
+            key={k}
+            aria-hidden
+            style={{ left: `calc(${k * 9}cqw + 1.2cqw)` }}
+          />
+        ))}
+      </div>
+      <div className="wave-row">
+        {[
+          [0, 2, 4],
+          [1, 3, 5],
+        ].map((a, i) => (
+          <button
+            type="button"
+            key={i}
+            className="wave-key"
+            aria-pressed={a.join() === down.join()}
+            onClick={() => set(a)}
+          >
+            {i ? "Dm" : "C"}
+          </button>
+        ))}
+        <output className="engraved">
+          {down.map((i) => notes[i]).join(" ") || (cn ? "未按下" : "No keys")}
+        </output>
+      </div>
+    </div>
+  );
 }

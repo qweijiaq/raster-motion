@@ -1,12 +1,79 @@
 "use client";
 import React, { useState } from "react";
-const TILES = [{g:"A",c:"#E0311F"},{g:"B",c:"#18181B"},{g:"A",c:"#E0311F"},{g:"B",c:"#1D4ED8"},{g:"A",c:"#16A34A"},{g:"B",c:"#18181B"}];
-export function MasonryFilterReflowDemo({ lang="zh", duration=300, gap=2, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; gap?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [f, setF] = useState("ALL");
-  const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
-  return (<div className="rm-mfr" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-mfr{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.8cqw;user-select:none;font-family:-apple-system,sans-serif}[data-theme="dark"] .rm-mfr{background:#111112;color:#F4F4F5}.mfr-g{display:grid;grid-template-columns:repeat(3,1fr);gap:${gap*0.9}cqw;width:54cqw}.mfr-t{height:12cqw;border-radius:1.8cqw;transition:opacity var(--ms) ease,transform var(--ms) cubic-bezier(.34,1.35,.64,1)}.mfr-row{display:flex;gap:1.2cqw}.mfr-b{appearance:none;border:0;background:rgba(128,128,128,.14);color:inherit;font:inherit;font-size:2cqw;font-weight:620;padding:.8cqw 2.2cqw;border-radius:99px;cursor:pointer}.mfr-b.on{background:#18181B;color:#fff}[data-theme="dark"] .mfr-b.on{background:#F4F4F5;color:#18181B}`}</style>
-    <div className="mfr-g">{TILES.map((t,i) => { const on = f==="ALL" || f===t.g; return <div key={i} className="mfr-t" style={{ background:t.c, opacity:on?1:0.14, transform:on?"scale(1)":"scale(.86)" }} />; })}</div>
-    <div className="mfr-row">{["ALL","A","B"].map(k => <button key={k} type="button" className={`mfr-b ${f===k?"on":""}`} onClick={() => setF(k)}>{k==="ALL"?(lang==="zh"?"全部":"All"):k}</button>)}</div>
-  </div>);
+export function MasonryFilterReflowDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  gap = 2,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  gap?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [filter, set] = useState(0);
+  const names = cn ? ["全部", "横版", "竖版"] : ["All", "Wide", "Tall"];
+  const sizes = [12, 21, 15, 19, 10, 13, 10];
+  const cols = filter ? 2 : 3;
+  const space = Math.min(gap, 2.4);
+  const heights = Array<number>(cols).fill(0);
+  const layout = sizes.map((h, i) => {
+    const active = !filter || (filter === 1 ? h < 19 : h >= 19);
+    const col = heights.indexOf(Math.min(...heights));
+    const y = heights[col];
+    if (active) heights[col] += h + space;
+    return { active, y, left: col * (20 + space) };
+  });
+  return (
+    <div
+      data-craft="masonry-filter-reflow"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.offsetmosaic{height:47cqw;position:relative;transition:width var(--tempo) var(--settle)}.offsetmosaic i{position:absolute;top:0;left:0;font:600 3.3cqw/1 sans-serif;width:20cqw;background:var(--paper);color:var(--ink);padding:2.6cqw;border-radius:1.8cqw;transition:transform var(--tempo) var(--settle),opacity calc(.68*var(--tempo))}.offsetmosaic i:nth-child(3n+2){background:var(--ink);color:var(--paper)}.offsetmosaic i:nth-child(3){background:#cc301e;color:white}`}</style>
+
+      <div
+        className="offsetmosaic"
+        style={{ width: cols * 20 + (cols - 1) * space + "cqw" }}
+      >
+        {layout.map(({ active, y, left }, i) => (
+          <i
+            key={i}
+            aria-hidden={!active}
+            style={{
+              height: sizes[i] + "cqw",
+              opacity: active ? 1 : 0,
+              transform: `translate(${left}cqw,${y}cqw) scale(${active ? 1 : 0.7})`,
+            }}
+          >
+            0{i + 1}
+          </i>
+        ))}
+      </div>
+      <div className="wave-row">
+        {names.map((s, i) => (
+          <button
+            type="button"
+            className="wave-key"
+            aria-pressed={filter === i}
+            key={s}
+            onClick={() => set(i)}
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }

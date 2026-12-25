@@ -385,14 +385,7 @@ export function DemoRenderer({
   sceneId,
   params,
   speedScale = 1,
-  replayKey = 0,
   reducedMotion = false,
-  autoPlayOnce = false,
-  storageKey,
-  externalProgress = null,
-  resetSignal = 0,
-  onProgressChange,
-  compact = false,
 }: DemoRendererProps) {
   switch (slug) {
     case "yearbook-calendar":
@@ -716,643 +709,2557 @@ export function DemoRenderer({
         />
       );
     case "undo-list-glide":
-      return <UndoListGlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <UndoListGlideDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "breadcrumb-trail":
-      return <BreadcrumbTrailDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <BreadcrumbTrailDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "radio-detent":
-      return <RadioDetentDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+      return (
+        <RadioDetentDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          overshoot={params.overshoot}
+        />
+      );
     case "checkbox-stroke":
-      return <CheckboxStrokeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+      return (
+        <CheckboxStrokeDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          thickness={params.thickness}
+        />
+      );
     case "page-turn-nav":
-      return <PageTurnNavDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <PageTurnNavDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "option-filter-box":
-      return <OptionFilterBoxDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <OptionFilterBoxDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "tooltip-spring":
-      return <TooltipSpringDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <TooltipSpringDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          rise={params.rise}
+        />
+      );
     case "connection-pill":
-      return <ConnectionPillDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <ConnectionPillDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "tool-palette":
-      return <ToolPaletteDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stretch={params.stretch} />;
+      return (
+        <ToolPaletteDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stretch={params.stretch}
+        />
+      );
     case "side-rail-sheet":
-      return <SideRailSheetDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <SideRailSheetDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "trend-sparkline":
-      return <TrendSparklineDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} radius={params.radius} />;
+      return (
+        <TrendSparklineDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          radius={params.radius}
+        />
+      );
     case "daily-ring-arc":
-      return <DailyRingArcDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+      return (
+        <DailyRingArcDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          thickness={params.thickness}
+        />
+      );
     case "loupe-magnifier":
-      return <LoupeMagnifierDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} zoom={params.zoom} />;
+      return (
+        <LoupeMagnifierDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          zoom={params.zoom}
+        />
+      );
     case "frame-stepper":
-      return <FrameStepperDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+      return (
+        <FrameStepperDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          gap={params.gap}
+        />
+      );
     case "loop-lightbox":
-      return <LoopLightboxDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <LoopLightboxDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "poster-reel-strip":
-      return <PosterReelStripDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} tilt={params.tilt} />;
+      return (
+        <PosterReelStripDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          tilt={params.tilt}
+        />
+      );
     case "region-focus-zoom":
-      return <RegionFocusZoomDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} zoom={params.zoom} />;
+      return (
+        <RegionFocusZoomDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          zoom={params.zoom}
+        />
+      );
     case "print-grid-select":
-      return <PrintGridSelectDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+      return (
+        <PrintGridSelectDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          scale={params.scale}
+        />
+      );
     case "canvas-tidy-sort":
-      return <CanvasTidySortDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <CanvasTidySortDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "mini-player-morph":
-      return <MiniPlayerMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
+      return (
+        <MiniPlayerMorphDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          width={params.width}
+        />
+      );
     case "inline-expand-card":
-      return <InlineExpandCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <InlineExpandCardDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "list-detail-morph":
-      return <ListDetailMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <ListDetailMorphDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "code-snippet-fold":
-      return <CodeSnippetFoldDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <CodeSnippetFoldDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "line-width-measure":
-      return <LineWidthMeasureDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
+      return (
+        <LineWidthMeasureDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          width={params.width}
+        />
+      );
     case "skeleton-to-article":
-      return <SkeletonToArticleDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <SkeletonToArticleDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "cover-blur-reveal":
-      return <CoverBlurRevealDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+      return (
+        <CoverBlurRevealDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          blur={params.blur}
+        />
+      );
     case "bookmark-fly-in":
-      return <BookmarkFlyInDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <BookmarkFlyInDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          rise={params.rise}
+        />
+      );
     case "upload-cloud-seal":
-      return <UploadCloudSealDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <UploadCloudSealDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "retry-progress-bar":
-      return <RetryProgressBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} threshold={params.threshold} />;
+      return (
+        <RetryProgressBarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          threshold={params.threshold}
+        />
+      );
     case "ink-highlight-note":
-      return <InkHighlightNoteDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <InkHighlightNoteDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          spread={params.spread}
+        />
+      );
     case "month-roller-sheet":
-      return <MonthRollerSheetDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <MonthRollerSheetDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "underline-tab-glide":
-      return <UnderlineTabGlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+      return (
+        <UnderlineTabGlideDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          thickness={params.thickness}
+        />
+      );
     case "year-shelf-expand":
-      return <YearShelfExpandDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <YearShelfExpandDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          spread={params.spread}
+        />
+      );
     case "vernier-scale-slider":
-      return <VernierScaleSliderDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} elastic={params.elastic} />;
+      return (
+        <VernierScaleSliderDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          elastic={params.elastic}
+        />
+      );
     case "priority-filter-exit":
-      return <PriorityFilterExitDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <PriorityFilterExitDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "micro-toggle-wave":
-      return <MicroToggleWaveDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <MicroToggleWaveDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "asset-drop-landing":
-      return <AssetDropLandingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <AssetDropLandingDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "action-undo-banner":
-      return <ActionUndoBannerDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <ActionUndoBannerDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          rise={params.rise}
+        />
+      );
     case "stream-chat-follow":
-      return <StreamChatFollowDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <StreamChatFollowDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          rise={params.rise}
+        />
+      );
     case "faq-plus-morph":
-      return <FaqPlusMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <FaqPlusMorphDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "bounded-meter-step":
-      return <BoundedMeterStepDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} elastic={params.elastic} />;
+      return (
+        <BoundedMeterStepDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          elastic={params.elastic}
+        />
+      );
     case "sort-order-reorder":
-      return <SortOrderReorderDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <SortOrderReorderDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "reading-depth-bar":
-      return <ReadingDepthBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} elastic={params.elastic} />;
+      return (
+        <ReadingDepthBarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          elastic={params.elastic}
+        />
+      );
     case "conflict-rename-pill":
-      return <ConflictRenamePillDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} shake={params.shake} />;
+      return (
+        <ConflictRenamePillDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          shake={params.shake}
+        />
+      );
     case "async-result-swap":
-      return <AsyncResultSwapDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <AsyncResultSwapDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "reply-insert-glide":
-      return <ReplyInsertGlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <ReplyInsertGlideDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          rise={params.rise}
+        />
+      );
     case "command-cursor-glide":
-      return <CommandCursorGlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <CommandCursorGlideDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "batch-history-undo":
-      return <BatchHistoryUndoDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <BatchHistoryUndoDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "kinetic-grid-morph":
-      return <KineticGridMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <KineticGridMorphDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "vinyl-sleeve-pull":
-      return <VinylSleevePullDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <VinylSleevePullDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "contact-fan-deck":
-      return <ContactFanDeckDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <ContactFanDeckDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "baseline-rise":
-      return <BaselineRiseDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <BaselineRiseDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "swiss-rail-clock":
-      return <SwissRailClockDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <SwissRailClockDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "split-curtain-wipe":
-      return <SplitCurtainWipeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <SplitCurtainWipeDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "odometer-counter":
-      return <OdometerCounterDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <OdometerCounterDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "modular-grid-expand":
-      return <ModularGridExpandDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <ModularGridExpandDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          spread={params.spread}
+        />
+      );
     case "masthead-compress":
-      return <MastheadCompressDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <MastheadCompressDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "crosshair-snap-grid":
-      return <CrosshairSnapGridDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} radius={params.radius} />;
+      return (
+        <CrosshairSnapGridDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          radius={params.radius}
+        />
+      );
     case "type-invert-hover":
-      return <TypeInvertHoverDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <TypeInvertHoverDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "access-gate-pill":
-      return <AccessGatePillDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <AccessGatePillDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "accordion-lift-rows":
-      return <AccordionLiftRowsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <AccordionLiftRowsDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "source-chip-intake":
-      return <SourceChipIntakeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <SourceChipIntakeDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          rise={params.rise}
+        />
+      );
     case "align-glyph-bar":
-      return <AlignGlyphBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <AlignGlyphBarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "anchor-copy-badge":
-      return <AnchorCopyBadgeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <AnchorCopyBadgeDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          rise={params.rise}
+        />
+      );
     case "approval-queue-flow":
-      return <ApprovalQueueFlowDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <ApprovalQueueFlowDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "archive-pocket-drop":
-      return <ArchivePocketDropDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+      return (
+        <ArchivePocketDropDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          scale={params.scale}
+        />
+      );
     case "attachment-route-chip":
-      return <AttachmentRouteChipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <AttachmentRouteChipDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "backlink-peek-card":
-      return <BacklinkPeekCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <BacklinkPeekCardDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          rise={params.rise}
+        />
+      );
     case "backup-stage-steps":
-      return <BackupStageStepsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <BackupStageStepsDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "batch-pick-bar":
-      return <BatchPickBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <BatchPickBarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          rise={params.rise}
+        />
+      );
     case "bind-volumes-stack":
-      return <BindVolumesStackDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+      return (
+        <BindVolumesStackDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          gap={params.gap}
+        />
+      );
     case "bookmark-fold-tab":
-      return <BookmarkFoldTabDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} fold={params.fold} />;
+      return (
+        <BookmarkFoldTabDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          fold={params.fold}
+        />
+      );
     case "branch-tree-expand":
-      return <BranchTreeExpandDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <BranchTreeExpandDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "bridge-line-connect":
-      return <BridgeLineConnectDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+      return (
+        <BridgeLineConnectDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          thickness={params.thickness}
+        />
+      );
     case "brief-sort-switch":
-      return <BriefSortSwitchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <BriefSortSwitchDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "budget-threshold-bar":
-      return <BudgetThresholdBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} threshold={params.threshold} />;
+      return (
+        <BudgetThresholdBarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          threshold={params.threshold}
+        />
+      );
     case "category-slot-create":
-      return <CategorySlotCreateDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <CategorySlotCreateDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          rise={params.rise}
+        />
+      );
     case "chapter-days-strip":
-      return <ChapterDaysStripDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+      return (
+        <ChapterDaysStripDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          overshoot={params.overshoot}
+        />
+      );
     case "character-chain-link":
-      return <CharacterChainLinkDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <CharacterChainLinkDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "chat-dock-corner":
-      return <ChatDockCornerDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <ChatDockCornerDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          rise={params.rise}
+        />
+      );
     case "clear-field-sweep":
-      return <ClearFieldSweepDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <ClearFieldSweepDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "clone-node-wire":
-      return <CloneNodeWireDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <CloneNodeWireDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "concept-merge-orb":
-      return <ConceptMergeOrbDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+      return (
+        <ConceptMergeOrbDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "thread-continue-bar":
-      return <ThreadContinueBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <ThreadContinueBarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "resend-countdown-ring":
-      return <ResendCountdownRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <ResendCountdownRingDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "cross-library-bridge":
-      return <CrossLibraryBridgeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <CrossLibraryBridgeDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "date-hover-preview":
-      return <DateHoverPreviewDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <DateHoverPreviewDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "density-toggle-grid":
-      return <DensityToggleGridDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+      return (
+        <DensityToggleGridDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "relation-orbit-card":
-      return <RelationOrbitCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <RelationOrbitCardDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "diff-context-fold":
-      return <DiffContextFoldDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <DiffContextFoldDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "draft-autosave-pill":
-      return <DraftAutosavePillDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <DraftAutosavePillDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "draft-link-chips":
-      return <DraftLinkChipsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <DraftLinkChipsDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "draft-saved-toast":
-      return <DraftSavedToastDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <DraftSavedToastDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "dual-run-compare":
-      return <DualRunCompareDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <DualRunCompareDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "duplicate-card-fork":
-      return <DuplicateCardForkDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <DuplicateCardForkDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "wait-eta-meter":
-      return <WaitEtaMeterDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <WaitEtaMeterDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "evidence-fold-card":
-      return <EvidenceFoldCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <EvidenceFoldCardDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "evidence-split-view":
-      return <EvidenceSplitViewDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <EvidenceSplitViewDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "feed-check-pulse":
-      return <FeedCheckPulseDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <FeedCheckPulseDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "filter-chip-slide":
-      return <FilterChipSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <FilterChipSlideDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "first-line-lead":
-      return <FirstLineLeadDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <FirstLineLeadDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "graph-island-cluster":
-      return <GraphIslandClusterDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <GraphIslandClusterDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "guide-pause-pill":
-      return <GuidePausePillDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <GuidePausePillDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "history-scope-bar":
-      return <HistoryScopeBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <HistoryScopeBarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "image-batch-stack":
-      return <ImageBatchStackDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <ImageBatchStackDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "image-inline-insert":
-      return <ImageInlineInsertDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <ImageInlineInsertDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "image-usage-meter":
-      return <ImageUsageMeterDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} threshold={params.threshold} />;
+      return (
+        <ImageUsageMeterDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "impact-confirm-card":
-      return <ImpactConfirmCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} shake={params.shake} />;
+      return (
+        <ImpactConfirmCardDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "eyedropper-sample-lens":
-      return <EyedropperSampleLensDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} radius={params.radius} />;
+      return (
+        <EyedropperSampleLensDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "inline-evidence-pop":
-      return <InlineEvidencePopDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <InlineEvidencePopDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "intake-queue-line":
-      return <IntakeQueueLineDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <IntakeQueueLineDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "jacket-title-link":
-      return <JacketTitleLinkDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <JacketTitleLinkDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "lead-story-focus":
-      return <LeadStoryFocusDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+      return (
+        <LeadStoryFocusDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "line-player-bar":
-      return <LinePlayerBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <LinePlayerBarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "list-fill-hydrate":
-      return <ListFillHydrateDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <ListFillHydrateDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "margin-note-dodge":
-      return <MarginNoteDodgeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <MarginNoteDodgeDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "margin-link-beam":
-      return <MarginLinkBeamDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+      return (
+        <MarginLinkBeamDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "margin-minimap-peek":
-      return <MarginMinimapPeekDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <MarginMinimapPeekDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "margin-shelf-slide":
-      return <MarginShelfSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <MarginShelfSlideDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "search-hit-marks":
-      return <SearchHitMarksDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <SearchHitMarksDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "storage-split-bar":
-      return <StorageSplitBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <StorageSplitBarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "merge-nodes-snap":
-      return <MergeNodesSnapDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+      return (
+        <MergeNodesSnapDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "model-scope-switch":
-      return <ModelScopeSwitchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stretch={params.stretch} />;
+      return (
+        <ModelScopeSwitchDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "next-pick-carousel":
-      return <NextPickCarouselDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <NextPickCarouselDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "graph-node-zoom":
-      return <GraphNodeZoomDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} zoom={params.zoom} />;
+      return (
+        <GraphNodeZoomDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "note-compose-pad":
-      return <NoteComposePadDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <NoteComposePadDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "note-import-tray":
-      return <NoteImportTrayDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <NoteImportTrayDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "footnote-jump-return":
-      return <FootnoteJumpReturnDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <FootnoteJumpReturnDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "orbit-neighbor-ring":
-      return <OrbitNeighborRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <OrbitNeighborRingDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "orphan-note-adopt":
-      return <OrphanNoteAdoptDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <OrphanNoteAdoptDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "outline-fill-sync":
-      return <OutlineFillSyncDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <OutlineFillSyncDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "page-overlay-sheet":
-      return <PageOverlaySheetDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+      return (
+        <PageOverlaySheetDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "page-seek-scrubber":
-      return <PageSeekScrubberDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <PageSeekScrubberDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "page-window-shift":
-      return <PageWindowShiftDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <PageWindowShiftDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "pair-glyph-kern":
-      return <PairGlyphKernDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <PairGlyphKernDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "paired-paper-compare":
-      return <PairedPaperCompareDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <PairedPaperCompareDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "paper-tone-swatch":
-      return <PaperToneSwatchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <PaperToneSwatchDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "paragraph-rewrite-diff":
-      return <ParagraphRewriteDiffDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <ParagraphRewriteDiffDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "parallel-claim-cards":
-      return <ParallelClaimCardsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <ParallelClaimCardsDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "parallel-draft-swap":
-      return <ParallelDraftSwapDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <ParallelDraftSwapDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "parse-pages-stream":
-      return <ParsePagesStreamDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <ParsePagesStreamDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "path-drill-steps":
-      return <PathDrillStepsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <PathDrillStepsDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "path-reverse-flow":
-      return <PathReverseFlowDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+      return (
+        <PathReverseFlowDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "pause-batch-queue":
-      return <PauseBatchQueueDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <PauseBatchQueueDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "popup-origin-spring":
-      return <PopupOriginSpringDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+      return (
+        <PopupOriginSpringDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "port-cable-match":
-      return <PortCableMatchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+      return (
+        <PortCableMatchDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "poster-format-ratio":
-      return <PosterFormatRatioDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <PosterFormatRatioDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "poster-status-stamp":
-      return <PosterStatusStampDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+      return (
+        <PosterStatusStampDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "preview-expand-tile":
-      return <PreviewExpandTileDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+      return (
+        <PreviewExpandTileDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "project-action-strip":
-      return <ProjectActionStripDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <ProjectActionStripDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "prompt-join-merge":
-      return <PromptJoinMergeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+      return (
+        <PromptJoinMergeDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "proof-focus-dim":
-      return <ProofFocusDimDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+      return (
+        <ProofFocusDimDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "query-range-brush":
-      return <QueryRangeBrushDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <QueryRangeBrushDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "quiet-page-veil":
-      return <QuietPageVeilDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+      return (
+        <QuietPageVeilDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "quiz-answer-reveal":
-      return <QuizAnswerRevealDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <QuizAnswerRevealDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "quote-book-pull":
-      return <QuoteBookPullDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <QuoteBookPullDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "quote-question-flip":
-      return <QuoteQuestionFlipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} depth={params.depth} />;
+      return (
+        <QuoteQuestionFlipDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "reading-depth-track":
-      return <ReadingDepthTrackDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+      return (
+        <ReadingDepthTrackDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "reading-desk-spread":
-      return <ReadingDeskSpreadDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <ReadingDeskSpreadDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "reading-veil-bar":
-      return <ReadingVeilBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <ReadingVeilBarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "flashcard-recall-flip":
-      return <FlashcardRecallFlipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} depth={params.depth} />;
+      return (
+        <FlashcardRecallFlipDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "cloze-recall-gaps":
-      return <ClozeRecallGapsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <ClozeRecallGapsDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "reference-copy-chip":
-      return <ReferenceCopyChipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <ReferenceCopyChipDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "refresh-proof-stamp":
-      return <RefreshProofStampDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <RefreshProofStampDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "reply-inline-attach":
-      return <ReplyInlineAttachDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <ReplyInlineAttachDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "report-refresh-pulse":
-      return <ReportRefreshPulseDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <ReportRefreshPulseDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "report-row-reveal":
-      return <ReportRowRevealDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <ReportRowRevealDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "diff-resolve-merge":
-      return <DiffResolveMergeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <DiffResolveMergeDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "caret-draft-restore":
-      return <CaretDraftRestoreDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <CaretDraftRestoreDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "restore-lock-seal":
-      return <RestoreLockSealDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <RestoreLockSealDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "result-return-back":
-      return <ResultReturnBackDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <ResultReturnBackDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "return-mark-anchor":
-      return <ReturnMarkAnchorDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <ReturnMarkAnchorDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "review-return-card":
-      return <ReviewReturnCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <ReviewReturnCardDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "revision-track-bar":
-      return <RevisionTrackBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <RevisionTrackBarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "sentence-pair-align":
-      return <SentencePairAlignDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <SentencePairAlignDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "serial-read-chapter":
-      return <SerialReadChapterDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <SerialReadChapterDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "shelf-flow-row":
-      return <ShelfFlowRowDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <ShelfFlowRowDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "snapshot-roll-film":
-      return <SnapshotRollFilmDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+      return (
+        <SnapshotRollFilmDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "sort-exit-glide":
-      return <SortExitGlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <SortExitGlideDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "source-stitch-join":
-      return <SourceStitchJoinDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+      return (
+        <SourceStitchJoinDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "split-spine-hinge":
-      return <SplitSpineHingeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <SplitSpineHingeDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "suggest-join-pill":
-      return <SuggestJoinPillDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <SuggestJoinPillDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "summary-cancel-stop":
-      return <SummaryCancelStopDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <SummaryCancelStopDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "tab-contour-glide":
-      return <TabContourGlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stretch={params.stretch} />;
+      return (
+        <TabContourGlideDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "tag-remainder-pill":
-      return <TagRemainderPillDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <TagRemainderPillDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "task-dock-minimize":
-      return <TaskDockMinimizeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+      return (
+        <TaskDockMinimizeDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "then-now-toggle":
-      return <ThenNowToggleDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <ThenNowToggleDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "thought-card-rise":
-      return <ThoughtCardRiseDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <ThoughtCardRiseDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "thread-switch-slide":
-      return <ThreadSwitchSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <ThreadSwitchSlideDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "toc-anchor-rail":
-      return <TocAnchorRailDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <TocAnchorRailDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "toc-dedupe-collapse":
-      return <TocDedupeCollapseDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <TocDedupeCollapseDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "topic-landing-card":
-      return <TopicLandingCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <TopicLandingCardDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "trace-path-draw":
-      return <TracePathDrawDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} thickness={params.thickness} />;
+      return (
+        <TracePathDrawDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "type-history-undo":
-      return <TypeHistoryUndoDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <TypeHistoryUndoDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "type-reset-spring":
-      return <TypeResetSpringDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+      return (
+        <TypeResetSpringDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "version-restore-scrub":
-      return <VersionRestoreScrubDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <VersionRestoreScrubDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "week-recap-card":
-      return <WeekRecapCardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <WeekRecapCardDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "word-wrap-breathe":
-      return <WordWrapBreatheDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
+      return (
+        <WordWrapBreatheDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "year-bridge-span":
-      return <YearBridgeSpanDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <YearBridgeSpanDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "spiral-notebook-flip":
-      return <SpiralNotebookFlipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} depth={params.depth} />;
+      return (
+        <SpiralNotebookFlipDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          depth={params.depth}
+        />
+      );
     case "wax-seal-press":
-      return <WaxSealPressDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+      return (
+        <WaxSealPressDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          scale={params.scale}
+        />
+      );
     case "polaroid-develop":
-      return <PolaroidDevelopDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <PolaroidDevelopDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "sticky-note-curl":
-      return <StickyNoteCurlDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <StickyNoteCurlDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "folder-tab-drawer":
-      return <FolderTabDrawerDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
+      return (
+        <FolderTabDrawerDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          pull={params.pull}
+        />
+      );
     case "clip-binder-clamp":
-      return <ClipBinderClampDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <ClipBinderClampDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "rubber-stamp-ink":
-      return <RubberStampInkDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <RubberStampInkDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "origami-card-unfold":
-      return <OrigamiCardUnfoldDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} fold={params.fold} />;
+      return (
+        <OrigamiCardUnfoldDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          fold={params.fold}
+        />
+      );
     case "paper-shredder-confirm":
-      return <PaperShredderConfirmDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <PaperShredderConfirmDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "bookmark-ribbon-pull":
-      return <BookmarkRibbonPullDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
+      return (
+        <BookmarkRibbonPullDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          pull={params.pull}
+        />
+      );
     case "vernier-caliper-measure":
-      return <VernierCaliperMeasureDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
+      return (
+        <VernierCaliperMeasureDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          width={params.width}
+        />
+      );
     case "metronome-pendulum":
-      return <MetronomePendulumDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <MetronomePendulumDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "combination-lock-dial":
-      return <CombinationLockDialDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} detent={params.detent} />;
+      return (
+        <CombinationLockDialDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          detent={params.detent}
+        />
+      );
     case "camera-aperture-iris":
-      return <CameraApertureIrisDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} aperture={params.aperture} />;
+      return (
+        <CameraApertureIrisDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          aperture={params.aperture}
+        />
+      );
     case "chronograph-stopwatch":
-      return <ChronographStopwatchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} recoil={params.recoil} />;
+      return (
+        <ChronographStopwatchDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          recoil={params.recoil}
+        />
+      );
     case "spirit-level-bubble":
-      return <SpiritLevelBubbleDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} tilt={params.tilt} />;
+      return (
+        <SpiritLevelBubbleDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          tilt={params.tilt}
+        />
+      );
     case "compass-needle-orient":
-      return <CompassNeedleOrientDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+      return (
+        <CompassNeedleOrientDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          overshoot={params.overshoot}
+        />
+      );
     case "spring-scale-weigh":
-      return <SpringScaleWeighDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stretch={params.stretch} />;
+      return (
+        <SpringScaleWeighDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stretch={params.stretch}
+        />
+      );
     case "slide-rule-calc":
-      return <SlideRuleCalcDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <SlideRuleCalcDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "barometer-needle-tap":
-      return <BarometerNeedleTapDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+      return (
+        <BarometerNeedleTapDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          overshoot={params.overshoot}
+        />
+      );
     case "cassette-tape-deck":
-      return <CassetteTapeDeckDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <CassetteTapeDeckDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "mixer-fader-bank":
-      return <MixerFaderBankDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <MixerFaderBankDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "synth-patch-cables":
-      return <SynthPatchCablesDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
+      return (
+        <SynthPatchCablesDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          pull={params.pull}
+        />
+      );
     case "film-strip-advance":
-      return <FilmStripAdvanceDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <FilmStripAdvanceDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "eq-curve-sculpt":
-      return <EqCurveSculptDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} amp={params.amp} />;
+      return (
+        <EqCurveSculptDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          amp={params.amp}
+        />
+      );
     case "projector-slide-carousel":
-      return <ProjectorSlideCarouselDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+      return (
+        <ProjectorSlideCarouselDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          blur={params.blur}
+        />
+      );
     case "turntable-tonearm":
-      return <TurntableTonearmDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <TurntableTonearmDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "dimmer-lamp-pull":
-      return <DimmerLampPullDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
+      return (
+        <DimmerLampPullDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          pull={params.pull}
+        />
+      );
     case "loupe-rgb-subpixel":
-      return <LoupeRgbSubpixelDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} zoom={params.zoom} />;
+      return (
+        <LoupeRgbSubpixelDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          zoom={params.zoom}
+        />
+      );
     case "cinema-clapboard-snap":
-      return <CinemaClapboardSnapDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <CinemaClapboardSnapDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "credit-card-flip-3d":
-      return <CreditCardFlip3dDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <CreditCardFlip3dDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "otp-magnetic-slots":
-      return <OtpMagneticSlotsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <OtpMagneticSlotsDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "range-price-histogram":
-      return <RangePriceHistogramDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+      return (
+        <RangePriceHistogramDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          gap={params.gap}
+        />
+      );
     case "time-wheel-drum":
-      return <TimeWheelDrumDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} depth={params.depth} />;
+      return (
+        <TimeWheelDrumDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          depth={params.depth}
+        />
+      );
     case "color-wheel-loupe":
-      return <ColorWheelLoupeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <ColorWheelLoupeDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "star-rating-burst":
-      return <StarRatingBurstDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+      return (
+        <StarRatingBurstDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          overshoot={params.overshoot}
+        />
+      );
     case "emoji-reaction-dock":
-      return <EmojiReactionDockDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+      return (
+        <EmojiReactionDockDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          scale={params.scale}
+        />
+      );
     case "tag-composer-chips":
-      return <TagComposerChipsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <TagComposerChipsDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "voice-memo-hold":
-      return <VoiceMemoHoldDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} amp={params.amp} />;
+      return (
+        <VoiceMemoHoldDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          amp={params.amp}
+        />
+      );
     case "signature-ink-pad":
-      return <SignatureInkPadDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <SignatureInkPadDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "dynamic-island-morph":
-      return <DynamicIslandMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+      return (
+        <DynamicIslandMorphDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          overshoot={params.overshoot}
+        />
+      );
     case "radial-pie-menu":
-      return <RadialPieMenuDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} radius={params.radius} />;
+      return (
+        <RadialPieMenuDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          radius={params.radius}
+        />
+      );
     case "bento-tile-expand":
-      return <BentoTileExpandDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+      return (
+        <BentoTileExpandDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          gap={params.gap}
+        />
+      );
     case "floating-compass-toc":
-      return <FloatingCompassTocDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <FloatingCompassTocDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          spread={params.spread}
+        />
+      );
     case "kanban-card-lift":
-      return <KanbanCardLiftDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} tilt={params.tilt} />;
+      return (
+        <KanbanCardLiftDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          tilt={params.tilt}
+        />
+      );
     case "split-flap-board":
-      return <SplitFlapBoardDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <SplitFlapBoardDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "hourglass-sand-timer":
-      return <HourglassSandTimerDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <HourglassSandTimerDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "battery-charge-liquid":
-      return <BatteryChargeLiquidDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} amp={params.amp} />;
+      return (
+        <BatteryChargeLiquidDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          amp={params.amp}
+        />
+      );
     case "weather-sky-window":
-      return <WeatherSkyWindowDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <WeatherSkyWindowDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "checkout-bag-seal":
-      return <CheckoutBagSealDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+      return (
+        <CheckoutBagSealDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          overshoot={params.overshoot}
+        />
+      );
     case "architect-blueprint-fold":
-      return <ArchitectBlueprintFoldDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} fold={params.fold} />;
+      return (
+        <ArchitectBlueprintFoldDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          fold={params.fold}
+        />
+      );
     case "letterpress-block-press":
-      return <LetterpressBlockPressDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <LetterpressBlockPressDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "pantone-fan-spread":
-      return <PantoneFanSpreadDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <PantoneFanSpreadDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "drafting-compass-arc":
-      return <DraftingCompassArcDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <DraftingCompassArcDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "paper-guillotine-trim":
-      return <PaperGuillotineTrimDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <PaperGuillotineTrimDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "registration-mark-align":
-      return <RegistrationMarkAlignDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <RegistrationMarkAlignDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          spread={params.spread}
+        />
+      );
     case "book-spine-shelf":
-      return <BookSpineShelfDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
+      return (
+        <BookSpineShelfDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          pull={params.pull}
+        />
+      );
     case "louvre-blinds-tilt":
-      return <LouvreBlindsTiltDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <LouvreBlindsTiltDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "drafting-scale-zoom":
-      return <DraftingScaleZoomDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} zoom={params.zoom} />;
+      return (
+        <DraftingScaleZoomDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          zoom={params.zoom}
+        />
+      );
     case "stamp-perforation-sheet":
-      return <StampPerforationSheetDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <StampPerforationSheetDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "toggle-rocker-switch":
-      return <ToggleRockerSwitchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} tilt={params.tilt} />;
+      return (
+        <ToggleRockerSwitchDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          tilt={params.tilt}
+        />
+      );
     case "dip-switch-bank":
-      return <DipSwitchBankDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} snap={params.snap} />;
+      return (
+        <DipSwitchBankDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          snap={params.snap}
+        />
+      );
     case "detent-gear-wheel":
-      return <DetentGearWheelDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <DetentGearWheelDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "push-button-latch":
-      return <PushButtonLatchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <PushButtonLatchDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "analog-vu-needle":
-      return <AnalogVuNeedleDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+      return (
+        <AnalogVuNeedleDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          overshoot={params.overshoot}
+        />
+      );
     case "precision-jog-shuttle":
-      return <PrecisionJogShuttleDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <PrecisionJogShuttleDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "micro-joystick-pad":
-      return <MicroJoystickPadDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} radius={params.radius} />;
+      return (
+        <MicroJoystickPadDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          radius={params.radius}
+        />
+      );
     case "piano-key-chord":
-      return <PianoKeyChordDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <PianoKeyChordDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "thermostat-ring-dial":
-      return <ThermostatRingDialDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <ThermostatRingDialDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "safety-cover-switch":
-      return <SafetyCoverSwitchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <SafetyCoverSwitchDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "copy-code-morph":
-      return <CopyCodeMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+      return (
+        <CopyCodeMorphDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          scale={params.scale}
+        />
+      );
     case "like-heart-orbit":
-      return <LikeHeartOrbitDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+      return (
+        <LikeHeartOrbitDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          overshoot={params.overshoot}
+        />
+      );
     case "pill-counter-badge":
-      return <PillCounterBadgeDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <PillCounterBadgeDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "search-shortcut-bar":
-      return <SearchShortcutBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
+      return (
+        <SearchShortcutBarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          width={params.width}
+        />
+      );
     case "avatar-presence-ring":
-      return <AvatarPresenceRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+      return (
+        <AvatarPresenceRingDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          scale={params.scale}
+        />
+      );
     case "file-upload-ring":
-      return <FileUploadRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} speed={params.speed} />;
+      return (
+        <FileUploadRingDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          speed={params.speed}
+        />
+      );
     case "pricing-cycle-flip":
-      return <PricingCycleFlipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} depth={params.depth} />;
+      return (
+        <PricingCycleFlipDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          depth={params.depth}
+        />
+      );
     case "theme-sun-moon-morph":
-      return <ThemeSunMoonMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <ThemeSunMoonMorphDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "notification-bell-ring":
-      return <NotificationBellRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <NotificationBellRingDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "download-arrow-tray":
-      return <DownloadArrowTrayDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <DownloadArrowTrayDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "card-peek-fan":
-      return <CardPeekFanDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <CardPeekFanDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          spread={params.spread}
+        />
+      );
     case "drawer-sheet-detent":
-      return <DrawerSheetDetentDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
+      return (
+        <DrawerSheetDetentDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          pull={params.pull}
+        />
+      );
     case "sparkline-hover-dot":
-      return <SparklineHoverDotDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} radius={params.radius} />;
+      return (
+        <SparklineHoverDotDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          radius={params.radius}
+        />
+      );
     case "donut-segment-focus":
-      return <DonutSegmentFocusDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <DonutSegmentFocusDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "heatmap-cell-wave":
-      return <HeatmapCellWaveDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <HeatmapCellWaveDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "timeline-milestone-rail":
-      return <TimelineMilestoneRailDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <TimelineMilestoneRailDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "split-compare-bars":
-      return <SplitCompareBarsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
+      return (
+        <SplitCompareBarsDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          width={params.width}
+        />
+      );
     case "masonry-filter-reflow":
-      return <MasonryFilterReflowDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+      return (
+        <MasonryFilterReflowDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          gap={params.gap}
+        />
+      );
     case "carousel-dot-morph":
-      return <CarouselDotMorphDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} width={params.width} />;
+      return (
+        <CarouselDotMorphDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          width={params.width}
+        />
+      );
     case "tooltip-arrow-slide":
-      return <TooltipArrowSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <TooltipArrowSlideDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "pendulum-cradle-balls":
-      return <PendulumCradleBallsDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <PendulumCradleBallsDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "water-ripple-ring":
-      return <WaterRippleRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+      return (
+        <WaterRippleRingDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          scale={params.scale}
+        />
+      );
     case "elevator-floor-roll":
-      return <ElevatorFloorRollDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <ElevatorFloorRollDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "traffic-signal-cycle":
-      return <TrafficSignalCycleDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+      return (
+        <TrafficSignalCycleDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          blur={params.blur}
+        />
+      );
     case "compass-rose-tilt":
-      return <CompassRoseTiltDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} tilt={params.tilt} />;
+      return (
+        <CompassRoseTiltDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          tilt={params.tilt}
+        />
+      );
     case "magnet-paperclips-pull":
-      return <MagnetPaperclipsPullDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pull={params.pull} />;
+      return (
+        <MagnetPaperclipsPullDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          pull={params.pull}
+        />
+      );
     case "domino-chain-fall":
-      return <DominoChainFallDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+      return (
+        <DominoChainFallDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          stagger={params.stagger}
+        />
+      );
     case "abacus-bead-slide":
-      return <AbacusBeadSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <AbacusBeadSlideDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "prism-beam-split":
-      return <PrismBeamSplitDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <PrismBeamSplitDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          spread={params.spread}
+        />
+      );
     case "paper-plane-launch":
-      return <PaperPlaneLaunchDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <PaperPlaneLaunchDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "metro-map-pin":
-      return <MetroMapPinDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <MetroMapPinDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "aperture-stop-ring":
-      return <ApertureStopRingDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+      return (
+        <ApertureStopRingDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          blur={params.blur}
+        />
+      );
     case "type-specimen-pair":
-      return <TypeSpecimenPairDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} ratio={params.ratio} />;
+      return (
+        <TypeSpecimenPairDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          ratio={params.ratio}
+        />
+      );
     case "envelope-wax-lift":
-      return <EnvelopeWaxLiftDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+      return (
+        <EnvelopeWaxLiftDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          lift={params.lift}
+        />
+      );
     case "compass-rose-north":
-      return <CompassRoseNorthDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} overshoot={params.overshoot} />;
+      return (
+        <CompassRoseNorthDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          overshoot={params.overshoot}
+        />
+      );
     case "grid-module-snap":
-      return <GridModuleSnapDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pad={params.pad} />;
+      return (
+        <GridModuleSnapDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          pad={params.pad}
+        />
+      );
     case "receipt-print-tear":
-      return <ReceiptPrintTearDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} feed={params.feed} />;
+      return (
+        <ReceiptPrintTearDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          feed={params.feed}
+        />
+      );
     case "loupe-zoom-slide":
-      return <LoupeZoomSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} scale={params.scale} />;
+      return (
+        <LoupeZoomSlideDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          scale={params.scale}
+        />
+      );
     case "binder-clip-clamp":
-      return <BinderClipClampDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <BinderClipClampDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "color-chip-fan":
-      return <ColorChipFanDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} spread={params.spread} />;
+      return (
+        <ColorChipFanDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          spread={params.spread}
+        />
+      );
     case "vernier-zero-slide":
-      return <VernierZeroSlideDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} step={params.step} />;
+      return (
+        <VernierZeroSlideDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          step={params.step}
+        />
+      );
     case "metronome-arm-tick":
-      return <MetronomeArmTickDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} angle={params.angle} />;
+      return (
+        <MetronomeArmTickDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          angle={params.angle}
+        />
+      );
     case "type-kerning-pair":
-      return <TypeKerningPairDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} shift={params.shift} />;
+      return (
+        <TypeKerningPairDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          shift={params.shift}
+        />
+      );
     case "ledger-tab-flip":
-      return <LedgerTabFlipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} rise={params.rise} />;
+      return (
+        <LedgerTabFlipDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          rise={params.rise}
+        />
+      );
     case "gauge-pressure-bar":
-      return <GaugePressureBarDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} limit={params.limit} />;
+      return (
+        <GaugePressureBarDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          limit={params.limit}
+        />
+      );
     case "slide-projector-tray":
-      return <SlideProjectorTrayDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} travel={params.travel} />;
+      return (
+        <SlideProjectorTrayDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          travel={params.travel}
+        />
+      );
     case "ink-roller-coat":
-      return <InkRollerCoatDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} sweep={params.sweep} />;
+      return (
+        <InkRollerCoatDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          sweep={params.sweep}
+        />
+      );
     case "dial-safe-tumbler":
-      return <DialSafeTumblerDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} deg={params.deg} />;
+      return (
+        <DialSafeTumblerDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          deg={params.deg}
+        />
+      );
     case "ruler-cm-inch-flip":
-      return <RulerCmInchFlipDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} ticks={params.ticks} />;
+      return (
+        <RulerCmInchFlipDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          ticks={params.ticks}
+        />
+      );
     case "film-frame-counter":
-      return <FilmFrameCounterDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} max={params.max} />;
+      return (
+        <FilmFrameCounterDemo
+          {...{ lang, sceneId, speedScale, reducedMotion }}
+          duration={params.duration}
+          max={params.max}
+        />
+      );
     default:
       return null;
   }

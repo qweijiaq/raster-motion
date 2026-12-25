@@ -2,7 +2,7 @@
 
 一个可以直接上手试的动效组件库。先看演示，再移动鼠标或用键盘接手操作。在同一个详情面板里可以慢放、比较动效、查看适用场景和复制实现代码。
 
-[首页精选](http://127.0.0.1:4527/) · [完整目录](http://127.0.0.1:4527/collection) · [六个专题](http://127.0.0.1:4527/topics)
+[首页](http://127.0.0.1:4527/) · [完整目录](http://127.0.0.1:4527/collection) · [十个专题](http://127.0.0.1:4527/topics)
 
 ## 本地运行
 
@@ -14,7 +14,7 @@ pnpm run build:kits
 pnpm dev -H 127.0.0.1 -p 4527
 ```
 
-打开 [127.0.0.1:4527](http://127.0.0.1:4527/)。首页精选 60 个案例，包含 26 个通用组件、25 个交互模式和 9 个实验交互。搜索、收藏与完整目录覆盖全部 209 个案例，原来的链接仍然有效。
+首页和完整目录均可浏览 359 个案例，包括 74 个通用组件、170 个交互模式和 115 个实验交互。首页按策展顺序展示，目录支持搜索、收藏和分类。
 
 首次开发时先运行 `build:kits`，以便专题源码包和组件素材包可以直接下载。修改相关源码或素材后，重新生成下载包即可。生产构建会自动执行这一步。
 
@@ -30,24 +30,13 @@ pnpm start -H 127.0.0.1 -p 4527
 
 ## 从一个组件开始
 
-打开[选择框](http://127.0.0.1:4527/#case-simple-select)，切换到「120 项」，展开选项后按 End，再按回车。重新展开，按 Home 和 Esc，检查已确认的值是否保留。
+试试[年册台历](http://127.0.0.1:4527/motion/yearbook-calendar)。先选 1 月 31 日，再翻到 2 月。月份变了，焦点仍在翻月按钮上。把焦点移到日期上，用方向键选择相邻日期。再点年份，看整本台历切换。
 
-每个案例默认使用预设参数。打开「动效对比」可以在设计版和匀速版下调整时长，按「重置」回到预设值。
+在[选择框](http://127.0.0.1:4527/motion/tactile-select)里按方向键展开，按 End 选择最后一项，回车确认。重新展开后按 Esc，已确认的值会保留。
 
-在「代码」里可以复制完整示例。选择框还提供受控的 `Select` 组件，父组件通过 `options`、`value` 和 `onChange` 管理选择。只取「动效 CSS」时，键盘导航、焦点恢复和状态更新仍需由宿主实现。需要图片或音频的案例可以下载示例素材，解压到应用的 `public/` 下，保留 `plates/` 路径。
+在目录中点案例标题可原地打开详情，点代码图标可直接查看源码。完整示例含 React 组件、交互逻辑和样式。用到照片的案例还提供素材包。单独复制的动效 CSS 只演示其中一个过渡，需要按说明在目标元素上切换状态。
 
-### 内容增多时
-
-下列案例都有第三个场景。点播放可以看到演示怎样处理长内容，随时可以接手操作。分享链接和完整示例都保留当前场景。例如打开[含 120 项的选择框](http://127.0.0.1:4527/motion/simple-select?scene=stress)，接收者可以从相同的样本开始试用。链接不携带你输入的文字或临时选中的值。
-
-| 案例 | 可验证的行为 |
-| --- | --- |
-| [工具分组](http://127.0.0.1:4527/motion/tool-cluster?scene=stress) | 18 个工具分为三组，选中「页码」再打开，仍停在「页面」组 |
-| [标签页](http://127.0.0.1:4527/motion/standard-tabs?scene=stress) | 在 24 栏之间用方向键、Home 和 End 切换，指示条跟随选中项 |
-| [选择框](http://127.0.0.1:4527/motion/simple-select?scene=stress)与[可搜索下拉框](http://127.0.0.1:4527/motion/option-search?scene=stress) | 在 120 项中定位、搜索和确认末项 |
-| [确认弹窗](http://127.0.0.1:4527/motion/confirm-dialog?scene=stress)与[侧边抽屉](http://127.0.0.1:4527/motion/side-drawer?scene=stress) | 滚动 24 段说明或选择第 60 章，检查底部操作和返回焦点 |
-| [手风琴](http://127.0.0.1:4527/motion/faq-panel?scene=stress)与[面包屑](http://127.0.0.1:4527/motion/breadcrumb?scene=stress) | 展开第 12 条回答，从 12 层路径跳回中间层级 |
-| [折叠标签](http://127.0.0.1:4527/motion/tag-fold?scene=stress)与[循环看图](http://127.0.0.1:4527/motion/loop-gallery?scene=stress) | 展开 48 个标签中的隐藏项，在 60 张图的首尾之间切换 |
+编辑、导出、队列、发布和重发等案例在当前预览内演示状态变化。它们没有接入存储、消息或发布服务。自动播放使用独立实例。用户亲自点击复制按钮时，组件才会请求写入剪贴板。
 
 ## 专题
 
@@ -56,47 +45,36 @@ pnpm start -H 127.0.0.1 -p 4527
 | 专题 | 可以尝试的操作 |
 | --- | --- |
 | [字与留白](http://127.0.0.1:4527/topics/markdown) | 导入 Markdown，阅读、批注、定位源码，查看 57 个排版与交互样张 |
+| [手势与物理](http://127.0.0.1:4527/topics/gesture) | 拖动、松手，观察惯性与回弹 |
 | [光与影](http://127.0.0.1:4527/topics/photography) | 导入照片，在网格与单图间切换，挑选并放映 |
 | [声音的形状](http://127.0.0.1:4527/topics/music) | 导入音频，拖动播放进度，调整队列顺序 |
-| [动效解剖室](http://127.0.0.1:4527/topics/anatomy) | 慢放、反向和逐帧比较同一动作 |
 | [数字的秩序](http://127.0.0.1:4527/topics/data) | 从全年阅读记录下钻到月份，核对数据变化 |
 | [填写的艺术](http://127.0.0.1:4527/topics/forms) | 选择场次、校验输入、返回修改并导出示例票 |
+| [网格与比例](http://127.0.0.1:4527/topics/grid) | 改变列数，对比行宽与字阶 |
+| [色彩的温度](http://127.0.0.1:4527/topics/color) | 调整色彩，检查文字对比度 |
+| [时间的节律](http://127.0.0.1:4527/topics/time) | 对比不同节奏下的过渡 |
+| [微反馈的文法](http://127.0.0.1:4527/topics/feedback) | 体验操作后的不同反馈状态 |
 
 解压专题包后，在含有 `package.json` 的目录中执行 `npm install` 和 `npm run dev`。执行 `npm run build` 可单独验证该专题的类型和构建。
 
 ## 验收
 
-保持本地服务运行，在另一个终端进入仓库根目录。下列浏览器脚本默认访问 4527 端口，使用 Playwright 和临时 Chrome 配置。
+保持生产预览运行，另开终端执行以下命令。端口可以用 `PORT` 覆盖。
 
-| 命令 | 检查内容 |
+| 命令 | 检查范围 |
 | --- | --- |
-| `pnpm run lint` | TypeScript 类型检查，实际执行 `tsc --noEmit` |
-| `pnpm run check:edition` | 精选顺序、分类、目录、别名搜索与旧收藏 |
-| `pnpm run check:scenes` | 10 个长内容场景的演示终点、分享链接和复制示例，可设置 `WIDTH=360` 检查窄屏 |
-| `pnpm run check:journeys` | 六个专题的操作、拆解定位、返回状态和窄屏布局，包含五个专题的源码定位与复制 |
-| `pnpm run check:motion` | 快速划过、悬停接管、直接按下、拖动、反向切换和拒绝剪贴板时的手动复制 |
-| `pnpm run check:focus` | 深浅主题下的输入焦点、键盘操作、禁用状态和强制色彩模式 |
-| `pnpm run check:density` | 10 个案例的窄屏浅色、宽屏深色操作，以及六个专题的内容和源码操作 |
-| `node scripts/check-tours.cjs` | 209 个案例的默认演示步骤和事件，结果写入 `tour-check.json` |
-| `node scripts/check-essentials.cjs` | 常用控件的手动操作路径和移动端深色布局 |
-| `node scripts/check-handoff.cjs` | 搜索、收藏迁移、详情历史、复制内容和移动端定位 |
-| `node scripts/check-topics.cjs` | 摄影、音乐、动效、数据和表单的完整交互 |
-| `node scripts/check-markdown.cjs` | 阅读位置、查找、批注、导入导出及草稿恢复 |
-| `node scripts/check-markdown-studio.cjs` | 时间轴、慢放、对照阅读和减少动态效果 |
-| `node scripts/check-article-formats.cjs` | 正文格式、引用、代码、公式和嵌套折叠 |
+| `pnpm run lint` | TypeScript 类型 |
+| `pnpm run check:issues` | 桌面和 375px 窄屏逐个切换 10 个专题的视图，检查页面宽度并核对下载的 ZIP 文件 |
+| `pnpm run check:craft` | 359 个目录入口与演示，每例需要收到交互事件并触发组件变化 |
+| `pnpm run check:controls` | 真实鼠标和键盘驱动的重点路径，含取消、焦点恢复、禁用、窄屏与减少动态效果。剪贴板使用测试替身 |
+| `pnpm run check:wave` | 在完整目录直接操作第 240 至 339 例，检查实际点击位置、键盘焦点、375px 布局和减少动态效果模式 |
+| `pnpm run check:exports` | 读取生产版 359 个源码接口，更换语言、场景和时长，独立编译导出的 TSX |
 
-`check:density` 支持 `ONLY=cases` 或 `ONLY=topics` 分开执行。专题样本包括 57,997 个字符的 Markdown、60 张照片和 1 个损坏文件、82 条音频的队列及长表单输入。数据和动效专题检查末项拆解、文件切换和代码复制，内部示例数据保持不变。
+浏览器检查使用 Playwright 临时配置。自动演示不会写入剪贴板或下载文件。手动操作「复制代码」会尝试写入展示的 CSS，「文件下载」会请求下载 `raster-motion.txt`。上传进度只使用本地计时器。自动播放检查只能验证演示触发了变化。合入前还需检查真实操作结果和画面。早期针对旧目录的脚本保留了旧案例名，不能用它们判断本版覆盖率。
 
-媒体测试重复使用站内素材，复制测试截获写入文本。全库默认演示与高密度样本分开检查。低内存真机、大批高清原片和其余案例的极端数据仍需另外验证。
+## 增加案例
 
-## 代码位置
-
-| 路径 | 负责内容 |
-| --- | --- |
-| [src/lib/motion-registry/](src/lib/motion-registry/) | 案例注册、分类、场景、搜索别名和代码生成 |
-| [src/components/demos/](src/components/demos/) | 案例实现、演示光标与手动接管 |
-| [src/components/detail/](src/components/detail/) | 详情面板、动效对照与代码交付 |
-| [src/components/ui/](src/components/ui/) | 共享交互控件 |
-| [src/app/topics/](src/app/topics/) | 专题页面、拆解与源码视图 |
-| [scripts/build-kits.cjs](scripts/build-kits.cjs) | 从站内源码和素材生成 `public/kits/` 下载包 |
-| [scripts/](scripts/) | 构建和浏览器验收脚本 |
+- 在 `src/components/demos` 新增独立组件，在 `DemoRenderer.tsx` 注册实现。通用控件状态与主题规则在 `craft.css`。需要拖动、步进或延时收尾时，可复用 `wave-input.ts` 和 `wave.css`。290–339 例的共用样式位于 `instruments.css`。复制代码时，`motion-source.ts` 会把用到的函数和样式放进独立文件。
+- 将名称、用途与默认参数写入 `src/lib/motion-registry/studies.ts`，在同目录的 `index.ts`、`edition.json` 和 `files.json` 登记入口、分类和组件名。源码接口、详情面板和素材打包共享文件清单。
+- 在 `tour.ts` 编排示范动作，在 `src/lib/motion-notes.ts` 写出观察重点和可抽取的过渡。同步更新测试预期数量。
+- 交付前参考[交互设计记录](./DESIGN.md)检查中途反向、键盘接管和深浅色。修改专题或媒体资产后重建下载包。

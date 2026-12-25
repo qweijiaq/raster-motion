@@ -4,38 +4,82 @@ import React, { useState } from "react";
 export function DualRunCompareDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 380,
+  duration = 370,
   speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
   speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(false);
-  const [idx, setIdx] = useState(1);
-  const zh = lang === "zh";
-  const pVal = speed;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+
+  const values = [
+    [92, 57],
+    [74, 42],
+    [86, 70],
+  ][n];
+  const options = [
+    t("索引", "Index"),
+    t("渲染", "Render"),
+    t("导出", "Export"),
+  ];
   return (
-    <div className="rm-craft134" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft134{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft134[data-dark="true"],[data-theme="dark"] .rm-craft134{background:#111112;color:#F4F4F5}.rm-craft134 *{box-sizing:border-box}.rm-craft134-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft134[data-dark="true"] .rm-craft134-card,[data-theme="dark"] .rm-craft134 .rm-craft134-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft134-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft134-btn:active{transform:scale(.94)}.rm-craft134-on{background:#18181B;color:#FFFFFF}.rm-craft134[data-dark="true"] .rm-craft134-on,[data-theme="dark"] .rm-craft134 .rm-craft134-on{background:#E0311F;color:#FFFFFF}.rm-craft134-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft134 *{transition:none!important;animation:none!important}}.rm-craft134-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2cqw}.rm-craft134-top strong{font-size:4.2cqw;font-weight:680}.rm-craft134-tag{font-size:1.85cqw;font-weight:620;padding:.45cqw 1.4cqw;border-radius:99px;background:rgba(128,128,128,.12)}.rm-craft134-tag[data-r="true"]{background:#E0311F;color:#FFFFFF}.rm-craft134-track{position:relative;height:2.2cqw;border-radius:99px;background:rgba(128,128,128,.14);overflow:hidden;margin-bottom:2.4cqw}.rm-craft134-fill{height:100%;border-radius:99px;background:#18181B;transition:width var(--ms) cubic-bezier(.22,1,.36,1),background-color 200ms ease}.rm-craft134[data-dark="true"] .rm-craft134-fill,[data-theme="dark"] .rm-craft134 .rm-craft134-fill{background:#F4F4F5}.rm-craft134-fill[data-r="true"]{background:#E0311F}.rm-craft134-row{display:flex;gap:1cqw}`}</style>
-      <div className="rm-craft134-card">
-        <div className="rm-craft134-top">
-          <strong aria-live="polite">{[36,78,100][idx]}%</strong>
-          <span className="rm-craft134-tag" data-r={idx === 2}>{(zh ? ["基准","优化","完成"] : ["Base","Tuned","Done"])[idx]}</span>
-        </div>
-        <div className="rm-craft134-track"><div className="rm-craft134-fill" data-r={idx === 2} style={{ width: `${[36,78,100][idx]}%` }} /></div>
-        <div className="rm-craft134-row">
-          {(zh ? ["基准","优化","完成"] : ["Base","Tuned","Done"]).map((t, i) => (
-            <button key={t} type="button" className={`rm-craft134-btn ${idx === i ? "rm-craft134-on" : ""}`} onClick={() => setIdx(i)}>{t}</button>
-          ))}
-        </div>
+    <div
+      data-craft="dual-run-compare"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <style>
+        {
+          '[data-craft="dual-run-compare"] .stack:first-child i{background:var(--sub)}'
+        }
+      </style>
+      <section className="surface">
+        {values.map((x, i) => (
+          <div className="stack" key={i}>
+            <div className="row">
+              <strong>{i ? t("优化", "Tuned") : t("基准", "Base")}</strong>
+              <span>{x} ms</span>
+            </div>
+            <div className="track">
+              <i style={{ transform: "scaleX(" + x / 100 + ")" }} />
+            </div>
+          </div>
+        ))}
+      </section>
+      <div
+        className="choose"
+        role="group"
+        aria-label={t("比较两次执行的时间", "Compare run times")}
+        style={
+          { "--count": options.length, "--index": n } as React.CSSProperties
+        }
+      >
+        <i aria-hidden />
+        {options.map((v, i) => (
+          <button
+            type="button"
+            key={v}
+            aria-pressed={n === i}
+            onClick={() => setN(i)}
+          >
+            {v}
+          </button>
+        ))}
       </div>
     </div>
   );

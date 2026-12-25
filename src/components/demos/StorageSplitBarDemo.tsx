@@ -4,38 +4,80 @@ import React, { useState } from "react";
 export function StorageSplitBarDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 380,
-  stagger = 28,
+  duration = 370,
+  speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
-  stagger?: number;
+  speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(false);
-  const [idx, setIdx] = useState(0);
-  const zh = lang === "zh";
-  const pVal = stagger;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+
+  const values = ["64 GB", "24 GB", "12 GB"];
+  const value = values[n];
+  const options = [t("媒体", "Media"), t("文档", "Docs"), t("缓存", "Cache")];
   return (
-    <div className="rm-craft161" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft161{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft161[data-dark="true"],[data-theme="dark"] .rm-craft161{background:#111112;color:#F4F4F5}.rm-craft161 *{box-sizing:border-box}.rm-craft161-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft161[data-dark="true"] .rm-craft161-card,[data-theme="dark"] .rm-craft161 .rm-craft161-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft161-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft161-btn:active{transform:scale(.94)}.rm-craft161-on{background:#18181B;color:#FFFFFF}.rm-craft161[data-dark="true"] .rm-craft161-on,[data-theme="dark"] .rm-craft161 .rm-craft161-on{background:#E0311F;color:#FFFFFF}.rm-craft161-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft161 *{transition:none!important;animation:none!important}}.rm-craft161-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2cqw}.rm-craft161-top strong{font-size:4.2cqw;font-weight:680}.rm-craft161-tag{font-size:1.85cqw;font-weight:620;padding:.45cqw 1.4cqw;border-radius:99px;background:rgba(128,128,128,.12)}.rm-craft161-tag[data-r="true"]{background:#E0311F;color:#FFFFFF}.rm-craft161-track{position:relative;height:2.2cqw;border-radius:99px;background:rgba(128,128,128,.14);overflow:hidden;margin-bottom:2.4cqw}.rm-craft161-fill{height:100%;border-radius:99px;background:#18181B;transition:width var(--ms) cubic-bezier(.22,1,.36,1),background-color 200ms ease}.rm-craft161[data-dark="true"] .rm-craft161-fill,[data-theme="dark"] .rm-craft161 .rm-craft161-fill{background:#F4F4F5}.rm-craft161-fill[data-r="true"]{background:#E0311F}.rm-craft161-row{display:flex;gap:1cqw}`}</style>
-      <div className="rm-craft161-card">
-        <div className="rm-craft161-top">
-          <strong aria-live="polite">{[62,28,82][idx]}%</strong>
-          <span className="rm-craft161-tag" data-r={idx === 2}>{(zh ? ["媒体","文档","缓存"] : ["Media","Docs","Cache"])[idx]}</span>
+    <div
+      data-craft="storage-split-bar"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <section className="surface">
+        <div className="row">
+          <strong key={n} className="digits appear">
+            {value}
+          </strong>
+          <small>100 GB</small>
         </div>
-        <div className="rm-craft161-track"><div className="rm-craft161-fill" data-r={idx === 2} style={{ width: `${[62,28,82][idx]}%` }} /></div>
-        <div className="rm-craft161-row">
-          {(zh ? ["媒体","文档","缓存"] : ["Media","Docs","Cache"]).map((t, i) => (
-            <button key={t} type="button" className={`rm-craft161-btn ${idx === i ? "rm-craft161-on" : ""}`} onClick={() => setIdx(i)}>{t}</button>
+        <div className="row">
+          {[64, 24, 12].map((w, i) => (
+            <i
+              key={i}
+              style={{
+                height: "5cqw",
+                flex: w,
+                borderRadius: "1cqw",
+                background: "var(--ink)",
+                opacity: n === i ? 1 : 0.16,
+                transition: "opacity var(--move)",
+              }}
+            />
           ))}
         </div>
+      </section>
+      <div
+        className="choose"
+        role="group"
+        aria-label={t("看各类文件占了多少空间", "Inspect disk usage")}
+        style={
+          { "--count": options.length, "--index": n } as React.CSSProperties
+        }
+      >
+        <i aria-hidden />
+        {options.map((v, i) => (
+          <button
+            type="button"
+            key={v}
+            aria-pressed={n === i}
+            onClick={() => setN(i)}
+          >
+            {v}
+          </button>
+        ))}
       </div>
     </div>
   );

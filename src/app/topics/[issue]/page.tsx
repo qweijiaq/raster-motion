@@ -49,5 +49,16 @@ export default async function Issue({ params }: Props) {
       source: await readFile(process.cwd() + "/src/app/topics/" + name, "utf8"),
     })),
   );
+  const animated = "@/components/demos/AnimatedValue";
+  if (code[0].source.includes(animated)) {
+    code[0].source = code[0].source.replace(animated, "./AnimatedValue");
+    code.push({
+      name: "AnimatedValue.tsx",
+      source: await readFile(
+        process.cwd() + "/src/components/demos/AnimatedValue.tsx",
+        "utf8",
+      ),
+    });
+  }
   return <Workbench key={issue} slug={issue} files={code} />;
 }

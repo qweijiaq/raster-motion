@@ -13,7 +13,11 @@ const projects = {
   markdown: "Reader",
   photography: "Photography",
   music: "Music",
-  anatomy: "Anatomy",
+  gesture: "GestureLab",
+  grid: "GridLab",
+  color: "ColorLab",
+  time: "TimeLab",
+  feedback: "FeedbackLab",
   data: "Report",
   forms: "Booking",
 };
@@ -47,15 +51,14 @@ img,video,svg{display:block;max-width:100%}h1,h2,h3,h4{font:inherit}ul,ol{list-s
 [role=tablist]>span{position:absolute;left:0;bottom:0;height:1.5px;background:var(--ink-primary);pointer-events:none;transition:transform .26s,width .26s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important}}
 `;
-const fields = "src/components/demos/fields/";
+const studies = require("../src/lib/motion-registry/files.json");
 const assets = {};
-for (const name of fs
-  .readdirSync(path.join(root, fields))
-  .filter((n) => n.endsWith(".tsx"))) {
-  const paths = [
-    ...read(fields + name).matchAll(/\/plates\/([a-z0-9-]+\.(?:mp3|mp4|jpg))/g),
+for (const [slug, name] of Object.entries(studies)) {
+  const source = read("src/components/demos/" + name + ".tsx");
+  const media = [
+    ...source.matchAll(/\/plates\/([a-z0-9-]+\.(?:mp3|mp4|jpg))/g),
   ].map((m) => m[1]);
-  if (paths.length) assets["assets-" + name.slice(0, -4)] = [...new Set(paths)];
+  if (media.length) assets["assets-" + slug] = [...new Set(media)];
 }
 for (const slug of [
   ...Object.keys(projects),
@@ -200,6 +203,20 @@ const typesetCode=source.replace('import "./proof.css";','').replace('<div class
 createRoot(document.getElementById("root")!).render(<Reader trialCode={trialCode} initial={initial} typesetCode={typesetCode}/>)
 `;
       } else {
+        const helper = {
+          gesture: "gesture-physics",
+          grid: "grid-math",
+          color: "color-science",
+          time: "time-rhythm",
+          feedback: "feedback-machine",
+        }[slug];
+        if (helper) file(helper + ".ts", topic(helper + ".ts"));
+        const animated = "@/components/demos/AnimatedValue";
+        if (topic(view + ".tsx").includes(animated))
+          file(
+            "AnimatedValue.tsx",
+            read("src/components/demos/AnimatedValue.tsx"),
+          );
         const index = { photography: 7, music: 6, data: 5, forms: 6 }[slug];
         for (const name of [
           view + ".tsx",
@@ -210,7 +227,7 @@ createRoot(document.getElementById("root")!).render(<Reader trialCode={trialCode
           ...(index === undefined ? [] : ["Score.tsx"]),
           ...(slug === "photography" ? ["markdown/Lightbox.tsx"] : []),
         ])
-          file(name, topic(name));
+          file(name, topic(name).replace(animated, "./AnimatedValue"));
         entry += `import {useState} from "react"
 import "./series.css"
 import View from "./${view}"

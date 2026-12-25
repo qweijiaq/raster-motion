@@ -17,7 +17,9 @@ export function PinPadDemo({
   reducedMotion?: boolean;
 }) {
   const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(140, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(140, Math.round(duration / speedScale));
 
   const [code, setCode] = useState("");
   const [state, setState] = useState<"idle" | "error" | "ok">("idle");
@@ -29,10 +31,13 @@ export function PinPadDemo({
         setState("ok");
       } else {
         setState("error");
-        window.setTimeout(() => {
-          setCode("");
-          setState("idle");
-        }, Math.max(380, ms));
+        window.setTimeout(
+          () => {
+            setCode("");
+            setState("idle");
+          },
+          Math.max(380, ms),
+        );
       }
     }, 120);
     return () => window.clearTimeout(t);
@@ -52,6 +57,8 @@ export function PinPadDemo({
   return (
     <div
       className="rm-pp"
+      data-craft="pin-pad"
+      data-still={reducedMotion}
       data-dark={dark}
       style={{ "--pp-shake": `${shake}px` } as React.CSSProperties}
     >
@@ -59,8 +66,8 @@ export function PinPadDemo({
         .rm-pp{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:grid;place-items:center;padding:4cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
         .rm-pp[data-dark="true"],[data-theme="dark"] .rm-pp{background:#111112;color:#F4F4F5}
         .rm-pp *{box-sizing:border-box}
-        .pp-card{width:42cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:3.8cqw 4.2cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);display:flex;flex-direction:column;align-items:center;gap:2.6cqw}
-        .rm-pp[data-dark="true"] .pp-card,[data-theme="dark"] .rm-pp .pp-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}
+        .pp-card{width:42cqw;background:#FFFFFF;border-radius:3.6cqw;padding:3.8cqw 4.2cqw;box-shadow:var(--lift-shadow);display:flex;flex-direction:column;align-items:center;gap:2.6cqw}
+        .rm-pp[data-dark="true"] .pp-card,[data-theme="dark"] .rm-pp .pp-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:var(--lift-shadow)}
         .pp-dots{display:flex;gap:2.4cqw;height:2.4cqw;align-items:center}
         .pp-dots[data-state="error"]{animation:pp-shake 360ms cubic-bezier(.36,.07,.19,.97)}
         @keyframes pp-shake{10%,90%{transform:translateX(calc(var(--pp-shake) * -.3))}20%,80%{transform:translateX(calc(var(--pp-shake) * .6))}30%,50%,70%{transform:translateX(calc(var(--pp-shake) * -1))}40%,60%{transform:translateX(var(--pp-shake))}}
@@ -70,11 +77,11 @@ export function PinPadDemo({
         .pp-dots[data-state="error"] .pp-dot{background:#E0311F;border-color:#E0311F}
         .pp-dots[data-state="ok"] .pp-dot{background:#16A34A;border-color:#16A34A;transform:scale(1.2)}
         .pp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5cqw;width:100%}
-        .pp-key{appearance:none;border:0;height:6.6cqw;border-radius:50%;background:rgba(128,128,128,.09);color:inherit;font:inherit;font-size:2.8cqw;font-weight:560;cursor:pointer;display:grid;place-items:center;transition:background-color 140ms ease,transform 120ms cubic-bezier(.22,1,.36,1)}
+        .pp-key{appearance:none;border:0;height:6.6cqw;border-radius:50%;background:rgba(128,128,128,.09);color:inherit;font:inherit;font-size:3.29cqw;font-weight:560;cursor:pointer;display:grid;place-items:center;transition:background-color 140ms ease,transform 120ms var(--settle)}
         .pp-key:hover{background:rgba(128,128,128,.16)}
         .pp-key:active{transform:scale(.88)}
-        .pp-key[data-ghost="true"]{background:transparent;font-size:2cqw;opacity:.55}
-        .pp-hint{font-size:1.85cqw;opacity:.48;letter-spacing:.08em}
+        .pp-key[data-ghost="true"]{background:transparent;font-size:2.64cqw;opacity:.55}
+        .pp-hint{font-size:2.52cqw;opacity:.68;letter-spacing:.08em}
         @media(prefers-reduced-motion:reduce){.rm-pp *{animation:none!important;transition:none!important}}
       `}</style>
 
@@ -87,7 +94,12 @@ export function PinPadDemo({
 
         <div className="pp-grid">
           {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
-            <button key={d} type="button" className="pp-key" onClick={() => press(d)}>
+            <button
+              key={d}
+              type="button"
+              className="pp-key"
+              onClick={() => press(d)}
+            >
               {d}
             </button>
           ))}

@@ -1,13 +1,72 @@
 "use client";
 import React, { useState } from "react";
-export function CardPeekFanDemo({ lang="zh", duration=380, spread=18, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; spread?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [open, setOpen] = useState(true);
-  const ms = reducedMotion ? 0 : Math.max(90, Math.round(duration / speedScale));
-  return (<div className="rm-cpf" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-cpf{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;user-select:none;font-family:-apple-system,sans-serif}[data-theme="dark"] .rm-cpf{background:#111112;color:#F4F4F5}.cpf-s{position:relative;width:62cqw;height:34cqw;display:grid;place-items:center;cursor:pointer}.cpf-c{position:absolute;width:24cqw;height:32cqw;border-radius:2.2cqw;box-shadow:0 1.8cqw 3.4cqw rgba(0,0,0,.14);padding:2.6cqw;color:#fff;font-size:2.4cqw;font-weight:700;transition:transform var(--ms) cubic-bezier(.34,1.35,.64,1)}`}</style>
-    <div className="cpf-s" onClick={() => setOpen(o=>!o)}>
-      {[["#18181B","01"],["#E0311F","02"],["#1D4ED8","03"]].map(([c,n],i) => <div key={n} className="cpf-c" style={{ background:c, transform: open ? `translateX(${(i-1)*spread}cqw) rotate(${(i-1)*8}deg)` : `translateX(${(i-1)*3}cqw) rotate(${(i-1)*2}deg)` }}>{n}</div>)}
+import { usePull } from "./wave-input";
+export function CardPeekFanDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  spread = 18,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  spread?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [open, set] = useState(true);
+  const fan = usePull(
+    (dx) => set(dx > 0),
+    () => set((v) => !v),
+  );
+  const words = cn ? ["网格", "字形", "动效"] : ["Grid", "Type", "Motion"];
+  return (
+    <div
+      data-craft="card-peek-fan"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.minifan{width:82cqw;height:46cqw;display:grid;place-items:center;position:relative}.minifan span{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:3.4cqw;position:absolute;width:28cqw;height:38cqw;transform-origin:center bottom;border-radius:2cqw;box-shadow:0 1.5cqw 3cqw #0002;transition:transform var(--tempo) var(--spring)}.minifan small{font-size:3.15cqw}.minifan b{font-size:4cqw;font-weight:580;letter-spacing:-.03em}`}</style>
+
+      <button
+        className="minifan"
+        type="button"
+        {...fan.handlers}
+        aria-expanded={open}
+        aria-label={cn ? "预览卡组" : "Preview stack"}
+      >
+        {words.map((s, i) => (
+          <span
+            key={i}
+            style={{
+              transform: `translateX(${(i - 1) * (open ? spread : 0)}cqw) rotate(${(i - 1) * (open ? 10 : 0)}deg) translateY(${!open ? (2 - i) * -1.75 : i === 1 ? -2 : 0}cqw)`,
+              background: ["#39393f", "#fbfaf6", "#ce321f"][i],
+              color: i === 1 ? "#202024" : "white",
+            }}
+          >
+            <small>0{i + 1}</small>
+            <b>{s}</b>
+          </span>
+        ))}
+      </button>
+      <div className="wave-hint">
+        {open
+          ? cn
+            ? "向左合拢"
+            : "Sweep left to stack"
+          : cn
+            ? "向右展开"
+            : "Sweep right to fan"}
+      </div>
     </div>
-    <div style={{ fontSize:"2cqw", color:"#8E8E93" }}>{open?(lang==="zh"?"点击合拢卡组":"Click to stack"):(lang==="zh"?"点击展开微扇":"Click to fan")}</div>
-  </div>);
+  );
 }

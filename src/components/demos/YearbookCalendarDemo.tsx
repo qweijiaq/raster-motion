@@ -54,7 +54,10 @@ function buildCells(year: number, month: number): CalendarCell[] {
   }
   // Keep consistent 5 or 6 row height for crisp pad geometry
   while (cells.length < 35) {
-    cells.push({ day: cells.length - (firstWeekday + daysInMonth) + 1, offset: 1 });
+    cells.push({
+      day: cells.length - (firstWeekday + daysInMonth) + 1,
+      offset: 1,
+    });
   }
   return cells;
 }
@@ -123,7 +126,9 @@ function MonthSheet({
     >
       <div className="yc2-head">
         <div className="yc2-title-group">
-          <span className="yc2-month">{cn ? MONTHS_ZH[month] : MONTHS_EN[month]}</span>
+          <span className="yc2-month">
+            {cn ? MONTHS_ZH[month] : MONTHS_EN[month]}
+          </span>
           {interactive ? (
             <button
               type="button"
@@ -133,7 +138,9 @@ function MonthSheet({
                 e.stopPropagation();
                 onCycleYear?.();
               }}
-              aria-label={cn ? `切换年份，当前 ${year}` : `Switch year, current ${year}`}
+              aria-label={
+                cn ? `切换年份，当前 ${year}` : `Switch year, current ${year}`
+              }
             >
               {year}
             </button>
@@ -155,7 +162,14 @@ function MonthSheet({
                 }}
                 aria-label={cn ? "上个月" : "Previous month"}
               >
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M10 3.5L5.5 8 10 12.5" />
                 </svg>
               </button>
@@ -169,7 +183,14 @@ function MonthSheet({
                 }}
                 aria-label={cn ? "下个月" : "Next month"}
               >
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M6 3.5L10.5 8 6 12.5" />
                 </svg>
               </button>
@@ -177,12 +198,26 @@ function MonthSheet({
           ) : (
             <>
               <span className="yc2-chev">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M10 3.5L5.5 8 10 12.5" />
                 </svg>
               </span>
               <span className="yc2-chev">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M6 3.5L10.5 8 6 12.5" />
                 </svg>
               </span>
@@ -203,7 +238,10 @@ function MonthSheet({
       >
         {cells.map((cell, i) => {
           const isCurrent = cell.offset === 0;
-          const isSelected = isCurrent && cell.day === selectedDay;
+          const isSelected =
+            isCurrent &&
+            cell.day ===
+              Math.min(selectedDay, new Date(year, month + 1, 0).getDate());
           const marker = isCurrent ? eventColor(year, month, cell.day) : null;
           return interactive && isCurrent ? (
             <button
@@ -211,6 +249,33 @@ function MonthSheet({
               type="button"
               className={isSelected ? "yc2-day is-selected" : "yc2-day"}
               aria-pressed={isSelected}
+              tabIndex={isSelected ? 0 : -1}
+              aria-label={
+                cn
+                  ? month + 1 + "月" + cell.day + "日"
+                  : MONTHS_EN[month] + " " + cell.day
+              }
+              onKeyDown={(e) => {
+                const delta: Record<string, number> = {
+                  ArrowLeft: -1,
+                  ArrowRight: 1,
+                  ArrowDown: 7,
+                  ArrowUp: -7,
+                  Home: 1 - cell.day,
+                  End: 31,
+                };
+                if (!Object.hasOwn(delta, e.key)) return;
+                e.preventDefault();
+                e.stopPropagation();
+                const day = Math.min(
+                  new Date(year, month + 1, 0).getDate(),
+                  Math.max(1, cell.day + delta[e.key]),
+                );
+                onSelectDay?.(day);
+                e.currentTarget.parentElement
+                  ?.querySelectorAll("button")
+                  [day - 1]?.focus({ preventScroll: true });
+              }}
               onClick={(e) => {
                 e.stopPropagation();
                 onSelectDay?.(cell.day);
@@ -218,7 +283,11 @@ function MonthSheet({
             >
               <span>{cell.day}</span>
               {marker && !isSelected && (
-                <i className="yc2-dot" style={{ background: marker }} aria-hidden />
+                <i
+                  className="yc2-dot"
+                  style={{ background: marker }}
+                  aria-hidden
+                />
               )}
             </button>
           ) : (
@@ -234,7 +303,11 @@ function MonthSheet({
             >
               <span>{cell.day}</span>
               {marker && !isSelected && (
-                <i className="yc2-dot" style={{ background: marker }} aria-hidden />
+                <i
+                  className="yc2-dot"
+                  style={{ background: marker }}
+                  aria-hidden
+                />
               )}
             </span>
           );
@@ -261,7 +334,9 @@ export function YearbookCalendarDemo({
 }) {
   const cn = lang === "zh";
   const dark = sceneId === "night";
-  const ms = reducedMotion ? 0 : Math.max(180, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(180, Math.round(duration / speedScale));
 
   const [year, setYear] = useState(2026);
   const [month, setMonth] = useState(0); // January
@@ -278,7 +353,11 @@ export function YearbookCalendarDemo({
 
   // Volume swap (year change)
   const [volTick, setVolTick] = useState(0);
-  const [volOut, setVolOut] = useState<{ year: number; month: number; dir: 1 | -1 } | null>(null);
+  const [volOut, setVolOut] = useState<{
+    year: number;
+    month: number;
+    dir: 1 | -1;
+  } | null>(null);
 
   const rafRef = useRef(0);
   const volTimer = useRef(0);
@@ -405,6 +484,15 @@ export function YearbookCalendarDemo({
     );
   }, [animateCurl, month, ms, peel, reducedMotion, stopAnim, year]);
 
+  const restoreFocus = useRef("");
+  React.useLayoutEffect(() => {
+    const target = restoreFocus.current;
+    restoreFocus.current = "";
+    if (!target || padRef.current?.closest("[inert],.guide-preview")) return;
+    padRef.current
+      ?.querySelector<HTMLButtonElement>(target)
+      ?.focus({ preventScroll: true });
+  }, [year]);
   const switchYear = useCallback(
     (nextYear: number) => {
       if (nextYear === year) return;
@@ -418,6 +506,11 @@ export function YearbookCalendarDemo({
         window.clearTimeout(volTimer.current);
         volTimer.current = window.setTimeout(() => setVolOut(null), ms + 40);
       }
+      if (
+        padRef.current?.querySelector("button.yc2-year-btn") ===
+        document.activeElement
+      )
+        restoreFocus.current = "button.yc2-year-btn";
       setYear(nextYear);
       setVolTick((t) => t + 1);
     },
@@ -431,7 +524,8 @@ export function YearbookCalendarDemo({
   }, [switchYear, year]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0 || reducedMotion) return;
+    if (e.button !== 0 || reducedMotion || (e.isTrusted && !e.isPrimary))
+      return;
     if ((e.target as HTMLElement).closest(".yc2-head button")) return;
     stopAnim();
     const pad = padRef.current;
@@ -447,7 +541,9 @@ export function YearbookCalendarDemo({
       velocity: 0,
       mode: "next",
     };
-    setPeel((old) => old ?? { front: { year, month }, under: next, target: next });
+    setPeel(
+      (old) => old ?? { front: { year, month }, under: next, target: next },
+    );
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -456,7 +552,8 @@ export function YearbookCalendarDemo({
     if (!d || !d.active || !pad || e.pointerId !== d.pointerId) return;
     const dy = d.startY - e.clientY;
     if (dy > 5 && !e.currentTarget.hasPointerCapture(e.pointerId)) {
-      e.currentTarget.setPointerCapture(e.pointerId);
+      if (e.isTrusted && e.currentTarget.isConnected)
+        e.currentTarget.setPointerCapture(e.pointerId);
     }
     const rect = pad.getBoundingClientRect();
     const travel = Math.max(120, rect.height * 0.88);
@@ -470,7 +567,10 @@ export function YearbookCalendarDemo({
 
     // Subtle pointer-driven horizontal tilt (matches real paper corner lift)
     const relX = (e.clientX - rect.left) / rect.width - 0.5;
-    const rollTilt = Math.max(-2.8, Math.min(2.8, -relX * 5.2 * Math.sin(p * Math.PI)));
+    const rollTilt = Math.max(
+      -2.8,
+      Math.min(2.8, -relX * 5.2 * Math.sin(p * Math.PI)),
+    );
 
     setCurl(p);
     setTilt(rollTilt);
@@ -489,7 +589,8 @@ export function YearbookCalendarDemo({
       dragRef.current = null;
       return;
     }
-    const shouldCommit = p >= 0.42 || d.velocity > 0.45;
+    const shouldCommit =
+      e.type !== "pointercancel" && (p >= 0.42 || d.velocity > 0.45);
     const next = shiftYM(year, month, 1);
 
     if (shouldCommit) {
@@ -539,6 +640,8 @@ export function YearbookCalendarDemo({
   return (
     <div
       className="rm-yc2"
+      data-craft="yearbook-calendar"
+      data-still={reducedMotion}
       data-dark={dark}
       style={{ "--yc2-ms": ms + "ms" } as React.CSSProperties}
       onKeyDown={(e) => {
@@ -555,9 +658,9 @@ export function YearbookCalendarDemo({
         .rm-yc2{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:grid;place-items:center;padding:5cqw 8cqw 5.5cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
         .rm-yc2[data-dark="true"]{background:#111112;color:#F4F4F5}
         .rm-yc2 *{box-sizing:border-box}
-        .yc2-stage{position:relative;width:62cqw;height:55cqw}
+        .yc2-stage{position:relative;width:66cqw;height:59cqw}
         .yc2-stack-wrap{position:relative;width:100%;height:100%}
-        .yc2-vol-in{animation:yc2-in var(--yc2-ms) cubic-bezier(.22,1,.36,1) both}
+        .yc2-vol-in{animation:yc2-in var(--yc2-ms) var(--settle) both}
         .yc2-vol-out{position:absolute;inset:0;pointer-events:none;z-index:1;animation:yc2-out var(--yc2-ms) cubic-bezier(.32,.72,0,1) both}
         @keyframes yc2-in{from{opacity:0;transform:translateX(14cqw) scale(.96)}to{opacity:1;transform:none}}
         @keyframes yc2-out{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-16cqw) scale(.94)}}
@@ -566,7 +669,7 @@ export function YearbookCalendarDemo({
         .yc2-edge-3{inset:1.9cqw 2.4cqw -1.8cqw 2.4cqw;opacity:.85}
         .yc2-edge-2{inset:1.3cqw 1.5cqw -1.1cqw 1.5cqw;opacity:.92}
         .yc2-edge-1{inset:.7cqw .7cqw -.5cqw .7cqw;opacity:.97}
-        .yc2-pad{position:relative;width:100%;height:100%;border-radius:3.6cqw;overflow:hidden;border:1px solid rgba(0,0,0,.055);box-shadow:0 2.2cqw 5cqw -1.6cqw rgba(0,0,0,.14),0 .4cqw 1.2cqw rgba(0,0,0,.05);cursor:grab;touch-action:none;z-index:3}
+        .yc2-pad{position:relative;width:100%;height:100%;border-radius:3.6cqw;overflow:hidden;box-shadow:0 2.2cqw 5cqw -1.6cqw rgba(0,0,0,.14),0 .4cqw 1.2cqw rgba(0,0,0,.05);cursor:grab;touch-action:none;z-index:3}
         .yc2-pad:active{cursor:grabbing}
         .rm-yc2[data-dark="true"] .yc2-pad{border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5.5cqw -1.4cqw rgba(0,0,0,.55)}
         .yc2-rings{position:absolute;top:-2.1cqw;left:4.2cqw;right:4.2cqw;display:flex;justify-content:space-between;z-index:30;pointer-events:none}
@@ -576,27 +679,27 @@ export function YearbookCalendarDemo({
         .yc2-punch{width:1.65cqw;height:1.1cqw;border-radius:99px;background:#D4D4D8;box-shadow:inset 0 .2cqw .35cqw rgba(0,0,0,.24);margin-top:-.65cqw;z-index:-1}
         .rm-yc2[data-dark="true"] .yc2-punch{background:#0E0E10;box-shadow:inset 0 .2cqw .4cqw rgba(0,0,0,.6)}
         .yc2-layer{position:absolute;inset:0;border-radius:3.6cqw;overflow:hidden}
-        .yc2-sheet{width:100%;height:100%;padding:5.4cqw 4.2cqw 3.2cqw;display:flex;flex-direction:column}
-        .yc2-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.8cqw}
+        .yc2-sheet{width:100%;height:100%;padding:4.7cqw 4.2cqw 2.5cqw;display:flex;flex-direction:column}
+        .yc2-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1cqw}
         .yc2-title-group{display:flex;align-items:baseline;gap:1.5cqw}
         .yc2-month{font-size:3.55cqw;font-weight:650;letter-spacing:-.028em}
-        .yc2-year-btn{appearance:none;border:0;background:none;padding:0;font:inherit;font-size:3.45cqw;font-weight:500;color:#8E8E93;cursor:pointer;transition:color 160ms ease}
+        .yc2-year-btn{appearance:none;min-height:7.45cqw;border:0;background:none;padding:0;font:inherit;font-size:3.45cqw;font-weight:500;color:var(--sub);cursor:pointer;transition:color 160ms ease}
         .yc2-year-btn:hover{color:#18181B}
         .rm-yc2[data-dark="true"] .yc2-year-btn:hover{color:#FFFFFF}
         .yc2-arrows{display:flex;align-items:center;gap:1.2cqw}
-        .yc2-chev{appearance:none;border:0;background:none;color:inherit;opacity:.48;width:5cqw;height:5cqw;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity 160ms ease,background-color 160ms ease,transform 150ms cubic-bezier(.22,1,.36,1)}
+        .yc2-chev{appearance:none;border:0;background:none;color:inherit;opacity:.68;width:7.45cqw;height:7.45cqw;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity 160ms ease,background-color 160ms ease,transform 150ms var(--settle)}
         .yc2-chev svg{width:3.2cqw;height:3.2cqw}
         .yc2-chev:hover{opacity:.95;background:rgba(128,128,128,.12)}
         .yc2-chev:active{transform:scale(.9)}
-        .yc2-weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:2.05cqw;font-weight:500;color:#9CA3AF;margin-bottom:1.6cqw}
+        .yc2-weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:2.65cqw;font-weight:500;color:var(--sub);margin-bottom:.6cqw}
         .yc2-grid{display:grid;grid-template-columns:repeat(7,1fr);flex:1;align-items:center;justify-items:center;row-gap:.4cqw}
-        .yc2-day{appearance:none;border:0;background:none;color:inherit;font:inherit;width:5.4cqw;height:5.4cqw;border-radius:50%;display:grid;place-items:center;position:relative;font-size:2.45cqw;font-weight:520;cursor:pointer;padding:0 0 .35cqw;transition:background-color 150ms ease,color 150ms ease,transform 180ms cubic-bezier(.34,1.35,.64,1)}
+        .yc2-day{appearance:none;border:0;background:none;color:inherit;font:inherit;width:100%;height:100%;min-height:0;min-width:0;z-index:0;isolation:isolate;border-radius:50%;display:grid;place-items:center;position:relative;font-size:3.1cqw;font-weight:520;cursor:pointer;padding:0 0 .35cqw;transition:background-color 150ms ease,color 150ms ease,transform 180ms cubic-bezier(.34,1.35,.64,1)}
         .yc2-day:hover{background:rgba(128,128,128,.1)}
         .yc2-day.is-muted{color:#C7C7CC;cursor:default}
         .rm-yc2[data-dark="true"] .yc2-day.is-muted{color:#48484A}
         .yc2-day.is-muted:hover{background:none}
-        .yc2-day.is-selected{background:#18181B;color:#FFFFFF;font-weight:600;padding:0;transform:scale(1.04)}
-        .rm-yc2[data-dark="true"] .yc2-day.is-selected{background:#F4F4F5;color:#111112}
+        .yc2-day.is-selected{background:transparent;color:#FFFFFF;font-weight:600;padding:0}.yc2-day.is-selected::before{content:"";position:absolute;width:5.6cqw;aspect-ratio:1;border-radius:50%;z-index:-1;background:var(--ink)}
+        .rm-yc2[data-dark="true"] .yc2-day.is-selected{background:transparent;color:#18181B}
         .yc2-dot{position:absolute;bottom:.26cqw;width:.72cqw;height:.72cqw;border-radius:50%;pointer-events:none}
         .yc2-crease-shadow{position:absolute;left:0;right:0;bottom:0;height:14cqw;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,0,0,var(--crease,0)))}
         .yc2-under-shadow{position:absolute;left:-4%;right:-4%;pointer-events:none;border-radius:50%;filter:blur(1.4cqw);background:rgba(0,0,0,var(--cast,0));z-index:12}
@@ -625,8 +728,10 @@ export function YearbookCalendarDemo({
         )}
 
         <div
-          key={year + "-" + volTick}
-          className={volTick > 0 ? "yc2-stack-wrap yc2-vol-in" : "yc2-stack-wrap"}
+          key={volTick}
+          className={
+            volTick > 0 ? "yc2-stack-wrap yc2-vol-in" : "yc2-stack-wrap"
+          }
         >
           <div className="yc2-edge yc2-edge-3" aria-hidden />
           <div className="yc2-edge yc2-edge-2" aria-hidden />
@@ -650,7 +755,7 @@ export function YearbookCalendarDemo({
             onPointerCancel={handlePointerEnd}
           >
             {/* Revealed underlying next month during curl */}
-            <div className="yc2-layer" aria-hidden={isPeeling ? undefined : true}>
+            <div className="yc2-layer" aria-hidden inert>
               <MonthSheet
                 year={underYM.year}
                 month={underYM.month}
@@ -661,7 +766,7 @@ export function YearbookCalendarDemo({
                 onCycleYear={cycleYear}
                 cn={cn}
                 dark={dark}
-                interactive={!isPeeling}
+                interactive={false}
               />
             </div>
 
@@ -687,7 +792,7 @@ export function YearbookCalendarDemo({
                 onCycleYear={cycleYear}
                 cn={cn}
                 dark={dark}
-                interactive={!isPeeling}
+                interactive
               />
               {isPeeling && (
                 <div

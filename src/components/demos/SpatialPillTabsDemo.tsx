@@ -14,7 +14,10 @@ const TABS = [
     label: { zh: "字体", en: "Type" },
     title: { zh: "无衬线层级", en: "Sans Hierarchy" },
     metric: "1.45×",
-    note: { zh: "克制字号，依靠字重拉开主次", en: "Weight contrast over size jumps" },
+    note: {
+      zh: "克制字号，依靠字重拉开主次",
+      en: "Weight contrast over size jumps",
+    },
   },
   {
     id: "grid",
@@ -48,7 +51,9 @@ export function SpatialPillTabsDemo({
   reducedMotion?: boolean;
 }) {
   const dark = sceneId === "night";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(120, Math.round(duration / speedScale));
 
   const [active, setActive] = useState(0);
   const [pulse, setPulse] = useState(false);
@@ -62,7 +67,10 @@ export function SpatialPillTabsDemo({
     if (ms > 0 && stretch > 0) {
       setPulse(true);
       window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setPulse(false), Math.round(ms * 0.45));
+      timer.current = window.setTimeout(
+        () => setPulse(false),
+        Math.round(ms * 0.45),
+      );
     }
   }
 
@@ -73,6 +81,8 @@ export function SpatialPillTabsDemo({
   return (
     <div
       className="rm-spt"
+      data-craft="spatial-pill-tabs"
+      data-still={reducedMotion}
       data-dark={dark}
       style={{ "--spt-ms": ms + "ms" } as React.CSSProperties}
     >
@@ -84,22 +94,26 @@ export function SpatialPillTabsDemo({
         .rm-spt[data-dark="true"] .spt-track,[data-theme="dark"] .rm-spt .spt-track{background:rgba(255,255,255,.1)}
         .spt-pill{position:absolute;top:1cqw;bottom:1cqw;left:1cqw;width:calc((100% - 2cqw) / 4);border-radius:99px;background:#FFFFFF;box-shadow:0 .7cqw 1.8cqw -0.4cqw rgba(0,0,0,.14),0 .2cqw .5cqw rgba(0,0,0,.05);pointer-events:none;transition:transform var(--spt-ms) cubic-bezier(.34,1.35,.64,1)}
         .rm-spt[data-dark="true"] .spt-pill,[data-theme="dark"] .rm-spt .spt-pill{background:#2C2C2E;box-shadow:0 .8cqw 2cqw -0.4cqw rgba(0,0,0,.5)}
-        .spt-tab{appearance:none;border:0;background:none;position:relative;z-index:2;padding:1.8cqw 0;font:inherit;font-size:2.45cqw;font-weight:560;color:#71717A;cursor:pointer;text-align:center;transition:color 180ms ease}
+        .spt-tab{appearance:none;border:0;background:none;position:relative;z-index:2;padding:1.8cqw 0;font:inherit;font-size:3cqw;font-weight:560;color:#71717A;cursor:pointer;text-align:center;transition:color 180ms ease}
         .rm-spt[data-dark="true"] .spt-tab,[data-theme="dark"] .rm-spt .spt-tab{color:#A1A1AA}
         .spt-tab[aria-selected="true"]{color:#18181B;font-weight:620}
         .rm-spt[data-dark="true"] .spt-tab[aria-selected="true"],[data-theme="dark"] .rm-spt .spt-tab[aria-selected="true"]{color:#FFFFFF}
-        .spt-card{width:76cqw;background:#FFFFFF;border-radius:3.2cqw;border:1px solid rgba(0,0,0,.05);padding:4.6cqw 5cqw;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2cqw 4.2cqw -1.6cqw rgba(0,0,0,.1),0 .3cqw .8cqw rgba(0,0,0,.04)}
+        .spt-card{width:76cqw;background:#FFFFFF;border-radius:3.2cqw;padding:4.6cqw 5cqw;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2cqw 4.2cqw -1.6cqw rgba(0,0,0,.1),0 .3cqw .8cqw rgba(0,0,0,.04)}
         .rm-spt[data-dark="true"] .spt-card,[data-theme="dark"] .rm-spt .spt-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.2cqw 4.8cqw -1.4cqw rgba(0,0,0,.5)}
-        .spt-body{animation:spt-in calc(var(--spt-ms)*.85) cubic-bezier(.22,1,.36,1) both}
+        .spt-body{animation:spt-in calc(var(--spt-ms)*.85) var(--settle) both}
         @keyframes spt-in{from{opacity:0;transform:translateY(.9cqw)}to{opacity:1;transform:none}}
         .spt-card strong{font-size:3.6cqw;font-weight:650;letter-spacing:-.03em;display:block}
-        .spt-card span{font-size:2.25cqw;color:#8E8E93;margin-top:.8cqw;display:block}
+        .spt-card span{font-size:2.84cqw;color:var(--sub);margin-top:.8cqw;display:block}
         .spt-metric{font-size:4.4cqw;font-weight:650;letter-spacing:-.04em;color:#18181B}
         .rm-spt[data-dark="true"] .spt-metric,[data-theme="dark"] .rm-spt .spt-metric{color:#F4F4F5}
         @media(prefers-reduced-motion:reduce){.rm-spt *{animation:none!important;transition:none!important}}
       `}</style>
 
-      <div className="spt-track" role="tablist" aria-label={lang === "zh" ? "视图切换" : "Views"}>
+      <div
+        className="spt-track"
+        role="tablist"
+        aria-label={lang === "zh" ? "视图切换" : "Views"}
+      >
         <div
           className="spt-pill"
           style={{

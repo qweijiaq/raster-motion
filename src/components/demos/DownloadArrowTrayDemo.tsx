@@ -1,17 +1,102 @@
 "use client";
 import React, { useState } from "react";
-export function DownloadArrowTrayDemo({ lang="zh", duration=340, travel=16, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; travel?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [done, setDone] = useState(false);
-  const ms = reducedMotion ? 0 : Math.max(90, Math.round(duration / speedScale));
-  return (<div className="rm-dat" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-dat{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.8cqw;user-select:none;font-family:-apple-system,sans-serif}[data-theme="dark"] .rm-dat{background:#111112;color:#F4F4F5}.dat-btn{appearance:none;border:0;width:24cqw;height:24cqw;border-radius:4cqw;background:#fff;box-shadow:0 2cqw 3.8cqw rgba(0,0,0,.1);display:grid;place-items:center;cursor:pointer}.dat-lbl{font-size:2cqw;font-weight:640;color:${done?"#16A34A":"#8E8E93"}}`}</style>
-    <button type="button" className="dat-btn" onClick={() => setDone(d=>!d)}>
-      <svg viewBox="0 0 80 80" width="66%" height="66%">
-        <path d="M16 56 V66 H64 V56" fill="none" stroke={done?"#16A34A":"#18181B"} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-        <g style={{ transform: done ? `translateY(${travel*0.5}px) scale(.85)` : "none", opacity: done ? 0 : 1, transition:"all var(--ms) cubic-bezier(.34,1.35,.64,1)" }}><line x1="40" y1="14" x2="40" y2="50" stroke="#E0311F" strokeWidth="6" strokeLinecap="round" /><polyline points="26,38 40,52 54,38" fill="none" stroke="#E0311F" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /></g>
-        {done && <path d="M26 36 L36 46 L56 26" fill="none" stroke="#16A34A" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />}
-      </svg>
-    </button>
-    <div className="dat-lbl">{done?(lang==="zh"?"已保存至本地 ✓":"Saved ✓"):(lang==="zh"?"点击箭头下载":"Download")}</div>
-  </div>);
+import { useAfter } from "./wave-input";
+export function DownloadArrowTrayDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  travel = 16,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  travel?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [result, set] = useState("idle");
+  const after = useAfter();
+  function save(e: React.MouseEvent<HTMLButtonElement>) {
+    if (result === "busy") return;
+    const preview =
+      !e.isTrusted || !!e.currentTarget.closest(".guide-preview,[inert]");
+    if (!preview) {
+      const link = document.createElement("a");
+      link.download = "raster-motion.txt";
+      link.href =
+        "data:text/plain;charset=utf-8," +
+        encodeURIComponent(
+          "Raster Motion\ntransition: transform 320ms cubic-bezier(.2,.82,.24,1);",
+        );
+      link.click();
+    }
+    set("busy");
+    after(() => set(preview ? "preview" : "started"), ms);
+  }
+  return (
+    <div
+      data-craft="download-arrow-tray"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.filetray{width:30cqw;height:30cqw;display:grid;place-items:center}.filetray[data-state=busy] .fallarrow{animation:file-fall var(--tempo) var(--settle) both}@keyframes file-fall{24%{translate:0 -2cqw}100%{translate:0 var(--drop);opacity:0}}`}</style>
+
+      <button
+        type="button"
+        className="plate filetray"
+        aria-label={
+          cn ? "下载 raster-motion.txt" : "Download raster-motion.txt"
+        }
+        data-state={result}
+        onClick={save}
+        style={{ "--drop": travel + "cqw" } as React.CSSProperties}
+      >
+        <svg
+          width="17cqw"
+          viewBox="0 0 40 40"
+          stroke="currentColor"
+          strokeWidth="3.6"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+        >
+          <path d="M4 28v7h32v-7" />
+          {result === "started" || result === "preview" ? (
+            <path
+              d="M10 15l7 7L30 8"
+              stroke="var(--accent)"
+              className="wave-step"
+            />
+          ) : (
+            <path
+              className="fallarrow"
+              d="M20 5v20M11 16l9 9 9-9"
+              stroke="var(--accent)"
+            />
+          )}
+        </svg>
+      </button>
+      <output className="engraved">
+        {result === "started"
+          ? cn
+            ? "已发起下载"
+            : "Download started"
+          : result === "preview"
+            ? cn
+              ? "下载预览"
+              : "Preview"
+            : "raster-motion.txt"}
+      </output>
+    </div>
+  );
 }

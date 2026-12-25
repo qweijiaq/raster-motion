@@ -1,11 +1,103 @@
 "use client";
 import React, { useState } from "react";
-export function AbacusBeadSlideDemo({ lang="zh", duration=260, travel=14, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; travel?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [right, setRight] = useState([false,false,true,true,true]);
-  const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
-  return (<div className="rm-abs" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-abs{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;user-select:none;font-family:-apple-system,sans-serif;font-variant-numeric:tabular-nums}[data-theme="dark"] .rm-abs{background:#111112;color:#F4F4F5}.abs-rod{position:relative;width:68cqw;height:2.2cqw;background:#A1A1AA;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:1.4cqw}.abs-b{appearance:none;border:0;width:8.6cqw;height:8.6cqw;border-radius:50%;background:#18181B;cursor:pointer;box-shadow:0 1cqw 2cqw rgba(0,0,0,.22);transition:transform var(--ms) cubic-bezier(.34,1.35,.64,1)}[data-theme="dark"] .abs-b{background:#F4F4F5}.abs-b.on{background:#E0311F}`}</style>
-    <div className="abs-rod">{right.map((r,i) => <button key={i} type="button" className={`abs-b ${r?"on":""}`} style={{ transform: r?`translateX(${travel*0.5}cqw)`:`translateX(${-travel*0.5}cqw)` }} onClick={() => setRight(p=>p.map((x,j)=>j===i?!x:x))} aria-label={`Bead ${i+1}`} />)}</div>
-    <div style={{ fontSize:"2.6cqw", fontWeight:700 }}>{lang==="zh"?"计数 ":"COUNT "}{right.filter(Boolean).length} / 5</div>
-  </div>);
+import { usePull, dragAxis } from "./wave-input";
+export function AbacusBeadSlideDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 360,
+  travel = 14,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  travel?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [n, set] = useState(3);
+  const clickPos = React.useRef(0);
+  const tally = usePull(
+    (x) => {
+      if (Math.abs(x) > 2)
+        set((v) => Math.min(5, Math.max(0, v + Math.sign(x))));
+    },
+    () =>
+      set((v) =>
+        Math.max(0, Math.min(5, v + (clickPos.current < 0.5 ? 1 : -1))),
+      ),
+  );
+  const axis = dragAxis(cn ? "算盘计数" : "Count", n, 0, 5, set);
+  return (
+    <div
+      data-craft="abacus-bead-slide"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.countframe{position:relative;height:24cqw;width:calc(55cqw + var(--travel));display:grid;align-items:center}.countbar{position:relative;height:18cqw}.countbar:before{position:absolute;content:"";top:8.3cqw;background:#99999e;inset-inline:-3cqw;height:1.4cqw;border-radius:2cqw}.countbar span{position:absolute;top:2cqw;width:10.7cqw;height:14cqw;display:block;border-radius:45%;box-shadow:inset 1cqw 1cqw 1.6cqw #fff3,inset -1cqw -1cqw 1.8cqw #0002,0 1.2cqw 1cqw #0001;transition:transform var(--tempo) var(--snap),background var(--tempo)}`}</style>
+
+      <div
+        className="countframe"
+        style={
+          { "--travel": Math.min(20, travel) + "cqw" } as React.CSSProperties
+        }
+      >
+        <div
+          className="countbar"
+          {...axis}
+          {...tally.handlers}
+          aria-valuetext={n + " / 5"}
+          onClick={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            clickPos.current =
+              e.target instanceof HTMLElement && e.target.dataset.i
+                ? Number(e.target.dataset.i) >= 5 - n
+                  ? 1
+                  : 0
+                : (e.clientX - r.left) / r.width;
+            tally.handlers.onClick(e);
+          }}
+        >
+          {[0, 1, 2, 3, 4].map((i) => (
+            <span
+              key={i}
+              data-i={i}
+              style={{
+                left: i * 11 + "cqw",
+                transform: i >= 5 - n ? "translateX(var(--travel))" : "none",
+                background: i >= 5 - n ? "var(--accent)" : "var(--ink)",
+              }}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="wave-row">
+        <button
+          type="button"
+          className="wave-key"
+          disabled={!n}
+          onClick={() => set(n - 1)}
+        >
+          −
+        </button>
+        <output className="readout">{n} / 5</output>
+        <button
+          type="button"
+          className="wave-key"
+          disabled={n === 5}
+          onClick={() => set(n + 1)}
+        >
+          +
+        </button>
+      </div>
+    </div>
+  );
 }

@@ -4,39 +4,71 @@ import React, { useState } from "react";
 export function ResendCountdownRingDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 360,
+  duration = 370,
   speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
   speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(false);
-  const [idx, setIdx] = useState(1);
-  const zh = lang === "zh";
-  const pVal = speed;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+
+  React.useEffect(() => {
+    if (!n) return;
+    const id = setTimeout(() => setN((v) => v - 1), 1000);
+    return () => clearTimeout(id);
+  }, [n]);
   return (
-    <div className="rm-craft125" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft125{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft125[data-dark="true"],[data-theme="dark"] .rm-craft125{background:#111112;color:#F4F4F5}.rm-craft125 *{box-sizing:border-box}.rm-craft125-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft125[data-dark="true"] .rm-craft125-card,[data-theme="dark"] .rm-craft125 .rm-craft125-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft125-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft125-btn:active{transform:scale(.94)}.rm-craft125-on{background:#18181B;color:#FFFFFF}.rm-craft125[data-dark="true"] .rm-craft125-on,[data-theme="dark"] .rm-craft125 .rm-craft125-on{background:#E0311F;color:#FFFFFF}.rm-craft125-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft125 *{transition:none!important;animation:none!important}}.rm-craft125-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2cqw}.rm-craft125-top strong{font-size:4.2cqw;font-weight:680}.rm-craft125-tag{font-size:1.85cqw;font-weight:620;padding:.45cqw 1.4cqw;border-radius:99px;background:rgba(128,128,128,.12)}.rm-craft125-tag[data-r="true"]{background:#E0311F;color:#FFFFFF}.rm-craft125-track{position:relative;height:2.2cqw;border-radius:99px;background:rgba(128,128,128,.14);overflow:hidden;margin-bottom:2.4cqw}.rm-craft125-fill{height:100%;border-radius:99px;background:#18181B;transition:width var(--ms) cubic-bezier(.22,1,.36,1),background-color 200ms ease}.rm-craft125[data-dark="true"] .rm-craft125-fill,[data-theme="dark"] .rm-craft125 .rm-craft125-fill{background:#F4F4F5}.rm-craft125-fill[data-r="true"]{background:#E0311F}.rm-craft125-row{display:flex;gap:1cqw}`}</style>
-      <div className="rm-craft125-card">
-        <div className="rm-craft125-top">
-          <strong aria-live="polite">{[0,64,100][idx]}%</strong>
-          <span className="rm-craft125-tag" data-r={idx === 2}>{(zh ? ["就绪","冷却中","可重发"] : ["Ready","Cooldown","Unlock"])[idx]}</span>
-        </div>
-        <div className="rm-craft125-track"><div className="rm-craft125-fill" data-r={idx === 2} style={{ width: `${[0,64,100][idx]}%` }} /></div>
-        <div className="rm-craft125-row">
-          {(zh ? ["就绪","冷却中","可重发"] : ["Ready","Cooldown","Unlock"]).map((t, i) => (
-            <button key={t} type="button" className={`rm-craft125-btn ${idx === i ? "rm-craft125-on" : ""}`} onClick={() => setIdx(i)}>{t}</button>
-          ))}
-        </div>
+    <div
+      data-craft="resend-countdown-ring"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <style>
+        {
+          '[data-craft="resend-countdown-ring"] .timer{display:grid;place-items:center;width:32cqw;aspect-ratio:1;position:relative}[data-craft="resend-countdown-ring"] svg{position:absolute;inset:0;fill:none;stroke-width:6;stroke-linecap:round;transform:rotate(-90deg)}[data-craft="resend-countdown-ring"] circle{transition:stroke-dashoffset var(--move)}'
+        }
+      </style>
+      <div className="timer">
+        <svg viewBox="0 0 100 100" aria-hidden>
+          <circle cx="50" cy="50" r="46" stroke="var(--sub)" opacity=".22" />
+          <circle
+            cx="50"
+            cy="50"
+            r="46"
+            pathLength="5"
+            stroke="currentColor"
+            strokeDasharray="5"
+            strokeDashoffset={5 - n}
+          />
+        </svg>
+        <b className="digits" aria-live="polite">
+          {n || 5}
+          <small> s</small>
+        </b>
       </div>
+      <button
+        type="button"
+        className="action"
+        disabled={n > 0}
+        onClick={() => setN(5)}
+      >
+        {n ? t("稍后重试", "Please wait") : t("重新发送", "Resend")}
+      </button>
     </div>
   );
 }

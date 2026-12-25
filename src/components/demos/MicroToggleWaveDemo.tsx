@@ -17,11 +17,19 @@ export function MicroToggleWaveDemo({
   reducedMotion?: boolean;
 }) {
   const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(120, Math.round(duration / speedScale));
   const stg = reducedMotion ? 0 : Math.round(stagger / speedScale);
   const [on, setOn] = useState(true);
   return (
-    <div className="rm-mtw" data-dark={dark} style={{ "--mtw-ms": `${ms}ms` } as React.CSSProperties}>
+    <div
+      className="rm-mtw"
+      data-craft="micro-toggle-wave"
+      data-still={reducedMotion}
+      data-dark={dark}
+      style={{ "--mtw-ms": `${ms}ms` } as React.CSSProperties}
+    >
       <style>{`
         .rm-mtw{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;padding:5cqw;overflow:hidden;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif}
         .rm-mtw[data-dark="true"],[data-theme="dark"] .rm-mtw{background:#111112;color:#F4F4F5}
@@ -36,7 +44,14 @@ export function MicroToggleWaveDemo({
         .mtw-tile[data-on="true"]{background:#E0311F;transform:translateY(-1.8cqw) scale(1.06)}
         @media(prefers-reduced-motion:reduce){.rm-mtw *{transition:none!important}}
       `}</style>
-      <button type="button" role="switch" aria-checked={on} aria-label={lang === "zh" ? "波纹开关" : "Wave switch"} className="mtw-switch" onClick={() => setOn((v) => !v)}>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={on}
+        aria-label={lang === "zh" ? "波纹开关" : "Wave switch"}
+        className="mtw-switch"
+        onClick={() => setOn((v) => !v)}
+      >
         <span className="mtw-knob" aria-hidden />
       </button>
       <div className="mtw-wave" aria-hidden>

@@ -18,8 +18,10 @@ export function HoldToSealDemo({
 }) {
   const cn = lang === "zh";
   const destructive = sceneId === "delete";
-  const holdMs = reducedMotion ? 120 : Math.max(240, Math.round(duration / speedScale));
-  const backMs = reducedMotion ? 0 : Math.max(100, Math.round(recoil / speedScale));
+  const holdMs = Math.max(240, Math.round(duration / speedScale));
+  const backMs = reducedMotion
+    ? 0
+    : Math.max(100, Math.round(recoil / speedScale));
 
   const [progress, setProgress] = useState(0); // 0..1
   const [holding, setHolding] = useState(false);
@@ -84,6 +86,8 @@ export function HoldToSealDemo({
   return (
     <div
       className="rm-hs"
+      data-craft="hold-to-seal"
+      data-still={reducedMotion}
       style={
         {
           "--hs-accent": accent,
@@ -95,18 +99,18 @@ export function HoldToSealDemo({
         .rm-hs{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:grid;place-items:center;padding:6cqw 8cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
         [data-theme="dark"] .rm-hs{background:#111112;color:#F4F4F5}
         .rm-hs *{box-sizing:border-box}
-        .hs-card{position:relative;width:68cqw;background:#FFFFFF;border-radius:3.6cqw;padding:4.6cqw 4.8cqw 4.2cqw;display:flex;flex-direction:column;gap:4.4cqw;border:1px solid rgba(0,0,0,.055);box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.12),0 .4cqw 1cqw rgba(0,0,0,.04)}
+        .hs-card{position:relative;width:68cqw;background:#FFFFFF;border-radius:3.6cqw;padding:4.6cqw 4.8cqw 4.2cqw;display:flex;flex-direction:column;gap:4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.12),0 .4cqw 1cqw rgba(0,0,0,.04)}
         [data-theme="dark"] .hs-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.4cqw rgba(0,0,0,.55)}
         .hs-head{display:flex;align-items:flex-start;justify-content:space-between}
         .hs-title{font-size:4cqw;font-weight:650;letter-spacing:-.03em;line-height:1.15}
-        .hs-sub{font-size:2.2cqw;color:#8E8E93;margin-top:.8cqw}
+        .hs-sub{font-size:2.8cqw;color:var(--sub);margin-top:.8cqw}
         .hs-dot{width:1.6cqw;height:1.6cqw;border-radius:50%;background:#E4E4E7;margin-top:.8cqw;transition:background-color 260ms ease,transform 280ms cubic-bezier(.34,1.45,.64,1)}
         [data-theme="dark"] .hs-dot{background:#323236}
         .hs-dot.is-on{background:${destructive ? "#E0311F" : "#16A34A"};transform:scale(1.2)}
         .hs-btn-wrap{position:relative}
-        .hs-halo{position:absolute;inset:0;border-radius:99px;border:2px solid var(--hs-accent);pointer-events:none;animation:hs-pop 520ms cubic-bezier(.22,1,.36,1) forwards}
-        @keyframes hs-pop{from{opacity:.55;transform:scale(.96)}to{opacity:0;transform:scale(1.16)}}
-        .hs-btn{appearance:none;border:0;width:100%;height:11.6cqw;border-radius:99px;position:relative;overflow:hidden;cursor:pointer;touch-action:none;background:#F4F4F5;color:#18181B;font:inherit;font-size:2.6cqw;font-weight:600;display:flex;align-items:center;justify-content:center;gap:1.8cqw;transition:transform 180ms cubic-bezier(.22,1,.36,1),background-color 240ms ease,color 240ms ease}
+        .hs-halo{position:absolute;inset:0;border-radius:99px;border:2px solid var(--hs-accent);pointer-events:none;animation:hs-pop 520ms var(--settle) forwards}
+        @keyframes hs-pop{from{opacity:.7;transform:scale(.96)}to{opacity:0;transform:scale(1.16)}}
+        .hs-btn{appearance:none;border:0;width:100%;height:11.6cqw;border-radius:99px;position:relative;overflow:hidden;cursor:pointer;touch-action:none;background:#F4F4F5;color:#18181B;font:inherit;font-size:3.13cqw;font-weight:600;display:flex;align-items:center;justify-content:center;gap:1.8cqw;transition:transform 180ms var(--settle),background-color 240ms ease,color 240ms ease}
         [data-theme="dark"] .hs-btn{background:#2B2B2E;color:#F4F4F5}
         .hs-btn.is-hold{transform:scale(.97)}
         .hs-btn.is-done{background:${destructive ? "#E0311F" : "#18181B"};color:#FFFFFF}
@@ -115,7 +119,7 @@ export function HoldToSealDemo({
         [data-theme="dark"] .hs-fill{background:${destructive ? "#E0311F" : "#FFFFFF"};opacity:.18}
         .hs-icon{width:4.4cqw;height:4.4cqw;position:relative;z-index:2;flex-shrink:0}
         .hs-label{position:relative;z-index:2}
-        .hs-pct{position:relative;z-index:2;margin-left:auto;margin-right:.8cqw;font-size:2.2cqw;opacity:.55;font-weight:560}
+        .hs-pct{position:relative;z-index:2;margin-left:auto;margin-right:.8cqw;font-size:2.8cqw;opacity:.7;font-weight:560}
         @media(prefers-reduced-motion:reduce){.rm-hs *{animation:none!important;transition:none!important}}
       `}</style>
 
@@ -143,20 +147,35 @@ export function HoldToSealDemo({
         </div>
 
         <div className="hs-btn-wrap">
-          {burst > 0 && done && <span key={burst} className="hs-halo" aria-hidden />}
+          {burst > 0 && done && (
+            <span key={burst} className="hs-halo" aria-hidden />
+          )}
           <button
             type="button"
             className={
               done ? "hs-btn is-done" : holding ? "hs-btn is-hold" : "hs-btn"
             }
             aria-pressed={done}
+            data-region=""
+            data-hold={holdMs}
             onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture(e.pointerId);
+              if (e.button !== 0 || (!e.isPrimary && e.isTrusted)) return;
+              if (e.isTrusted && e.currentTarget.isConnected)
+                e.currentTarget.setPointerCapture(e.pointerId);
               startHold();
             }}
             onPointerUp={releaseHold}
             onPointerCancel={releaseHold}
+            onLostPointerCapture={() => {
+              if (holding) releaseHold();
+            }}
             onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                e.preventDefault();
+                e.stopPropagation();
+                releaseHold();
+                return;
+              }
               if ((e.key === " " || e.key === "Enter") && !e.repeat) {
                 e.preventDefault();
                 startHold();
@@ -174,7 +193,12 @@ export function HoldToSealDemo({
                 aria-hidden
               />
             )}
-            <svg className="hs-icon" viewBox="0 0 22 22" fill="none" aria-hidden>
+            <svg
+              className="hs-icon"
+              viewBox="0 0 22 22"
+              fill="none"
+              aria-hidden
+            >
               {done ? (
                 <path
                   d="M5.5 11.5L9.2 15.2L16.8 7.6"

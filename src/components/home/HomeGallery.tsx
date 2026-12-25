@@ -27,6 +27,7 @@ import {
   type MotionCategory,
 } from "@/lib/motion-registry";
 import { getDefaultParams } from "@/lib/url-state";
+import { studyScene } from "@/lib/study-scene";
 import { usePreferences } from "@/lib/preferences";
 import {
   GuideButton,
@@ -57,7 +58,7 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
     window.addEventListener("hashchange", reveal);
     return () => window.removeEventListener("hashchange", reveal);
   }, [complete]);
-  const { lang, reducedMotion } = usePreferences();
+  const { lang, reducedMotion, theme } = usePreferences();
   const zh = lang === "zh";
   const inspect = useInspector();
   const {
@@ -351,7 +352,7 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
               control={guides}
               slug={item.slug}
               lang={lang}
-              sceneId={item.scenes[0].id}
+              sceneId={studyScene(item, theme)}
               params={getDefaultParams(item)}
               reducedMotion={reducedMotion}
               compact

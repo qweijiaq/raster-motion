@@ -17,7 +17,9 @@ export function PosterReelStripDemo({
   reducedMotion?: boolean;
 }) {
   const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(140, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(140, Math.round(duration / speedScale));
 
   const pages = [
     { n: "01", bg: "#FFFFFF", ink: "#18181B", dot: "#E0311F" },
@@ -31,6 +33,8 @@ export function PosterReelStripDemo({
   return (
     <div
       className="rm-prs"
+      data-craft="poster-reel-strip"
+      data-still={reducedMotion}
       data-dark={dark}
       style={{ "--prs-ms": `${ms}ms` } as React.CSSProperties}
     >
@@ -39,10 +43,10 @@ export function PosterReelStripDemo({
         .rm-prs[data-dark="true"],[data-theme="dark"] .rm-prs{background:#111112;color:#F4F4F5}
         .rm-prs *{box-sizing:border-box}
         .prs-row{display:flex;align-items:center;justify-content:center;gap:2.2cqw}
-        .prs-card{appearance:none;border:1px solid rgba(0,0,0,.07);width:17cqw;height:26cqw;border-radius:2.2cqw;padding:2.2cqw;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;cursor:pointer;box-shadow:0 2cqw 4cqw -1.4cqw rgba(0,0,0,.18);transition:transform var(--prs-ms) cubic-bezier(.22,1,.36,1),opacity var(--prs-ms) ease}
-        .prs-card strong{font-size:2cqw;font-weight:660;letter-spacing:.1em}
+        .prs-card{appearance:none;border:1px solid rgba(0,0,0,.07);width:17cqw;height:26cqw;border-radius:2.2cqw;padding:2.2cqw;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;cursor:pointer;box-shadow:0 2cqw 4cqw -1.4cqw rgba(0,0,0,.18);transition:transform var(--prs-ms) var(--settle),opacity var(--prs-ms) ease}
+        .prs-card strong{font-size:2.64cqw;font-weight:660;letter-spacing:.1em}
         .prs-dot{width:4.4cqw;height:4.4cqw;border-radius:50%}
-        .prs-cap{font-size:2.15cqw;opacity:.55;font-weight:560}
+        .prs-cap{font-size:2.76cqw;opacity:.7;font-weight:560}
         @media(prefers-reduced-motion:reduce){.rm-prs *{transition:none!important}}
       `}</style>
 
@@ -65,14 +69,20 @@ export function PosterReelStripDemo({
               onClick={() => setActive(i)}
             >
               <strong>{p.n}</strong>
-              <i className="prs-dot" style={{ background: p.dot }} aria-hidden />
+              <i
+                className="prs-dot"
+                style={{ background: p.dot }}
+                aria-hidden
+              />
             </button>
           );
         })}
       </div>
 
       <span className="prs-cap" aria-live="polite">
-        {lang === "zh" ? `第 ${pages[active].n} 页 · 点击切换居中` : `Spread ${pages[active].n}`}
+        {lang === "zh"
+          ? `第 ${pages[active].n} 页 · 点击切换居中`
+          : `Spread ${pages[active].n}`}
       </span>
     </div>
   );

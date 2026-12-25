@@ -1,12 +1,68 @@
 "use client";
 import React, { useState } from "react";
-const COLS = ["#18181B","#E0311F","#1D4ED8","#16A34A"];
-export function AvatarPresenceRingDemo({ lang="zh", duration=320, scale=112, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; scale?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [spread, setSpread] = useState(false);
-  const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
-  return (<div className="rm-apr" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-apr{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;user-select:none;font-family:-apple-system,sans-serif}[data-theme="dark"] .rm-apr{background:#111112;color:#F4F4F5}.apr-row{display:flex;cursor:pointer;padding:2cqw}.apr-av{width:14cqw;height:14cqw;border-radius:50%;border:.9cqw solid #F4F4F5;display:grid;place-items:center;color:#fff;font-size:3.8cqw;font-weight:700;transition:margin var(--ms) cubic-bezier(.34,1.35,.64,1),transform var(--ms) ease}[data-theme="dark"] .apr-av{border-color:#111112}`}</style>
-    <div className="apr-row" onClick={() => setSpread(v=>!v)}>{["A","B","C","D"].map((l,i) => <div key={l} className="apr-av" style={{ background:COLS[i], marginLeft: i===0?0:(spread?"1.8cqw":"-4.2cqw"), transform: spread ? `scale(${(scale/100).toFixed(2)})` : "none" }}>{l}</div>)}</div>
-    <div style={{ fontSize:"2cqw", color:"#8E8E93", fontWeight:600 }}>{spread?(lang==="zh"?"已展开 · 4 人在线":"Expanded · 4 online"):(lang==="zh"?"点击展开叠加头像组":"Click to fan avatars")}</div>
-  </div>);
+export function AvatarPresenceRingDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  scale = 112,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  scale?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [open, set] = useState(false);
+  const names = ["Ana", "Bo", "Chen", "Drew"];
+  return (
+    <div
+      data-craft="avatar-presence-ring"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.memberfan{width:80cqw;height:24cqw;display:grid;place-items:center;position:relative}.memberfan span{display:grid;place-items:center;position:absolute;top:1.5cqw;width:15cqw;height:15cqw;border-radius:50%;font-size:5cqw;font-weight:540;box-shadow:0 0 0 1cqw #f4f4f5;transition:transform var(--tempo) var(--snap)}[data-theme=dark] .memberfan span{box-shadow:0 0 0 1cqw #111112}.memberfan small{position:absolute;top:121%;font-size:2.8cqw;color:var(--ink);transition:opacity var(--tempo)}.memberfan small[aria-hidden=true]{opacity:0}`}</style>
+
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-label={cn ? "成员列表" : "Members"}
+        className="memberfan"
+        onClick={() => set(!open)}
+      >
+        {names.map((n, i) => (
+          <span
+            key={n}
+            style={{
+              transform: `translateX(${(i - 1.5) * (open ? 19 : 11)}cqw) scale(${open ? scale / 100 : 1})`,
+              background: ["#37373a", "#bfbeb9", "#d63d24", "#67676f"][i],
+              color: i === 1 ? "#1d1d21" : "white",
+              transitionDelay: (open ? i : 3 - i) * ms * 0.07 + "ms",
+            }}
+          >
+            {n[0]}
+            <small aria-hidden={!open}>{n}</small>
+          </span>
+        ))}
+      </button>
+      <div className="wave-hint">
+        {open
+          ? cn
+            ? "收起"
+            : "Collapse"
+          : cn
+            ? "查看 4 位成员"
+            : "View 4 members"}
+      </div>
+    </div>
+  );
 }

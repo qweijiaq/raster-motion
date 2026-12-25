@@ -4,35 +4,66 @@ import React, { useState } from "react";
 export function SnapshotRollFilmDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 380,
-  gap = 14,
+  duration = 415,
+  speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
-  gap?: number;
+  speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(true);
-  const [idx, setIdx] = useState(0);
-  const zh = lang === "zh";
-  const pVal = gap;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+  const on = n === 1;
+  const labels = ["08:20", "11:45", "15:10"];
   return (
-    <div className="rm-craft218" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft218{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft218[data-dark="true"],[data-theme="dark"] .rm-craft218{background:#111112;color:#F4F4F5}.rm-craft218 *{box-sizing:border-box}.rm-craft218-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft218[data-dark="true"] .rm-craft218-card,[data-theme="dark"] .rm-craft218 .rm-craft218-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft218-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft218-btn:active{transform:scale(.94)}.rm-craft218-on{background:#18181B;color:#FFFFFF}.rm-craft218[data-dark="true"] .rm-craft218-on,[data-theme="dark"] .rm-craft218 .rm-craft218-on{background:#E0311F;color:#FFFFFF}.rm-craft218-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft218 *{transition:none!important;animation:none!important}}.rm-craft218-row{display:flex;gap:var(--g);align-items:center;justify-content:center;transition:gap var(--ms) cubic-bezier(.22,1,.36,1)}.rm-craft218-p{width:17cqw;height:22cqw;border-radius:2.4cqw;padding:2.2cqw;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(0,0,0,.07);box-shadow:0 1.8cqw 3.8cqw -1.2cqw rgba(0,0,0,.18);transition:transform var(--ms) cubic-bezier(.22,1,.36,1)}.rm-craft218-p strong{font-size:2.4cqw;font-weight:700}.rm-craft218-p span{font-size:1.75cqw;opacity:.68}`}</style>
-      <div className="rm-craft218-row" style={{ "--g": on ? "2.4cqw" : "0.6cqw" } as React.CSSProperties}>
-        {[["#18181B","#FFFFFF","S1","S1"],["#E0311F","#FFFFFF","S2","S2"],["#FFFFFF","#18181B","S3","S3"]].map(([bg,ink,tz,te],i)=>(
-          <div key={i} className="rm-craft218-p" style={{ background: bg, color: ink, transform: on ? `rotate(${(i-1)*8}deg) translateY(${i===1?-1.6:0}cqw)` : `translateX(${(1-i)*3}cqw) scale(${i===1?1.04:.94})` }}>
-            <strong>0{i+1}</strong><span>{zh?tz:te}</span>
+    <div
+      data-craft="snapshot-roll-film"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <style>
+        {
+          '[data-craft="snapshot-roll-film"] .display{position:relative;width:76cqw;height:33cqw;display:flex;align-items:center;justify-content:center;perspective:150cqw} [data-craft="snapshot-roll-film"] .tile{position:absolute;width:21cqw;height:28cqw;padding:2.5cqw;display:flex;flex-direction:column;justify-content:space-between;border-radius:2cqw;box-shadow:var(--lift-shadow);background:var(--paper);font-weight:580;transform-origin:50% 90%;transition:transform var(--move),width var(--move),opacity var(--move)} [data-craft="snapshot-roll-film"] .tile:nth-child(2){background:var(--ink);color:var(--paper)} [data-craft="snapshot-roll-film"] .tile:nth-child(3){background:#c83423;color:#fff}'
+        }
+      </style>
+      <div className="display">
+        {labels.map((l, i) => (
+          <div
+            className="tile"
+            key={l}
+            style={{
+              zIndex: i,
+              opacity: 1,
+              transform: on
+                ? "translateX(" + (i - (labels.length - 1) / 2) * 24 + "cqw)"
+                : "translateX(" +
+                  (i - (labels.length - 1) / 2) * 4 +
+                  "cqw) rotate(" +
+                  (i - 1) * 7 +
+                  "deg)",
+            }}
+          >
+            <strong>{l}</strong>
+            <span style={{ fontSize: "5cqw" }}>0{i + 1}</span>
           </div>
         ))}
       </div>
-      <button type="button" className={`rm-craft218-btn ${on ? "rm-craft218-red" : "rm-craft218-on"}`} onClick={() => setOn(v => !v)}>{on ? (zh ? "收拢" : "Stack") : (zh ? "展开快照" : "Spread Roll")}</button>
+      <button type="button" className="action" onClick={() => setN(on ? 0 : 1)}>
+        {on ? t("最近一版", "Latest") : t("展开快照", "Timeline")}
+      </button>
     </div>
   );
 }

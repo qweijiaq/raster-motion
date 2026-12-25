@@ -1,17 +1,95 @@
 "use client";
 import React, { useState } from "react";
-const SEGS = [{ n:"UI", p:42, c:"#E0311F" },{ n:"UX", p:33, c:"#18181B" },{ n:"LAB", p:25, c:"#1D4ED8" }];
-export function DonutSegmentFocusDemo({ lang="zh", duration=320, lift=6, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; lift?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [act, setAct] = useState(0);
-  const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
-  let acc = 0;
-  return (<div className="rm-dsf" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-dsf{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;align-items:center;justify-content:center;gap:5cqw;user-select:none;font-family:-apple-system,sans-serif;font-variant-numeric:tabular-nums}[data-theme="dark"] .rm-dsf{background:#111112;color:#F4F4F5}.dsf-col{display:flex;flex-direction:column;gap:1.4cqw}.dsf-b{appearance:none;border:0;background:#fff;color:#18181B;font:inherit;font-size:2.1cqw;font-weight:640;padding:.9cqw 2.4cqw;border-radius:99px;cursor:pointer;display:flex;gap:1.4cqw;box-shadow:0 .8cqw 1.8cqw rgba(0,0,0,.07)}.dsf-b.on{background:#18181B;color:#fff}`}</style>
-    <div style={{ position:"relative", width:"34cqw", height:"34cqw", display:"grid", placeItems:"center" }}>
-      <svg viewBox="0 0 100 100" width="100%" height="100%">{SEGS.map((s,i) => { const len = s.p/100; const off = -acc; acc += len; return <circle key={s.n} cx="50" cy="50" r="34" fill="none" stroke={s.c} strokeWidth={act===i?12+lift*0.5:10} pathLength="1" strokeDasharray={`${len-0.02} 1`} strokeDashoffset={off} transform="rotate(-90 50 50)" style={{ transition:"stroke-width var(--ms) cubic-bezier(.34,1.4,.64,1)" }} />; })}</svg>
-      <b style={{ position:"absolute", fontSize:"5.4cqw" }}>{SEGS[act].p}%</b>
+export function DonutSegmentFocusDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  lift = 6,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  lift?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [pick, set] = useState(0);
+  const values = [42, 33, 25],
+    names = cn ? ["设计", "开发", "测试"] : ["Design", "Build", "Test"];
+  const point = (n: number, r: number) => [
+    Math.sin((n * Math.PI) / 50) * r,
+    -Math.cos((n * Math.PI) / 50) * r,
+  ];
+  return (
+    <div
+      data-craft="donut-segment-focus"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.ringsplit{display:flex;align-items:center;gap:3cqw}.ringchart{width:48cqw;position:relative}.ringchart circle{transition:transform var(--tempo) var(--snap),stroke var(--tempo)}.ringchart output.wave-step{position:absolute;inset:0;display:grid;place-items:center;font-size:6cqw;font-weight:590;pointer-events:none}.ringkey{display:grid;gap:1.6cqw}`}</style>
+
+      <div className="ringsplit">
+        <div className="ringchart">
+          <svg viewBox="-60 -60 120 120" width="100%" aria-hidden>
+            {values.map((v, i) => {
+              const a = [0, 42, 75][i],
+                [x, y] = point(a + v / 2, pick === i ? lift : 0);
+              return (
+                <circle
+                  key={i}
+                  cx="0"
+                  cy="0"
+                  r="42"
+                  pathLength="100"
+                  strokeDasharray={`${v - 1.2} ${101.2 - v}`}
+                  strokeDashoffset={-a}
+                  fill="none"
+                  strokeWidth="13"
+                  stroke={
+                    pick === i
+                      ? "var(--accent)"
+                      : i === 0
+                        ? "var(--ink)"
+                        : i === 1
+                          ? "#77777f"
+                          : "#b4b4bc"
+                  }
+                  style={{
+                    cursor: "pointer",
+                    transform: `translate(${x}px,${y}px) rotate(-90deg)`,
+                  }}
+                  onClick={() => set(i)}
+                />
+              );
+            })}
+          </svg>
+          <output className="wave-step" key={pick}>
+            {values[pick]}%
+          </output>
+        </div>
+        <div className="ringkey">
+          {names.map((s, i) => (
+            <button
+              type="button"
+              key={i}
+              aria-pressed={i === pick}
+              className="wave-key"
+              onClick={() => set(i)}
+            >
+              {s}　{values[i]}%
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
-    <div className="dsf-col">{SEGS.map((s,i) => <button key={s.n} type="button" className={`dsf-b ${act===i?"on":""}`} onClick={() => setAct(i)}><span>{s.n}</span><span>{s.p}%</span></button>)}</div>
-    {void lang}
-  </div>);
+  );
 }

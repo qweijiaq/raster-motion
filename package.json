@@ -16,7 +16,12 @@
     "check:eight": "node scripts/check-eight.cjs",
     "check:motion": "node scripts/check-motion.cjs",
     "check:focus": "node scripts/check-focus.cjs",
-    "build:kits": "node scripts/build-kits.cjs"
+    "build:kits": "node scripts/build-kits.cjs",
+    "check:issues": "node scripts/check-issue-kits.cjs",
+    "check:craft": "node scripts/check-craft.cjs",
+    "check:wave": "node scripts/check-wave.cjs",
+    "check:controls": "node scripts/check-controls.cjs",
+    "check:exports": "node scripts/check-exports.cjs"
   },
   "dependencies": {
     "@mdit/plugin-tex": "^1.3.0",

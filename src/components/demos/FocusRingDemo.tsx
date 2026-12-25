@@ -18,7 +18,9 @@ export function FocusRingDemo({
 }) {
   const cn = lang === "zh";
   const typeMode = sceneId === "type";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
+  const ms = reducedMotion
+    ? 0
+    : Math.max(120, Math.round(duration / speedScale));
 
   const [focus, setFocus] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -34,30 +36,30 @@ export function FocusRingDemo({
 
   const ringTrans = dragging
     ? "none"
-    : `filter ${ms}ms cubic-bezier(.22,1,.36,1), transform ${ms}ms cubic-bezier(.22,1,.36,1)`;
+    : `filter ${ms}ms var(--settle), transform ${ms}ms var(--settle)`;
 
   return (
-    <div className="rm-fr2">
+    <div className="rm-fr2" data-craft="focus-ring" data-still={reducedMotion}>
       <style>{`
         .rm-fr2{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:grid;place-items:center;padding:5.2cqw 6.5cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
         [data-theme="dark"] .rm-fr2{background:#111112;color:#F4F4F5}
         .rm-fr2 *{box-sizing:border-box}
-        .fr2-card{width:100%;height:100%;background:#FFFFFF;border-radius:3.6cqw;padding:2.8cqw;display:flex;flex-direction:column;justify-content:space-between;gap:2.6cqw;border:1px solid rgba(0,0,0,.055);box-shadow:0 2cqw 4.5cqw -1.4cqw rgba(0,0,0,.11),0 .3cqw .9cqw rgba(0,0,0,.04)}
+        .fr2-card{width:100%;height:100%;background:#FFFFFF;border-radius:3.6cqw;padding:2.8cqw;display:flex;flex-direction:column;justify-content:space-between;gap:2.6cqw;box-shadow:0 2cqw 4.5cqw -1.4cqw rgba(0,0,0,.11),0 .3cqw .9cqw rgba(0,0,0,.04)}
         [data-theme="dark"] .fr2-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.4cqw rgba(0,0,0,.55)}
         .fr2-view{position:relative;flex:1;border-radius:2.2cqw;overflow:hidden;background:#141416}
         .fr2-bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;will-change:filter,transform}
         .fr2-bg-type{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(155deg,#1C1C1E,#111112)}
         .fr2-bg-type span{font-size:19cqw;font-weight:700;letter-spacing:-.06em;color:rgba(255,255,255,.28)}
         .fr2-fg{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:4cqw 5cqw;pointer-events:none;will-change:filter,transform}
-        .fr2-fg-k{font-size:1.95cqw;letter-spacing:.1em;font-weight:600;color:rgba(255,255,255,.78)}
+        .fr2-fg-k{font-size:2.6cqw;letter-spacing:.1em;font-weight:600;color:rgba(255,255,255,.78)}
         .fr2-fg-h{font-size:7.2cqw;font-weight:650;letter-spacing:-.04em;line-height:1;color:#FFFFFF;text-shadow:0 .6cqw 2cqw rgba(0,0,0,.35);margin-top:.6cqw}
         .fr2-reticle{position:absolute;left:50%;top:50%;width:7.4cqw;height:7.4cqw;transform:translate(-50%,-50%);border:1.5px solid rgba(255,255,255,.5);border-radius:50%;pointer-events:none;transition:border-color 180ms ease,transform 240ms cubic-bezier(.34,1.35,.64,1)}
         .fr2-reticle.is-locked{border-color:#E0311F;transform:translate(-50%,-50%) scale(.92)}
-        .fr2-hud{position:absolute;left:2.4cqw;right:2.4cqw;top:2.2cqw;display:flex;justify-content:space-between;align-items:center;font-size:1.9cqw;letter-spacing:.06em;color:rgba(255,255,255,.85);pointer-events:none}
+        .fr2-hud{position:absolute;left:2.4cqw;right:2.4cqw;top:2.2cqw;display:flex;justify-content:space-between;align-items:center;font-size:2.56cqw;letter-spacing:.06em;color:rgba(255,255,255,.85);pointer-events:none}
         .fr2-badge{padding:.35cqw 1.3cqw;border-radius:99px;background:rgba(0,0,0,.42);backdrop-filter:blur(6px);transition:background-color 180ms ease}
         .fr2-badge.is-locked{background:#E0311F;color:#FFFFFF}
         .fr2-controls{display:flex;flex-direction:column;gap:1.8cqw;padding:0 .6cqw .4cqw}
-        .fr2-ring{position:relative;height:6.6cqw;border-radius:1.4cqw;background:#F4F4F5;overflow:hidden;cursor:ew-resize;touch-action:none;display:flex;align-items:center;justify-content:center}
+        .fr2-ring{position:relative;height:8cqw;border-radius:1.4cqw;background:#F4F4F5;overflow:hidden;cursor:ew-resize;touch-action:none;display:flex;align-items:center;justify-content:center}
         [data-theme="dark"] .fr2-ring{background:#121214}
         .fr2-ticks{display:flex;align-items:flex-end;gap:1.45cqw;height:100%;padding:1cqw 0}
         .fr2-tick{width:.38cqw;border-radius:99px;background:#18181B;flex-shrink:0}
@@ -65,11 +67,11 @@ export function FocusRingDemo({
         .fr2-needle{position:absolute;top:.5cqw;bottom:.5cqw;left:50%;width:.48cqw;border-radius:99px;transform:translateX(-50%);background:#E0311F;pointer-events:none}
         .fr2-foot{display:flex;justify-content:space-between;align-items:center}
         .fr2-presets{display:flex;gap:.8cqw}
-        .fr2-presets button{appearance:none;border:0;background:transparent;color:#8E8E93;font:inherit;font-size:2.1cqw;font-weight:560;padding:.6cqw 1.8cqw;border-radius:99px;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,transform 150ms cubic-bezier(.22,1,.36,1)}
+        .fr2-presets button{appearance:none;min-height:7.45cqw;border:0;background:transparent;color:var(--sub);font:inherit;font-size:2.72cqw;font-weight:560;padding:1.48cqw 1.8cqw;border-radius:99px;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,transform 150ms var(--settle)}
         .fr2-presets button[aria-pressed="true"]{background:#18181B;color:#FFFFFF}
         [data-theme="dark"] .fr2-presets button[aria-pressed="true"]{background:#F4F4F5;color:#111112}
         .fr2-presets button:active{transform:scale(.93)}
-        .fr2-dist{font-size:2.3cqw;font-weight:650;color:inherit}
+        .fr2-dist{font-size:2.88cqw;font-weight:650;color:inherit}
         @media(prefers-reduced-motion:reduce){.rm-fr2 *{transition:none!important}}
       `}</style>
 
@@ -116,7 +118,10 @@ export function FocusRingDemo({
             </span>
           </div>
 
-          <div className={locked ? "fr2-reticle is-locked" : "fr2-reticle"} aria-hidden />
+          <div
+            className={locked ? "fr2-reticle is-locked" : "fr2-reticle"}
+            aria-hidden
+          />
 
           <div className="fr2-hud">
             <span>{distLabel}</span>
@@ -147,7 +152,9 @@ export function FocusRingDemo({
             aria-valuetext={distLabel}
             className="fr2-ring"
             onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture(e.pointerId);
+              if (e.button !== 0 || (!e.isPrimary && e.isTrusted)) return;
+              if (e.isTrusted && e.currentTarget.isConnected)
+                e.currentTarget.setPointerCapture(e.pointerId);
               startX.current = e.clientX;
               startVal.current = focus;
               setDragging(true);
@@ -157,7 +164,10 @@ export function FocusRingDemo({
               const w = Math.max(120, e.currentTarget.offsetWidth * 0.72);
               const next = Math.max(
                 0,
-                Math.min(1, startVal.current - (e.clientX - startX.current) / w),
+                Math.min(
+                  1,
+                  startVal.current - (e.clientX - startX.current) / w,
+                ),
               );
               setFocus(next);
             }}
@@ -179,7 +189,7 @@ export function FocusRingDemo({
                 transform: `translateX(${(0.5 - focus) * 30}cqw)`,
                 transition: dragging
                   ? "none"
-                  : `transform ${ms}ms cubic-bezier(.22,1,.36,1)`,
+                  : `transform ${ms}ms var(--settle)`,
               }}
               aria-hidden
             >

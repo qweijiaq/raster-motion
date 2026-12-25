@@ -4,38 +4,80 @@ import React, { useState } from "react";
 export function SearchHitMarksDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 300,
-  stagger = 28,
+  duration = 370,
+  speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
-  stagger?: number;
+  speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(false);
-  const [idx, setIdx] = useState(1);
-  const zh = lang === "zh";
-  const pVal = stagger;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+
+  const rows = [
+    t("网格", "Grid"),
+    t("排版", "Type"),
+    t("网格与排版", "Grid and type"),
+  ];
   return (
-    <div className="rm-craft160" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft160{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft160[data-dark="true"],[data-theme="dark"] .rm-craft160{background:#111112;color:#F4F4F5}.rm-craft160 *{box-sizing:border-box}.rm-craft160-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft160[data-dark="true"] .rm-craft160-card,[data-theme="dark"] .rm-craft160 .rm-craft160-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft160-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft160-btn:active{transform:scale(.94)}.rm-craft160-on{background:#18181B;color:#FFFFFF}.rm-craft160[data-dark="true"] .rm-craft160-on,[data-theme="dark"] .rm-craft160 .rm-craft160-on{background:#E0311F;color:#FFFFFF}.rm-craft160-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft160 *{transition:none!important;animation:none!important}}.rm-craft160-p{margin:0;font-size:2.6cqw;line-height:1.68;font-weight:500}.rm-craft160-mark{padding:.1cqw .6cqw;border-radius:.7cqw;background-image:linear-gradient(rgba(224,49,31,.16),rgba(224,49,31,.16));background-repeat:no-repeat;transition:background-size var(--ms) cubic-bezier(.22,1,.36,1),color 200ms ease}.rm-craft160-mark[data-a="true"]{background-size:100% 100%;color:#E0311F}.rm-craft160-mark[data-a="false"]{background-size:0% 100%}.rm-craft160-row{display:flex;gap:1cqw;margin-top:2.4cqw}`}</style>
-      <div className="rm-craft160-card">
-        <p className="rm-craft160-p">
-          {(zh ? ["瑞士网格","弹性阻尼","高对比度"] : ["Swiss grid","Spring physics","High contrast"]).map((part, i) => (
-            <React.Fragment key={i}><span className="rm-craft160-mark" data-a={idx === i}>{part}</span>{i < 2 ? " · " : ""}</React.Fragment>
+    <div
+      data-craft="search-hit-marks"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <section className="surface">
+        <div className="row">
+          <strong>
+            {t("查找", "Find")}　{rows[0]}
+          </strong>
+          <small>{n + 1} / 3</small>
+        </div>
+        <p className="reader">
+          {[
+            t("决定尺度，", "sets scale. "),
+            t("组织内容，", "guides type. "),
+            t("也能被打破。", "can break."),
+          ].map((x, i) => (
+            <React.Fragment key={i}>
+              <b
+                style={{
+                  color: i === n ? "var(--paper)" : "var(--ink)",
+                  padding: ".1cqw .6cqw",
+                  background: i === n ? "var(--ink)" : "var(--tone)",
+                  transition: "background var(--move),color var(--move)",
+                }}
+              >
+                {rows[0]}
+              </b>{" "}
+              {x}
+            </React.Fragment>
           ))}
         </p>
-        <div className="rm-craft160-row">
-          {[0, 1, 2].map(i => (
-            <button key={i} type="button" className={`rm-craft160-btn ${idx === i ? "rm-craft160-red" : ""}`} onClick={() => setIdx(i)}>{zh ? `命中 ${i+1}` : `Match ${i+1}`}</button>
-          ))}
-        </div>
+      </section>
+      <div className="row">
+        <button type="button" onClick={() => setN((n + 2) % 3)}>
+          {t("上一处", "Prev")}
+        </button>
+        <button
+          className="action"
+          type="button"
+          onClick={() => setN((n + 1) % 3)}
+        >
+          {t("下一处", "Next")}
+        </button>
       </div>
     </div>
   );

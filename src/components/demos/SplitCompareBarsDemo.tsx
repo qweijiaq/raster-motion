@@ -1,13 +1,64 @@
 "use client";
 import React, { useState } from "react";
-export function SplitCompareBarsDemo({ lang="zh", duration=360, width=62, speedScale=1, reducedMotion=false }: { lang?: "en"|"zh"; sceneId?: string; duration?: number; width?: number; speedScale?: number; reducedMotion?: boolean; }) {
-  const [a, setA] = useState(width);
-  const ms = reducedMotion ? 0 : Math.max(90, Math.round(duration / speedScale));
-  return (<div className="rm-scb" style={{ "--ms": ms+"ms" } as React.CSSProperties}>
-    <style>{`.rm-scb{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:5cqw;user-select:none;font-family:-apple-system,sans-serif;font-variant-numeric:tabular-nums}[data-theme="dark"] .rm-scb{background:#111112;color:#F4F4F5}.scb-head{display:flex;justify-content:space-between;width:72cqw;font-size:4cqw;font-weight:750}.scb-bar{display:flex;width:72cqw;height:9cqw;border-radius:99px;overflow:hidden;gap:.6cqw}.scb-a{background:#E0311F;transition:width var(--ms) cubic-bezier(.22,1,.36,1)}.scb-b{background:#18181B;flex:1}[data-theme="dark"] .scb-b{background:#F4F4F5}.scb-row{display:flex;gap:1.4cqw}.scb-btn{appearance:none;border:0;background:rgba(128,128,128,.14);color:inherit;font:inherit;font-size:2cqw;font-weight:620;padding:.8cqw 2cqw;border-radius:99px;cursor:pointer}`}</style>
-    <div className="scb-head"><span style={{ color:"#E0311F" }}>{a}%</span><span>{100-a}%</span></div>
-    <div className="scb-bar"><div className="scb-a" style={{ width:a+"%" }} /><div className="scb-b" /></div>
-    <div className="scb-row">{[28,50,74].map(v => <button key={v} type="button" className="scb-btn" onClick={() => setA(v)}>{v} / {100-v}</button>)}</div>
-    {void lang}
-  </div>);
+import { dragAxis } from "./wave-input";
+export function SplitCompareBarsDemo({
+  lang = "zh",
+  sceneId = "studio",
+  duration = 320,
+  width = 62,
+  speedScale = 1,
+  reducedMotion = false,
+}: {
+  lang?: "zh" | "en";
+  sceneId?: string;
+  duration?: number;
+  width?: number;
+  speedScale?: number;
+  reducedMotion?: boolean;
+}) {
+  const cn = lang === "zh";
+  const ms = reducedMotion
+    ? 0
+    : Math.round(duration / Math.max(0.1, speedScale));
+  const [a, set] = useState(width);
+  const choices = [30, 50, 74];
+  return (
+    <div
+      data-craft="split-compare-bars"
+      data-wave="3"
+      data-still={reducedMotion}
+      data-dark={sceneId === "dark" || undefined}
+      style={{ "--tempo": ms + "ms" } as React.CSSProperties}
+    >
+      <style>{`
+.splitview{width:72cqw;position:relative;padding:2cqw 0}.splitview div{display:flex;justify-content:space-between;font-size:4.2cqw}.splitview b:first-child{color:var(--signal-ink)}.splitview span{display:block;position:relative;background:var(--ink);height:10cqw;border-radius:2.1cqw;margin-top:4cqw}.splitview i{display:block;height:100%;border-radius:2.1cqw;background:var(--accent);width:var(--a);transition:width var(--tempo) var(--settle)}.splitview span:after{position:absolute;content:"";top:-1cqw;left:var(--a);translate:-50% 0;height:12cqw;width:2cqw;border-radius:2cqw;background:var(--paper);transition:left var(--tempo) var(--settle);box-shadow:0 .55cqw 1cqw #0003}.splitview[data-grab] span:after{transition:none}`}</style>
+
+      <div
+        className="splitview"
+        {...dragAxis(cn ? "方案 A 占比" : "Share A", a, 0, 100, set)}
+        aria-valuetext={"A " + a + "%, B " + (100 - a) + "%"}
+      >
+        <div>
+          <b>A　{a}%</b>
+          <b>{100 - a}%　B</b>
+        </div>
+        <span style={{ "--a": a + "%" } as React.CSSProperties}>
+          <i />
+        </span>
+      </div>
+      <div className="wave-row">
+        {choices.map((n) => (
+          <button
+            type="button"
+            className="wave-key"
+            key={n}
+            aria-pressed={a === n}
+            onClick={() => set(n)}
+          >
+            {n} / {100 - n}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }

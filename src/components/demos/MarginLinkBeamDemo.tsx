@@ -4,36 +4,65 @@ import React, { useState } from "react";
 export function MarginLinkBeamDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 380,
-  thickness = 2,
+  duration = 490,
+  speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
-  thickness?: number;
+  speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(true);
-  const [idx, setIdx] = useState(0);
-  const zh = lang === "zh";
-  const pVal = thickness;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+  const on = n === 1;
+
   return (
-    <div className="rm-craft157" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft157{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft157[data-dark="true"],[data-theme="dark"] .rm-craft157{background:#111112;color:#F4F4F5}.rm-craft157 *{box-sizing:border-box}.rm-craft157-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft157[data-dark="true"] .rm-craft157-card,[data-theme="dark"] .rm-craft157 .rm-craft157-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft157-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft157-btn:active{transform:scale(.94)}.rm-craft157-on{background:#18181B;color:#FFFFFF}.rm-craft157[data-dark="true"] .rm-craft157-on,[data-theme="dark"] .rm-craft157 .rm-craft157-on{background:#E0311F;color:#FFFFFF}.rm-craft157-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft157 *{transition:none!important;animation:none!important}}.rm-craft157-stage{position:relative;width:62cqw;height:24cqw;display:flex;align-items:center;justify-content:center;gap:var(--g)}.rm-craft157-n{position:relative;z-index:2;min-width:16cqw;padding:2.2cqw 3.2cqw;border-radius:99px;background:#FFFFFF;border:1.5px solid rgba(0,0,0,.08);text-align:center;font-size:2.25cqw;font-weight:620;box-shadow:0 1.4cqw 3cqw -1cqw rgba(0,0,0,.12);transition:all var(--ms) cubic-bezier(.22,1,.36,1)}.rm-craft157[data-dark="true"] .rm-craft157-n,[data-theme="dark"] .rm-craft157 .rm-craft157-n{background:#1E1E20;border-color:rgba(255,255,255,.1)}.rm-craft157-n[data-a="true"]{border-color:#E0311F;color:#E0311F;transform:scale(1.06)}.rm-craft157-wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}`}</style>
-      <div className="rm-craft157-stage" style={{ "--g": on ? "12cqw" : "20cqw" } as React.CSSProperties}>
-        <svg className="rm-craft157-wire" viewBox="0 0 300 120" aria-hidden>
-          <path d="M 75 60 C 125 22, 175 98, 225 60" fill="none" stroke="currentColor" strokeOpacity="0.12" strokeWidth="2" />
-          <path d="M 75 60 C 125 22, 175 98, 225 60" fill="none" stroke="#E0311F" strokeWidth="2.4" strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={on ? 0 : 1} style={{ transition: `stroke-dashoffset ${ms}ms cubic-bezier(.22,1,.36,1)` }} />
+    <div
+      data-craft="margin-link-beam"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <style>
+        {
+          '[data-craft="margin-link-beam"] .scene{position:relative;width:75cqw;height:32cqw;display:flex;align-items:center;justify-content:space-between} [data-craft="margin-link-beam"] .node{z-index:1;min-width:20cqw;position:relative;padding:2.8cqw 2cqw;text-align:center;font-weight:560;background:var(--paper);border-radius:2.8cqw;box-shadow:var(--lift-shadow);transition:transform var(--move),opacity var(--move)} [data-craft="margin-link-beam"] svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible} [data-craft="margin-link-beam"] path{transition:stroke-dashoffset var(--move)}'
+        }
+      </style>
+      <div className="scene" aria-live="polite">
+        <svg viewBox="0 0 300 128" fill="none" aria-hidden>
+          <path
+            stroke="currentColor"
+            opacity=".16"
+            strokeWidth="2"
+            d="M68 64 C115 4 185 124 232 64"
+          />
+          <path
+            stroke="var(--signal-ink)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            pathLength="1"
+            strokeDasharray="1"
+            strokeDashoffset={on ? 0 : 1}
+            d="M68 64 C115 4 185 124 232 64"
+          />
         </svg>
-        <div className="rm-craft157-n" data-a={on}>{zh ? "正文" : "Body"}</div>
-        <div className="rm-craft157-n" data-a={on}>{zh ? "批注" : "Margin"}</div>
+        <div className="node">{t("第 8 行", "Line 8")}</div>
+        <div className="node">{t("批注 2", "Note 2")}</div>
       </div>
-      <button type="button" className={`rm-craft157-btn ${on ? "rm-craft157-red" : "rm-craft157-on"}`} onClick={() => setOn(v => !v)}>{on ? (zh ? "隐藏引线" : "Hide") : (zh ? "点亮引线" : "Connect")}</button>
+      <button type="button" className="action" onClick={() => setN(on ? 0 : 1)}>
+        {on ? t("收起引线", "Hide") : t("定位批注", "Locate")}
+      </button>
     </div>
   );
 }

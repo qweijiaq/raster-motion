@@ -18,7 +18,7 @@ import ColorLab from "./ColorLab";
 import TimeLab from "./TimeLab";
 import GestureLab from "./GestureLab";
 import FeedbackLab from "./FeedbackLab";
-const hasKit = new Set(["photography", "music", "data", "forms"]);
+const hasStudioDeck = new Set(["photography", "music", "data", "forms"]);
 const views: Record<string, React.ComponentType<ExampleProps>> = {
   gesture: GestureLab,
   photography: Photography,
@@ -206,13 +206,9 @@ export default function Workbench({
             </button>
           </div>
         ) : mode === "source" ? (
-          hasKit.has(slug) ? (
-            <a className="kit-download" href={"/kits/" + slug + ".zip"} download>
-              {cn ? "下载完整项目" : "Download project"} ↓
-            </a>
-          ) : (
-            <p>{cn ? "可直接复制完整组件源码" : "Copy full component source"}</p>
-          )
+          <a className="kit-download" href={"/kits/" + slug + ".zip"} download>
+            {cn ? "下载完整项目" : "Download project"} ↓
+          </a>
         ) : (
           <p>{cn ? item.intro : "Interactive example in Chinese"}</p>
         )}
@@ -267,11 +263,9 @@ export default function Workbench({
                   {target === "Score.tsx"
                     ? "由 Score 的 cue 函数绑定时间轴与画面。"
                     : "片段依赖所在组件的状态和样式。"}
-                  {hasKit.has(slug) && (
-                    <a href={"/kits/" + slug + ".zip"} download>
-                      下载完整项目 ↓
-                    </a>
-                  )}
+                  <a href={"/kits/" + slug + ".zip"} download>
+                    {cn ? "下载完整项目" : "Download project"} ↓
+                  </a>
                 </p>
                 <pre tabIndex={0}>{snippet}</pre>
               </div>
@@ -290,7 +284,9 @@ export default function Workbench({
                 <button
                   type="button"
                   className="study-related"
-                  onClick={(e) => inspect(relatedSlugs[slug][part], e.currentTarget)}
+                  onClick={(e) =>
+                    inspect(relatedSlugs[slug][part], e.currentTarget)
+                  }
                 >
                   {cn ? "在组件库中打开对应动效 ↗" : "Open in library ↗"}
                 </button>
@@ -368,7 +364,7 @@ export default function Workbench({
         hidden={mode !== "view"}
       >
         <View {...playback} onStudy={follow} />
-        {hasKit.has(slug) && (
+        {hasStudioDeck.has(slug) && (
           <TopicStudioDeck
             slug={slug as "photography" | "music" | "data" | "forms"}
             slowMo={slowPreview}

@@ -4,33 +4,65 @@ import React, { useState } from "react";
 export function SplitSpineHingeDemo({
   lang = "zh",
   sceneId = "light",
-  duration = 420,
-  angle = 14,
+  duration = 540,
+  speed = 100,
   speedScale = 1,
   reducedMotion = false,
 }: {
-  lang?: "en" | "zh";
+  lang?: "zh" | "en";
   sceneId?: string;
   duration?: number;
-  angle?: number;
+  speed?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const dark = sceneId === "dark";
-  const ms = reducedMotion ? 0 : Math.max(120, Math.round(duration / speedScale));
-  const [on, setOn] = useState(false);
-  const [idx, setIdx] = useState(0);
-  const zh = lang === "zh";
-  const pVal = angle;
+  const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
+  const ms = reducedMotion
+    ? 0
+    : Math.round(
+        (duration * 100) / Math.max(1, speed) / Math.max(0.1, speedScale),
+      );
+  const [n, setN] = useState(0);
+  const on = n === 1;
+  const labels = ["01", "02"];
   return (
-    <div className="rm-craft221" data-dark={dark} style={{ "--ms": `${ms}ms` } as React.CSSProperties}>
-      <style>{`.rm-craft221{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:4.6cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.rm-craft221[data-dark="true"],[data-theme="dark"] .rm-craft221{background:#111112;color:#F4F4F5}.rm-craft221 *{box-sizing:border-box}.rm-craft221-card{width:64cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.055);border-radius:3.6cqw;padding:4cqw 4.4cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.11),0 .4cqw 1cqw rgba(0,0,0,.04);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}.rm-craft221[data-dark="true"] .rm-craft221-card,[data-theme="dark"] .rm-craft221 .rm-craft221-card{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55)}.rm-craft221-btn{appearance:none;border:0;background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:2.05cqw;font-weight:600;padding:.85cqw 2.4cqw;border-radius:99px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease,transform 140ms ease}.rm-craft221-btn:active{transform:scale(.94)}.rm-craft221-on{background:#18181B;color:#FFFFFF}.rm-craft221[data-dark="true"] .rm-craft221-on,[data-theme="dark"] .rm-craft221 .rm-craft221-on{background:#E0311F;color:#FFFFFF}.rm-craft221-red{background:#E0311F;color:#FFFFFF}@media(prefers-reduced-motion:reduce){.rm-craft221 *{transition:none!important;animation:none!important}}.rm-craft221-scene{perspective:900px}.rm-craft221-flip{appearance:none;border:0;padding:0;width:54cqw;height:32cqw;position:relative;transform-style:preserve-3d;background:transparent;cursor:pointer;transition:transform var(--ms) cubic-bezier(.22,1,.36,1)}.rm-craft221-face{position:absolute;inset:0;border-radius:3.2cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:4cqw;display:flex;flex-direction:column;justify-content:space-between;text-align:left;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.18)}.rm-craft221-front{background:#18181B;color:#FFFFFF}.rm-craft221-back{background:#FFFFFF;color:#18181B;border:1px solid rgba(0,0,0,.07);transform:rotateY(180deg)}.rm-craft221-face small{font-size:1.85cqw;opacity:.55;letter-spacing:.12em}.rm-craft221-face strong{font-size:3.2cqw;font-weight:660;line-height:1.25}`}</style>
-      <div className="rm-craft221-scene">
-        <button type="button" className="rm-craft221-flip" style={{ transform: on ? "rotateY(180deg)" : "none" }} onClick={() => setOn(v => !v)}>
-          <span className="rm-craft221-face rm-craft221-front"><small>{zh ? "封面" : "COVER"}</small><strong>{zh ? "点击绕书脊翻开双页" : "Open around center spine"}</strong></span>
-          <span className="rm-craft221-face rm-craft221-back"><small style={{ color: "#E0311F", opacity: 1 }}>{zh ? "跨页" : "SPREAD"}</small><strong>{zh ? "已展开 · 纸面阅读视图" : "Open desk spread"}</strong></span>
-        </button>
+    <div
+      data-craft="split-spine-hinge"
+      data-sample=""
+      data-dark={sceneId === "dark"}
+      data-still={reducedMotion}
+      data-state={n}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
+    >
+      <style>
+        {
+          '[data-craft="split-spine-hinge"] .display{position:relative;width:76cqw;height:33cqw;display:flex;align-items:center;justify-content:center;perspective:150cqw} [data-craft="split-spine-hinge"] .tile{position:absolute;width:21cqw;height:28cqw;padding:2.5cqw;display:flex;flex-direction:column;justify-content:space-between;border-radius:2cqw;box-shadow:var(--lift-shadow);background:var(--paper);font-weight:580;transform-origin:50% 90%;transition:transform var(--move),width var(--move),opacity var(--move)} [data-craft="split-spine-hinge"] .tile:nth-child(2){background:var(--ink);color:var(--paper)} [data-craft="split-spine-hinge"] .tile:nth-child(3){background:#c83423;color:#fff}[data-craft="split-spine-hinge"] .spread{width:26cqw;height:34cqw;position:relative;transform-style:preserve-3d;transition:transform var(--move)} [data-craft="split-spine-hinge"] .leaf,[data-craft="split-spine-hinge"] .front,[data-craft="split-spine-hinge"] .back{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;background:var(--paper);padding:3cqw;box-shadow:var(--lift-shadow);border-radius:.6cqw 1.6cqw 1.6cqw .6cqw} [data-craft="split-spine-hinge"] .leaf span{font-size:9cqw}[data-craft="split-spine-hinge"] .turn{background:none;box-shadow:none;transform-origin:left;transform-style:preserve-3d;transition:transform var(--move)}[data-craft="split-spine-hinge"] .front,[data-craft="split-spine-hinge"] .back{backface-visibility:hidden}[data-craft="split-spine-hinge"] .back{transform:rotateY(180deg);border-radius:1.6cqw .6cqw .6cqw 1.6cqw}[data-craft="split-spine-hinge"] .front{background:var(--ink);color:var(--paper);font-size:6cqw}'
+        }
+      </style>
+      <div className="display">
+        <div
+          className="spread"
+          style={{ transform: on ? "translateX(13cqw)" : "none" }}
+        >
+          <div className="leaf">
+            {labels[1]}
+            <span>Ag</span>
+          </div>
+          <div
+            className="leaf turn"
+            style={{ transform: on ? "rotateY(-180deg)" : "rotateY(0deg)" }}
+          >
+            <div className="front">{t("扉页", "Title")}</div>
+            <div className="back">
+              {labels[0]}
+              <span>Aa</span>
+            </div>
+          </div>
+        </div>
       </div>
+      <button type="button" className="action" onClick={() => setN(on ? 0 : 1)}>
+        {on ? t("合拢", "Close") : t("翻开", "Open")}
+      </button>
     </div>
   );
 }
