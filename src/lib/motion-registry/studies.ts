@@ -8851,3 +8851,83 @@ export const hardGateTriageCase = study({
   use: text("Decision queues, candidate screening, and review desks.", "决策队列、筛选审阅台与门控流程。"),
   avoid: text("Resetting scroll and selection on every tab click.", "每次切筛选都粗暴跳回第一条。"),
 });
+export const regionCropAnalyzeCase = study({
+  id: "CRAFT-378",
+  slug: "region-crop-analyze",
+  category: "edit",
+  title: text("Region Crop Analyze", "归一化框选拆解"),
+  hint: text("Drag any direction to crop, then analyze", "双向拖动海报框选区域，点击分析选区"),
+  task: text(
+    "Distilled from TasteTrainer RegionAnalysis.tsx: normalized 0..10000 bounding coordinates, bidirectional drag, and minimum size gating.",
+    "源自「TasteTrainer」RegionAnalysis.tsx：0–10000 归一化坐标、支持任意方向反拉选区与最小面积防误触门槛。"
+  ),
+  how: text(
+    "Capture pointer coordinates into a 0..10000 grid, dim outside with a 999px box-shadow veil, and disable submit when width or height < minSize.",
+    "拖拽时实时换算归一化坐标，四周暗罩聚焦选区，低于阈值自动禁用分析提交。"
+  ),
+  scenes: [["studio", "Studio", "亮面"], ["dark", "Dark", "暗面"]],
+  duration: 260,
+  second: ["minSize", "Min region", "最小门槛", "", 50, 500, 100],
+  use: text("Visual critique tools and cropped AI inspection.", "视觉走查、截图批注与局部 AI 拆解。"),
+  avoid: text("Tiny accidental 2px clicks triggering API calls.", "误触 2px 小框就直接发起分析请求。"),
+});
+export const nearMissSpellGateCase = study({
+  id: "CRAFT-379",
+  slug: "near-miss-spell-gate",
+  category: "feedback",
+  title: text("Near-Miss Spell Gate", "近误拼手滑挽留"),
+  hint: text("Test typo vs short word vs wrong first char", "对比长词容错、短词不放水与首字母硬拒"),
+  task: text(
+    "Distilled from wordseed logic.ts isNearMiss & ReviewCard.tsx: strict <=4 short-word rule, first-letter gate, and Levenshtein typo confirmation.",
+    "源自「WordSeed」logic.ts 的 isNearMiss 规则：短词 ≤4 不放水、首字母不同硬拒、长词允许编辑距离确认手滑。"
+  ),
+  how: text(
+    "Compute Levenshtein distance live and intercept plausible typos with a character-level diff confirmation card before grading.",
+    "实时计算编辑距离，命中手滑区间时先展开逐字符差异挽留卡，避免把会背的词误判成错。"
+  ),
+  scenes: [["studio", "Studio", "纸面"], ["dark", "Dark", "暗面"]],
+  duration: 280,
+  second: ["maxDist", "Long tolerance", "长词容差", "", 1, 3, 2],
+  use: text("Spaced-repetition recall and forgiving input checks.", "间隔复习拼写与容错型表单校验。"),
+  avoid: text("Blindly forgiving short 3-4 letter words like cat/cot.", "对 cat/cot 之类短词也无脑放水。"),
+});
+export const evidenceCascadeWithdrawCase = study({
+  id: "CRAFT-380",
+  slug: "evidence-cascade-withdraw",
+  category: "data",
+  title: text("Evidence Cascade Withdraw", "证据家族级联撤回"),
+  hint: text("Withdraw E1 with cascade on/off to see immunity", "撤回源证据 E1，对比级联失效与独立源免疫"),
+  task: text(
+    "Distilled from knowledge-organizer Reader.tsx submitWithdraw: cascading revocation across same-source lineage while independent sources stay valid.",
+    "源自「knowledge-organizer」Reader.tsx 的 submitWithdraw：撤回源证据时仅沿同来源家族级联失效，独立证据链保持稳固。"
+  ),
+  how: text(
+    "Propagate revocation along dependent SVG edges with configurable stagger while keeping Claim B green through independent anchor E4.",
+    "沿依赖边按错峰节奏传导朱红撤回态；同时引用独立源 E4 的论点 B 仅划掉 E3 角标而不坍塌。"
+  ),
+  scenes: [["studio", "Studio", "纸面"], ["dark", "Dark", "暗面"]],
+  duration: 340,
+  second: ["stagger", "Cascade delay", "传导错峰", "ms", 40, 180, 90],
+  use: text("Research handbooks, citation graphs, and audit trails.", "知识手册、引用依赖图谱与合规审计。"),
+  avoid: text("Wiping unrelated claims without lineage tracking.", "不区分来源家族地一锅端标红。"),
+});
+export const frameStepFilmstripCase = study({
+  id: "CRAFT-381",
+  slug: "frame-step-filmstrip",
+  category: "media",
+  title: text("Frame Step Filmstrip", "逐帧检片胶片带"),
+  hint: text("Step frame-by-frame, scrub strip, or bookmark key frame", "单步进退检视弹簧过冲，刷帧并收藏关键帧"),
+  task: text(
+    "Distilled from TasteTrainer MovieStage.tsx: 1/fps deterministic stepping, exact 0.001s timestamp bookmarking, and sampled filmstrip scrubbing.",
+    "源自「TasteTrainer」MovieStage.tsx：按 1/fps 精确逐帧步进、0.001s 关键帧收藏书签与采样胶片带横滑刷帧。"
+  ),
+  how: text(
+    "Pause on the overshoot peak by default (zero idle rAF); step or scrub across a 24-frame spring curve and pin timestamps to jump back instantly.",
+    "默认静止停在过冲峰值（零后台空转）；支持播放、单步进退、胶片带刷帧与精确时间戳回跳。"
+  ),
+  scenes: [["dark", "Night", "检片台"], ["studio", "Day", "纸面"]],
+  duration: 360,
+  second: ["fps", "Frame rate", "标称帧率", "fps", 12, 60, 24],
+  use: text("Motion QA inspection, video review, and curve debugging.", "动效逐帧评审、视频抽帧与缓动曲线调试。"),
+  avoid: text("Coarse progress bars that cannot hit an exact frame.", "只能粗略拖动的普通进度条。"),
+});

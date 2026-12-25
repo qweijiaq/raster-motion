@@ -377,6 +377,10 @@ import {
   proceduralRainSynthCase,
   focusCapsuleMorphCase,
   hardGateTriageCase,
+  regionCropAnalyzeCase,
+  nearMissSpellGateCase,
+  evidenceCascadeWithdrawCase,
+  frameStepFilmstripCase,
 } from "./studies";
 import type { MotionCase } from "./types";
 
@@ -758,6 +762,10 @@ export const MOTION_CASES: MotionCase[] = [
   proceduralRainSynthCase,
   focusCapsuleMorphCase,
   hardGateTriageCase,
+  regionCropAnalyzeCase,
+  nearMissSpellGateCase,
+  evidenceCascadeWithdrawCase,
+  frameStepFilmstripCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {

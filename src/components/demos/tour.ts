@@ -1866,6 +1866,10 @@ export const tours: Record<string, Stop[]> = {
   "procedural-rain-synth": [{"selector":".prs-presets button","index":0,"action":"click","hold":720},{"selector":".prs-presets button","index":2,"action":"click","hold":760},{"selector":".prs-presets button","index":1,"action":"click","hold":680}],
   "focus-capsule-morph": [{"selector":".fcm-item","index":2,"action":"click","hold":680},{"selector":".fcm-icon-btn","index":0,"action":"click","hold":720},{"selector":".fcm-dock","index":0,"action":"click","hold":680}],
   "hard-gate-triage": [{"selector":".hgt-gate","index":1,"action":"click","hold":720},{"selector":".hgt-tabs button","index":3,"action":"click","hold":720},{"selector":".hgt-tabs button","index":0,"action":"click","hold":680}],
+  "region-crop-analyze": [{"selector":".rca-presets button","index":0,"action":"click","hold":680},{"selector":".rca-submit","index":0,"action":"click","hold":820},{"selector":".rca-submit","index":0,"action":"click","hold":620}],
+  "near-miss-spell-gate": [{"selector":".nms-words button","index":2,"action":"click","hold":650},{"selector":".nms-samples button","index":0,"action":"click","hold":780},{"selector":".nms-words button","index":0,"action":"click","hold":650}],
+  "evidence-cascade-withdraw": [{"selector":".ecw-primary","index":0,"action":"click","hold":880},{"selector":".ecw-toggle","index":0,"action":"click","hold":720},{"selector":".ecw-primary","index":0,"action":"click","hold":620}],
+  "frame-step-filmstrip": [{"selector":".fsf-btns button","index":2,"action":"click","hold":540},{"selector":".fsf-btns button","index":2,"action":"click","hold":540},{"selector":".fsf-save","index":0,"action":"click","hold":760}],
 };
 
 export function runTour(

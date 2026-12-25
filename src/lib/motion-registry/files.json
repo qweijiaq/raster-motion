@@ -375,5 +375,9 @@
   "reading-temperature-bar": "ReadingTemperatureBarDemo",
   "procedural-rain-synth": "ProceduralRainSynthDemo",
   "focus-capsule-morph": "FocusCapsuleMorphDemo",
-  "hard-gate-triage": "HardGateTriageDemo"
+  "hard-gate-triage": "HardGateTriageDemo",
+  "region-crop-analyze": "RegionCropAnalyzeDemo",
+  "near-miss-spell-gate": "NearMissSpellGateDemo",
+  "evidence-cascade-withdraw": "EvidenceCascadeWithdrawDemo",
+  "frame-step-filmstrip": "FrameStepFilmstripDemo"
 }

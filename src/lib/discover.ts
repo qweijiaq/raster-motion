@@ -20,6 +20,10 @@ export const identity = (d: (typeof entries)[number]) =>
   d.slug + "/" + d.legacy;
 
 const terms: Record<string, string> = {
+  "region-crop-analyze": "框选 归一化 坐标 裁切 批注 tastetrainer region crop analyze",
+  "near-miss-spell-gate": "近误拼 手滑 编辑距离 拼写 wordseed near miss spell gate",
+  "evidence-cascade-withdraw": "证据 级联 撤回 依赖 免疫 knowledge organizer cascade withdraw",
+  "frame-step-filmstrip": "逐帧 胶片带 检片 时间戳 过冲 tastetrainer frame step filmstrip",
   "reading-temperature-bar": "阅读 温度计 进度 停留 沉浸 folio reading temperature dwell",
   "procedural-rain-synth": "雨声 合成 棕噪声 滤波 白噪音 moyu desk procedural rain synth",
   "focus-capsule-morph": "专注 胶囊 进度 后台 任务 curio anatomy focus capsule eta",

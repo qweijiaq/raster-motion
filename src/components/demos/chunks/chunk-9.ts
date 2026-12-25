@@ -16,6 +16,7 @@ import { ReceiptPrintTearDemo } from "../ReceiptPrintTearDemo";
 import { LoupeZoomSlideDemo } from "../LoupeZoomSlideDemo";
 import { BinderClipClampDemo } from "../BinderClipClampDemo";
 import { ColorChipFanDemo } from "../ColorChipFanDemo";
+import { VernierZeroSlideDemo } from "../VernierZeroSlideDemo";
 import { MetronomeArmTickDemo } from "../MetronomeArmTickDemo";
 import { TypeKerningPairDemo } from "../TypeKerningPairDemo";
 import { LedgerTabFlipDemo } from "../LedgerTabFlipDemo";
@@ -28,10 +29,13 @@ import { FilmFrameCounterDemo } from "../FilmFrameCounterDemo";
 import { TasteVerdictStampDemo } from "../TasteVerdictStampDemo";
 import { CurioCabinetSortDemo } from "../CurioCabinetSortDemo";
 import { LongformOutlineUnfoldDemo } from "../LongformOutlineUnfoldDemo";
+import { DenghuoLampPullDemo } from "../DenghuoLampPullDemo";
+import { PenpalInlinePolishDemo } from "../PenpalInlinePolishDemo";
 import { MoyuBossVeilDemo } from "../MoyuBossVeilDemo";
 import { WordseedRootSproutDemo } from "../WordseedRootSproutDemo";
 import { IdeaRadarFunnelDemo } from "../IdeaRadarFunnelDemo";
 import { ReadingShelfEpubShelveDemo } from "../ReadingShelfEpubShelveDemo";
+import { LineagePathTraceDemo } from "../LineagePathTraceDemo";
 
 export const DEMOS: Record<string, React.ComponentType<any>> = {
   "compass-rose-tilt": CompassRoseTiltDemo,
@@ -50,6 +54,7 @@ export const DEMOS: Record<string, React.ComponentType<any>> = {
   "loupe-zoom-slide": LoupeZoomSlideDemo,
   "binder-clip-clamp": BinderClipClampDemo,
   "color-chip-fan": ColorChipFanDemo,
+  "vernier-zero-slide": VernierZeroSlideDemo,
   "metronome-arm-tick": MetronomeArmTickDemo,
   "type-kerning-pair": TypeKerningPairDemo,
   "ledger-tab-flip": LedgerTabFlipDemo,
@@ -62,8 +67,11 @@ export const DEMOS: Record<string, React.ComponentType<any>> = {
   "taste-verdict-stamp": TasteVerdictStampDemo,
   "curio-cabinet-sort": CurioCabinetSortDemo,
   "longform-outline-unfold": LongformOutlineUnfoldDemo,
+  "denghuo-lamp-pull": DenghuoLampPullDemo,
+  "penpal-inline-polish": PenpalInlinePolishDemo,
   "moyu-boss-veil": MoyuBossVeilDemo,
   "wordseed-root-sprout": WordseedRootSproutDemo,
   "idea-radar-funnel": IdeaRadarFunnelDemo,
   "readingshelf-epub-shelve": ReadingShelfEpubShelveDemo,
+  "lineage-path-trace": LineagePathTraceDemo,
 };

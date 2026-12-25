@@ -1,5 +1,9 @@
 // Editorial order is independent of permanent case IDs.
 export const editorialOrder = [
+  "region-crop-analyze",
+  "near-miss-spell-gate",
+  "evidence-cascade-withdraw",
+  "frame-step-filmstrip",
   "reading-temperature-bar",
   "procedural-rain-synth",
   "focus-capsule-morph",

@@ -2600,6 +2600,34 @@ const notes: Record<string, string[]> = {
     "rgba(24,24,27,.16)",
     "#E0311F",
   ],
+  "region-crop-analyze": [
+    "拖过最小门槛后方可提交分析；选区外由 999px 暗罩自然聚光并实时换算 0..10000 坐标。",
+    "Submit unlocks once above minSize; a 999px veil spotlights the normalized 0..10000 crop.",
+    "border-color",
+    "rgba(24,24,27,.14)",
+    "#E0311F",
+  ],
+  "near-miss-spell-gate": [
+    "编辑距离命中手滑区间时先展开差异确认卡；短词 ≤4 与首字母不同直接硬拒。",
+    "Plausible typos trigger a diff confirmation card; short <=4 words and wrong 1st chars fail fast.",
+    "background-color",
+    "rgba(24,24,27,.07)",
+    "#E0311F",
+  ],
+  "evidence-cascade-withdraw": [
+    "撤回源证据 E1 后按错峰节奏沿同源链传导失效，同时依赖独立源 E4 的论点 B 保持稳固。",
+    "Revoking E1 cascades along same-source edges with stagger; independent anchor E4 shields Claim B.",
+    "border-color",
+    "rgba(24,24,27,.14)",
+    "#E0311F",
+  ],
+  "frame-step-filmstrip": [
+    "默认静止停在过冲峰值 F08（零空转）；按 1/fps 单步进退或刷帧并收藏精确时间戳。",
+    "Defaults paused at overshoot peak F08; step at 1/fps, scrub the strip, and pin exact timestamps.",
+    "left",
+    "10%",
+    "86%",
+  ],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

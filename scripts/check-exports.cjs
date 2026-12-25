@@ -30,7 +30,7 @@ function registry() {
 }
 async function check() {
   const items = registry();
-  assert.equal(items.length, 377);
+  assert.equal(items.length, 381);
   const sources = new Map();
   for (let i = 0; i < items.length; i += 10)
     await Promise.all(
@@ -62,7 +62,7 @@ async function check() {
         sources.set(path.resolve(file + ".tsx"), code);
       }),
     );
-  assert.equal(sources.size, 377);
+  assert.equal(sources.size, 381);
   const options = {
     noEmit: true,
     strict: true,

@@ -351,6 +351,7 @@ export const CHUNK_INDEX: Record<string, number> = {
   "loupe-zoom-slide": 9,
   "binder-clip-clamp": 9,
   "color-chip-fan": 9,
+  "vernier-zero-slide": 9,
   "metronome-arm-tick": 9,
   "type-kerning-pair": 9,
   "ledger-tab-flip": 9,
@@ -363,10 +364,13 @@ export const CHUNK_INDEX: Record<string, number> = {
   "taste-verdict-stamp": 9,
   "curio-cabinet-sort": 9,
   "longform-outline-unfold": 9,
+  "denghuo-lamp-pull": 9,
+  "penpal-inline-polish": 9,
   "moyu-boss-veil": 9,
   "wordseed-root-sprout": 9,
   "idea-radar-funnel": 9,
   "readingshelf-epub-shelve": 9,
+  "lineage-path-trace": 9,
 };
 
 export type ChunkModule = { DEMOS: Record<string, React.ComponentType<any>> };
