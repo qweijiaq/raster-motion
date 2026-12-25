@@ -39,6 +39,7 @@ export function SpotlightCardDemo({
         .rm-sc *{box-sizing:border-box}
         .sc-card{position:relative;width:62cqw;height:40cqw;border-radius:3.6cqw;overflow:hidden;padding:4.6cqw;display:flex;flex-direction:column;justify-content:space-between;background:#1C1C1F;border:1px solid rgba(255,255,255,.1);box-shadow:0 2.8cqw 5.6cqw -1.8cqw rgba(0,0,0,.62);cursor:crosshair}
         .rm-sc[data-light="true"] .sc-card{background:#FFFFFF;border-color:rgba(0,0,0,.065);color:#18181B;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.14),0 .4cqw 1cqw rgba(0,0,0,.04)}
+        [data-theme="dark"] .rm-sc .sc-card{background:#1C1C1F;border-color:rgba(255,255,255,.1);color:#F4F4F5;box-shadow:0 2.8cqw 5.6cqw -1.8cqw rgba(0,0,0,.62)}
         .sc-glow{position:absolute;inset:0;pointer-events:none;transition:opacity var(--sc-ms) ease}
         .sc-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;font-size:2.64cqw;letter-spacing:.12em;opacity:.7;font-weight:600}
         .sc-dot{width:1.4cqw;height:1.4cqw;border-radius:50%;background:#E0311F}

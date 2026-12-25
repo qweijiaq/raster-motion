@@ -665,7 +665,7 @@ export function YearbookCalendarDemo({
         @keyframes yc2-in{from{opacity:0;transform:translateX(14cqw) scale(.96)}to{opacity:1;transform:none}}
         @keyframes yc2-out{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-16cqw) scale(.94)}}
         .yc2-edge{position:absolute;border-radius:3.6cqw;background:#FFFFFF;border:1px solid rgba(0,0,0,.045);box-shadow:0 .6cqw 1.6cqw -0.6cqw rgba(0,0,0,.08)}
-        .rm-yc2[data-dark="true"] .yc2-edge{background:#1B1B1D;border-color:rgba(255,255,255,.06);box-shadow:0 .8cqw 2cqw -0.6cqw rgba(0,0,0,.4)}
+        :is(.rm-yc2[data-dark="true"],[data-theme="dark"] .rm-yc2) .yc2-edge{background:#1B1B1D;border-color:rgba(255,255,255,.06);box-shadow:0 .8cqw 2cqw -0.6cqw rgba(0,0,0,.4)}
         .yc2-edge-3{inset:1.9cqw 2.4cqw -1.8cqw 2.4cqw;opacity:.85}
         .yc2-edge-2{inset:1.3cqw 1.5cqw -1.1cqw 1.5cqw;opacity:.92}
         .yc2-edge-1{inset:.7cqw .7cqw -.5cqw .7cqw;opacity:.97}

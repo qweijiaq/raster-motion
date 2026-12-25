@@ -44,6 +44,7 @@ export function EnvelopeSealDemo({
         .es-back{position:absolute;inset:0;border-radius:1.8cqw;background:#E4E4E7;box-shadow:0 2.4cqw 4.8cqw -1.6cqw rgba(0,0,0,.18)}
         .rm-es[data-dark="true"] .es-back,[data-theme="dark"] .rm-es .es-back{background:#27272A;box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.65)}
         .es-letter{position:absolute;left:4cqw;right:4cqw;top:2.4cqw;height:30cqw;border-radius:1.4cqw;background:#FFFFFF;color:#18181B;padding:3.4cqw;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 .8cqw 2.4cqw rgba(0,0,0,.1);z-index:2;transform:translateY(0);transition:transform var(--es-ms) var(--settle)}
+        :is([data-theme="dark"] [data-craft="envelope-seal"],[data-craft="envelope-seal"][data-dark="true"]) .es-letter{background:#1E1E22;color:#F4F4F5;box-shadow:0 14px 28px -14px rgba(0,0,0,.72),inset 0 0 0 1px rgba(255,255,255,.1)}
         .es-stage[data-open="true"] .es-letter{transform:translateY(calc(var(--es-rise) * -0.78));transition-delay:calc(var(--es-ms) * .28)}
         .es-letter strong{font-size:3.36cqw;font-weight:660;letter-spacing:-.01em}
         .es-letter span{font-size:2.64cqw;opacity:.5}

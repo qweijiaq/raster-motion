@@ -63,10 +63,10 @@ export function LineagePathTraceDemo({
       style={{ "--ms": ms + "ms" } as React.CSSProperties}
     >
       <style>{`
-        .rm-lpt{container-type:inline-size;position:relative;width:100%;aspect-ratio:4/3;background:radial-gradient(circle at 22% 45%,#1d1d24 0%,#101013 60%,#0a0a0c 100%);color:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4.6cqw 5cqw 4.8cqw;user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums;overflow:hidden}
-        .lpt-top{width:100%;display:flex;justify-content:space-between;align-items:center;font:600 1.6cqw ui-monospace,monospace;letter-spacing:.08em;color:rgba(244,244,245,.48)}
+        .rm-lpt{container-type:inline-size;position:relative;width:100%;aspect-ratio:4/3;background:radial-gradient(circle at 22% 45%,#1d1d24 0%,#101013 60%,#0a0a0c 100%);color:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:3.4cqw 4.6cqw 3.4cqw;gap:1.4cqw;user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums;overflow:hidden}
+        .lpt-top{width:100%;display:flex;justify-content:space-between;align-items:center;font:600 1.55cqw ui-monospace,monospace;letter-spacing:.08em;color:rgba(244,244,245,.48)}
         .lpt-top b{color:#E0311F;font-weight:700}
-        .lpt-svg{width:84cqw;height:auto;overflow:visible}
+        .lpt-svg{width:76cqw;max-height:46cqw;height:auto;overflow:visible}
         .lpt-beam{transition:stroke-dashoffset var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}
         .lpt-node{cursor:pointer;transition:opacity var(--ms) ease,transform var(--ms) cubic-bezier(.22,1,.36,1)}
         .lpt-ring{transform-box:fill-box;transform-origin:center;transition:transform var(--ms) cubic-bezier(.22,1,.36,1),opacity var(--ms) ease}
@@ -84,7 +84,7 @@ export function LineagePathTraceDemo({
         <b>{cur.hop}</b>
       </div>
 
-      <svg viewBox="0 0 100 76" className="lpt-svg" aria-label="人物关系寻路图">
+      <svg viewBox="0 0 100 80" className="lpt-svg" aria-label="人物关系寻路图">
         {/* subtle coordinate grid */}
         <g stroke="rgba(255,255,255,.06)" strokeWidth="0.35">
           <line x1="6" y1="22" x2="94" y2="22" strokeDasharray="1.5 2" />

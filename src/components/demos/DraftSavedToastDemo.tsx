@@ -51,9 +51,10 @@ export function DraftSavedToastDemo({
         className="float message"
         role="status"
         style={{
-          bottom: "4cqw",
-          transform: on ? "none" : "translateY(6cqw)",
+          bottom: "5cqw",
+          transform: on ? "none" : "translateY(3cqw)",
           opacity: on ? 1 : 0,
+          pointerEvents: on ? "auto" : "none",
         }}
       >
         {on ? t("草稿已存", "Draft saved") : ""}

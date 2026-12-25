@@ -34,6 +34,7 @@ export function ArchivePocketDropDemo({
         .rm-apd[data-dark="true"],[data-theme="dark"] .rm-apd{background:#111112;color:#F4F4F5}
         .rm-apd *{box-sizing:border-box}
         .apd-card{width:52cqw;background:#FFFFFF;border-radius:3.2cqw;padding:3.8cqw;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.14);transition:transform var(--apd-ms) var(--settle),opacity var(--apd-ms) ease}
+        :is([data-theme="dark"] [data-craft="archive-pocket-drop"],[data-craft="archive-pocket-drop"][data-dark="true"]) .apd-card{background:#1A1A1E;color:#F4F4F5;box-shadow:0 16px 32px -18px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.1)}
         .apd-card[data-s="true"]{transform:translateY(8cqw) scale(${(scale / 100).toFixed(2)});opacity:0;pointer-events:none}
         .apd-card strong{font-size:3.25cqw;font-weight:640}
         .apd-card span{display:block;font-size:2.64cqw;opacity:.5;margin-top:.5cqw}

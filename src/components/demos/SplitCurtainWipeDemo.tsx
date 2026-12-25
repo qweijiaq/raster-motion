@@ -42,6 +42,7 @@ export function SplitCurtainWipeDemo({
         .rm-scw *{box-sizing:border-box}
         .scw-card{width:62cqw;height:38cqw;border-radius:3.2cqw;overflow:hidden;display:grid;grid-template-columns:38% 62%;box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.16)}
         .scw-pane{padding:3.6cqw;display:flex;flex-direction:column;justify-content:flex-end;animation:scw-wipe var(--scw-ms) var(--settle) both}
+        :is(.rm-scw[data-dark="true"],[data-theme="dark"] .rm-scw) .scw-pane:last-child{background:#1F1F24!important;color:#F4F4F5!important}
         @keyframes scw-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
         .scw-pane strong{font-size:4.2cqw;font-weight:700;letter-spacing:-.03em}
         .scw-tabs{display:flex;gap:1cqw}

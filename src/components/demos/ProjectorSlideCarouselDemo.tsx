@@ -60,6 +60,7 @@ export function ProjectorSlideCarouselDemo({
         [data-theme="dark"] .rm-psc2{background:#111112;color:#F4F4F5}
         .rm-psc2 *{box-sizing:border-box}
         .psc2-mount{width:58cqw;height:40cqw;background:#FFFFFF;border-radius:2.2cqw;padding:3.8cqw;box-shadow:0 2cqw 4cqw rgba(0,0,0,.13);display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.07)}
+        :is([data-theme="dark"] [data-craft="projector-slide-carousel"],[data-craft="projector-slide-carousel"][data-dark="true"]) .psc2-mount{background:#1A1A1E;color:#F4F4F5;border-color:rgba(255,255,255,.12);box-shadow:0 18px 36px -18px rgba(0,0,0,.72)}
         .psc2-window{flex:1;border-radius:1.2cqw;display:flex;align-items:center;justify-content:space-between;padding:0 4cqw;color:#FFFFFF;transition:transform var(--psc2-ms) var(--settle),opacity 180ms ease,filter var(--psc2-ms) ease}
         .psc2-window.is-out{transform:translateY(-8cqw);opacity:.15;filter:blur(var(--psc2-b))}
         .psc2-btn{min-height:8cqw;appearance:none;border:0;background:#18181B;color:#FFFFFF;font:inherit;font-size:2.76cqw;font-weight:640;padding:1cqw 2.8cqw;border-radius:2.35cqw;cursor:pointer}

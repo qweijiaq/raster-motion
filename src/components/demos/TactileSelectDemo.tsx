@@ -66,7 +66,7 @@ export function TactileSelectDemo({
         .rm-tsel{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4cqw;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
         .rm-tsel[data-dark="true"],[data-theme="dark"] .rm-tsel{background:#111112;color:#F4F4F5}
         .rm-tsel *{box-sizing:border-box}
-        .tsel-wrap[data-open="false"]{translate:0 18.9cqw}.tsel-wrap{transition:translate var(--ts-ms) var(--settle);position:relative;width:48cqw;display:flex;flex-direction:column;gap:1.8cqw}
+        .tsel-wrap[data-open="false"]{translate:0 14cqw}.tsel-wrap{transition:translate var(--ts-ms) var(--settle);position:relative;width:48cqw;display:flex;flex-direction:column;gap:1.8cqw}
         .tsel-trigger{appearance:none;width:100%;height:10.4cqw;border-radius:2.6cqw;padding:0 3.2cqw;background:#FFFFFF;color:inherit;font:inherit;display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 1.4cqw 3.2cqw -1.2cqw rgba(0,0,0,.1),0 .3cqw .8cqw rgba(0,0,0,.04);transition:transform 160ms var(--settle),box-shadow var(--ts-ms) ease}
         .rm-tsel[data-dark="true"] .tsel-trigger,[data-theme="dark"] .rm-tsel .tsel-trigger{background:#1E1E20;border-color:rgba(255,255,255,.08);box-shadow:0 1.6cqw 3.6cqw -1.2cqw rgba(0,0,0,.55)}
         .tsel-trigger:active{transform:scale(.98)}

@@ -48,6 +48,7 @@ export function CurtainCompareDemo({
         [data-theme="dark"] .rm-cc{background:#111112;color:#F4F4F5}
         .rm-cc *{box-sizing:border-box}
         .cc-frame{position:relative;width:66cqw;height:44cqw;border-radius:3.2cqw;overflow:hidden;border:1px solid rgba(0,0,0,.065);box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.14),0 .4cqw 1cqw rgba(0,0,0,.05);cursor:ew-resize;touch-action:none;background:#FFFFFF}
+        :is([data-theme="dark"] [data-craft="curtain-compare"],[data-craft="curtain-compare"][data-dark="true"]) .cc-frame{background:#1A1A1E;border-color:rgba(255,255,255,.12);box-shadow:0 18px 36px -18px rgba(0,0,0,.72)}
         .cc-layer{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
         .cc-line{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#FFFFFF;box-shadow:0 0 1.4cqw rgba(0,0,0,.22);pointer-events:none;z-index:4}
         .cc-handle{position:absolute;top:50%;width:7.2cqw;height:7.2cqw;margin-left:-3.6cqw;margin-top:-3.6cqw;border-radius:50%;background:rgba(255,255,255,.94);color:#18181B;border:1px solid rgba(0,0,0,.08);box-shadow:0 1cqw 2.4cqw rgba(0,0,0,.2);display:grid;place-items:center;z-index:5;pointer-events:none;transition:transform 180ms var(--settle)}

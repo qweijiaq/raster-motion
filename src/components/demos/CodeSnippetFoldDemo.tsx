@@ -45,6 +45,7 @@ export function CodeSnippetFoldDemo({
         .rm-csf2 *{box-sizing:border-box}
         .csf2-card{width:68cqw;background:#1C1C1F;color:#E4E4E7;border-radius:3.2cqw;padding:3.4cqw 4cqw;box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.5);font-size:2.72cqw;line-height:1.7}
         .rm-csf2[data-light="true"] .csf2-card{background:#FFFFFF;color:#18181B;border-color:rgba(0,0,0,.06);box-shadow:0 2.2cqw 4.8cqw -1.6cqw rgba(0,0,0,.12)}
+        [data-theme="dark"] .rm-csf2 .csf2-card{background:#1C1C1F;color:#E4E4E7;box-shadow:0 2.4cqw 5cqw -1.6cqw rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.1)}
         .csf2-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.6cqw;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
         .csf2-head span{font-size:2.52cqw;opacity:.68;font-weight:600;letter-spacing:.06em}
         .csf2-toggle{appearance:none;border:0;background:rgba(224,49,31,.16);color:#E0311F;font:inherit;font-size:2.52cqw;font-weight:640;padding:1.48cqw 1.5cqw;border-radius:99px;cursor:pointer}
