@@ -1,88 +1,44 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 
-const DIRS = [
-  { l: "N", deg: 0 },
-  { l: "E", deg: 90 },
-  { l: "S", deg: 180 },
-  { l: "W", deg: 270 },
+const HEADINGS = [
+  { label: "N", deg: 0 },
+  { label: "E", deg: 90 },
+  { label: "S", deg: 180 },
+  { label: "W", deg: 270 },
 ];
 
 export function CompassRoseNorthDemo({
   sceneId = "studio",
   lang = "zh",
-  duration = 520,
-  overshoot = 15,
+  duration = 560,
   speedScale = 1,
   reducedMotion = false,
 }: {
   lang?: "en" | "zh";
   sceneId?: string;
   duration?: number;
-  overshoot?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
   const [angle, setAngle] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const svgRef = useRef<SVGSVGElement>(null);
-  const stateRef = useRef({ x: 0, v: 0 });
-  const rafRef = useRef<number | null>(null);
+  const dialRef = useRef<HTMLDivElement>(null);
+  const ms = reducedMotion ? 0 : Math.max(160, Math.round(duration / speedScale));
 
-  const stop = () => {
-    if (rafRef.current !== null) {
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
-    }
-  };
-
-  useEffect(() => stop, []);
-
-  function springTo(target: number) {
-    stop();
-    if (reducedMotion) {
-      stateRef.current = { x: target, v: 0 };
-      setAngle(target);
-      return;
-    }
-    const stiffness = 240 * speedScale;
-    const damping = Math.max(8, 28 - overshoot * 0.65);
-    let last = performance.now();
-    const tick = (now: number) => {
-      const dt = Math.min(0.04, (now - last) / 1000);
-      last = now;
-      const s = stateRef.current;
-      const a = -stiffness * (s.x - target) - damping * s.v;
-      s.v += a * dt;
-      s.x += s.v * dt;
-      setAngle(s.x);
-      if (Math.abs(s.x - target) < 0.25 && Math.abs(s.v) < 0.8) {
-        s.x = target;
-        s.v = 0;
-        setAngle(target);
-        rafRef.current = null;
-      } else {
-        rafRef.current = requestAnimationFrame(tick);
-      }
-    };
-    rafRef.current = requestAnimationFrame(tick);
-  }
-
-  function pointerDeg(e: React.PointerEvent<SVGSVGElement>) {
-    const r = svgRef.current!.getBoundingClientRect();
+  function updateAngle(e: React.PointerEvent<HTMLDivElement>) {
+    const el = dialRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;
-    return (Math.atan2(e.clientX - cx, -(e.clientY - cy)) * 180) / Math.PI;
+    const rad = Math.atan2(e.clientX - cx, -(e.clientY - cy));
+    const deg = Math.round(((rad * 180) / Math.PI + 360) % 360);
+    setAngle(deg);
   }
 
-  const norm = ((Math.round(angle) % 360) + 360) % 360;
-  const activeIdx = DIRS.reduce(
-    (best, d, i) => {
-      const dist = (a: number) => Math.min(Math.abs(norm - a), 360 - Math.abs(norm - a));
-      return dist(d.deg) < dist(DIRS[best].deg) ? i : best;
-    },
-    0,
-  );
+  const label =
+    angle < 23 || angle >= 338 ? "N" : angle < 113 ? "E" : angle < 203 ? "S" : "W";
 
   return (
     <div
@@ -91,57 +47,77 @@ export function CompassRoseNorthDemo({
       data-still={reducedMotion}
       data-dark={sceneId === "dark" || undefined}
       lang={lang}
-      style={{ "--ms": duration + "ms" } as React.CSSProperties}
+      style={{ "--ms": ms + "ms" } as React.CSSProperties}
     >
-      <style>
-        {`.rm-crn{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;user-select:none;font-family:-apple-system,sans-serif}:is([data-theme='dark'] .rm-crn,.rm-crn[data-dark='true']){background:#111112;color:#F4F4F5}.crn-svg{width:30cqw;height:30cqw;cursor:grab;touch-action:none}.crn-svg:active{cursor:grabbing}.crn-read{font:650 2.1cqw ui-monospace,monospace;font-variant-numeric:tabular-nums;opacity:.7}.crn-row{display:flex;gap:2cqw}.crn-row button{appearance:none;border:1px solid rgba(24,24,27,.14);background:#fff;color:#18181B;padding:1cqw 2.8cqw;border-radius:99px;font:650 2.1cqw ui-monospace,monospace;cursor:pointer}.crn-row button[aria-pressed='true']{background:#E0311F;border-color:#E0311F;color:#fff}`}
-      </style>
-      <svg
-        ref={svgRef}
-        viewBox="0 0 100 100"
-        className="crn-svg"
+      <style>{`
+        .rm-crn{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.2cqw;padding:5cqw;user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums}
+        :is([data-theme='dark'] .rm-crn,.rm-crn[data-dark='true']){background:#111113;color:#F4F4F5}
+        .crn-head{display:flex;align-items:baseline;gap:1.6cqw}
+        .crn-head b{font:700 3.6cqw/1 ui-monospace,monospace;color:#E0311F}
+        .crn-head small{font:650 1.7cqw ui-monospace,monospace;color:#71717A}
+        .crn-dial{position:relative;width:30cqw;height:30cqw;border-radius:50%;background:#fff;box-shadow:0 20px 38px -18px rgba(0,0,0,.24),inset 0 0 0 1px rgba(24,24,27,.12),inset 0 0 0 6px rgba(24,24,27,.03);display:grid;place-items:center;cursor:grab;touch-action:none}
+        :is([data-theme='dark'] .rm-crn,.rm-crn[data-dark='true']) .crn-dial{background:#1A1A1E;box-shadow:0 20px 40px -18px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 0 0 6px rgba(255,255,255,.03)}
+        .crn-dial:active{cursor:grabbing}
+        .crn-card{position:absolute;font:700 1.75cqw ui-monospace,monospace;color:#71717A}
+        .crn-card.is-n{top:2.2cqw;left:50%;transform:translateX(-50%);color:#E0311F}
+        .crn-card.is-s{bottom:2.2cqw;left:50%;transform:translateX(-50%)}
+        .crn-card.is-e{right:2.6cqw;top:50%;transform:translateY(-50%)}
+        .crn-card.is-w{left:2.6cqw;top:50%;transform:translateY(-50%)}
+        .crn-needle{position:relative;width:2.6cqw;height:21cqw;transition:transform var(--ms) cubic-bezier(.34,1.4,.64,1)}
+        .crn-needle.is-drag{transition:none}
+        .crn-needle i{position:absolute;left:50%;top:0;transform:translateX(-50%);width:0;height:0;border-left:1.3cqw solid transparent;border-right:1.3cqw solid transparent;border-bottom:10.5cqw solid #E0311F}
+        .crn-needle b{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:0;height:0;border-left:1.3cqw solid transparent;border-right:1.3cqw solid transparent;border-top:10.5cqw solid currentColor;opacity:.72}
+        .crn-hub{position:absolute;width:2.4cqw;height:2.4cqw;border-radius:50%;background:#18181B;box-shadow:0 0 0 2px #fff}
+        :is([data-theme='dark'] .rm-crn,.rm-crn[data-dark='true']) .crn-hub{background:#F4F4F5;box-shadow:0 0 0 2px #1A1A1E}
+        .crn-row{display:flex;gap:1.3cqw}
+        .crn-row button{appearance:none;border:1px solid rgba(24,24,27,.14);background:#fff;color:#18181B;padding:.8cqw 2cqw;border-radius:99px;font:650 1.65cqw ui-monospace,monospace;cursor:pointer;transition:all 180ms ease}
+        :is([data-theme='dark'] .rm-crn,.rm-crn[data-dark='true']) .crn-row button{background:#1A1A1E;color:#F4F4F5;border-color:rgba(255,255,255,.15)}
+        .crn-row button[aria-pressed='true']{background:#E0311F;border-color:#E0311F;color:#fff}
+      `}</style>
+
+      <div className="crn-head">
+        <b>{String(angle).padStart(3, "0")}°</b>
+        <small>{label} · {lang === "zh" ? "拖拽或归北" : "DRAG OR NORTH"}</small>
+      </div>
+
+      <div
+        ref={dialRef}
+        className="crn-dial"
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
-          stop();
           setDragging(true);
-          const d = pointerDeg(e);
-          stateRef.current = { x: d, v: 0 };
-          setAngle(d);
+          updateAngle(e);
         }}
         onPointerMove={(e) => {
-          if (!dragging) return;
-          const d = pointerDeg(e);
-          stateRef.current = { x: d, v: 0 };
-          setAngle(d);
+          if (dragging) updateAngle(e);
         }}
-        onPointerUp={() => {
-          if (!dragging) return;
-          setDragging(false);
-          const snapped = Math.round(stateRef.current.x / 90) * 90;
-          springTo(snapped);
-        }}
+        onPointerUp={() => setDragging(false)}
         onPointerCancel={() => setDragging(false)}
       >
-        <circle cx="50" cy="50" r="44" fill="#fff" stroke="#18181B" strokeWidth="2.4" />
-        {[0, 90, 180, 270].map((d) => (
-          <line key={d} x1="50" y1="8" x2="50" y2="14" stroke="#18181B" strokeWidth="2" transform={`rotate(${d} 50 50)`} />
-        ))}
-        <g style={{ transformOrigin: "50px 50px", transform: `rotate(${angle.toFixed(2)}deg)` }}>
-          <polygon points="50,14 58,50 42,50" fill="#E0311F" />
-          <polygon points="50,86 58,50 42,50" fill="#18181B" />
-          <circle cx="50" cy="50" r="4" fill="#fff" stroke="#18181B" strokeWidth="1.5" />
-        </g>
-      </svg>
-      <div className="crn-read">{String(norm).padStart(3, "0")}°</div>
+        <span className="crn-card is-n">N</span>
+        <span className="crn-card is-e">E</span>
+        <span className="crn-card is-s">S</span>
+        <span className="crn-card is-w">W</span>
+        <div
+          className={"crn-needle" + (dragging ? " is-drag" : "")}
+          style={{ transform: `rotate(${angle}deg)` }}
+          aria-hidden
+        >
+          <i />
+          <b />
+        </div>
+        <i className="crn-hub" aria-hidden />
+      </div>
+
       <div className="crn-row">
-        {DIRS.map((d, i) => (
+        {HEADINGS.map((h) => (
           <button
-            key={d.l}
+            key={h.label}
             type="button"
-            aria-pressed={i === activeIdx}
-            onClick={() => springTo(d.deg)}
+            aria-pressed={angle === h.deg}
+            onClick={() => setAngle(h.deg)}
           >
-            {d.l} · {d.deg}°
+            {h.label} · {h.deg}°
           </button>
         ))}
       </div>

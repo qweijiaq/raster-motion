@@ -2,34 +2,30 @@
 import React, { useState } from "react";
 
 const CHIPS = [
-  { hex: "#E0311F", name: "Zurich", cr: "4.5:1" },
-  { hex: "#1D4ED8", name: "Basel", cr: "6.7:1" },
-  { hex: "#15803D", name: "Geneva", cr: "5.0:1" },
-  { hex: "#B45309", name: "Bern", cr: "5.0:1" },
-  { hex: "#18181B", name: "Ink", cr: "17.7:1" },
+  { name: "Swiss Red", hex: "#E0311F", code: "PMS 485", angle: -34 },
+  { name: "Vermilion", hex: "#F25C3B", code: "PMS 1655", angle: -17 },
+  { name: "Prussian", hex: "#1D4ED8", code: "PMS 2728", angle: 0 },
+  { name: "Moss", hex: "#15803D", code: "PMS 348", angle: 17 },
+  { name: "Carbon", hex: "#18181B", code: "BLACK 6", angle: 34 },
 ];
 
 export function ColorChipFanDemo({
   sceneId = "studio",
   lang = "zh",
   duration = 420,
-  spread = 15,
   speedScale = 1,
   reducedMotion = false,
 }: {
   lang?: "en" | "zh";
   sceneId?: string;
   duration?: number;
-  spread?: number;
   speedScale?: number;
   reducedMotion?: boolean;
 }) {
-  const [open, setOpen] = useState(true);
+  const [spread, setSpread] = useState(true);
   const [pick, setPick] = useState(0);
-  const ms = reducedMotion
-    ? 0
-    : Math.max(140, Math.round(duration / speedScale));
-  const cur = CHIPS[pick];
+  const ms = reducedMotion ? 0 : Math.max(130, Math.round(duration / speedScale));
+  const active = CHIPS[pick];
 
   return (
     <div
@@ -40,41 +36,68 @@ export function ColorChipFanDemo({
       lang={lang}
       style={{ "--ms": ms + "ms" } as React.CSSProperties}
     >
-      <style>
-        {`.rm-ccf{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;user-select:none;font-family:-apple-system,sans-serif}:is([data-theme='dark'] .rm-ccf,.rm-ccf[data-dark='true']){background:#111112;color:#F4F4F5}.ccf-fan{position:relative;width:48cqw;height:30cqw;display:flex;justify-content:center;align-items:flex-end}.ccf-card{appearance:none;border:0;position:absolute;bottom:2cqw;width:10.5cqw;height:24cqw;border-radius:1.4cqw;transform-origin:50% 92%;cursor:pointer;box-shadow:0 10px 20px -10px rgba(0,0,0,.3);display:flex;align-items:flex-start;justify-content:center;padding-top:2cqw;color:#fff;font:600 1.4cqw ui-monospace,monospace;transition:transform var(--ms) cubic-bezier(.22,1,.36,1)}.ccf-row{display:flex;align-items:center;gap:2.4cqw}.ccf-row output{font:650 2.1cqw ui-monospace,monospace}.ccf-cr{font:600 1.7cqw ui-monospace,monospace;padding:.5cqw 1.4cqw;border-radius:99px;background:rgba(24,24,27,.08)}.ccf-btn{appearance:none;border:0;background:#18181B;color:#fff;padding:1cqw 2.8cqw;border-radius:99px;font-size:2cqw;font-weight:620;cursor:pointer}`}
-      </style>
+      <style>{`
+        .rm-ccf{container-type:inline-size;width:100%;aspect-ratio:4/3;background:#F4F4F5;color:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3.2cqw;padding:4.6cqw 5cqw 5.4cqw;user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums;overflow:hidden}
+        :is([data-theme='dark'] .rm-ccf,.rm-ccf[data-dark='true']){background:#111113;color:#F4F4F5}
+        .ccf-head{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:auto;font:600 1.6cqw ui-monospace,monospace}
+        .ccf-badge{display:inline-flex;align-items:center;gap:1cqw;padding:.55cqw 1.6cqw;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px rgba(24,24,27,.08)}
+        :is([data-theme='dark'] .rm-ccf,.rm-ccf[data-dark='true']) .ccf-badge{background:#1A1A1E;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+        .ccf-badge i{width:1.6cqw;height:1.6cqw;border-radius:50%}
+        .ccf-fan{position:relative;width:16cqw;height:32cqw;margin-bottom:1.2cqw}
+        .ccf-chip{position:absolute;left:0;bottom:0;appearance:none;border:0;width:15.5cqw;height:31cqw;border-radius:1.4cqw;background:#fff;color:#18181B;padding:1cqw 1cqw 2cqw;display:flex;flex-direction:column;justify-content:space-between;transform-origin:50% 90%;cursor:pointer;box-shadow:0 16px 30px -16px rgba(0,0,0,.32),inset 0 0 0 1px rgba(24,24,27,.1);transition:transform var(--ms) cubic-bezier(.22,1,.36,1),box-shadow var(--ms) ease}
+        :is([data-theme='dark'] .rm-ccf,.rm-ccf[data-dark='true']) .ccf-chip{background:#1A1A1E;color:#F4F4F5;box-shadow:0 16px 32px -16px rgba(0,0,0,.78),inset 0 0 0 1px rgba(255,255,255,.12)}
+        .ccf-swatch{width:100%;flex:1;border-radius:.9cqw;margin-bottom:1.2cqw}
+        .ccf-chip b{font:700 1.45cqw ui-monospace,monospace;letter-spacing:.02em;text-align:left}
+        .ccf-chip small{font:550 1.2cqw ui-monospace,monospace;color:#71717A;text-align:left}
+        .ccf-rivet{position:absolute;left:50%;bottom:2cqw;width:1.4cqw;height:1.4cqw;border-radius:50%;transform:translateX(-50%);background:#71717A;box-shadow:inset 0 1px 1px rgba(255,255,255,.6);z-index:10;pointer-events:none}
+        .ccf-btn{appearance:none;border:0;background:#18181B;color:#fff;padding:1cqw 3cqw;border-radius:99px;font-size:1.85cqw;font-weight:620;cursor:pointer;transition:transform 160ms ease}
+        :is([data-theme='dark'] .rm-ccf,.rm-ccf[data-dark='true']) .ccf-btn{background:#F4F4F5;color:#111113}
+        .ccf-btn:active{transform:scale(.95)}
+      `}</style>
+
+      <div className="ccf-head">
+        <span className="ccf-badge">
+          <i style={{ background: active.hex }} />
+          {active.name} · {active.hex}
+        </span>
+        <span style={{ color: "#71717A" }}>{active.code}</span>
+      </div>
+
       <div className="ccf-fan">
         {CHIPS.map((c, i) => {
-          const rot = open ? (i - 2) * spread : 0;
-          const lift = open && i === pick ? -3.4 : 0;
+          const on = i === pick;
+          const rot = spread ? c.angle : (i - 2) * 2.5;
+          const lift = on && spread ? -3.2 : 0;
           return (
             <button
-              key={c.hex}
+              key={c.code}
               type="button"
-              className="ccf-card"
+              className="ccf-chip"
+              aria-pressed={on}
+              onClick={() => setPick(i)}
               style={{
-                background: c.hex,
+                zIndex: on ? 8 : i + 1,
                 transform: `rotate(${rot}deg) translateY(${lift}cqw)`,
-                zIndex: i === pick ? 6 : i + 1,
               }}
-              onClick={() => {
-                if (!open) setOpen(true);
-                else setPick(i);
-              }}
-              aria-label={c.hex}
             >
-              {open ? c.name.slice(0, 2).toUpperCase() : ""}
+              <div className="ccf-swatch" style={{ background: c.hex }} />
+              <b>{c.hex}</b>
+              <small>{c.code}</small>
             </button>
           );
         })}
+        <i className="ccf-rivet" aria-hidden />
       </div>
-      <div className="ccf-row">
-        <output style={{ color: cur.hex }}>{cur.hex}</output>
-        <span className="ccf-cr">WCAG {cur.cr}</span>
-        <button type="button" className="ccf-btn" onClick={() => setOpen((v) => !v)}>
-          {lang === "zh" ? (open ? "收拢色卡" : "展开色卡") : open ? "Fold" : "Fan out"}
-        </button>
-      </div>
+
+      <button type="button" className="ccf-btn" onClick={() => setSpread((v) => !v)}>
+        {spread
+          ? lang === "zh"
+            ? "收拢色扇"
+            : "Fold fan"
+          : lang === "zh"
+            ? "展开色卡扇面"
+            : "Spread fan"}
+      </button>
     </div>
   );
 }
