@@ -30,7 +30,7 @@ export function RegistrationMarkAlignDemo({
       data-dark={sceneId === "dark" || undefined}
       style={{ "--tempo": ms + "ms" } as React.CSSProperties}
     >
-      <style>{`.regproof{width:64cqw;background:#fff}.regproof g{mix-blend-mode:multiply;transition:transform var(--tempo) var(--settle)}[data-wave="3"] .plate.regproof{background:#fff}
+      <style>{`.regproof{width:64cqw;background:#fff}.regproof g{mix-blend-mode:multiply;transition:transform var(--tempo) var(--settle)}[data-wave="3"] .plate.regproof{background:#fff}:is([data-theme='dark'] [data-craft='registration-mark-align'],[data-craft='registration-mark-align'][data-dark='true']) .plate.regproof{background:#e7e5df;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 18px 34px -18px rgba(0,0,0,.78)}
 `}</style>
 
       <div

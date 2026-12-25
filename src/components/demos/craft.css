@@ -140,9 +140,16 @@
 }
 [data-sample] :where(.surface) {
   background: var(--paper);
-  box-shadow: var(--lift-shadow);
+  box-shadow:
+    var(--lift-shadow),
+    inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
   border-radius: 3.5cqw;
   padding: 4.4cqw;
+}
+:is([data-theme="dark"] [data-sample], [data-sample][data-dark="true"]) :where(.surface) {
+  box-shadow:
+    0 14px 32px -18px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 [data-sample] :where(.row) {
   display: flex;
@@ -185,17 +192,30 @@
   border-radius: 2cqw;
   min-height: 8.1cqw;
   cursor: pointer;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent);
   transition:
-    background-color 0.18s,
-    color 0.18s,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
     scale 0.16s var(--press),
     transform var(--move);
+}
+@media (hover: hover) {
+  [data-sample] button:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+}
+[data-sample] button:active:not(:disabled) {
+  scale: 0.965;
 }
 [data-sample] button.action:enabled {
   background: var(--ink);
   color: var(--paper);
   padding-inline: 4.4cqw;
   border-radius: 2.45cqw;
+  box-shadow:
+    0 6px 14px -8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 [data-sample] button.link {
   color: var(--signal-ink);
@@ -248,16 +268,18 @@
   transition: transform var(--move);
 }
 [data-sample] .appear {
-  animation: craft-appear var(--move) both;
+  animation: craft-appear var(--ms) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes craft-appear {
   from {
     opacity: 0;
-    translate: 0 var(--rise, 1.7cqw);
+    translate: 0 var(--rise, 1.4cqw);
+    scale: 0.985;
   }
   to {
     opacity: 1;
     translate: 0 0;
+    scale: 1;
   }
 }
 [data-sample] .fold {
