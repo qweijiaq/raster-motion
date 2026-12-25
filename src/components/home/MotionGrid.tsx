@@ -26,25 +26,40 @@ export class MotionGrid extends Component<Props, {}, Snapshot> {
     )
       return null;
     const visible: Snapshot = new Map();
-    if (!this.props.reduced)
-      for (const item of Array.from(this.grid.current!.children)) {
+    if (!this.props.reduced && this.grid.current) {
+      let below = 0;
+      for (const item of Array.from(this.grid.current.children)) {
         const rect = item.getBoundingClientRect();
-        if (rect.width && rect.bottom > 0 && rect.top < innerHeight)
+        if (rect.width && rect.bottom > 0 && rect.top < innerHeight) {
           visible.set(item.id, {
             rect,
             opacity: getComputedStyle(item).opacity,
           });
+          below = 0;
+          if (visible.size >= 24) break;
+        } else if (rect.top >= innerHeight) {
+          if (++below >= 6) break;
+        }
       }
+    }
     return visible;
   }
   componentDidUpdate(_prev: Props, _state: {}, snapshot?: Snapshot) {
-    if (!snapshot) return;
+    if (!snapshot || !this.grid.current) return;
     this.clear();
     if (this.props.reduced) return;
-    const items = Array.from(this.grid.current!.children).map((item) => ({
-      item,
-      rect: item.getBoundingClientRect(),
-    }));
+    const items: Array<{ item: Element; rect: DOMRect }> = [];
+    let below = 0;
+    for (const item of Array.from(this.grid.current.children)) {
+      const rect = item.getBoundingClientRect();
+      if (rect.width && rect.height && rect.bottom > 0 && rect.top < innerHeight) {
+        items.push({ item, rect });
+        below = 0;
+        if (items.length >= 24) break;
+      } else if (rect.top >= innerHeight) {
+        if (++below >= 6) break;
+      }
+    }
     for (const { item, rect } of items) {
       if (
         !rect.width ||

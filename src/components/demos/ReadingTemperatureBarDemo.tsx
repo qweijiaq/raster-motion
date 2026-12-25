@@ -61,15 +61,41 @@ export function ReadingTemperatureBarDemo({
 }) {
   const [progress, setProgress] = useState(0.38);
   const [dwell, setDwell] = useState(0);
+  const [activeVis, setActiveVis] = useState(true);
+  const rootRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
 
   useEffect(() => {
+    const el = rootRef.current;
+    let inView = true;
+    const sync = () => setActiveVis(inView && !document.hidden);
+    let obs: IntersectionObserver | null = null;
+    if (el && typeof IntersectionObserver !== "undefined") {
+      obs = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          sync();
+        },
+        { threshold: 0.01 },
+      );
+      obs.observe(el);
+    }
+    document.addEventListener("visibilitychange", sync);
+    sync();
+    return () => {
+      obs?.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!activeVis) return;
     const id = window.setInterval(() => {
       setDwell((s) => Math.min(99, s + 1));
     }, 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [activeVis]);
 
   const { base, bonus, level } = computeTemperature(progress, dwell, dwellTarget);
   const info = LEVELS[level];
@@ -84,6 +110,7 @@ export function ReadingTemperatureBarDemo({
 
   return (
     <div
+      ref={rootRef}
       className="rm-rtb"
       data-craft="reading-temperature-bar"
       data-still={reducedMotion}

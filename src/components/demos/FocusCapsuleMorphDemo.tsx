@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const ARTICLES = [
   { id: "a1", zh: "网格为什么比灵感更耐看", en: "Why grids outlast trends", meta: "4 min" },
@@ -34,6 +34,8 @@ export function FocusCapsuleMorphDemo({
   const [dockOpen, setDockOpen] = useState(true);
   const [elapsed, setElapsed] = useState(14);
   const [visited, setVisited] = useState<string[]>(["a1", "a2"]);
+  const [activeVis, setActiveVis] = useState(true);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   const ms = reducedMotion ? 0 : Math.max(80, Math.round(duration / speedScale));
   const shown = ARTICLES.slice(0, Math.max(2, Math.min(6, targetItems)));
@@ -45,10 +47,33 @@ export function FocusCapsuleMorphDemo({
       : 0;
 
   useEffect(() => {
-    if (status !== "active") return;
+    const el = rootRef.current;
+    let inView = true;
+    const sync = () => setActiveVis(inView && !document.hidden);
+    let obs: IntersectionObserver | null = null;
+    if (el && typeof IntersectionObserver !== "undefined") {
+      obs = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          sync();
+        },
+        { threshold: 0.01 },
+      );
+      obs.observe(el);
+    }
+    document.addEventListener("visibilitychange", sync);
+    sync();
+    return () => {
+      obs?.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (status !== "active" || !activeVis) return;
     const t = window.setInterval(() => setElapsed((s) => s + 1), 1000);
     return () => window.clearInterval(t);
-  }, [status]);
+  }, [status, activeVis]);
 
   function openArticle(id: string) {
     if (status !== "active") {
@@ -75,6 +100,7 @@ export function FocusCapsuleMorphDemo({
 
   return (
     <div
+      ref={rootRef}
       className="rm-fcm"
       data-craft="focus-capsule-morph"
       data-still={reducedMotion}

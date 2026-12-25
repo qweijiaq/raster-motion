@@ -280,6 +280,7 @@ function Playback({
 type Props = DemoRendererProps & {
   variant?: "instant" | "linear" | "design";
   control: ReturnType<typeof useGuides>;
+  eager?: boolean;
 };
 type Dock = {
   host: HTMLDivElement;
@@ -288,12 +289,57 @@ type Dock = {
 };
 const docks = new Map<string, Dock>();
 
+// Shared singleton IntersectionObserver pools (avoids 377 separate observers).
+type ObsCallback = (isIntersecting: boolean) => void;
+const mountCallbacks = new WeakMap<Element, ObsCallback>();
+const visibleCallbacks = new WeakMap<Element, ObsCallback>();
+let sharedMountObserver: IntersectionObserver | null = null;
+let sharedVisibleObserver: IntersectionObserver | null = null;
+
+function getMountObserver(): IntersectionObserver | null {
+  if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") {
+    return null;
+  }
+  if (!sharedMountObserver) {
+    sharedMountObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const cb = mountCallbacks.get(entry.target);
+          if (cb) cb(entry.isIntersecting);
+        }
+      },
+      { rootMargin: "480px 0px 480px 0px", threshold: 0 },
+    );
+  }
+  return sharedMountObserver;
+}
+
+function getVisibleObserver(): IntersectionObserver | null {
+  if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") {
+    return null;
+  }
+  if (!sharedVisibleObserver) {
+    sharedVisibleObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const cb = visibleCallbacks.get(entry.target);
+          if (cb) cb(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.01 },
+    );
+  }
+  return sharedVisibleObserver;
+}
+
 // The portal target never changes. Only its placement moves between the two frames.
 export function GuidedStage(props: Props) {
-  const { slug, compact, control } = props;
+  const { slug, compact, control, eager = false } = props;
 
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   const [borrowed, setBorrowed] = useState<Props | null>(null);
+  const [near, setNear] = useState<boolean>(!compact || eager);
+  const [inView, setInView] = useState<boolean>(!compact || eager);
   const dock =
     !compact && typeof window !== "undefined" ? docks.get(slug) : undefined;
   const frame = useStageSchedule(
@@ -301,9 +347,40 @@ export function GuidedStage(props: Props) {
     control,
     props.reducedMotion || !!dock || !!borrowed,
   );
+  const isPlaying = control.active.has(slug);
+  const mounted = !compact || eager || near || !!borrowed || isPlaying;
+
+  useEffect(() => {
+    const el = frame.current;
+    if (!el || !compact) return;
+    const mObs = getMountObserver();
+    const vObs = getVisibleObserver();
+    if (mObs && !eager) {
+      mountCallbacks.set(el, (val) => setNear(val));
+      mObs.observe(el);
+    }
+    if (vObs) {
+      visibleCallbacks.set(el, (val) => setInView(val));
+      vObs.observe(el);
+    }
+    return () => {
+      if (mObs) {
+        mObs.unobserve(el);
+        mountCallbacks.delete(el);
+      }
+      if (vObs) {
+        vObs.unobserve(el);
+        visibleCallbacks.delete(el);
+      }
+    };
+  }, [compact, eager, frame]);
+
   React.useLayoutEffect(() => {
     const home = frame.current!;
-    if (!compact) return;
+    if (!compact || !mounted) {
+      setHost(null);
+      return;
+    }
     const node = document.createElement("div");
     node.className = "live-stage";
     home.append(node);
@@ -313,7 +390,7 @@ export function GuidedStage(props: Props) {
       docks.delete(slug);
       node.remove();
     };
-  }, [slug, compact]);
+  }, [slug, compact, mounted, frame]);
   React.useLayoutEffect(() => {
     if (!dock) return;
     dock.host.dispatchEvent(new Event("dock-open"));
@@ -322,16 +399,28 @@ export function GuidedStage(props: Props) {
       dock.home.append(dock.host);
       dock.update(null);
     };
-  }, [dock]);
+  }, [dock, frame]);
   React.useLayoutEffect(() => {
     dock?.update(props);
   }, [dock, props]);
   const current = borrowed ?? props;
+  const offscreen = compact && !inView && !borrowed && !isPlaying;
   return (
-    <div ref={frame} className="stage" data-case={slug}>
-      {compact
-        ? host && createPortal(<Live {...current} />, host)
-        : !dock && <Live {...props} />}
+    <div
+      ref={frame}
+      className="stage"
+      data-case={slug}
+      data-offscreen={offscreen ? "true" : undefined}
+    >
+      {compact ? (
+        mounted ? (
+          host && createPortal(<Live {...current} />, host)
+        ) : (
+          <div className="stage-skeleton" aria-hidden="true" />
+        )
+      ) : (
+        !dock && <Live {...props} />
+      )}
     </div>
   );
 }

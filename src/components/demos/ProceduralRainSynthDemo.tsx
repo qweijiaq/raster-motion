@@ -34,7 +34,9 @@ export function ProceduralRainSynthDemo({
   const [playing, setPlaying] = useState(false);
   const [phase, setPhase] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [activeVis, setActiveVis] = useState(true);
 
+  const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<AudioHandles | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -43,7 +45,30 @@ export function ProceduralRainSynthDemo({
   const liveHz = Math.round(Math.max(480, Math.min(3600, cutoff + Math.sin(phase) * lfoDepth)));
 
   useEffect(() => {
-    if (reducedMotion) return;
+    const el = rootRef.current;
+    let inView = true;
+    const sync = () => setActiveVis(inView && !document.hidden);
+    let obs: IntersectionObserver | null = null;
+    if (el && typeof IntersectionObserver !== "undefined") {
+      obs = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          sync();
+        },
+        { threshold: 0.01 },
+      );
+      obs.observe(el);
+    }
+    document.addEventListener("visibilitychange", sync);
+    sync();
+    return () => {
+      obs?.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion || !activeVis) return;
     let last = performance.now();
     const tick = (now: number) => {
       const dt = (now - last) / 1000;
@@ -55,7 +80,7 @@ export function ProceduralRainSynthDemo({
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
-  }, [playing, reducedMotion]);
+  }, [playing, reducedMotion, activeVis]);
 
   useEffect(() => {
     const a = audioRef.current;
@@ -170,6 +195,7 @@ export function ProceduralRainSynthDemo({
 
   return (
     <div
+      ref={rootRef}
       className="rm-prs"
       data-craft="procedural-rain-synth"
       data-still={reducedMotion}

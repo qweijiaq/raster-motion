@@ -4,13 +4,14 @@ import { TopicMatches, topicMatches } from "./TopicMatches";
 import { rank } from "@/lib/discover";
 import { RasterMark } from "./RasterMark";
 import { MotionGrid } from "./MotionGrid";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { useAnimatedNumber } from "@/components/demos/AnimatedValue";
 import { editorialOrder } from "@/lib/motion-registry/featured";
 import {
   galleryCases,
   archiveCases,
   MOTION_CASES,
+  type MotionCase,
 } from "@/lib/motion-registry";
 import {
   sectionKeys,
@@ -37,6 +38,89 @@ import {
 } from "@/components/demos/GuidedStage";
 import { TabLine } from "@/components/ui/TabLine";
 import { issues } from "@/app/topics/issues";
+
+const PAGE_SIZE = 36;
+
+const GalleryCard = memo(function GalleryCard({
+  item,
+  eager,
+  guides,
+  lang,
+  theme,
+  reducedMotion,
+  zh,
+  inspect,
+}: {
+  item: MotionCase;
+  eager: boolean;
+  guides: ReturnType<typeof useGuides>;
+  lang: "en" | "zh";
+  theme: "paper" | "dark";
+  reducedMotion: boolean;
+  zh: boolean;
+  inspect: (slug: string, trigger: HTMLElement, mode?: "code") => void;
+}) {
+  return (
+    <article id={"show-" + item.slug}>
+      <GuidedStage
+        control={guides}
+        slug={item.slug}
+        lang={lang}
+        sceneId={studyScene(item, theme)}
+        params={getDefaultParams(item)}
+        reducedMotion={reducedMotion}
+        compact
+        eager={eager}
+      />
+      <div className="case-info">
+        <Link
+          aria-haspopup="dialog"
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+              e.preventDefault();
+              inspect(item.slug, e.currentTarget);
+            }
+          }}
+          prefetch={false}
+          className="caption"
+          href={"/motion/" + item.slug}
+        >
+          <div>
+            <h2>{item.title[lang]}</h2>
+            <p>{item.homeTriggerHint[lang]}</p>
+          </div>
+        </Link>
+        <button
+          className="open-code"
+          aria-label={(zh ? "查看代码 · " : "Code · ") + item.title[lang]}
+          aria-haspopup="dialog"
+          onClick={(e) => inspect(item.slug, e.currentTarget, "code")}
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            aria-hidden
+          >
+            <path d="M7 5l-5 5 5 5m6-10 5 5-5 5" />
+          </svg>
+        </button>
+        <Bookmark id={item.slug} title={item.title[lang]} />
+        <GuideButton
+          compact
+          disabled={reducedMotion}
+          label={item.title[lang]}
+          zh={zh}
+          running={guides.active.has(item.slug)}
+          onClick={() => guides.play(item.slug)}
+        />
+      </div>
+    </article>
+  );
+});
 
 // The full collection keeps the original browsing order and saved anchors.
 const completeList = [
@@ -106,6 +190,28 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
         : filter === "all" || inSection(c.slug, filter)),
   );
   const cases = rank(candidates, query, (c) => c);
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  const moreRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    setLimit(PAGE_SIZE);
+  }, [category, filter, only, query, complete]);
+  const hasMore = !complete && limit < cases.length;
+  useEffect(() => {
+    if (!hasMore) return;
+    const el = moreRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLimit((n) => Math.min(cases.length, n + PAGE_SIZE));
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [hasMore, cases.length]);
+  const visibleCases = complete ? cases : cases.slice(0, limit);
   const includeTopics =
     searching && !only && (complete ? category === "all" : filter === "all");
   const compactHead =
@@ -373,66 +479,33 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
           (columns === 2 ? " wide" : columns === 4 ? " dense" : "")
         }
       >
-        {cases.map((item) => (
-          <article id={"show-" + item.slug} key={item.slug}>
-            <GuidedStage
-              control={guides}
-              slug={item.slug}
-              lang={lang}
-              sceneId={studyScene(item, theme)}
-              params={getDefaultParams(item)}
-              reducedMotion={reducedMotion}
-              compact
-            />
-            <div className="case-info">
-              <Link
-                aria-haspopup="dialog"
-                onClick={(e) => {
-                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                    e.preventDefault();
-                    inspect(item.slug, e.currentTarget);
-                  }
-                }}
-                prefetch={false}
-                className="caption"
-                href={"/motion/" + item.slug}
-              >
-                <div>
-                  <h2>{item.title[lang]}</h2>
-                  <p>{item.homeTriggerHint[lang]}</p>
-                </div>
-              </Link>
-              <button
-                className="open-code"
-                aria-label={(zh ? "查看代码 · " : "Code · ") + item.title[lang]}
-                aria-haspopup="dialog"
-                onClick={(e) => inspect(item.slug, e.currentTarget, "code")}
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  aria-hidden
-                >
-                  <path d="M7 5l-5 5 5 5m6-10 5 5-5 5" />
-                </svg>
-              </button>
-              <Bookmark id={item.slug} title={item.title[lang]} />
-              <GuideButton
-                compact
-                disabled={reducedMotion}
-                label={item.title[lang]}
-                zh={zh}
-                running={guides.active.has(item.slug)}
-                onClick={() => guides.play(item.slug)}
-              />
-            </div>
-          </article>
+        {visibleCases.map((item, idx) => (
+          <GalleryCard
+            key={item.slug}
+            item={item}
+            eager={complete || idx < 12}
+            guides={guides}
+            lang={lang}
+            theme={theme}
+            reducedMotion={reducedMotion}
+            zh={zh}
+            inspect={inspect}
+          />
         ))}
       </MotionGrid>
+      {hasMore && (
+        <div ref={moreRef} className="load-more-sentinel">
+          <button
+            type="button"
+            className="load-more-btn"
+            onClick={() => setLimit((n) => Math.min(cases.length, n + PAGE_SIZE))}
+          >
+            {zh
+              ? `继续加载（${visibleCases.length} / ${cases.length}）`
+              : `Load more (${visibleCases.length} / ${cases.length})`}
+          </button>
+        </div>
+      )}
       <div className="more-studies">
         <Link
           prefetch={false}
