@@ -8,6 +8,7 @@ import "@/components/demos/instruments.css";
 import { PreferencesProvider } from "@/lib/preferences";
 import { SiteHeader } from "@/components/chrome/SiteHeader";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
+import { ToastHost } from "@/components/chrome/ToastHost";
 
 export const metadata: Metadata = {
   title: "Raster Motion — 交互动效组件库",
@@ -37,6 +38,7 @@ export default function RootLayout({
                 <div className="flex-1">{children}</div>
                 <SiteFooter />
               </div>
+              <ToastHost />
             </InspectorProvider>
           </LibraryProvider>
         </PreferencesProvider>

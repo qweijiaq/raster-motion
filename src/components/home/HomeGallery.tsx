@@ -4,7 +4,8 @@ import { TopicMatches, topicMatches } from "./TopicMatches";
 import { rank } from "@/lib/discover";
 import { RasterMark } from "./RasterMark";
 import { MotionGrid } from "./MotionGrid";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useAnimatedNumber } from "@/components/demos/AnimatedValue";
 import { editorialOrder } from "@/lib/motion-registry/featured";
 import {
   galleryCases,
@@ -61,6 +62,24 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
   const { lang, reducedMotion, theme } = usePreferences();
   const zh = lang === "zh";
   const inspect = useInspector();
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (
+        t &&
+        (t.isContentEditable ||
+          ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName))
+      )
+        return;
+      if (document.querySelector(".sheet-close")) return;
+      e.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   const {
     filter,
     setFilter,
@@ -72,6 +91,7 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
     columns,
     setColumns,
   } = useLibrary();
+  const animSaved = Math.round(useAnimatedNumber(saved.length, 240));
   const searching = !!query.trim();
   useEffect(() => {
     void preloadInspector();
@@ -141,6 +161,7 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
               <path d="m13 13 5 5" />
             </svg>
             <input
+              ref={searchRef}
               value={query}
               aria-label={zh ? "搜索组件" : "Search library"}
               placeholder={zh ? "搜组件、动效或专题" : "Search library"}
@@ -163,7 +184,7 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
                 }
               }}
             />
-            {query && (
+            {query ? (
               <button
                 aria-label={zh ? "清空搜索" : "Clear search"}
                 onClick={(e) => {
@@ -175,9 +196,14 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
               >
                 ×
               </button>
+            ) : (
+              <kbd className="search-kbd" aria-hidden>
+                /
+              </kbd>
             )}
           </div>
           <button
+            className="saved-toggle"
             aria-pressed={only}
             onClick={() => {
               if (!only) {
@@ -187,7 +213,8 @@ export function HomeGallery({ complete = false }: { complete?: boolean }) {
               setOnly(!only);
             }}
           >
-            {zh ? "收藏" : "Saved"} {saved.length}
+            {zh ? "收藏" : "Saved"}{" "}
+            <span className="tabular-nums">{animSaved}</span>
           </button>
           <button
             className="surprise"

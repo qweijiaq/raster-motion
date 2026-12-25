@@ -146,6 +146,11 @@ function MotionDetailContent({
     try {
       await navigator.clipboard.writeText(url);
       share(zh ? "已复制链接" : "Link copied");
+      window.dispatchEvent(
+        new CustomEvent("rm:toast", {
+          detail: { text: zh ? "已复制链接" : "Link copied", durationMs: 2000 },
+        }),
+      );
       setTimeout(() => share(""), 1600);
     } catch {
       share(url);
@@ -239,6 +244,21 @@ function MotionDetailContent({
       await navigator.clipboard.writeText(output);
       if (request !== copyAttempt.current) return;
       setCopied(true);
+      window.dispatchEvent(
+        new CustomEvent("rm:toast", {
+          detail: {
+            text:
+              deliveryMode === "prompt"
+                ? zh
+                  ? "已复制 AI 提示词"
+                  : "Prompt copied"
+                : zh
+                  ? "已复制代码"
+                  : "Code copied",
+            durationMs: 2000,
+          },
+        }),
+      );
       confirmation.current = window.setTimeout(
         () => setCopied(false),
         timing.confirmation,
@@ -561,22 +581,35 @@ function MotionDetailContent({
                 ]}
               />
               <button
-                className="take-code"
+                className={"take-code" + (copied ? " is-copied" : "")}
                 disabled={loading}
                 onClick={handleCopy}
                 aria-live="polite"
               >
-                {copied
-                  ? zh
-                    ? "已复制 ✓"
-                    : "Copied ✓"
-                  : deliveryMode === "prompt"
+                <svg className="copy-glyph" viewBox="0 0 16 16" aria-hidden>
+                  <g className="copy-sheets">
+                    <rect x="5" y="5" width="8" height="9" rx="1.5" />
+                    <path d="M3 10V3.5A1.5 1.5 0 0 1 4.5 2H10" />
+                  </g>
+                  <path
+                    className="copy-check"
+                    pathLength="1"
+                    d="M3 8.5L6.5 12L13 4.5"
+                  />
+                </svg>
+                <span>
+                  {copied
                     ? zh
-                      ? "复制提示词"
-                      : "Copy prompt"
-                    : zh
-                      ? "复制代码"
-                      : "Copy code"}
+                      ? "已复制"
+                      : "Copied"
+                    : deliveryMode === "prompt"
+                      ? zh
+                        ? "复制提示词"
+                        : "Copy prompt"
+                      : zh
+                        ? "复制代码"
+                        : "Copy code"}
+                </span>
               </button>
             </div>
             {deliveryMode === "code" && (

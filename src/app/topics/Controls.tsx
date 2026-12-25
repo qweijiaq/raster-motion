@@ -188,13 +188,21 @@ export function CopySource({
   label?: string;
 }) {
   const [msg, update] = useState("");
+  const done = msg === "已复制";
   return (
     <button
-      className="issue-copy"
+      className={"issue-copy" + (done ? " is-copied" : "")}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(source);
           update("已复制");
+          if (typeof window !== "undefined") {
+            window.dispatchEvent(
+              new CustomEvent("rm:toast", {
+                detail: { text: "已复制到剪贴板", durationMs: 2000 },
+              }),
+            );
+          }
         } catch {
           const pre = document.createElement("textarea");
           pre.value = source;
@@ -213,7 +221,14 @@ export function CopySource({
         setTimeout(() => update(""), 1800);
       }}
     >
-      {msg || label}
+      <svg className="copy-glyph" viewBox="0 0 16 16" aria-hidden>
+        <g className="copy-sheets">
+          <rect x="5" y="5" width="8" height="9" rx="1.5" />
+          <path d="M3 10V3.5A1.5 1.5 0 0 1 4.5 2H10" />
+        </g>
+        <path className="copy-check" pathLength="1" d="M3 8.5L6.5 12L13 4.5" />
+      </svg>
+      <span>{msg || label}</span>
     </button>
   );
 }

@@ -2,6 +2,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import type { Section } from "@/lib/motion-registry/edition";
 import { usePreferences } from "@/lib/preferences";
+import { emitToast } from "@/components/chrome/ToastHost";
 const key = "raster-bookmarks-v1";
 function useLibraryState() {
   const [origin, setOrigin] = useState("");
@@ -48,16 +49,40 @@ function useLibraryState() {
       window.removeEventListener("storage", onStorage);
     };
   }, []);
-  function toggle(id: string) {
-    const list = saved.includes(id)
-      ? saved.filter((x) => x !== id)
-      : [...saved, id];
-    set(list);
+  const { lang } = usePreferences();
+  const zh = lang === "zh";
+  function persist(list: string[]) {
     try {
       localStorage.setItem(key, JSON.stringify(list));
       fail(false);
     } catch {
       fail(true);
+    }
+  }
+  function restore(id: string) {
+    set((prev) => {
+      if (prev.includes(id)) return prev;
+      const next = [...prev, id];
+      persist(next);
+      return next;
+    });
+  }
+  function toggle(id: string) {
+    const removing = saved.includes(id);
+    const list = removing ? saved.filter((x) => x !== id) : [...saved, id];
+    set(list);
+    persist(list);
+    if (removing) {
+      emitToast({
+        text: zh ? "已移出收藏" : "Removed from saved",
+        undoLabel: zh ? "撤销" : "Undo",
+        onUndo: () => restore(id),
+      });
+    } else {
+      emitToast({
+        text: zh ? "已加入收藏" : "Saved to bookmarks",
+        durationMs: 2000,
+      });
     }
   }
   return {

@@ -304,3 +304,331 @@
     margin-top: 22px;
   }
 }
+
+/* =========================================================================
+   Dogfooded Motion Chrome (reading-depth-bar, theme-sun-moon-morph,
+   faq-plus-morph accordion, search-shortcut-bar, copy-code-morph,
+   toast-stack, floating scroll-progress back-to-top)
+   ========================================================================= */
+
+header.site {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg-canvas) 92%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.site-depth-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent-swiss);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* Sun ↔ Moon SVG Morph */
+.theme-glyph {
+  overflow: visible;
+}
+.theme-glyph .theme-moon,
+.theme-glyph .theme-sun {
+  transform-origin: 12px 12px;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+}
+.theme-glyph.is-light .theme-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+.theme-glyph.is-light .theme-sun {
+  opacity: 0;
+  transform: rotate(-75deg) scale(0.5);
+}
+.theme-glyph.is-dark .theme-moon {
+  opacity: 0;
+  transform: rotate(75deg) scale(0.5);
+}
+.theme-glyph.is-dark .theme-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* Smooth Accordion About Drawer */
+.intro-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+.intro-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.intro-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+#intro .intro {
+  display: grid;
+  gap: 14px;
+  padding-top: 8px;
+  padding-bottom: 18px;
+}
+.dogfood-bar {
+  display: grid;
+  gap: 8px;
+}
+.dogfood-bar small {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.dogfood-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dogfood-chips button {
+  appearance: none;
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 14%, transparent);
+  background: color-mix(in srgb, var(--ink-primary) 4%, var(--bg-canvas));
+  color: var(--ink-primary);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+.dogfood-chips button:hover,
+.dogfood-chips button:focus-visible {
+  border-color: var(--accent-swiss);
+  color: var(--accent-swiss);
+}
+
+/* Search `/` Keyboard Shortcut Cap */
+.find-pattern {
+  position: relative;
+}
+.search-kbd {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 16%, transparent);
+  background: var(--bg-canvas);
+  color: var(--ink-secondary);
+  font: 600 11px var(--font-mono, ui-monospace, monospace);
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+.find-pattern:focus-within .search-kbd {
+  opacity: 0;
+}
+
+/* Copy Button SVG Checkmark Draw Morph */
+.issue-copy,
+.take-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 96px;
+}
+.copy-glyph {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.copy-sheets {
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+.copy-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.is-copied .copy-sheets {
+  opacity: 0;
+  transform: scale(0.65);
+}
+.is-copied .copy-check {
+  stroke-dashoffset: 0;
+}
+
+/* Global Reversible Toast Stack */
+.toast-host {
+  position: fixed;
+  right: 20px;
+  bottom: 82px;
+  z-index: 90;
+  display: grid;
+  gap: 10px;
+  width: min(320px, calc(100vw - 40px));
+  pointer-events: none;
+}
+.toast-item {
+  position: relative;
+  overflow: hidden;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--ink-primary);
+  color: var(--bg-canvas);
+  font-size: 13px;
+  font-weight: 550;
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.35);
+  animation: toast-rise 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes toast-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.toast-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.toast-undo {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--accent-swiss);
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.toast-dismiss {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.toast-dismiss:hover {
+  opacity: 1;
+}
+.toast-timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent-swiss);
+  transform-origin: 0 50%;
+  animation: toast-shrink var(--toast-ms, 2400ms) linear forwards;
+}
+@keyframes toast-shrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Floating Scroll-Progress Back-to-Top Capsule */
+.float-top-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 80;
+  appearance: none;
+  border: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.28);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.float-top-btn.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.float-top-btn svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.float-top-btn span {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Bookmark Pop Micro-Feedback */
+button[aria-pressed="true"] svg {
+  animation: bookmark-pop 280ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+@keyframes bookmark-pop {
+  0% {
+    transform: scale(0.82);
+  }
+  65% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Tactile Topic Index Card Hover */
+.issue-grid a {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.issue-grid a:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-glyph .theme-moon,
+  .theme-glyph .theme-sun,
+  .intro-collapse,
+  .copy-sheets,
+  .copy-check,
+  .float-top-btn,
+  .issue-grid a {
+    transition-duration: 0ms !important;
+  }
+  .toast-item,
+  button[aria-pressed="true"] svg {
+    animation: none !important;
+  }
+}
