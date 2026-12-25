@@ -1,5 +1,8 @@
 // Editorial order is independent of permanent case IDs.
 export const editorialOrder = [
+  "denghuo-lamp-pull",
+  "penpal-inline-polish",
+  "lineage-path-trace",
   "vernier-zero-slide",
   "metronome-arm-tick",
   "type-kerning-pair",

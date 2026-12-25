@@ -1848,6 +1848,16 @@ export const tours: Record<string, Stop[]> = {
     { selector: ".ffc-btn", index: 0, action: "click", hold: 550 },
     { selector: ".ffc-btn", index: 0, action: "click", hold: 550 },
   ],
+  "taste-verdict-stamp": [{"selector":".tvs-acts button","index":1,"action":"click","hold":650},{"selector":".tvs-acts button","index":0,"action":"click","hold":650}],
+  "curio-cabinet-sort": [{"selector":".curio-tabs button","index":1,"action":"click","hold":620},{"selector":".curio-tabs button","index":0,"action":"click","hold":620}],
+  "longform-outline-unfold": [{"selector":".lou-btn","index":0,"action":"click","hold":650},{"selector":".lou-btn","index":0,"action":"click","hold":650}],
+  "denghuo-lamp-pull": [{"selector":".dlp-cord","index":0,"action":"click","hold":680},{"selector":".dlp-book","index":1,"action":"click","hold":680}],
+  "penpal-inline-polish": [{"selector":".pip-tabs button","index":1,"action":"click","hold":650},{"selector":".pip-tabs button","index":2,"action":"click","hold":650}],
+  "moyu-boss-veil": [{"selector":".mbv-btn","index":0,"action":"click","hold":680},{"selector":".mbv-btn","index":0,"action":"click","hold":680}],
+  "wordseed-root-sprout": [{"selector":".wrs-btn","index":0,"action":"click","hold":680},{"selector":".wrs-btn","index":0,"action":"click","hold":680}],
+  "idea-radar-funnel": [{"selector":".irf-row button","index":2,"action":"click","hold":650},{"selector":".irf-row button","index":0,"action":"click","hold":650}],
+  "readingshelf-epub-shelve": [{"selector":".res-btn","index":0,"action":"click","hold":680},{"selector":".res-btn","index":0,"action":"click","hold":680}],
+  "lineage-path-trace": [{"selector":".lpt-row button","index":1,"action":"click","hold":680},{"selector":".lpt-row button","index":2,"action":"click","hold":680}],
 };
 
 export function runTour(

@@ -20,6 +20,16 @@ export const identity = (d: (typeof entries)[number]) =>
   d.slug + "/" + d.legacy;
 
 const terms: Record<string, string> = {
+  "taste-verdict-stamp": "审美 裁决 印章 taste trainer verdict stamp like dislike markdown",
+  "curio-cabinet-sort": "奇珍柜 收藏 卡片 筛选 curio cabinet sort bookmark filter",
+  "longform-outline-unfold": "长文 工坊 大纲 展开 longform studio outline unfold structure",
+  "denghuo-lamp-pull": "灯火 拉线 台灯 书架 东野圭吾 denghuo lamp pull cord shelf",
+  "penpal-inline-polish": "笔友 英文 润色 翻译 行内 penpal inline polish translate",
+  "moyu-boss-veil": "摸鱼 老板键 隐身 浮窗 阅读 moyu desk boss key veil stealth",
+  "wordseed-root-sprout": "词种子 词根 拆解 故事 wordseed root etymology sprout",
+  "idea-radar-funnel": "机会 雷达 筛选 通过率 idea radar funnel cutoff score",
+  "readingshelf-epub-shelve": "开卷 书架 epub 上架 装帧 reading shelf book spine",
+  "lineage-path-trace": "千年 人物 关系 图谱 寻路 lineage path trace constellation graph",
   "vernier-zero-slide": "游标 零点 刻度 对齐 vernier zero slide caliper scale",
   "metronome-arm-tick": "节拍器 摆臂 节奏 机械 metronome arm tick tempo bpm",
   "type-kerning-pair": "字偶距 微调 排版 字母 kerning pair tracking typography",

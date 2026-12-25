@@ -2531,6 +2531,16 @@ const notes: Record<string, string[]> = {
     "过片动作短促利落",
     "满卷自动归零重置",
   ],
+  "taste-verdict-stamp": ["来源项目：TasteTrainer（本地审美资产库）","喜欢/否掉即时盖章反馈","理由标签联动生成可读规则"],
+  "curio-cabinet-sort": ["来源项目：Curio（奇珍柜）","右上角保留专注计数标识","筛选态卡片零跳动重排"],
+  "longform-outline-unfold": ["来源项目：LongformStudio（长文工坊）","四个清晰写作层级递进","左侧竖线串起完整结构"],
+  "denghuo-lamp-pull": ["来源项目：灯火（东野圭吾的 106 个谜）","暖光圆锥聚焦书脊层次","抽书仅抬当前本不重排邻书"],
+  "penpal-inline-polish": ["来源项目：Penpal（英文笔友）","原文前后文始终可见","润色词用朱红清晰标注"],
+  "moyu-boss-veil": ["来源项目：摸鱼工作台（MoyuDesk）","移回瞬间回到原高亮行","平滑淡变避免生硬闪黑"],
+  "wordseed-root-sprout": ["来源项目：WordSeed（词种子）","词根与释义颜色一一对应","点击一键合拢/拆分"],
+  "idea-radar-funnel": ["来源项目：Idea Radar（机会看板）","严苛阈值凸显决策克制","不合格卡片保留位置防跳眼"],
+  "readingshelf-epub-shelve": ["来源项目：开卷（ReadingShelf）","虚线槽位提前交代落点","已有书籍保持原位静止"],
+  "lineage-path-trace": ["来源项目：千年人物关系图谱","苏轼为起点恒定不变","无关节点柔化退居背景"],
 };
 export function motionNote(slug: string, lang: string, duration: number) {
   const row = notes[slug];

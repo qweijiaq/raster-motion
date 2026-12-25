@@ -1,5 +1,15 @@
 {
   "selection": {
+    "taste-verdict-stamp": "patterns",
+    "curio-cabinet-sort": "patterns",
+    "longform-outline-unfold": "patterns",
+    "denghuo-lamp-pull": "experiments",
+    "penpal-inline-polish": "patterns",
+    "moyu-boss-veil": "experiments",
+    "wordseed-root-sprout": "experiments",
+    "idea-radar-funnel": "patterns",
+    "readingshelf-epub-shelve": "patterns",
+    "lineage-path-trace": "experiments",
     "vernier-zero-slide": "experiments",
     "metronome-arm-tick": "experiments",
     "type-kerning-pair": "components",
@@ -517,6 +527,16 @@
     "ink-roller-coat": "油墨 滚筒 平涂 显字 ink roller coat wipe reveal",
     "dial-safe-tumbler": "保险箱 密码 拨盘 旋转 dial safe tumbler knob",
     "ruler-cm-inch-flip": "直尺 厘米 英寸 换算 ruler cm inch flip unit",
-    "film-frame-counter": "胶卷 过片 计数器 窗口 film frame counter camera roll"
+    "film-frame-counter": "胶卷 过片 计数器 窗口 film frame counter camera roll",
+    "taste-verdict-stamp": "审美 裁决 印章 taste trainer verdict stamp like dislike markdown",
+    "curio-cabinet-sort": "奇珍柜 收藏 卡片 筛选 curio cabinet sort bookmark filter",
+    "longform-outline-unfold": "长文 工坊 大纲 展开 longform studio outline unfold structure",
+    "denghuo-lamp-pull": "灯火 拉线 台灯 书架 东野圭吾 denghuo lamp pull cord shelf",
+    "penpal-inline-polish": "笔友 英文 润色 翻译 行内 penpal inline polish translate",
+    "moyu-boss-veil": "摸鱼 老板键 隐身 浮窗 阅读 moyu desk boss key veil stealth",
+    "wordseed-root-sprout": "词种子 词根 拆解 故事 wordseed root etymology sprout",
+    "idea-radar-funnel": "机会 雷达 筛选 通过率 idea radar funnel cutoff score",
+    "readingshelf-epub-shelve": "开卷 书架 epub 上架 装帧 reading shelf book spine",
+    "lineage-path-trace": "千年 人物 关系 图谱 寻路 lineage path trace constellation graph"
   }
 }

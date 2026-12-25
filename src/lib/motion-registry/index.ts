@@ -359,6 +359,16 @@ import {
   dialSafeTumblerCase,
   rulerCmInchFlipCase,
   filmFrameCounterCase,
+  tasteVerdictStampCase,
+  curioCabinetSortCase,
+  longformOutlineUnfoldCase,
+  denghuoLampPullCase,
+  penpalInlinePolishCase,
+  moyuBossVeilCase,
+  wordseedRootSproutCase,
+  ideaRadarFunnelCase,
+  readingshelfEpubShelveCase,
+  lineagePathTraceCase,
 } from "./studies";
 import type { MotionCase } from "./types";
 
@@ -722,6 +732,16 @@ export const MOTION_CASES: MotionCase[] = [
   dialSafeTumblerCase,
   rulerCmInchFlipCase,
   filmFrameCounterCase,
+  tasteVerdictStampCase,
+  curioCabinetSortCase,
+  longformOutlineUnfoldCase,
+  denghuoLampPullCase,
+  penpalInlinePolishCase,
+  moyuBossVeilCase,
+  wordseedRootSproutCase,
+  ideaRadarFunnelCase,
+  readingshelfEpubShelveCase,
+  lineagePathTraceCase,
 ];
 
 export function getMotionBySlug(slug: string): MotionCase | undefined {

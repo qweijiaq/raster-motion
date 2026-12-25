@@ -357,5 +357,15 @@
   "ink-roller-coat": "InkRollerCoatDemo",
   "dial-safe-tumbler": "DialSafeTumblerDemo",
   "ruler-cm-inch-flip": "RulerCmInchFlipDemo",
-  "film-frame-counter": "FilmFrameCounterDemo"
+  "film-frame-counter": "FilmFrameCounterDemo",
+  "taste-verdict-stamp": "TasteVerdictStampDemo",
+  "curio-cabinet-sort": "CurioCabinetSortDemo",
+  "longform-outline-unfold": "LongformOutlineUnfoldDemo",
+  "denghuo-lamp-pull": "DenghuoLampPullDemo",
+  "penpal-inline-polish": "PenpalInlinePolishDemo",
+  "moyu-boss-veil": "MoyuBossVeilDemo",
+  "wordseed-root-sprout": "WordseedRootSproutDemo",
+  "idea-radar-funnel": "IdeaRadarFunnelDemo",
+  "readingshelf-epub-shelve": "ReadingShelfEpubShelveDemo",
+  "lineage-path-trace": "LineagePathTraceDemo"
 }

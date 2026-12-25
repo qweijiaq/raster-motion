@@ -359,6 +359,16 @@ import { InkRollerCoatDemo } from "./InkRollerCoatDemo";
 import { DialSafeTumblerDemo } from "./DialSafeTumblerDemo";
 import { RulerCmInchFlipDemo } from "./RulerCmInchFlipDemo";
 import { FilmFrameCounterDemo } from "./FilmFrameCounterDemo";
+import { TasteVerdictStampDemo } from "./TasteVerdictStampDemo";
+import { CurioCabinetSortDemo } from "./CurioCabinetSortDemo";
+import { LongformOutlineUnfoldDemo } from "./LongformOutlineUnfoldDemo";
+import { DenghuoLampPullDemo } from "./DenghuoLampPullDemo";
+import { PenpalInlinePolishDemo } from "./PenpalInlinePolishDemo";
+import { MoyuBossVeilDemo } from "./MoyuBossVeilDemo";
+import { WordseedRootSproutDemo } from "./WordseedRootSproutDemo";
+import { IdeaRadarFunnelDemo } from "./IdeaRadarFunnelDemo";
+import { ReadingShelfEpubShelveDemo } from "./ReadingShelfEpubShelveDemo";
+import { LineagePathTraceDemo } from "./LineagePathTraceDemo";
 import React from "react";
 import type { Lang } from "@/lib/preferences";
 import type { MotionParams } from "@/lib/motion-registry";
@@ -3260,6 +3270,26 @@ export function DemoRenderer({
           max={params.max}
         />
       );
+    case "taste-verdict-stamp":
+      return <TasteVerdictStampDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} tilt={params.tilt} />;
+    case "curio-cabinet-sort":
+      return <CurioCabinetSortDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pad={params.pad} />;
+    case "longform-outline-unfold":
+      return <LongformOutlineUnfoldDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} stagger={params.stagger} />;
+    case "denghuo-lamp-pull":
+      return <DenghuoLampPullDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} lift={params.lift} />;
+    case "penpal-inline-polish":
+      return <PenpalInlinePolishDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} pad={params.pad} />;
+    case "moyu-boss-veil":
+      return <MoyuBossVeilDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} blur={params.blur} />;
+    case "wordseed-root-sprout":
+      return <WordseedRootSproutDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} gap={params.gap} />;
+    case "idea-radar-funnel":
+      return <IdeaRadarFunnelDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} bar={params.bar} />;
+    case "readingshelf-epub-shelve":
+      return <ReadingShelfEpubShelveDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} drop={params.drop} />;
+    case "lineage-path-trace":
+      return <LineagePathTraceDemo {...{ lang, sceneId, speedScale, reducedMotion }} duration={params.duration} glow={params.glow} />;
     default:
       return null;
   }
